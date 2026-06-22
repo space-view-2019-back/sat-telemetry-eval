@@ -12,7 +12,7 @@ import (
 )
 
 func StartServer() {
-	// 执行数据库迁移（数据库已在main.go中初始化）
+	// 执行 PostgreSQL 数据库迁移
 	migrations.RunMigrations()
 
 	// 初始化依赖

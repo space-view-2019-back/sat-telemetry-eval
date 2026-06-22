@@ -16,6 +16,8 @@ type Dependencies struct {
 	AuthHandler       *auth.Handler
 	UserHandler       *user.Handler
 	RuleEngineHandler *ruleengine.Handler
+	// SQL Server 数据源管理器（供需要访问 SQL Server 的业务模块使用）
+	DataSourceManager *database.DataSourceManager
 	// 其他模块 Handler 将在实现后添加
 }
 
@@ -48,5 +50,6 @@ func InitDependencies() *Dependencies {
 		AuthHandler:       authHandler,
 		UserHandler:       userHandler,
 		RuleEngineHandler: ruleEngineHandler,
+		DataSourceManager: database.GetManager(),
 	}
 }
