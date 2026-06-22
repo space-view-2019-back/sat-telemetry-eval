@@ -1,0 +1,26 @@
+{
+  "name": "sat-telemetry-eval-frontend",
+  "version": "1.0.0",
+  "description": "文档管理系统前端",
+  "scripts": {
+    "dev": "set PORT=8000 && umi dev",
+    "build": "umi build",
+    "start": "npm run dev"
+  },
+  "dependencies": {
+    "@ant-design/icons": "^5.2.6",
+    "@ant-design/pro-components": "^2.6.48",
+    "@umijs/max": "4.6.61",
+    "ahooks": "^3.7.8",
+    "antd": "^5.12.8",
+    "dayjs": "^1.11.10",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "zustand": "^4.4.7"
+  },
+  "devDependencies": {
+    "@types/react": "^18.2.48",
+    "@types/react-dom": "^18.2.18",
+    "typescript": "^5.3.3"
+  }
+}

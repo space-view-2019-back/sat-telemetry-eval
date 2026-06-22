@@ -1,0 +1,44 @@
+.loginContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.loginCard {
+  width: 400px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.loginCard :global(.ant-card-head-title) {
+  text-align: center;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.loginForm {
+  padding: 24px 0;
+}
+
+.captchaContainer {
+  display: flex;
+  gap: 12px;
+}
+
+.captchaImage {
+  width: 120px;
+  height: 40px;
+  border: 1px solid #d9d9d9;
+  border-radius: 2px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.captchaImage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}

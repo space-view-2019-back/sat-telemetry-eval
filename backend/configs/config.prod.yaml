@@ -1,0 +1,36 @@
+# 生产环境配置
+server:
+  name: sat-telemetry-eval
+  host: 0.0.0.0
+  port: 8001
+  mode: release
+
+database:
+  postgresql:
+    driver: postgres
+    host: ""  # 使用环境变量DB_HOST覆盖
+    port: 5432  # 使用环境变量DB_PORT覆盖
+    database: ""  # 使用环境变量DB_NAME覆盖
+    username: ""  # 使用环境变量DB_USER覆盖
+    password: ""  # 使用环境变量DB_PASSWORD覆盖
+    ssl_mode: require
+    timezone: Asia/Shanghai
+    max_open_conns: 100
+    max_idle_conns: 20
+    conn_max_lifetime: 3600
+
+redis:
+  host: ""  # 使用环境变量REDIS_HOST覆盖
+  port: 6379  # 使用环境变量REDIS_PORT覆盖
+  password: ""  # 使用环境变量REDIS_PASSWORD覆盖
+  database: 0  # 使用环境变量REDIS_DB覆盖
+  pool_size: 20
+  min_idle_conns: 10
+  dial_timeout: 5
+  read_timeout: 3
+  write_timeout: 3
+
+log:
+  level: warn
+  format: json
+  output: file

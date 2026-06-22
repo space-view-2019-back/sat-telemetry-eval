@@ -1,0 +1,2092 @@
+{
+  "cwd": "C:\\Users\\wh\\CodeBuddy\\sat-telemetry-eval\\frontend",
+  "pkg": {
+    "name": "sat-telemetry-eval-frontend",
+    "version": "1.0.0",
+    "description": "文档管理系统前端",
+    "scripts": {
+      "dev": "set PORT=8000 && umi dev",
+      "build": "umi build",
+      "start": "npm run dev"
+    },
+    "dependencies": {
+      "@ant-design/icons": "^5.2.6",
+      "@ant-design/pro-components": "^2.6.48",
+      "antd": "^5.12.8",
+      "react": "^18.2.0",
+      "react-dom": "^18.2.0",
+      "umi": "^4.0.0",
+      "ahooks": "^3.7.8",
+      "dayjs": "^1.11.10",
+      "zustand": "^4.4.7"
+    },
+    "devDependencies": {
+      "@types/react": "^18.2.48",
+      "@types/react-dom": "^18.2.18",
+      "typescript": "^5.3.3"
+    }
+  },
+  "pkgPath": "C:\\Users\\wh\\CodeBuddy\\sat-telemetry-eval\\frontend\\package.json",
+  "plugins": {
+    "./node_modules/@umijs/core/dist/service/servicePlugin": {
+      "cwd": "C:\\Users\\wh\\CodeBuddy\\sat-telemetry-eval\\frontend",
+      "type": "preset",
+      "path": "C:/Users/wh/CodeBuddy/sat-telemetry-eval/frontend/node_modules/@umijs/core/dist/service/servicePlugin.js",
+      "id": "./node_modules/@umijs/core/dist/service/servicePlugin",
+      "key": "servicePlugin",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 1
+      },
+      "enableBy": "register"
+    },
+    "@umijs/preset-umi": {
+      "cwd": "C:\\Users\\wh\\CodeBuddy\\sat-telemetry-eval\\frontend",
+      "type": "preset",
+      "path": "C:/Users/wh/CodeBuddy/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/index.js",
+      "id": "@umijs/preset-umi",
+      "key": "umi",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 20
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/registerMethods": {
+      "cwd": "C:\\Users\\wh\\CodeBuddy\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "C:/Users/wh/CodeBuddy/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/registerMethods.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/registerMethods",
+      "key": "registerMethods",
+      "config": {},
+      "time": {
+        "hooks": {
+          "onStart": [
+            0
+          ]
+        },
+        "register": 6
+      },
+      "enableBy": "register"
+    },
+    "@umijs/did-you-know": {
+      "cwd": "C:\\Users\\wh\\CodeBuddy\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "C:/Users/wh/CodeBuddy/sat-telemetry-eval/frontend/node_modules/@umijs/did-you-know/dist/plugin.js",
+      "id": "@umijs/did-you-know",
+      "key": "umijsDidYouKnow",
+      "config": {},
+      "time": {
+        "hooks": {
+          "onStart": [
+            2
+          ]
+        },
+        "register": 2
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/404/404": {
+      "cwd": "C:\\Users\\wh\\CodeBuddy\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "C:/Users/wh/CodeBuddy/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/features/404/404.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/404/404",
+      "key": "404",
+      "config": {},
+      "time": {
+        "hooks": {
+          "modifyRoutes": [
+            0
+          ]
+        },
+        "register": 0
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/aiDev/aiDev": {
+      "cwd": "C:\\Users\\wh\\CodeBuddy\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "C:/Users/wh/CodeBuddy/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/features/aiDev/aiDev.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/aiDev/aiDev",
+      "key": "aiDev",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 2
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/appData/appData": {
+      "cwd": "C:\\Users\\wh\\CodeBuddy\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "C:/Users/wh/CodeBuddy/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/features/appData/appData.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/appData/appData",
+      "key": "appData",
+      "config": {},
+      "time": {
+        "hooks": {
+          "modifyAppData": [
+            166
+          ]
+        },
+        "register": 29
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/appData/umiInfo": {
+      "cwd": "C:\\Users\\wh\\CodeBuddy\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "C:/Users/wh/CodeBuddy/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/features/appData/umiInfo.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/appData/umiInfo",
+      "key": "umiInfo",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 0
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/check/check": {
+      "cwd": "C:\\Users\\wh\\CodeBuddy\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "C:/Users/wh/CodeBuddy/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/features/check/check.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/check/check",
+      "key": "check",
+      "config": {},
+      "time": {
+        "hooks": {
+          "onCheckConfig": [
+            0
+          ],
+          "onCheck": [
+            0
+          ]
+        },
+        "register": 4
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/check/babel722": {
+      "cwd": "C:\\Users\\wh\\CodeBuddy\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "C:/Users/wh/CodeBuddy/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/features/check/babel722.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/check/babel722",
+      "key": "babel722",
+      "config": {},
+      "time": {
+        "hooks": {
+          "onCheck": [
+            0
+          ]
+        },
+        "register": 1
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/codeSplitting/codeSplitting": {
+      "cwd": "C:\\Users\\wh\\CodeBuddy\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "C:/Users/wh/CodeBuddy/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/features/codeSplitting/codeSplitting.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/codeSplitting/codeSplitting",
+      "key": "codeSplitting",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 1
+      },
+      "enableBy": "config"
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/configPlugins/configPlugins": {
+      "cwd": "C:\\Users\\wh\\CodeBuddy\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "C:/Users/wh/CodeBuddy/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/features/configPlugins/configPlugins.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/configPlugins/configPlugins",
+      "key": "configPlugins",
+      "config": {},
+      "time": {
+        "hooks": {
+          "modifyConfig": [
+            0
+          ]
+        },
+        "register": 11
+      },
+      "enableBy": "register"
+    },
+    "virtual: config-title": {
+      "id": "virtual: config-title",
+      "key": "title",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-styles": {
+      "id": "virtual: config-styles",
+      "key": "styles",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-scripts": {
+      "id": "virtual: config-scripts",
+      "key": "scripts",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-routes": {
+      "id": "virtual: config-routes",
+      "key": "routes",
+      "config": {
+        "onChange": "regenerateTmpFiles"
+      },
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-routeLoader": {
+      "id": "virtual: config-routeLoader",
+      "key": "routeLoader",
+      "config": {
+        "default": {
+          "moduleType": "esm"
+        }
+      },
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-reactRouter5Compat": {
+      "id": "virtual: config-reactRouter5Compat",
+      "key": "reactRouter5Compat",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-presets": {
+      "id": "virtual: config-presets",
+      "key": "presets",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-plugins": {
+      "id": "virtual: config-plugins",
+      "key": "plugins",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-npmClient": {
+      "id": "virtual: config-npmClient",
+      "key": "npmClient",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-mountElementId": {
+      "id": "virtual: config-mountElementId",
+      "key": "mountElementId",
+      "config": {
+        "default": "root"
+      },
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-metas": {
+      "id": "virtual: config-metas",
+      "key": "metas",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-links": {
+      "id": "virtual: config-links",
+      "key": "links",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-historyWithQuery": {
+      "id": "virtual: config-historyWithQuery",
+      "key": "historyWithQuery",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-history": {
+      "id": "virtual: config-history",
+      "key": "history",
+      "config": {
+        "default": {
+          "type": "browser"
+        }
+      },
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-headScripts": {
+      "id": "virtual: config-headScripts",
+      "key": "headScripts",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-esbuildMinifyIIFE": {
+      "id": "virtual: config-esbuildMinifyIIFE",
+      "key": "esbuildMinifyIIFE",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-conventionRoutes": {
+      "id": "virtual: config-conventionRoutes",
+      "key": "conventionRoutes",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-conventionLayout": {
+      "id": "virtual: config-conventionLayout",
+      "key": "conventionLayout",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-base": {
+      "id": "virtual: config-base",
+      "key": "base",
+      "config": {
+        "default": "/"
+      },
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-analyze": {
+      "id": "virtual: config-analyze",
+      "key": "analyze",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-writeToDisk": {
+      "id": "virtual: config-writeToDisk",
+      "key": "writeToDisk",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-transformRuntime": {
+      "id": "virtual: config-transformRuntime",
+      "key": "transformRuntime",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-theme": {
+      "id": "virtual: config-theme",
+      "key": "theme",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-targets": {
+      "id": "virtual: config-targets",
+      "key": "targets",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-svgr": {
+      "id": "virtual: config-svgr",
+      "key": "svgr",
+      "config": {
+        "default": {}
+      },
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-svgo": {
+      "id": "virtual: config-svgo",
+      "key": "svgo",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-stylusLoader": {
+      "id": "virtual: config-stylusLoader",
+      "key": "stylusLoader",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-styleLoader": {
+      "id": "virtual: config-styleLoader",
+      "key": "styleLoader",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-srcTranspilerOptions": {
+      "id": "virtual: config-srcTranspilerOptions",
+      "key": "srcTranspilerOptions",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-srcTranspiler": {
+      "id": "virtual: config-srcTranspiler",
+      "key": "srcTranspiler",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-sassLoader": {
+      "id": "virtual: config-sassLoader",
+      "key": "sassLoader",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-runtimePublicPath": {
+      "id": "virtual: config-runtimePublicPath",
+      "key": "runtimePublicPath",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-purgeCSS": {
+      "id": "virtual: config-purgeCSS",
+      "key": "purgeCSS",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-publicPath": {
+      "id": "virtual: config-publicPath",
+      "key": "publicPath",
+      "config": {
+        "default": "/"
+      },
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-proxy": {
+      "id": "virtual: config-proxy",
+      "key": "proxy",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-postcssLoader": {
+      "id": "virtual: config-postcssLoader",
+      "key": "postcssLoader",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-outputPath": {
+      "id": "virtual: config-outputPath",
+      "key": "outputPath",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-normalCSSLoaderModules": {
+      "id": "virtual: config-normalCSSLoaderModules",
+      "key": "normalCSSLoaderModules",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-mfsu": {
+      "id": "virtual: config-mfsu",
+      "key": "mfsu",
+      "config": {
+        "default": {
+          "strategy": "eager"
+        }
+      },
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-mdx": {
+      "id": "virtual: config-mdx",
+      "key": "mdx",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-manifest": {
+      "id": "virtual: config-manifest",
+      "key": "manifest",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-lessLoader": {
+      "id": "virtual: config-lessLoader",
+      "key": "lessLoader",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-jsMinifierOptions": {
+      "id": "virtual: config-jsMinifierOptions",
+      "key": "jsMinifierOptions",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-jsMinifier": {
+      "id": "virtual: config-jsMinifier",
+      "key": "jsMinifier",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-inlineLimit": {
+      "id": "virtual: config-inlineLimit",
+      "key": "inlineLimit",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-ignoreMomentLocale": {
+      "id": "virtual: config-ignoreMomentLocale",
+      "key": "ignoreMomentLocale",
+      "config": {
+        "default": true
+      },
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-https": {
+      "id": "virtual: config-https",
+      "key": "https",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-hash": {
+      "id": "virtual: config-hash",
+      "key": "hash",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-forkTSChecker": {
+      "id": "virtual: config-forkTSChecker",
+      "key": "forkTSChecker",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-fastRefresh": {
+      "id": "virtual: config-fastRefresh",
+      "key": "fastRefresh",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-extraPostCSSPlugins": {
+      "id": "virtual: config-extraPostCSSPlugins",
+      "key": "extraPostCSSPlugins",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-extraBabelPresets": {
+      "id": "virtual: config-extraBabelPresets",
+      "key": "extraBabelPresets",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-extraBabelPlugins": {
+      "id": "virtual: config-extraBabelPlugins",
+      "key": "extraBabelPlugins",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-extraBabelIncludes": {
+      "id": "virtual: config-extraBabelIncludes",
+      "key": "extraBabelIncludes",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-externals": {
+      "id": "virtual: config-externals",
+      "key": "externals",
+      "config": {
+        "default": {}
+      },
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-esm": {
+      "id": "virtual: config-esm",
+      "key": "esm",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-devtool": {
+      "id": "virtual: config-devtool",
+      "key": "devtool",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-depTranspiler": {
+      "id": "virtual: config-depTranspiler",
+      "key": "depTranspiler",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-define": {
+      "id": "virtual: config-define",
+      "key": "define",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-deadCode": {
+      "id": "virtual: config-deadCode",
+      "key": "deadCode",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-cssPublicPath": {
+      "id": "virtual: config-cssPublicPath",
+      "key": "cssPublicPath",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-cssMinifierOptions": {
+      "id": "virtual: config-cssMinifierOptions",
+      "key": "cssMinifierOptions",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-cssMinifier": {
+      "id": "virtual: config-cssMinifier",
+      "key": "cssMinifier",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-cssLoaderModules": {
+      "id": "virtual: config-cssLoaderModules",
+      "key": "cssLoaderModules",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-cssLoader": {
+      "id": "virtual: config-cssLoader",
+      "key": "cssLoader",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-copy": {
+      "id": "virtual: config-copy",
+      "key": "copy",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-checkDepCssModules": {
+      "id": "virtual: config-checkDepCssModules",
+      "key": "checkDepCssModules",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-chainWebpack": {
+      "id": "virtual: config-chainWebpack",
+      "key": "chainWebpack",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-cacheDirectoryPath": {
+      "id": "virtual: config-cacheDirectoryPath",
+      "key": "cacheDirectoryPath",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-babelLoaderCustomize": {
+      "id": "virtual: config-babelLoaderCustomize",
+      "key": "babelLoaderCustomize",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-autoprefixer": {
+      "id": "virtual: config-autoprefixer",
+      "key": "autoprefixer",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-autoCSSModules": {
+      "id": "virtual: config-autoCSSModules",
+      "key": "autoCSSModules",
+      "config": {
+        "default": true
+      },
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-alias": {
+      "id": "virtual: config-alias",
+      "key": "alias",
+      "config": {
+        "default": {
+          "umi": "@@/exports",
+          "react": "C:\\Users\\wh\\CodeBuddy\\sat-telemetry-eval\\frontend\\node_modules\\react",
+          "react-dom": "C:\\Users\\wh\\CodeBuddy\\sat-telemetry-eval\\frontend\\node_modules\\react-dom",
+          "react-router": "C:\\Users\\wh\\CodeBuddy\\sat-telemetry-eval\\frontend\\node_modules\\react-router",
+          "react-router-dom": "C:\\Users\\wh\\CodeBuddy\\sat-telemetry-eval\\frontend\\node_modules\\react-router-dom"
+        }
+      },
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/crossorigin/crossorigin": {
+      "cwd": "C:\\Users\\wh\\CodeBuddy\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "C:/Users/wh/CodeBuddy/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/features/crossorigin/crossorigin.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/crossorigin/crossorigin",
+      "key": "crossorigin",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 1
+      },
+      "enableBy": "config"
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/depsOnDemand/depsOnDemand": {
+      "cwd": "C:\\Users\\wh\\CodeBuddy\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "C:/Users/wh/CodeBuddy/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/features/depsOnDemand/depsOnDemand.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/depsOnDemand/depsOnDemand",
+      "key": "depsOnDemand",
+      "config": {},
+      "time": {
+        "hooks": {
+          "onStart": [
+            0
+          ]
+        },
+        "register": 1
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/devTool/devTool": {
+      "cwd": "C:\\Users\\wh\\CodeBuddy\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "C:/Users/wh/CodeBuddy/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/features/devTool/devTool.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/devTool/devTool",
+      "key": "devTool",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 2
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/esbuildHelperChecker/esbuildHelperChecker": {
+      "cwd": "C:\\Users\\wh\\CodeBuddy\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "C:/Users/wh/CodeBuddy/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/features/esbuildHelperChecker/esbuildHelperChecker.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/esbuildHelperChecker/esbuildHelperChecker",
+      "key": "esbuildHelperChecker",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 73
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/esmi/esmi": {
+      "cwd": "C:\\Users\\wh\\CodeBuddy\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "C:/Users/wh/CodeBuddy/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/features/esmi/esmi.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/esmi/esmi",
+      "key": "esmi",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 54
+      },
+      "enableBy": "config"
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/exportStatic/exportStatic": {
+      "cwd": "C:\\Users\\wh\\CodeBuddy\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "C:/Users/wh/CodeBuddy/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/features/exportStatic/exportStatic.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/exportStatic/exportStatic",
+      "key": "exportStatic",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 48
+      },
+      "enableBy": "config"
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/favicons/favicons": {
+      "cwd": "C:\\Users\\wh\\CodeBuddy\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "C:/Users/wh/CodeBuddy/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/features/favicons/favicons.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/favicons/favicons",
+      "key": "favicons",
+      "config": {},
+      "time": {
+        "hooks": {
+          "modifyAppData": [
+            1
+          ]
+        },
+        "register": 2
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/helmet/helmet": {
+      "cwd": "C:\\Users\\wh\\CodeBuddy\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "C:/Users/wh/CodeBuddy/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/features/helmet/helmet.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/helmet/helmet",
+      "key": "helmet",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 1
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/icons/icons": {
+      "cwd": "C:\\Users\\wh\\CodeBuddy\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "C:/Users/wh/CodeBuddy/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/features/icons/icons.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/icons/icons",
+      "key": "icons",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 3
+      },
+      "enableBy": "config"
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/mock/mock": {
+      "cwd": "C:\\Users\\wh\\CodeBuddy\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "C:/Users/wh/CodeBuddy/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/features/mock/mock.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/mock/mock",
+      "key": "mock",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 32
+      }
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/mpa/mpa": {
+      "cwd": "C:\\Users\\wh\\CodeBuddy\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "C:/Users/wh/CodeBuddy/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/features/mpa/mpa.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/mpa/mpa",
+      "key": "mpa",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 2
+      },
+      "enableBy": "config"
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/okam/okam": {
+      "cwd": "C:\\Users\\wh\\CodeBuddy\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "C:/Users/wh/CodeBuddy/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/features/okam/okam.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/okam/okam",
+      "key": "okam",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 1
+      }
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/overrides/overrides": {
+      "cwd": "C:\\Users\\wh\\CodeBuddy\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "C:/Users/wh/CodeBuddy/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/features/overrides/overrides.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/overrides/overrides",
+      "key": "overrides",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 0
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/phantomDependency/phantomDependency": {
+      "cwd": "C:\\Users\\wh\\CodeBuddy\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "C:/Users/wh/CodeBuddy/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/features/phantomDependency/phantomDependency.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/phantomDependency/phantomDependency",
+      "key": "phantomDependency",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 2
+      },
+      "enableBy": "config"
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/polyfill/polyfill": {
+      "cwd": "C:\\Users\\wh\\CodeBuddy\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "C:/Users/wh/CodeBuddy/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/features/polyfill/polyfill.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/polyfill/polyfill",
+      "key": "polyfill",
+      "config": {},
+      "time": {
+        "hooks": {
+          "modifyConfig": [
+            1
+          ]
+        },
+        "register": 3
+      }
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/polyfill/publicPathPolyfill": {
+      "cwd": "C:\\Users\\wh\\CodeBuddy\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "C:/Users/wh/CodeBuddy/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/features/polyfill/publicPathPolyfill.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/polyfill/publicPathPolyfill",
+      "key": "publicPathPolyfill",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 0
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/prepare/prepare": {
+      "cwd": "C:\\Users\\wh\\CodeBuddy\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "C:/Users/wh/CodeBuddy/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/features/prepare/prepare.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/prepare/prepare",
+      "key": "prepare",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 3
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/routePrefetch/routePrefetch": {
+      "cwd": "C:\\Users\\wh\\CodeBuddy\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "C:/Users/wh/CodeBuddy/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/features/routePrefetch/routePrefetch.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/routePrefetch/routePrefetch",
+      "key": "routePrefetch",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 1
+      },
+      "enableBy": "config"
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/stagewise/stagewise": {
+      "cwd": "C:\\Users\\wh\\CodeBuddy\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "C:/Users/wh/CodeBuddy/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/features/stagewise/stagewise.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/stagewise/stagewise",
+      "key": "stagewise",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 1
+      },
+      "enableBy": "config"
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/terminal/terminal": {
+      "cwd": "C:\\Users\\wh\\CodeBuddy\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "C:/Users/wh/CodeBuddy/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/features/terminal/terminal.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/terminal/terminal",
+      "key": "terminal",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 1
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/tmpFiles/tmpFiles": {
+      "cwd": "C:\\Users\\wh\\CodeBuddy\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "C:/Users/wh/CodeBuddy/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/features/tmpFiles/tmpFiles.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/tmpFiles/tmpFiles",
+      "key": "tmpFiles",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 7
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/clientLoader/clientLoader": {
+      "cwd": "C:\\Users\\wh\\CodeBuddy\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "C:/Users/wh/CodeBuddy/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/features/clientLoader/clientLoader.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/clientLoader/clientLoader",
+      "key": "clientLoader",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 2
+      },
+      "enableBy": "config"
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/routeProps/routeProps": {
+      "cwd": "C:\\Users\\wh\\CodeBuddy\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "C:/Users/wh/CodeBuddy/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/features/routeProps/routeProps.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/routeProps/routeProps",
+      "key": "routeProps",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 1
+      }
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/ssr/ssr": {
+      "cwd": "C:\\Users\\wh\\CodeBuddy\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "C:/Users/wh/CodeBuddy/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/features/ssr/ssr.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/ssr/ssr",
+      "key": "ssr",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 8
+      },
+      "enableBy": "config"
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/tmpFiles/configTypes": {
+      "cwd": "C:\\Users\\wh\\CodeBuddy\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "C:/Users/wh/CodeBuddy/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/features/tmpFiles/configTypes.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/tmpFiles/configTypes",
+      "key": "configTypes",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 6
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/transform/transform": {
+      "cwd": "C:\\Users\\wh\\CodeBuddy\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "C:/Users/wh/CodeBuddy/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/features/transform/transform.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/transform/transform",
+      "key": "transform",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 6
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/lowImport/lowImport": {
+      "cwd": "C:\\Users\\wh\\CodeBuddy\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "C:/Users/wh/CodeBuddy/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/features/lowImport/lowImport.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/lowImport/lowImport",
+      "key": "lowImport",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 4
+      },
+      "enableBy": "config"
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/vite/vite": {
+      "cwd": "C:\\Users\\wh\\CodeBuddy\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "C:/Users/wh/CodeBuddy/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/features/vite/vite.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/vite/vite",
+      "key": "vite",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 1
+      },
+      "enableBy": "config"
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/apiRoute/apiRoute": {
+      "cwd": "C:\\Users\\wh\\CodeBuddy\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "C:/Users/wh/CodeBuddy/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/features/apiRoute/apiRoute.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/apiRoute/apiRoute",
+      "key": "apiRoute",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 12
+      }
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/monorepo/redirect": {
+      "cwd": "C:\\Users\\wh\\CodeBuddy\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "C:/Users/wh/CodeBuddy/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/features/monorepo/redirect.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/monorepo/redirect",
+      "key": "monorepoRedirect",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 23
+      },
+      "enableBy": "config"
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/test/test": {
+      "cwd": "C:\\Users\\wh\\CodeBuddy\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "C:/Users/wh/CodeBuddy/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/features/test/test.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/test/test",
+      "key": "test",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 2
+      }
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/clickToComponent/clickToComponent": {
+      "cwd": "C:\\Users\\wh\\CodeBuddy\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "C:/Users/wh/CodeBuddy/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/features/clickToComponent/clickToComponent.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/clickToComponent/clickToComponent",
+      "key": "clickToComponent",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 1
+      }
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/legacy/legacy": {
+      "cwd": "C:\\Users\\wh\\CodeBuddy\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "C:/Users/wh/CodeBuddy/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/features/legacy/legacy.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/legacy/legacy",
+      "key": "legacy",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 2
+      },
+      "enableBy": "config"
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/classPropertiesLoose/classPropertiesLoose": {
+      "cwd": "C:\\Users\\wh\\CodeBuddy\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "C:/Users/wh/CodeBuddy/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/features/classPropertiesLoose/classPropertiesLoose.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/classPropertiesLoose/classPropertiesLoose",
+      "key": "classPropertiesLoose",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 1
+      },
+      "enableBy": "config"
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/webpack/webpack": {
+      "cwd": "C:\\Users\\wh\\CodeBuddy\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "C:/Users/wh/CodeBuddy/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/features/webpack/webpack.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/webpack/webpack",
+      "key": "preset-umi:webpack",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 1
+      }
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/swc/swc": {
+      "cwd": "C:\\Users\\wh\\CodeBuddy\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "C:/Users/wh/CodeBuddy/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/features/swc/swc.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/swc/swc",
+      "key": "swc",
+      "config": {},
+      "time": {
+        "hooks": {
+          "addOnDemandDeps": [
+            0
+          ]
+        },
+        "register": 1
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/ui/ui": {
+      "cwd": "C:\\Users\\wh\\CodeBuddy\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "C:/Users/wh/CodeBuddy/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/features/ui/ui.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/ui/ui",
+      "key": "ui",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 4
+      }
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/mako/mako": {
+      "cwd": "C:\\Users\\wh\\CodeBuddy\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "C:/Users/wh/CodeBuddy/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/features/mako/mako.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/mako/mako",
+      "key": "mako",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 1
+      },
+      "enableBy": "config"
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/utoopack/utoopack": {
+      "cwd": "C:\\Users\\wh\\CodeBuddy\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "C:/Users/wh/CodeBuddy/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/features/utoopack/utoopack.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/utoopack/utoopack",
+      "key": "utoopack",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 2
+      }
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/hmrGuardian/hmrGuardian": {
+      "cwd": "C:\\Users\\wh\\CodeBuddy\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "C:/Users/wh/CodeBuddy/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/features/hmrGuardian/hmrGuardian.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/hmrGuardian/hmrGuardian",
+      "key": "hmrGuardian",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 3
+      }
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/routePreloadOnLoad/routePreloadOnLoad": {
+      "cwd": "C:\\Users\\wh\\CodeBuddy\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "C:/Users/wh/CodeBuddy/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/features/routePreloadOnLoad/routePreloadOnLoad.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/routePreloadOnLoad/routePreloadOnLoad",
+      "key": "routePreloadOnLoad",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 31
+      }
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/forget/forget": {
+      "cwd": "C:\\Users\\wh\\CodeBuddy\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "C:/Users/wh/CodeBuddy/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/features/forget/forget.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/forget/forget",
+      "key": "forget",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 2
+      },
+      "enableBy": "config"
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/bundler/bundler": {
+      "cwd": "C:\\Users\\wh\\CodeBuddy\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "C:/Users/wh/CodeBuddy/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/features/bundler/bundler.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/bundler/bundler",
+      "key": "preset-umi:bundler",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 3
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/commands/build": {
+      "cwd": "C:\\Users\\wh\\CodeBuddy\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "C:/Users/wh/CodeBuddy/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/commands/build.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/commands/build",
+      "key": "build",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 6
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/commands/config/config": {
+      "cwd": "C:\\Users\\wh\\CodeBuddy\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "C:/Users/wh/CodeBuddy/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/commands/config/config.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/commands/config/config",
+      "key": "config",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 40
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/commands/dev/dev": {
+      "cwd": "C:\\Users\\wh\\CodeBuddy\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "C:/Users/wh/CodeBuddy/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/commands/dev/dev.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/commands/dev/dev",
+      "key": "dev",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 53
+      }
+    },
+    "./node_modules/@umijs/preset-umi/dist/commands/help": {
+      "cwd": "C:\\Users\\wh\\CodeBuddy\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "C:/Users/wh/CodeBuddy/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/commands/help.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/commands/help",
+      "key": "help",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 1
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/commands/lint": {
+      "cwd": "C:\\Users\\wh\\CodeBuddy\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "C:/Users/wh/CodeBuddy/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/commands/lint.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/commands/lint",
+      "key": "lint",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 1
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/commands/setup": {
+      "cwd": "C:\\Users\\wh\\CodeBuddy\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "C:/Users/wh/CodeBuddy/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/commands/setup.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/commands/setup",
+      "key": "setup",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 1
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/commands/deadcode": {
+      "cwd": "C:\\Users\\wh\\CodeBuddy\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "C:/Users/wh/CodeBuddy/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/commands/deadcode.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/commands/deadcode",
+      "key": "deadcode",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 1
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/commands/version": {
+      "cwd": "C:\\Users\\wh\\CodeBuddy\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "C:/Users/wh/CodeBuddy/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/commands/version.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/commands/version",
+      "key": "version",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 0
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/commands/generators/page": {
+      "cwd": "C:\\Users\\wh\\CodeBuddy\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "C:/Users/wh/CodeBuddy/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/commands/generators/page.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/commands/generators/page",
+      "key": "generator:page",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 4
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/commands/generators/prettier": {
+      "cwd": "C:\\Users\\wh\\CodeBuddy\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "C:/Users/wh/CodeBuddy/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/commands/generators/prettier.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/commands/generators/prettier",
+      "key": "generator:prettier",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 1
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/commands/generators/tsconfig": {
+      "cwd": "C:\\Users\\wh\\CodeBuddy\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "C:/Users/wh/CodeBuddy/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/commands/generators/tsconfig.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/commands/generators/tsconfig",
+      "key": "generator:tsconfig",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 1
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/commands/generators/jest": {
+      "cwd": "C:\\Users\\wh\\CodeBuddy\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "C:/Users/wh/CodeBuddy/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/commands/generators/jest.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/commands/generators/jest",
+      "key": "generator:jest",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 1
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/commands/generators/tailwindcss": {
+      "cwd": "C:\\Users\\wh\\CodeBuddy\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "C:/Users/wh/CodeBuddy/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/commands/generators/tailwindcss.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/commands/generators/tailwindcss",
+      "key": "generator:tailwindcss",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 1
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/commands/generators/dva": {
+      "cwd": "C:\\Users\\wh\\CodeBuddy\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "C:/Users/wh/CodeBuddy/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/commands/generators/dva.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/commands/generators/dva",
+      "key": "generator:dva",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 1
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/commands/generators/component": {
+      "cwd": "C:\\Users\\wh\\CodeBuddy\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "C:/Users/wh/CodeBuddy/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/commands/generators/component.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/commands/generators/component",
+      "key": "generator:component",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 1
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/commands/generators/mock": {
+      "cwd": "C:\\Users\\wh\\CodeBuddy\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "C:/Users/wh/CodeBuddy/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/commands/generators/mock.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/commands/generators/mock",
+      "key": "generator:mock",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 1
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/commands/generators/cypress": {
+      "cwd": "C:\\Users\\wh\\CodeBuddy\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "C:/Users/wh/CodeBuddy/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/commands/generators/cypress.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/commands/generators/cypress",
+      "key": "generator:cypress",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 1
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/commands/generators/api": {
+      "cwd": "C:\\Users\\wh\\CodeBuddy\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "C:/Users/wh/CodeBuddy/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/commands/generators/api.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/commands/generators/api",
+      "key": "generator:api",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 1
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/commands/generators/precommit": {
+      "cwd": "C:\\Users\\wh\\CodeBuddy\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "C:/Users/wh/CodeBuddy/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/commands/generators/precommit.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/commands/generators/precommit",
+      "key": "generator:precommit",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 0
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/commands/plugin": {
+      "cwd": "C:\\Users\\wh\\CodeBuddy\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "C:/Users/wh/CodeBuddy/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/commands/plugin.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/commands/plugin",
+      "key": "command:plugin",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 1
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/commands/verify-commit": {
+      "cwd": "C:\\Users\\wh\\CodeBuddy\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "C:/Users/wh/CodeBuddy/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/commands/verify-commit.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/commands/verify-commit",
+      "key": "verifyCommit",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 1
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/commands/preview": {
+      "cwd": "C:\\Users\\wh\\CodeBuddy\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "C:/Users/wh/CodeBuddy/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/commands/preview.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/commands/preview",
+      "key": "preview",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 29
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/commands/mfsu/mfsu": {
+      "cwd": "C:\\Users\\wh\\CodeBuddy\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "C:/Users/wh/CodeBuddy/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/commands/mfsu/mfsu.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/commands/mfsu/mfsu",
+      "key": "mfsu-cli",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 2
+      },
+      "enableBy": "register"
+    },
+    "@umijs/plugin-run": {
+      "cwd": "C:\\Users\\wh\\CodeBuddy\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "C:/Users/wh/CodeBuddy/sat-telemetry-eval/frontend/node_modules/@umijs/plugin-run/dist/index.js",
+      "id": "@umijs/plugin-run",
+      "key": "run",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 5
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/core/dist/service/generatePlugin": {
+      "cwd": "C:\\Users\\wh\\CodeBuddy\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "C:/Users/wh/CodeBuddy/sat-telemetry-eval/frontend/node_modules/@umijs/core/dist/service/generatePlugin.js",
+      "id": "./node_modules/@umijs/core/dist/service/generatePlugin",
+      "key": "generatePlugin",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 1
+      },
+      "enableBy": "register"
+    }
+  },
+  "presets": [],
+  "name": "build",
+  "args": {
+    "_": []
+  },
+  "userConfig": {
+    "title": "文档管理系统",
+    "routes": [
+      {
+        "path": "/login",
+        "component": "@/modules/auth/pages/LoginPage"
+      },
+      {
+        "path": "/auth/dingtalk/callback",
+        "component": "@/modules/auth/pages/DingTalkCallbackPage"
+      },
+      {
+        "path": "/",
+        "redirect": "/login"
+      }
+    ],
+    "proxy": {
+      "/api": {
+        "target": "http://localhost:8001",
+        "changeOrigin": true
+      }
+    }
+  },
+  "mainConfigFile": "C:\\Users\\wh\\CodeBuddy\\sat-telemetry-eval\\frontend\\config\\config.ts",
+  "config": {
+    "routeLoader": {
+      "moduleType": "esm"
+    },
+    "mountElementId": "root",
+    "history": {
+      "type": "browser"
+    },
+    "base": "/",
+    "svgr": {},
+    "publicPath": "/",
+    "mfsu": {
+      "strategy": "eager"
+    },
+    "ignoreMomentLocale": true,
+    "externals": {},
+    "autoCSSModules": true,
+    "alias": {
+      "umi": "@@/exports",
+      "react": "C:\\Users\\wh\\CodeBuddy\\sat-telemetry-eval\\frontend\\node_modules\\react",
+      "react-dom": "C:\\Users\\wh\\CodeBuddy\\sat-telemetry-eval\\frontend\\node_modules\\react-dom",
+      "react-router": "C:\\Users\\wh\\CodeBuddy\\sat-telemetry-eval\\frontend\\node_modules\\react-router",
+      "react-router-dom": "C:\\Users\\wh\\CodeBuddy\\sat-telemetry-eval\\frontend\\node_modules\\react-router-dom",
+      "@": "C:/Users/wh/CodeBuddy/sat-telemetry-eval/frontend/src",
+      "@@": "C:/Users/wh/CodeBuddy/sat-telemetry-eval/frontend/src/.umi-production",
+      "regenerator-runtime": "C:\\Users\\wh\\CodeBuddy\\sat-telemetry-eval\\frontend\\node_modules\\regenerator-runtime"
+    },
+    "title": "文档管理系统",
+    "routes": [
+      {
+        "path": "/login",
+        "component": "@/modules/auth/pages/LoginPage"
+      },
+      {
+        "path": "/auth/dingtalk/callback",
+        "component": "@/modules/auth/pages/DingTalkCallbackPage"
+      },
+      {
+        "path": "/",
+        "redirect": "/login"
+      }
+    ],
+    "proxy": {
+      "/api": {
+        "target": "http://localhost:8001",
+        "changeOrigin": true
+      }
+    },
+    "targets": {
+      "chrome": 80
+    }
+  },
+  "routes": {
+    "1": {
+      "path": "/login",
+      "file": "@/modules/auth/pages/LoginPage.tsx",
+      "id": "1",
+      "absPath": "/login",
+      "__content": "import React, { useState, useEffect } from 'react';\r\nimport { Form, Input, Button, Card, message, Divider } from 'antd';\r\nimport { UserOutlined, LockOutlined, SafetyOutlined, DingdingOutlined } from '@ant-design/icons';\r\nimport { login, getCaptcha, getDingTalkLoginURL } from '../api';\r\nimport styles from './LoginPage.module.css';\r\n\r\nconst LoginPage: React.FC = () => {\r\n  const [loading, setLoading] = useState(false);\r\n  const [captcha, setCaptcha] = useState<{ captcha_id: string; captcha_image: string }>({\r\n    captcha_id: '',\r\n    captcha_image: '',\r\n  });\r\n\r\n  // 加载验证码\r\n  const loadCaptcha = async () => {\r\n    try {\r\n      const result = await getCaptcha();\r\n      setCaptcha(result);\r\n    } catch (error) {\r\n      message.error('获取验证码失败');\r\n    }\r\n  };\r\n\r\n  // 组件挂载时加载验证码\r\n  useEffect(() => {\r\n    loadCaptcha();\r\n  }, []);\r\n\r\n  // 账号密码登录\r\n  const handleLogin = async (values: any) => {\r\n    setLoading(true);\r\n    try {\r\n      const result = await login(values);\r\n      // 保存token和用户信息到本地存储\r\n      localStorage.setItem('token', result.token);\r\n      localStorage.setItem('user', JSON.stringify(result.user));\r\n      message.success('登录成功！');\r\n      // 跳转到首页\r\n      window.location.href = '/';\r\n    } catch (error: any) {\r\n      message.error(error.message || '登录失败');\r\n      // 刷新验证码\r\n      loadCaptcha();\r\n    } finally {\r\n      setLoading(false);\r\n    }\r\n  };\r\n\r\n  // 钉钉登录\r\n  const handleDingTalkLogin = async () => {\r\n    try {\r\n      // 调用后端API获取钉钉登录URL\r\n      const result = await getDingTalkLoginURL();\r\n      // 重定向到钉钉登录页面\r\n      window.location.href = result.login_url;\r\n    } catch (error: any) {\r\n      message.error(error.message || '获取钉钉登录地址失败');\r\n    }\r\n  };\r\n\r\n  return (\r\n    <div className={styles.loginContainer}>\r\n      <Card className={styles.loginCard} title=\"文档管理系统\">\r\n        <div className={styles.loginForm}>\r\n          <Form onFinish={handleLogin} size=\"large\">\r\n            <Form.Item\r\n              name=\"username\"\r\n              rules={[{ required: true, message: '请输入用户名!' }]}\r\n            >\r\n              <Input\r\n                prefix={<UserOutlined />}\r\n                placeholder=\"用户名\"\r\n              />\r\n            </Form.Item>\r\n\r\n            <Form.Item\r\n              name=\"password\"\r\n              rules={[{ required: true, message: '请输入密码!' }]}\r\n            >\r\n              <Input.Password\r\n                prefix={<LockOutlined />}\r\n                placeholder=\"密码\"\r\n              />\r\n            </Form.Item>\r\n\r\n            <Form.Item>\r\n              <div className={styles.captchaContainer}>\r\n                <Form.Item\r\n                  name=\"captcha_code\"\r\n                  rules={[{ required: true, message: '请输入验证码!' }]}\r\n                  style={{ flex: 1, marginBottom: 0 }}\r\n                >\r\n                  <Input\r\n                    prefix={<SafetyOutlined />}\r\n                    placeholder=\"验证码\"\r\n                  />\r\n                </Form.Item>\r\n                <div className={styles.captchaImage}>\r\n                  {captcha.captcha_image && (\r\n                    <img\r\n                      src={captcha.captcha_image}\r\n                      alt=\"验证码\"\r\n                      onClick={loadCaptcha}\r\n                      style={{ cursor: 'pointer' }}\r\n                    />\r\n                  )}\r\n                </div>\r\n              </div>\r\n            </Form.Item>\r\n\r\n            <Form.Item style={{ marginBottom: 0 }}>\r\n              <Button\r\n                type=\"primary\"\r\n                htmlType=\"submit\"\r\n                loading={loading}\r\n                style={{ width: '100%' }}\r\n              >\r\n                登录\r\n              </Button>\r\n            </Form.Item>\r\n          </Form>\r\n\r\n          <Divider>或</Divider>\r\n\r\n          <Button\r\n            type=\"default\"\r\n            onClick={handleDingTalkLogin}\r\n            style={{ width: '100%' }}\r\n            icon={<DingdingOutlined style={{ color: '#1890ff' }} />}\r\n          >\r\n            钉钉登录\r\n          </Button>\r\n        </div>\r\n      </Card>\r\n    </div>\r\n  );\r\n};\r\n\r\nexport default LoginPage;\r\n",
+      "__isJSFile": true,
+      "__absFile": "C:/Users/wh/CodeBuddy/sat-telemetry-eval/frontend/src/modules/auth/pages/LoginPage.tsx"
+    },
+    "2": {
+      "path": "/auth/dingtalk/callback",
+      "file": "@/modules/auth/pages/DingTalkCallbackPage.tsx",
+      "id": "2",
+      "absPath": "/auth/dingtalk/callback",
+      "__content": "import React, { useEffect } from 'react';\r\nimport { useSearchParams, useNavigate } from 'umi';\r\nimport { dingtalkLogin } from '../api';\r\nimport { message } from 'antd';\r\n\r\nconst DingTalkCallbackPage: React.FC = () => {\r\n  const [searchParams] = useSearchParams();\r\n  const navigate = useNavigate();\r\n\r\n  useEffect(() => {\r\n    // 检查URL中是否有token参数（后端重定向过来的）\r\n    const token = searchParams.get('token');\r\n    if (token) {\r\n      // 保存token到本地存储\r\n      localStorage.setItem('token', token);\r\n      message.success('登录成功！');\r\n      // 跳转到首页\r\n      navigate('/');\r\n      return;\r\n    }\r\n\r\n    // 如果没有token，说明是旧流程，需要用code调用后端API\r\n    const code = searchParams.get('code');\r\n    const state = searchParams.get('state');\r\n\r\n    if (!code) {\r\n      message.error('钉钉登录失败：未获取到授权码');\r\n      navigate('/login');\r\n      return;\r\n    }\r\n\r\n    // 调用钉钉登录接口\r\n    const doLogin = async () => {\r\n      try {\r\n        const result = await dingtalkLogin({ code, state: state || '' });\r\n        // 保存token和用户信息\r\n        localStorage.setItem('token', result.token);\r\n        localStorage.setItem('user', JSON.stringify(result.user));\r\n        message.success('登录成功！');\r\n        // 跳转到首页\r\n        navigate('/');\r\n      } catch (error: any) {\r\n        message.error(error.message || '钉钉登录失败');\r\n        navigate('/login');\r\n      }\r\n    };\r\n\r\n    doLogin();\r\n  }, [searchParams, navigate]);\r\n\r\n  return (\r\n    <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: '100vh' }}>\r\n      <div>正在登录中...</div>\r\n    </div>\r\n  );\r\n};\r\n\r\nexport default DingTalkCallbackPage;\r\n",
+      "__isJSFile": true,
+      "__absFile": "C:/Users/wh/CodeBuddy/sat-telemetry-eval/frontend/src/modules/auth/pages/DingTalkCallbackPage.tsx"
+    },
+    "3": {
+      "path": "/",
+      "redirect": "/login",
+      "id": "3",
+      "absPath": "/"
+    }
+  },
+  "apiRoutes": {},
+  "hasSrcDir": true,
+  "npmClient": "cnpm",
+  "umi": {
+    "version": "4.6.61",
+    "name": "Umi",
+    "importSource": "umi",
+    "cliName": "umi"
+  },
+  "bundleStatus": {
+    "done": false
+  },
+  "mfsuBundleStatus": {
+    "done": false
+  },
+  "react": {
+    "version": "18.3.1",
+    "path": "C:\\Users\\wh\\CodeBuddy\\sat-telemetry-eval\\frontend\\node_modules\\react"
+  },
+  "react-dom": {
+    "version": "18.3.1",
+    "path": "C:\\Users\\wh\\CodeBuddy\\sat-telemetry-eval\\frontend\\node_modules\\react-dom"
+  },
+  "appJS": {
+    "path": "C:\\Users\\wh\\CodeBuddy\\sat-telemetry-eval\\frontend\\src\\app.tsx",
+    "exports": []
+  },
+  "locale": "zh-CN",
+  "globalCSS": [],
+  "globalJS": [
+    "C:\\Users\\wh\\CodeBuddy\\sat-telemetry-eval\\frontend\\src\\global.tsx"
+  ],
+  "overridesCSS": [],
+  "bundler": "webpack",
+  "framework": "react",
+  "typescript": {
+    "tsVersion": "5.9.3",
+    "tslibVersion": "2.8.1"
+  },
+  "faviconFiles": []
+}

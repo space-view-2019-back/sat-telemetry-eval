@@ -1,0 +1,275 @@
+package config
+
+import (
+	"fmt"
+	"os"
+	"path/filepath"
+	"strconv"
+
+	"gopkg.in/yaml.v3"
+)
+
+// Config 应用配置
+type Config struct {
+	Server   ServerConfig   `yaml:"server"`
+	Database DatabaseConfig `yaml:"database"`
+	Redis    RedisConfig    `yaml:"redis"`
+	Log      LogConfig      `yaml:"log"`
+	Frontend FrontendConfig `yaml:"frontend"`
+	Backend  BackendConfig  `yaml:"backend"`
+	DingTalk DingTalkConfig `yaml:"dingtalk"`
+	JWT      JWTConfig      `yaml:"jwt"`
+}
+
+// ServerConfig 服务器配置
+type ServerConfig struct {
+	Name string `yaml:"name"`
+	Host string `yaml:"host"`
+	Port int    `yaml:"port"`
+	Mode string `yaml:"mode"`
+}
+
+// DatabaseConfig 数据库配置
+type DatabaseConfig struct {
+	PostgreSQL PostgreSQLConfig `yaml:"postgresql"`
+}
+
+// PostgreSQLConfig PostgreSQL配置
+type PostgreSQLConfig struct {
+	Driver          string `yaml:"driver"`
+	Host            string `yaml:"host"`
+	Port            int    `yaml:"port"`
+	Database        string `yaml:"database"`
+	Username        string `yaml:"username"`
+	Password        string `yaml:"password"`
+	SSLMode         string `yaml:"ssl_mode"`
+	Timezone        string `yaml:"timezone"`
+	MaxOpenConns    int    `yaml:"max_open_conns"`
+	MaxIdleConns    int    `yaml:"max_idle_conns"`
+	ConnMaxLifetime int    `yaml:"conn_max_lifetime"`
+}
+
+// RedisConfig Redis配置
+type RedisConfig struct {
+	Host         string `yaml:"host"`
+	Port         int    `yaml:"port"`
+	Password     string `yaml:"password"`
+	Database     int    `yaml:"database"`
+	PoolSize     int    `yaml:"pool_size"`
+	MinIdleConns int    `yaml:"min_idle_conns"`
+	DialTimeout  int    `yaml:"dial_timeout"`
+	ReadTimeout  int    `yaml:"read_timeout"`
+	WriteTimeout int    `yaml:"write_timeout"`
+}
+
+// LogConfig 日志配置
+type LogConfig struct {
+	Level  string `yaml:"level"`
+	Format string `yaml:"format"`
+	Output string `yaml:"output"`
+}
+
+// FrontendConfig 前端配置
+type FrontendConfig struct {
+	URL string `yaml:"url"`
+}
+
+// BackendConfig 后端配置
+type BackendConfig struct {
+	PublicURL string `yaml:"public_url"`
+}
+
+// DingTalkConfig 钉钉配置
+type DingTalkConfig struct {
+	AppKey     string `yaml:"app_key"`
+	AppSecret  string `yaml:"app_secret"`
+	RedirectURL string `yaml:"redirect_url"`
+}
+
+// JWTConfig JWT配置
+type JWTConfig struct {
+	Secret     string `yaml:"secret"`
+	Expiration int    `yaml:"expiration"` // 过期时间（秒）
+	Issuer     string `yaml:"issuer"`
+}
+
+var globalConfig *Config
+
+// LoadConfig 加载配置文件
+func LoadConfig(configPath string) (*Config, error) {
+	// 读取配置文件
+	data, err := os.ReadFile(configPath)
+	if err != nil {
+		return nil, fmt.Errorf("读取配置文件失败: %v", err)
+	}
+
+	// 解析YAML
+	var cfg Config
+	if err := yaml.Unmarshal(data, &cfg); err != nil {
+		return nil, fmt.Errorf("解析配置文件失败: %v", err)
+	}
+
+	// 环境变量覆盖（优先级：环境变量 > 配置文件）
+	overrideByEnv(&cfg)
+
+	// 验证配置
+	if err := validateConfig(&cfg); err != nil {
+		return nil, err
+	}
+
+	globalConfig = &cfg
+	return &cfg, nil
+}
+
+// GetConfig 获取全局配置
+func GetConfig() *Config {
+	if globalConfig == nil {
+		// 根据APP_ENV环境变量确定配置文件
+		configPath := getConfigPath()
+		cfg, err := LoadConfig(configPath)
+		if err != nil {
+			panic(fmt.Sprintf("加载配置失败: %v", err))
+		}
+		return cfg
+	}
+	return globalConfig
+}
+
+// getConfigPath 获取配置文件路径
+func getConfigPath() string {
+	// 获取APP_ENV环境变量，默认为空（使用默认配置文件）
+	appEnv := os.Getenv("APP_ENV")
+	
+	// 确定配置文件名
+	configFile := "config.yaml"
+	if appEnv != "" {
+		configFile = fmt.Sprintf("config.%s.yaml", appEnv)
+	}
+	
+	// 配置文件路径：backend/configs/config.yaml
+	// 获取当前工作目录，然后构造配置文件路径
+	workDir, err := os.Getwd()
+	if err != nil {
+		panic(fmt.Sprintf("获取工作目录失败: %v", err))
+	}
+	
+	// 如果当前工作目录是backend，则配置文件路径为configs/config.yaml
+	// 如果当前工作目录是项目根目录，则配置文件路径为backend/configs/config.yaml
+	configPath := filepath.Join(workDir, "configs", configFile)
+	
+	// 检查文件是否存在
+	if _, err := os.Stat(configPath); os.IsNotExist(err) {
+		// 如果文件不存在，尝试另一种路径
+		configPath = filepath.Join(workDir, "backend", "configs", configFile)
+		if _, err := os.Stat(configPath); os.IsNotExist(err) {
+			// 如果仍然不存在，使用默认配置文件
+			configPath = filepath.Join(workDir, "configs", "config.yaml")
+		}
+	}
+	
+	return configPath
+}
+
+// overrideByEnv 使用环境变量覆盖配置
+func overrideByEnv(cfg *Config) {
+	// 服务器配置
+	if port := os.Getenv("SERVER_PORT"); port != "" {
+		if p, err := strconv.Atoi(port); err == nil {
+			cfg.Server.Port = p
+		}
+	}
+	if mode := os.Getenv("SERVER_MODE"); mode != "" {
+		cfg.Server.Mode = mode
+	}
+
+	// 数据库配置
+	if host := os.Getenv("DB_HOST"); host != "" {
+		cfg.Database.PostgreSQL.Host = host
+	}
+	if port := os.Getenv("DB_PORT"); port != "" {
+		if p, err := strconv.Atoi(port); err == nil {
+			cfg.Database.PostgreSQL.Port = p
+		}
+	}
+	if user := os.Getenv("DB_USER"); user != "" {
+		cfg.Database.PostgreSQL.Username = user
+	}
+	if password := os.Getenv("DB_PASSWORD"); password != "" {
+		cfg.Database.PostgreSQL.Password = password
+	}
+	if dbname := os.Getenv("DB_NAME"); dbname != "" {
+		cfg.Database.PostgreSQL.Database = dbname
+	}
+	if sslmode := os.Getenv("DB_SSLMODE"); sslmode != "" {
+		cfg.Database.PostgreSQL.SSLMode = sslmode
+	}
+
+	// Redis配置
+	if host := os.Getenv("REDIS_HOST"); host != "" {
+		cfg.Redis.Host = host
+	}
+	if port := os.Getenv("REDIS_PORT"); port != "" {
+		if p, err := strconv.Atoi(port); err == nil {
+			cfg.Redis.Port = p
+		}
+	}
+	if password := os.Getenv("REDIS_PASSWORD"); password != "" {
+		cfg.Redis.Password = password
+	}
+	if db := os.Getenv("REDIS_DB"); db != "" {
+		if d, err := strconv.Atoi(db); err == nil {
+			cfg.Redis.Database = d
+		}
+	}
+
+	// 前端配置
+	if url := os.Getenv("FRONTEND_URL"); url != "" {
+		cfg.Frontend.URL = url
+	}
+
+	// 后端配置
+	if url := os.Getenv("BACKEND_PUBLIC_URL"); url != "" {
+		cfg.Backend.PublicURL = url
+	}
+
+	// 钉钉配置
+	if appKey := os.Getenv("DINGTALK_APP_KEY"); appKey != "" {
+		cfg.DingTalk.AppKey = appKey
+	}
+	if appSecret := os.Getenv("DINGTALK_APP_SECRET"); appSecret != "" {
+		cfg.DingTalk.AppSecret = appSecret
+	}
+}
+
+// validateConfig 验证配置
+func validateConfig(cfg *Config) error {
+	if cfg.Database.PostgreSQL.Host == "" {
+		return fmt.Errorf("数据库主机地址不能为空")
+	}
+	if cfg.Database.PostgreSQL.Port == 0 {
+		return fmt.Errorf("数据库端口不能为空")
+	}
+	if cfg.Database.PostgreSQL.Username == "" {
+		return fmt.Errorf("数据库用户名不能为空")
+	}
+	if cfg.Database.PostgreSQL.Database == "" {
+		return fmt.Errorf("数据库名称不能为空")
+	}
+	return nil
+}
+
+// GetDSN 获取数据库连接字符串
+func (c *PostgreSQLConfig) GetDSN() string {
+	return fmt.Sprintf("host=%s port=%d user=%s password=%s dbname=%s sslmode=%s TimeZone=%s",
+		c.Host, c.Port, c.Username, c.Password, c.Database, c.SSLMode, c.Timezone)
+}
+
+// GetAddr 获取Redis地址
+func (c *RedisConfig) GetAddr() string {
+	return fmt.Sprintf("%s:%d", c.Host, c.Port)
+}
+
+// GetRedisDB 获取Redis数据库编号
+func (c *RedisConfig) GetRedisDB() int {
+	return c.Database
+}

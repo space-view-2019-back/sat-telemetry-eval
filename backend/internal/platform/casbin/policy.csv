@@ -1,0 +1,28 @@
+# Casbin策略文件
+# 格式: p, sub, obj, act
+# 表示: subject(角色) 对 object(资源) 有 action(操作) 权限
+
+# 管理员权限 (admin)
+p, admin, /*, *(所有权限)
+
+# 普通用户权限 (user)
+p, user, /api/document/*, GET
+p, user, /api/document/*, POST
+p, user, /api/document/*, PUT
+p, user, /api/document/*, DELETE
+p, user, /api/file/*, GET
+p, user, /api/file/*, POST
+p, user, /api/review/*, GET
+p, user, /api/review/*, POST
+
+# 审核员权限 (reviewer)
+p, reviewer, /api/review/*, GET
+p, reviewer, /api/review/*, POST
+p, reviewer, /api/review/*, PUT
+
+# 角色继承 (g, user, role)
+# 表示 user 继承 role 的权限
+# g, user, admin  # 如果用户user是admin角色
+
+# 用户组 (g2, user, group)
+# 表示 user 属于 group 组

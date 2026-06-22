@@ -1,0 +1,46 @@
+# 开发环境配置
+server:
+  name: sat-telemetry-eval
+  host: 0.0.0.0
+  port: 8001
+  mode: debug
+
+database:
+  postgresql:
+    driver: postgres
+    host: 10.67.206.150
+    port: 5432
+    database: sat_telemetry_eval
+    username: postgres
+    password: "123456"
+    ssl_mode: disable
+    timezone: Asia/Shanghai
+    max_open_conns: 50
+    max_idle_conns: 10
+    conn_max_lifetime: 3600
+
+redis:
+  host: 127.0.0.1
+  port: 6379
+  password: qxsjcloud
+  database: 0
+  pool_size: 10
+  min_idle_conns: 5
+  dial_timeout: 5
+  read_timeout: 3
+  write_timeout: 3
+
+log:
+  level: debug
+  format: json
+  output: stdout
+
+dingtalk:
+  app_key: "dingdvybe7yf9crstz7c"
+  app_secret: "p1EMToxBpDQ8u5DgDQKa1uvOPDQ9vnQZZsA9D9PS6ztxvdLXEl0vSrmF11vFVvHx"
+  redirect_url: "http://localhost:8001/api/auth/dingtalk/callback"
+
+jwt:
+  secret: "sat-telemetry-eval-jwt-secret-key-2026-dev"
+  expiration: 86400  # 24小时
+  issuer: "sat-telemetry-eval"
