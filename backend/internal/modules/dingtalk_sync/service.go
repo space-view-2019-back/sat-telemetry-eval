@@ -5,6 +5,7 @@ import (
 	"time"
 
 	"github.com/gin-gonic/gin"
+	"golang.org/x/crypto/bcrypt"
 	"sat-telemetry-eval/backend/internal/modules/user"
 	"sat-telemetry-eval/backend/internal/platform/log"
 )
@@ -230,10 +231,52 @@ func (s *service) SyncUsers(ctx *gin.Context) (*SyncLog, error) {
 			}
 
 			if sysUser == nil {
-				// 系统中不存在该用户，可以创建或跳过
-				log.Info("[SyncService] 系统中不存在该用户: phone=%s, name=%s", userDetail.Mobile, userDetail.Name)
-				syncLog.FailedUsers++
-				continue
+				// 系统中不存在该用户，自动创建
+				log.Info("[SyncService] 系统中不存在该用户，自动创建: phone=%s, name=%s", userDetail.Mobile, userDetail.Name)
+
+				// 生成随机密码
+				password, err := user.GenerateRandomPassword(12)
+				if err != nil {
+					log.Error("[SyncService] 生成随机密码失败: %v", err)
+					syncLog.FailedUsers++
+					continue
+				}
+
+				// 加密密码
+				passwordHash, err := hashPassword(password)
+				if err != nil {
+					log.Error("[SyncService] 加密密码失败: %v", err)
+					syncLog.FailedUsers++
+					continue
+				}
+
+				// 创建用户
+				dingID := userDetail.UnionID
+				if dingID == "" {
+					dingID = userDetail.UserID
+				}
+
+				newUser := &user.User{
+					Username:     userDetail.Mobile, // 使用手机号作为用户名
+					PasswordHash: passwordHash,
+					Phone:        userDetail.Mobile,
+					RealName:     userDetail.Name,
+					Avatar:       userDetail.Avatar,
+					DingID:       dingID,
+					Role:         "user", // 默认用户角色
+					Status:       1,      // 默认正常状态
+				}
+
+				userID, err := s.userRepo.Create(ctx, newUser)
+				if err != nil {
+					log.Error("[SyncService] 创建用户失败: phone=%s, err=%v", userDetail.Mobile, err)
+					syncLog.FailedUsers++
+					continue
+				}
+
+				log.Info("[SyncService] 自动创建用户成功: userID=%d, phone=%s, name=%s", userID, userDetail.Mobile, userDetail.Name)
+				sysUser = newUser
+				sysUser.ID = userID
 			}
 
 			// 更新用户同步信息
@@ -413,8 +456,52 @@ func (s *service) SyncAll(ctx *gin.Context) (*SyncLog, error) {
 
 			sysUser, _ := s.userRepo.GetByPhone(ctx, userDetail.Mobile)
 			if sysUser == nil {
-				syncLog.FailedUsers++
-				continue
+				// 系统中不存在该用户，自动创建
+				log.Info("[SyncService] 系统中不存在该用户，自动创建: phone=%s, name=%s", userDetail.Mobile, userDetail.Name)
+
+				// 生成随机密码
+				password, err := user.GenerateRandomPassword(12)
+				if err != nil {
+					log.Error("[SyncService] 生成随机密码失败: %v", err)
+					syncLog.FailedUsers++
+					continue
+				}
+
+				// 加密密码
+				passwordHash, err := hashPassword(password)
+				if err != nil {
+					log.Error("[SyncService] 加密密码失败: %v", err)
+					syncLog.FailedUsers++
+					continue
+				}
+
+				// 创建用户
+				dingID := userDetail.UnionID
+				if dingID == "" {
+					dingID = userDetail.UserID
+				}
+
+				newUser := &user.User{
+					Username:     userDetail.Mobile, // 使用手机号作为用户名
+					PasswordHash: passwordHash,
+					Phone:        userDetail.Mobile,
+					RealName:     userDetail.Name,
+					Avatar:       userDetail.Avatar,
+					DingID:       dingID,
+					Role:         "user", // 默认用户角色
+					Status:       1,      // 默认正常状态
+				}
+
+				userID, err := s.userRepo.Create(ctx, newUser)
+				if err != nil {
+					log.Error("[SyncService] 创建用户失败: phone=%s, err=%v", userDetail.Mobile, err)
+					syncLog.FailedUsers++
+					continue
+				}
+
+				log.Info("[SyncService] 自动创建用户成功: userID=%d, phone=%s, name=%s", userID, userDetail.Mobile, userDetail.Name)
+				sysUser = newUser
+				sysUser.ID = userID
 			}
 
 			// 更新用户信息
@@ -540,4 +627,13 @@ func (s *service) GetUserDepartments(ctx *gin.Context, userID int64) ([]*Departm
 // parseOrder 解析排序值
 func parseOrder(order int64) int {
 	return int(order)
+}
+
+// hashPassword 加密密码
+func hashPassword(password string) (string, error) {
+	bytes, err := bcrypt.GenerateFromPassword([]byte(password), bcrypt.DefaultCost)
+	if err != nil {
+		return "", err
+	}
+	return string(bytes), nil
 }
