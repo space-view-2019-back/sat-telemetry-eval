@@ -409,11 +409,11 @@ func (r *repository) UpdateUserSyncInfo(ctx *gin.Context, userID int64, jobNumbe
 	return nil
 }
 
-// GetUsersNotSyncedSince 获取指定时间后未同步的用户
+// GetUsersNotSyncedSince 获取指定时间后未同步的用户（仅限有钉钉ID的用户，内部用户不判断离职）
 func (r *repository) GetUsersNotSyncedSince(ctx *gin.Context, sinceTimestamp int64) ([]int64, error) {
 	query := `
 		SELECT id FROM users
-		WHERE deleted_at IS NULL AND status = 1 AND (last_sync_time IS NULL OR last_sync_time < $1)
+		WHERE deleted_at IS NULL AND status = 1 AND ding_id != '' AND (last_sync_time IS NULL OR last_sync_time < $1)
 	`
 	rows, err := r.db.QueryContext(ctx, query, sinceTimestamp)
 	if err != nil {
