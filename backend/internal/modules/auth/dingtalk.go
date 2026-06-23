@@ -163,6 +163,243 @@ func getOAuth2UserInfo(accessToken string) (*DingTalkUserInfo, error) {
 	return &userInfo, nil
 }
 
+// DingTalkMobileUser 钉钉按手机号查询返回的用户信息
+type DingTalkMobileUser struct {
+	UserID   string `json:"userid"`   // 企业内用户ID
+	UnionID  string `json:"unionid"`  // 企业内唯一标识（用于登录匹配）
+	Name     string `json:"name"`     // 用户姓名
+	Avatar   string `json:"avatar"`   // 头像URL
+	Mobile   string `json:"mobile"`   // 手机号
+}
+
+// DingTalkUserDetail 钉钉用户详情（从 topapi/v2/user/get 获取）
+type DingTalkUserDetail struct {
+	UserID       string `json:"userid"`        // 企业内用户ID
+	UnionID      string `json:"unionid"`       // 企业内唯一标识
+	Name         string `json:"name"`          // 用户姓名
+	Avatar       string `json:"avatar"`        // 头像URL
+	Mobile       string `json:"mobile"`        // 手机号
+	Email        string `json:"email"`         // 邮箱
+	JobNumber    string `json:"jobnumber"`     // 工号
+	Position     string `json:"position"`      // 职位
+	DeptIdList   []int  `json:"dept_id_list"`  // 所属部门ID列表
+}
+
+// getDingTalkAccessToken 获取钉钉旧版 access_token
+// GET https://oapi.dingtalk.com/gettoken?appkey=xxx&appsecret=xxx
+func getDingTalkAccessToken() (string, error) {
+	cfg := getDingTalkConfig()
+
+	apiURL := fmt.Sprintf("https://oapi.dingtalk.com/gettoken?appkey=%s&appsecret=%s", cfg.AppKey, cfg.AppSecret)
+
+	log.Info("[DingTalk] 获取 access_token (旧版)")
+
+	req, err := http.NewRequest("GET", apiURL, nil)
+	if err != nil {
+		return "", fmt.Errorf("创建请求失败: %v", err)
+	}
+
+	client := &http.Client{}
+	resp, err := client.Do(req)
+	if err != nil {
+		log.Error("请求钉钉API失败: %v", err)
+		return "", fmt.Errorf("请求钉钉API失败: %v", err)
+	}
+	defer resp.Body.Close()
+
+	body, err := io.ReadAll(resp.Body)
+	if err != nil {
+		log.Error("读取响应失败: %v", err)
+		return "", fmt.Errorf("读取响应失败: %v", err)
+	}
+
+	log.Info("[DingTalk] access_token 响应: status=%d", resp.StatusCode)
+
+	var result struct {
+		ErrCode     int    `json:"errcode"`
+		ErrMsg      string `json:"errmsg"`
+		AccessToken string `json:"access_token"`
+		ExpiresIn   int    `json:"expires_in"`
+	}
+	if err := json.Unmarshal(body, &result); err != nil {
+		log.Error("解析响应失败: %v", err)
+		return "", fmt.Errorf("解析响应失败: %v", err)
+	}
+
+	if result.ErrCode != 0 {
+		log.Error("钉钉API错误: errcode=%d, errmsg=%s", result.ErrCode, result.ErrMsg)
+		return "", fmt.Errorf("钉钉API错误: %s", result.ErrMsg)
+	}
+
+	if result.AccessToken == "" {
+		return "", fmt.Errorf("获取access_token失败, 响应: %s", string(body))
+	}
+
+	log.Info("[DingTalk] 获取 access_token 成功")
+	return result.AccessToken, nil
+}
+
+// getDingTalkUserByUserId 根据 userId 获取钉钉用户详情
+// GET https://oapi.dingtalk.com/topapi/v2/user/get?access_token=xxx&userid=xxx
+// 参考文档: https://open.dingtalk.com/document/development/query-user-details
+func getDingTalkUserByUserId(accessToken string, userId string) (*DingTalkUserDetail, error) {
+	apiURL := fmt.Sprintf("https://oapi.dingtalk.com/topapi/v2/user/get?access_token=%s&userid=%s", accessToken, userId)
+
+	log.Info("[DingTalk] 获取用户详情: userId=%s", userId)
+
+	req, err := http.NewRequest("GET", apiURL, nil)
+	if err != nil {
+		return nil, fmt.Errorf("创建请求失败: %v", err)
+	}
+
+	client := &http.Client{}
+	resp, err := client.Do(req)
+	if err != nil {
+		log.Error("请求钉钉API失败: %v", err)
+		return nil, fmt.Errorf("请求钉钉API失败: %v", err)
+	}
+	defer resp.Body.Close()
+
+	body, err := io.ReadAll(resp.Body)
+	if err != nil {
+		log.Error("读取响应失败: %v", err)
+		return nil, fmt.Errorf("读取响应失败: %v", err)
+	}
+
+	log.Info("[DingTalk] 用户详情响应: status=%d, body=%s", resp.StatusCode, string(body))
+
+	if resp.StatusCode != http.StatusOK {
+		return nil, fmt.Errorf("获取用户详情失败, HTTP状态码: %d, 响应: %s", resp.StatusCode, string(body))
+	}
+
+	var result struct {
+		ErrCode int              `json:"errcode"`
+		ErrMsg  string           `json:"errmsg"`
+		Result  *DingTalkUserDetail `json:"result"`
+	}
+	if err := json.Unmarshal(body, &result); err != nil {
+		log.Error("解析用户详情失败: %v", err)
+		return nil, fmt.Errorf("解析用户详情失败: %v, 响应: %s", err, string(body))
+	}
+
+	if result.ErrCode != 0 {
+		return nil, fmt.Errorf("钉钉API错误: errcode=%d, errmsg=%s", result.ErrCode, result.ErrMsg)
+	}
+
+	if result.Result == nil {
+		return nil, fmt.Errorf("未获取到用户详情")
+	}
+
+	log.Info("[DingTalk] 获取用户详情成功: userid=%s, unionid=%s, name=%s", result.Result.UserID, result.Result.UnionID, result.Result.Name)
+	return result.Result, nil
+}
+
+// GetDingTalkUserByMobile 根据手机号查询钉钉用户信息
+// 流程：
+// 1. POST https://oapi.dingtalk.com/topapi/v2/user/getbymobile 根据手机号获取 userId
+// 2. GET https://oapi.dingtalk.com/topapi/v2/user/get 根据 userId 获取完整用户信息（包括 unionid）
+// 参考文档:
+// - https://open.dingtalk.com/document/development/query-users-by-phone-number
+// - https://open.dingtalk.com/document/development/query-user-details
+func GetDingTalkUserByMobile(mobile string) (*DingTalkMobileUser, error) {
+	// 1. 获取旧版 access_token
+	accessToken, err := getDingTalkAccessToken()
+	if err != nil {
+		return nil, fmt.Errorf("获取access_token失败: %v", err)
+	}
+
+	// 2. 根据手机号查询 userId
+	// API: POST https://oapi.dingtalk.com/topapi/v2/user/getbymobile
+	apiURL := fmt.Sprintf("https://oapi.dingtalk.com/topapi/v2/user/getbymobile?access_token=%s", accessToken)
+	requestBody := map[string]any{
+		"mobile": mobile,
+	}
+
+	requestBodyJSON, err := json.Marshal(requestBody)
+	if err != nil {
+		return nil, fmt.Errorf("构造请求体失败: %v", err)
+	}
+
+	log.Info("[DingTalk] 步骤1: 根据手机号查询userId: mobile=%s", mobile)
+
+	req, err := http.NewRequest("POST", apiURL, strings.NewReader(string(requestBodyJSON)))
+	if err != nil {
+		return nil, fmt.Errorf("创建请求失败: %v", err)
+	}
+	req.Header.Set("Content-Type", "application/json")
+
+	client := &http.Client{}
+	resp, err := client.Do(req)
+	if err != nil {
+		log.Error("请求钉钉API失败: %v", err)
+		return nil, fmt.Errorf("请求钉钉API失败: %v", err)
+	}
+	defer resp.Body.Close()
+
+	body, err := io.ReadAll(resp.Body)
+	if err != nil {
+		log.Error("读取响应失败: %v", err)
+		return nil, fmt.Errorf("读取响应失败: %v", err)
+	}
+
+	log.Info("[DingTalk] 手机号查询响应: status=%d, body=%s", resp.StatusCode, string(body))
+
+	if resp.StatusCode != http.StatusOK {
+		return nil, fmt.Errorf("查询钉钉用户失败, HTTP状态码: %d, 响应: %s", resp.StatusCode, string(body))
+	}
+
+	// 旧版API响应格式: {"errcode": 0, "errmsg": "ok", "result": {"userid": "xxx"}}
+	var mobileResult struct {
+		ErrCode int    `json:"errcode"`
+		ErrMsg  string `json:"errmsg"`
+		Result  *struct {
+			UserID string `json:"userid"`
+		} `json:"result"`
+	}
+	if err := json.Unmarshal(body, &mobileResult); err != nil {
+		log.Error("解析响应失败: %v", err)
+		return nil, fmt.Errorf("解析响应失败: %v, 响应: %s", err, string(body))
+	}
+
+	if mobileResult.ErrCode != 0 {
+		// errcode=60123 表示用户不存在，返回 nil 而非错误
+		if mobileResult.ErrCode == 60123 {
+			log.Info("[DingTalk] 手机号 %s 未找到钉钉用户", mobile)
+			return nil, nil
+		}
+		return nil, fmt.Errorf("钉钉API错误: errcode=%d, errmsg=%s", mobileResult.ErrCode, mobileResult.ErrMsg)
+	}
+
+	if mobileResult.Result == nil || mobileResult.Result.UserID == "" {
+		log.Info("[DingTalk] 手机号 %s 未找到钉钉用户", mobile)
+		return nil, nil
+	}
+
+	userId := mobileResult.Result.UserID
+	log.Info("[DingTalk] 步骤1成功: userId=%s", userId)
+
+	// 3. 根据 userId 获取用户详情（包括 unionid、头像等）
+	// API: GET https://oapi.dingtalk.com/topapi/v2/user/get
+	log.Info("[DingTalk] 步骤2: 根据userId获取用户详情: %s", userId)
+	userDetail, err := getDingTalkUserByUserId(accessToken, userId)
+	if err != nil {
+		log.Error("[DingTalk] 获取用户详情失败: %v", err)
+		// 即使获取详情失败，也返回基本信息
+		return &DingTalkMobileUser{
+			UserID: userId,
+			Mobile: mobile,
+		}, nil
+	}
+
+	return &DingTalkMobileUser{
+		UserID:  userDetail.UserID,
+		UnionID: userDetail.UnionID,
+		Name:    userDetail.Name,
+		Avatar:  userDetail.Avatar,
+		Mobile:  userDetail.Mobile,
+	}, nil
+}
+
 // GetDingTalkUserInfo 使用钉钉新版 OAuth2.0 流程获取用户信息
 // 流程：authCode → access_token（含openId）→ 获取用户个人信息
 // 参考文档：https://open.dingtalk.com/document/development/dingtalk-retrieve-user-information
