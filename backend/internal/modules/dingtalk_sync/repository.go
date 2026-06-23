@@ -254,11 +254,17 @@ func (r *repository) CreateSyncLog(ctx *gin.Context, log *SyncLog) (int64, error
 	`
 	now := time.Now().Unix()
 
+	// 处理 details 字段：空字符串转为 null
+	details := log.Details
+	if details == "" {
+		details = "null"
+	}
+
 	err := r.db.QueryRowContext(ctx, query,
 		log.SyncType, log.Status, log.StartAt,
 		log.TotalDepartments, log.SyncedDepartments, log.FailedDepartments,
 		log.TotalUsers, log.SyncedUsers, log.FailedUsers, log.DeactivatedUsers,
-		log.ErrorMessage, log.Details, now,
+		log.ErrorMessage, details, now,
 	).Scan(&log.ID)
 	if err != nil {
 		return 0, fmt.Errorf("创建同步日志失败: %w", err)
@@ -275,11 +281,18 @@ func (r *repository) UpdateSyncLog(ctx *gin.Context, log *SyncLog) error {
 		    total_users = $6, synced_users = $7, failed_users = $8, deactivated_users = $9, error_message = $10, details = $11
 		WHERE id = $12
 	`
+
+	// 处理 details 字段：空字符串转为 null
+	details := log.Details
+	if details == "" {
+		details = "null"
+	}
+
 	_, err := r.db.ExecContext(ctx, query,
 		log.Status, log.EndAt,
 		log.TotalDepartments, log.SyncedDepartments, log.FailedDepartments,
 		log.TotalUsers, log.SyncedUsers, log.FailedUsers, log.DeactivatedUsers,
-		log.ErrorMessage, log.Details, log.ID,
+		log.ErrorMessage, details, log.ID,
 	)
 	if err != nil {
 		return fmt.Errorf("更新同步日志失败: %w", err)
