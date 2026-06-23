@@ -163,8 +163,9 @@ const UserListPage: React.FC = () => {
     {
       title: '所属部门',
       dataIndex: 'departments',
-      width: 200,
+      width: 300,
       search: false,
+      ellipsis: true,
       render: (_, record) => {
         if (record.departments && record.departments.length > 0) {
           return (
