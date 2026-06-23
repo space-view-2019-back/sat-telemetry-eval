@@ -34,3 +34,9 @@ log:
   level: warn
   format: json
   output: file
+
+dingtalk:
+  app_key: ""  # 使用环境变量DINGTALK_APP_KEY覆盖
+  app_secret: ""  # 使用环境变量DINGTALK_APP_SECRET覆盖
+  corp_id: ""  # 使用环境变量DINGTALK_CORP_ID覆盖
+  redirect_url: ""  # 使用环境变量FRONTEND_URL覆盖
