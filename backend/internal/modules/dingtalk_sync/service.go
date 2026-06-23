@@ -89,7 +89,8 @@ func (s *service) SyncDepartments(ctx *gin.Context) (*SyncLog, error) {
 			}
 
 			// 查找父级部门获取系统内部ID和层级
-			if dingDept.ParentID > 0 {
+			// 根部门（parent_id == 1 或 parent_id == dept_id）的 parent_id 设为 null
+			if dingDept.ParentID > 0 && dingDept.ParentID != dingDept.DeptID {
 				parentDept, _ := s.repo.GetDepartmentByDingID(ctx, dingDept.ParentID)
 				if parentDept != nil {
 					parentID := parentDept.ID
@@ -112,7 +113,8 @@ func (s *service) SyncDepartments(ctx *gin.Context) (*SyncLog, error) {
 			existingDept.Status = 1
 
 			// 更新父级关联
-			if dingDept.ParentID > 0 {
+			// 根部门（parent_id == 1 或 parent_id == dept_id）的 parent_id 设为 null
+			if dingDept.ParentID > 0 && dingDept.ParentID != dingDept.DeptID {
 				parentDept, _ := s.repo.GetDepartmentByDingID(ctx, dingDept.ParentID)
 				if parentDept != nil {
 					parentID := parentDept.ID
@@ -379,7 +381,7 @@ func (s *service) SyncAll(ctx *gin.Context) (*SyncLog, error) {
 				OrderNum:         parseOrder(dingDept.Order),
 				Status:           1,
 			}
-			if dingDept.ParentID > 0 {
+			if dingDept.ParentID > 0 && dingDept.ParentID != dingDept.DeptID {
 				parentDept, _ := s.repo.GetDepartmentByDingID(ctx, dingDept.ParentID)
 				if parentDept != nil {
 					parentID := parentDept.ID
@@ -400,7 +402,7 @@ func (s *service) SyncAll(ctx *gin.Context) (*SyncLog, error) {
 			existingDept.ParentDingDeptID = dingDept.ParentID
 			existingDept.OrderNum = parseOrder(dingDept.Order)
 			existingDept.Status = 1
-			if dingDept.ParentID > 0 {
+			if dingDept.ParentID > 0 && dingDept.ParentID != dingDept.DeptID {
 				parentDept, _ := s.repo.GetDepartmentByDingID(ctx, dingDept.ParentID)
 				if parentDept != nil {
 					parentID := parentDept.ID
