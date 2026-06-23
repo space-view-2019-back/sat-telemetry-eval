@@ -128,12 +128,12 @@ const UserListPage: React.FC = () => {
       width: 120,
       search: false,
     },
-    {
-      title: '邮箱',
-      dataIndex: 'email',
-      width: 200,
-      search: false,
-    },
+    // {
+    //   title: '邮箱',
+    //   dataIndex: 'email',
+    //   width: 200,
+    //   search: false,
+    // },
     {
       title: '手机号',
       dataIndex: 'phone',

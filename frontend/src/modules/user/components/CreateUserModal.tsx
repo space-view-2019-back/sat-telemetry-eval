@@ -47,9 +47,9 @@ const CreateUserModal: React.FC<CreateUserModalProps> = ({ visible, onCancel, on
         <Form.Item name="real_name" label="姓名">
           <Input placeholder="请输入姓名" />
         </Form.Item>
-        <Form.Item name="email" label="邮箱">
+        {/* <Form.Item name="email" label="邮箱">
           <Input placeholder="请输入邮箱" />
-        </Form.Item>
+        </Form.Item> */}
         <Form.Item name="phone" label="手机号" rules={[{ required: true, message: '请输入手机号' }, { pattern: /^1\d{10}$/, message: '请输入正确的11位手机号' }]}>
           <Input placeholder="请输入手机号" />
         </Form.Item>
