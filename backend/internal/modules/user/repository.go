@@ -13,11 +13,14 @@ type Repository interface {
 	Create(ctx *gin.Context, user *User) (int64, error)
 	GetByID(ctx *gin.Context, id int64) (*User, error)
 	GetByUsername(ctx *gin.Context, username string) (*User, error)
+	GetByPhone(ctx *gin.Context, phone string) (*User, error)
 	Update(ctx *gin.Context, user *User) error
+	UpdateDingInfo(ctx *gin.Context, id int64, dingID string, avatar string) error
 	Delete(ctx *gin.Context, id int64) error
 	List(ctx *gin.Context, req *UserListRequest) ([]*User, int64, error)
 	UpdatePassword(ctx *gin.Context, id int64, passwordHash string) error
 	UpdateLastLogin(ctx *gin.Context, id int64, loginAt int64, loginIP string) error
+	GetUserDepartmentNames(ctx *gin.Context, userID int64) ([]string, error)
 }
 
 type repository struct {
@@ -32,25 +35,30 @@ func NewRepository(db *sql.DB) Repository {
 // Create 创建用户
 func (r *repository) Create(ctx *gin.Context, user *User) (int64, error) {
 	query := `
-		INSERT INTO users (username, password_hash, email, phone, real_name, avatar, role, status, created_at, updated_at)
-		VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)
+		INSERT INTO users (username, password_hash, email, phone, real_name, avatar, ding_id, role, status, created_at, updated_at)
+		VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)
 		RETURNING id
 	`
 	now := time.Now().Unix()
+	fmt.Printf("[Repository] 执行SQL插入: username=%s, phone=%s, dingId=%s\n", user.Username, user.Phone, user.DingID)
+
 	err := r.db.QueryRowContext(ctx, query,
 		user.Username, user.PasswordHash, user.Email, user.Phone,
-		user.RealName, user.Avatar, user.Role, user.Status, now, now,
+		user.RealName, user.Avatar, user.DingID, user.Role, user.Status, now, now,
 	).Scan(&user.ID)
 	if err != nil {
+		fmt.Printf("[Repository] SQL插入失败: %v\n", err)
 		return 0, fmt.Errorf("创建用户失败: %w", err)
 	}
+
+	fmt.Printf("[Repository] SQL插入成功: userId=%d\n", user.ID)
 	return user.ID, nil
 }
 
 // GetByID 根据ID获取用户
 func (r *repository) GetByID(ctx *gin.Context, id int64) (*User, error) {
 	query := `
-		SELECT id, username, password_hash, email, phone, real_name, avatar, role, status,
+		SELECT id, username, password_hash, email, phone, real_name, avatar, ding_id, role, status,
 		       last_login_at, last_login_ip, created_at, updated_at, deleted_at
 		FROM users
 		WHERE id = $1 AND deleted_at IS NULL
@@ -58,7 +66,7 @@ func (r *repository) GetByID(ctx *gin.Context, id int64) (*User, error) {
 	user := &User{}
 	err := r.db.QueryRowContext(ctx, query, id).Scan(
 		&user.ID, &user.Username, &user.PasswordHash, &user.Email, &user.Phone,
-		&user.RealName, &user.Avatar, &user.Role, &user.Status, &user.LastLoginAt,
+		&user.RealName, &user.Avatar, &user.DingID, &user.Role, &user.Status, &user.LastLoginAt,
 		&user.LastLoginIP, &user.CreatedAt, &user.UpdatedAt, &user.DeletedAt,
 	)
 	if err != nil {
@@ -73,24 +81,74 @@ func (r *repository) GetByID(ctx *gin.Context, id int64) (*User, error) {
 // GetByUsername 根据用户名获取用户
 func (r *repository) GetByUsername(ctx *gin.Context, username string) (*User, error) {
 	query := `
-		SELECT id, username, password_hash, email, phone, real_name, avatar, role, status,
+		SELECT id, username, password_hash, email, phone, real_name, avatar, ding_id, role, status,
 		       last_login_at, last_login_ip, created_at, updated_at, deleted_at
 		FROM users
 		WHERE username = $1 AND deleted_at IS NULL
 	`
+	fmt.Printf("[Repository] 查询用户ByUsername: %s\n", username)
+
 	user := &User{}
 	err := r.db.QueryRowContext(ctx, query, username).Scan(
 		&user.ID, &user.Username, &user.PasswordHash, &user.Email, &user.Phone,
-		&user.RealName, &user.Avatar, &user.Role, &user.Status, &user.LastLoginAt,
+		&user.RealName, &user.Avatar, &user.DingID, &user.Role, &user.Status, &user.LastLoginAt,
 		&user.LastLoginIP, &user.CreatedAt, &user.UpdatedAt, &user.DeletedAt,
 	)
 	if err != nil {
 		if err == sql.ErrNoRows {
+			fmt.Printf("[Repository] 用户名 %s 不存在\n", username)
 			return nil, fmt.Errorf("用户不存在")
 		}
+		fmt.Printf("[Repository] 查询用户ByUsername失败: %v\n", err)
 		return nil, fmt.Errorf("获取用户失败: %w", err)
 	}
+
+	fmt.Printf("[Repository] 查询到用户: id=%d, username=%s\n", user.ID, user.Username)
 	return user, nil
+}
+
+// GetByPhone 根据手机号获取用户
+func (r *repository) GetByPhone(ctx *gin.Context, phone string) (*User, error) {
+	query := `
+		SELECT id, username, password_hash, email, phone, real_name, avatar, ding_id, role, status,
+		       last_login_at, last_login_ip, created_at, updated_at, deleted_at
+		FROM users
+		WHERE phone = $1 AND deleted_at IS NULL
+	`
+	fmt.Printf("[Repository] 查询用户ByPhone: %s\n", phone)
+
+	user := &User{}
+	err := r.db.QueryRowContext(ctx, query, phone).Scan(
+		&user.ID, &user.Username, &user.PasswordHash, &user.Email, &user.Phone,
+		&user.RealName, &user.Avatar, &user.DingID, &user.Role, &user.Status, &user.LastLoginAt,
+		&user.LastLoginIP, &user.CreatedAt, &user.UpdatedAt, &user.DeletedAt,
+	)
+	if err != nil {
+		if err == sql.ErrNoRows {
+			fmt.Printf("[Repository] 手机号 %s 不存在\n", phone)
+			return nil, fmt.Errorf("用户不存在")
+		}
+		fmt.Printf("[Repository] 查询用户ByPhone失败: %v\n", err)
+		return nil, fmt.Errorf("获取用户失败: %w", err)
+	}
+
+	fmt.Printf("[Repository] 查询到用户: id=%d, phone=%s\n", user.ID, user.Phone)
+	return user, nil
+}
+
+// UpdateDingInfo 更新用户的钉钉信息（DingID 和 Avatar）
+func (r *repository) UpdateDingInfo(ctx *gin.Context, id int64, dingID string, avatar string) error {
+	query := `
+		UPDATE users
+		SET ding_id = $1, avatar = $2, updated_at = $3
+		WHERE id = $4 AND deleted_at IS NULL
+	`
+	now := time.Now().Unix()
+	_, err := r.db.ExecContext(ctx, query, dingID, avatar, now, id)
+	if err != nil {
+		return fmt.Errorf("更新钉钉信息失败: %w", err)
+	}
+	return nil
 }
 
 // Update 更新用户
@@ -132,15 +190,10 @@ func (r *repository) List(ctx *gin.Context, req *UserListRequest) ([]*User, int6
 	args := []interface{}{}
 	argIndex := 1
 
-	if req.Username != "" {
-		where += fmt.Sprintf(" AND username LIKE $%d", argIndex)
-		args = append(args, "%"+req.Username+"%")
-		argIndex++
-	}
-
-	if req.RealName != "" {
-		where += fmt.Sprintf(" AND real_name LIKE $%d", argIndex)
-		args = append(args, "%"+req.RealName+"%")
+	// 统一关键词搜索（用户名、姓名、手机号）
+	if req.Keyword != "" {
+		where += fmt.Sprintf(" AND (username LIKE $%d OR real_name LIKE $%d OR phone LIKE $%d)", argIndex, argIndex, argIndex)
+		args = append(args, "%"+req.Keyword+"%")
 		argIndex++
 	}
 
@@ -170,7 +223,7 @@ func (r *repository) List(ctx *gin.Context, req *UserListRequest) ([]*User, int6
 	offset := (page - 1) * pageSize
 
 	listQuery := fmt.Sprintf(`
-		SELECT id, username, password_hash, email, phone, real_name, avatar, role, status,
+		SELECT id, username, password_hash, email, phone, real_name, avatar, ding_id, role, status,
 		       last_login_at, last_login_ip, created_at, updated_at, deleted_at
 		FROM users
 		%s
@@ -190,7 +243,7 @@ func (r *repository) List(ctx *gin.Context, req *UserListRequest) ([]*User, int6
 		user := &User{}
 		err := rows.Scan(
 			&user.ID, &user.Username, &user.PasswordHash, &user.Email, &user.Phone,
-			&user.RealName, &user.Avatar, &user.Role, &user.Status, &user.LastLoginAt,
+			&user.RealName, &user.Avatar, &user.DingID, &user.Role, &user.Status, &user.LastLoginAt,
 			&user.LastLoginIP, &user.CreatedAt, &user.UpdatedAt, &user.DeletedAt,
 		)
 		if err != nil {
@@ -230,4 +283,30 @@ func (r *repository) UpdateLastLogin(ctx *gin.Context, id int64, loginAt int64, 
 		return fmt.Errorf("更新最后登录信息失败: %w", err)
 	}
 	return nil
+}
+
+// GetUserDepartmentNames 获取用户所属部门名称列表
+func (r *repository) GetUserDepartmentNames(ctx *gin.Context, userID int64) ([]string, error) {
+	query := `
+		SELECT d.name
+		FROM departments d
+		INNER JOIN user_departments ud ON d.id = ud.department_id
+		WHERE ud.user_id = $1 AND d.deleted_at IS NULL
+		ORDER BY d.level ASC, d.order_num ASC
+	`
+	rows, err := r.db.QueryContext(ctx, query, userID)
+	if err != nil {
+		return nil, fmt.Errorf("查询用户部门失败: %w", err)
+	}
+	defer rows.Close()
+
+	departments := []string{}
+	for rows.Next() {
+		var name string
+		if err := rows.Scan(&name); err != nil {
+			return nil, fmt.Errorf("扫描部门名称失败: %w", err)
+		}
+		departments = append(departments, name)
+	}
+	return departments, nil
 }
