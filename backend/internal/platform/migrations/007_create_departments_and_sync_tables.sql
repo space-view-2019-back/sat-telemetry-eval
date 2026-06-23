@@ -26,8 +26,11 @@ CREATE TABLE IF NOT EXISTS departments (
     deleted_at BIGINT                          -- 软删除
 );
 
+-- 添加自引用外键约束（PostgreSQL 需要先建表再加约束）
+ALTER TABLE departments ADD CONSTRAINT fk_departments_parent_id 
+    FOREIGN KEY (parent_id) REFERENCES departments(id) ON DELETE SET NULL;
+
 -- 部门表索引
-CREATE INDEX IF NOT EXISTS idx_departments_ding_dept_id ON departments(ding_dept_id);
 CREATE INDEX IF NOT EXISTS idx_departments_parent_id ON departments(parent_id);
 CREATE INDEX IF NOT EXISTS idx_departments_status ON departments(status);
 CREATE INDEX IF NOT EXISTS idx_departments_deleted_at ON departments(deleted_at);
@@ -44,14 +47,13 @@ CREATE TABLE IF NOT EXISTS user_departments (
 );
 
 -- 用户-部门关联表索引
-CREATE INDEX IF NOT EXISTS idx_user_departments_user_id ON user_departments(user_id);
 CREATE INDEX IF NOT EXISTS idx_user_departments_department_id ON user_departments(department_id);
 
 -- 4. 创建同步日志表
 CREATE TABLE IF NOT EXISTS dingtalk_sync_logs (
     id BIGSERIAL PRIMARY KEY,
-    sync_type VARCHAR(50) NOT NULL,            -- 'department', 'user', 'full'
-    status VARCHAR(20) NOT NULL,               -- 'running', 'success', 'failed'
+    sync_type VARCHAR(50) NOT NULL CHECK (sync_type IN ('department', 'user', 'full')),  -- 'department', 'user', 'full'
+    status VARCHAR(20) NOT NULL CHECK (status IN ('running', 'success', 'failed')),       -- 'running', 'success', 'failed'
     start_at BIGINT NOT NULL,
     end_at BIGINT,
     total_departments INTEGER DEFAULT 0,
