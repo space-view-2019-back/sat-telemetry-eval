@@ -21,6 +21,9 @@ func StartServer() {
 	// 设置路由
 	r := SetupRouter(deps)
 
+	// 启动 WebSocket Hub
+	go deps.WSHub.Run()
+
 	// 启动服务器
 	cfg := config.GetConfig()
 	addr := fmt.Sprintf(":%d", cfg.Server.Port)

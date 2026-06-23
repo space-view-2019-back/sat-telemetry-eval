@@ -5,11 +5,15 @@ import (
 
 	"sat-telemetry-eval/backend/internal/modules/auth"
 	"sat-telemetry-eval/backend/internal/modules/ruleengine"
+	"sat-telemetry-eval/backend/internal/modules/satellite"
+	"sat-telemetry-eval/backend/internal/modules/telemetry"
 	"sat-telemetry-eval/backend/internal/modules/user"
+	"sat-telemetry-eval/backend/internal/platform/config"
 	"sat-telemetry-eval/backend/internal/platform/database"
 	"sat-telemetry-eval/backend/internal/platform/jwt"
 	"sat-telemetry-eval/backend/internal/platform/middleware"
 	"sat-telemetry-eval/backend/internal/platform/redis"
+	"sat-telemetry-eval/backend/internal/platform/websocket"
 )
 
 func SetupRouter(deps *Dependencies) *gin.Engine {
@@ -39,7 +43,17 @@ func SetupRouter(deps *Dependencies) *gin.Engine {
 
 		// 注册规则引擎路由（需要认证）
 		ruleengine.RegisterRoutes(authorized, deps.RuleEngineHandler, middleware.RequireAdmin())
+
+		// 注册卫星模块路由（需要认证）
+		satellite.RegisterRoutes(authorized, deps.SatelliteHandler)
+
+		// 注册遥测模块路由（需要认证）
+		telemetry.RegisterRoutes(authorized, deps.TelemetryHandler)
 	}
+
+	// WebSocket 路由（公共，无需认证）
+	cfg := config.GetConfig()
+	api.GET(cfg.WebSocket.Path, websocket.HandleWebSocket(deps.WSHub, cfg.WebSocket))
 	// 其他模块暂未实现，注释掉
 	// file.RegisterRoutes(api, deps.FileHandler)
 	// template.RegisterRoutes(api, deps.TemplateHandler)
