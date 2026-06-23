@@ -36,6 +36,16 @@ const routes: RouteConfig[] = [
         name: '规则详情',
         hideInMenu: true,
       },
+      {
+        path: '/dingtalk-sync/departments',
+        component: '@/modules/dingtalk-sync/pages/DepartmentListPage',
+        name: '部门管理',
+      },
+      {
+        path: '/dingtalk-sync/logs',
+        component: '@/modules/dingtalk-sync/pages/SyncLogListPage',
+        name: '同步日志',
+      },
     ],
   },
 ];
