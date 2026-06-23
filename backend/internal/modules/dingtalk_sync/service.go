@@ -17,6 +17,8 @@ type Service interface {
 	DeactivateInactiveUsers(ctx *gin.Context) (int, error)
 	GetSyncStatus(ctx *gin.Context) (*SyncStatusResponse, error)
 	GetSyncLogs(ctx *gin.Context, req *SyncLogListRequest) (*SyncLogListResponse, error)
+	ListDepartments(ctx *gin.Context) ([]*Department, error)
+	GetUserDepartments(ctx *gin.Context, userID int64) ([]*Department, error)
 }
 
 type service struct {
@@ -523,6 +525,16 @@ func (s *service) GetSyncLogs(ctx *gin.Context, req *SyncLogListRequest) (*SyncL
 		Page:  req.Page,
 		Limit: req.PageSize,
 	}, nil
+}
+
+// ListDepartments 获取部门列表
+func (s *service) ListDepartments(ctx *gin.Context) ([]*Department, error) {
+	return s.repo.ListDepartments(ctx)
+}
+
+// GetUserDepartments 获取用户所属部门
+func (s *service) GetUserDepartments(ctx *gin.Context, userID int64) ([]*Department, error) {
+	return s.repo.GetUserDepartments(ctx, userID)
 }
 
 // parseOrder 解析排序值

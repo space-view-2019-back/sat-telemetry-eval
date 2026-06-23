@@ -78,3 +78,32 @@ func (h *Handler) DeactivateInactiveUsers(c *gin.Context) {
 	fmt.Printf("[Handler] 离职用户处理完成: count=%d\n", count)
 	c.JSON(http.StatusOK, gin.H{"code": 200, "message": fmt.Sprintf("已禁用 %d 个离职用户", count)})
 }
+
+// ListDepartments 获取部门列表
+func (h *Handler) ListDepartments(c *gin.Context) {
+	departments, err := h.service.ListDepartments(c)
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"code": 500, "message": err.Error()})
+		return
+	}
+
+	c.JSON(http.StatusOK, gin.H{"code": 200, "message": "获取成功", "data": departments})
+}
+
+// GetUserDepartments 获取用户所属部门
+func (h *Handler) GetUserDepartments(c *gin.Context) {
+	userIDStr := c.Param("id")
+	var userID int64
+	if _, err := fmt.Sscanf(userIDStr, "%d", &userID); err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"code": 400, "message": "无效的用户ID"})
+		return
+	}
+
+	departments, err := h.service.GetUserDepartments(c, userID)
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"code": 500, "message": err.Error()})
+		return
+	}
+
+	c.JSON(http.StatusOK, gin.H{"code": 200, "message": "获取成功", "data": departments})
+}
