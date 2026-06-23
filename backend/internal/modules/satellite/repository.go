@@ -37,6 +37,9 @@ func (r *Repository) QueryStyles() ([]Style, error) {
 		}
 		styles = append(styles, s)
 	}
+	if err := rows.Err(); err != nil {
+		return nil, fmt.Errorf("遍历G_STYLE失败: %w", err)
+	}
 	return styles, nil
 }
 
@@ -57,6 +60,9 @@ func (r *Repository) QueryBathsByStyleID(styleID int64) ([]Bath, error) {
 			return nil, fmt.Errorf("扫描G_BATH失败: %w", err)
 		}
 		baths = append(baths, b)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, fmt.Errorf("遍历G_BATH失败: %w", err)
 	}
 	return baths, nil
 }
@@ -80,6 +86,9 @@ func (r *Repository) QuerySatellitesByParentID(parentID int64) ([]Satellite, err
 		}
 		satellites = append(satellites, s)
 	}
+	if err := rows.Err(); err != nil {
+		return nil, fmt.Errorf("遍历G_SATELITE失败: %w", err)
+	}
 	return satellites, nil
 }
 
@@ -101,6 +110,9 @@ func (r *Repository) QueryAllSatellitesWithSerialNum() ([]Satellite, error) {
 			return nil, fmt.Errorf("扫描G_SATELITE失败: %w", err)
 		}
 		satellites = append(satellites, s)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, fmt.Errorf("遍历G_SATELITE失败: %w", err)
 	}
 	return satellites, nil
 }
