@@ -129,7 +129,13 @@ const DepartmentListPage: React.FC = () => {
   // 构建树形结构
   const buildTree = (data: Department[], parentId?: number): Department[] => {
     return data
-      .filter(item => item.parent_id === parentId)
+      .filter(item => {
+        // 处理根部门：parent_id 为 null 或 undefined
+        if (parentId === undefined || parentId === null) {
+          return item.parent_id === null || item.parent_id === undefined;
+        }
+        return item.parent_id === parentId;
+      })
       .sort((a, b) => a.order_num - b.order_num)
       .map(item => ({
         ...item,
