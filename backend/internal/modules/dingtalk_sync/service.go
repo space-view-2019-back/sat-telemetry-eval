@@ -538,11 +538,6 @@ func (s *service) GetUserDepartments(ctx *gin.Context, userID int64) ([]*Departm
 }
 
 // parseOrder 解析排序值
-func parseOrder(order string) int {
-	if order == "" {
-		return 0
-	}
-	var result int
-	fmt.Sscanf(order, "%d", &result)
-	return result
+func parseOrder(order int64) int {
+	return int(order)
 }

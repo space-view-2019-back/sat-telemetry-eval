@@ -87,16 +87,9 @@ type DingTalkDepartment struct {
 	DeptID      int64  `json:"dept_id"`
 	Name        string `json:"name"`
 	ParentID    int64  `json:"parent_id"`
-	Order       string `json:"order"`
+	Order       int64  `json:"order"`
 	CreateDept  bool   `json:"createDept"`
 	AutoAddUser bool   `json:"autoAddUser"`
-}
-
-// DingTalkDeptListResponse 钉钉部门列表响应
-type DingTalkDeptListResponse struct {
-	ErrCode int                   `json:"errcode"`
-	ErrMsg  string                `json:"errmsg"`
-	Result  []*DingTalkDepartment `json:"result"`
 }
 
 // DingTalkUserListItem 钉钉部门用户列表项
