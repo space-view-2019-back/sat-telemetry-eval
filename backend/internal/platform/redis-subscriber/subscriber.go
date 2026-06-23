@@ -1,0 +1,105 @@
+package redissubscriber
+
+import (
+	"context"
+	"fmt"
+	"log"
+	"strings"
+
+	"github.com/go-redis/redis/v8"
+	ws "sat-telemetry-eval/backend/internal/platform/websocket"
+)
+
+// Topic pattern constants (对应 Java RedisTelemetryTopicRegistrar)
+// These are patterns for psubscribe - use {serialNum} as wildcard
+const (
+	TopicTmParam        = "MTP:TM:TM_PARAM:%s:ALL:*"                    // 遥测参数
+	TopicSendCommand    = "MTP:MTP_SEND_COMMAND:%s"                      // 发送指令
+	TopicCommandCack    = "MTP:MTP_COMMAND_CACK:%s"                      // 指令确认
+	TopicJudgeResult    = "MTP:MTP_JUDGE_RESULT:%s:*"                    // 判读结果
+	TopicTmFrame        = "MTP:TM:TM_FRAME:%s"                           // 遥测帧
+	TopicTmPackage      = "MTP:TM:TM_PACKAGE:%s:*"                       // 遥测包
+	TopicFrameJumpAlert = "MTP:TM:TM_FRAME:%s:FRAME_JUMP_ALERT"         // 帧中断报警
+)
+
+// Subscriber 订阅 Redis Pub/Sub 通道并将消息分发到 WebSocket Hub
+type Subscriber struct {
+	client *redis.Client
+	hub    *ws.Hub
+	ctx    context.Context
+}
+
+// NewSubscriber 创建 Subscriber 实例
+func NewSubscriber(client *redis.Client, hub *ws.Hub) *Subscriber {
+	return &Subscriber{
+		client: client,
+		hub:    hub,
+		ctx:    context.Background(),
+	}
+}
+
+// SubscribeAll 订阅指定卫星的所有遥测通道
+// serialNum 是 Redis 通道名中使用的卫星序列号
+// 该方法启动一个 goroutine 来接收消息
+func (s *Subscriber) SubscribeAll(serialNum string) error {
+	patterns := []string{
+		fmt.Sprintf(TopicTmParam, serialNum),
+		fmt.Sprintf(TopicSendCommand, serialNum),
+		fmt.Sprintf(TopicCommandCack, serialNum),
+		fmt.Sprintf(TopicJudgeResult, serialNum),
+		fmt.Sprintf(TopicTmFrame, serialNum),
+		fmt.Sprintf(TopicTmPackage, serialNum),
+		fmt.Sprintf(TopicFrameJumpAlert, serialNum),
+	}
+
+	// 使用 PSubscribe 支持通配符模式匹配
+	pubsub := s.client.PSubscribe(s.ctx, patterns...)
+	// 验证订阅
+	_, err := pubsub.Receive(s.ctx)
+	if err != nil {
+		return fmt.Errorf("Redis订阅失败: %w", err)
+	}
+
+	go s.receiveMessages(pubsub)
+	log.Printf("[Redis] 已订阅卫星 %s 的遥测通道", serialNum)
+	return nil
+}
+
+// SubscribeSatellites 批量订阅多个卫星
+func (s *Subscriber) SubscribeSatellites(serialNums []string) error {
+	for _, sn := range serialNums {
+		if err := s.SubscribeAll(sn); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+func (s *Subscriber) receiveMessages(pubsub *redis.PubSub) {
+	ch := pubsub.Channel()
+	for msg := range ch {
+		s.handleMessage(msg.Channel, msg.Payload)
+	}
+}
+
+// handleMessage 根据 channel 前缀分发消息
+func (s *Subscriber) handleMessage(channel, payload string) {
+	switch {
+	case strings.Contains(channel, "FRAME_JUMP_ALERT"):
+		s.handleFrameJumpAlert(channel, payload)
+	case strings.Contains(channel, "TM_PARAM"):
+		s.handleTmParam(channel, payload)
+	case strings.Contains(channel, "TM_FRAME"):
+		s.handleTmFrame(channel, payload)
+	case strings.Contains(channel, "TM_PACKAGE"):
+		s.handleTmPackage(channel, payload)
+	case strings.Contains(channel, "MTP_SEND_COMMAND"):
+		s.handleCommand(channel, payload)
+	case strings.Contains(channel, "MTP_COMMAND_CACK"):
+		s.handleCommandCack(channel, payload)
+	case strings.Contains(channel, "MTP_JUDGE_RESULT"):
+		s.handleJudgeResult(channel, payload)
+	default:
+		log.Printf("[Redis] 未知channel: %s", channel)
+	}
+}
