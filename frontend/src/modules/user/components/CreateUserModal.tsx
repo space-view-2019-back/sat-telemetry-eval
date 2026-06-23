@@ -20,8 +20,10 @@ const CreateUserModal: React.FC<CreateUserModalProps> = ({ visible, onCancel, on
       message.success('创建成功');
       form.resetFields();
       onSuccess();
-    } catch (error) {
-      message.error('创建失败');
+    } catch (error: any) {
+      // 显示后端返回的具体错误信息
+      const errorMsg = error?.message || '创建失败';
+      message.error(errorMsg);
     } finally {
       setLoading(false);
     }
@@ -48,7 +50,7 @@ const CreateUserModal: React.FC<CreateUserModalProps> = ({ visible, onCancel, on
         <Form.Item name="email" label="邮箱">
           <Input placeholder="请输入邮箱" />
         </Form.Item>
-        <Form.Item name="phone" label="手机号">
+        <Form.Item name="phone" label="手机号" rules={[{ required: true, message: '请输入手机号' }, { pattern: /^1\d{10}$/, message: '请输入正确的11位手机号' }]}>
           <Input placeholder="请输入手机号" />
         </Form.Item>
       </Form>

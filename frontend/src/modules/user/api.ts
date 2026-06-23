@@ -57,3 +57,18 @@ export async function toggleUserStatus(id: number, status: number) {
     data: { status },
   });
 }
+
+// 同步用户的钉钉信息
+export async function syncDingInfo(id: number) {
+  return request<UserResponse>(`/api/users/${id}/sync-dinginfo`, {
+    method: 'POST',
+  });
+}
+
+// 修改手机号并同步钉钉信息
+export async function updatePhone(id: number, phone: string) {
+  return request<UserResponse>(`/api/users/${id}/phone`, {
+    method: 'PATCH',
+    data: { phone },
+  });
+}

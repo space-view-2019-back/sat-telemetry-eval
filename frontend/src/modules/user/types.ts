@@ -12,16 +12,17 @@ export interface UserResponse {
   phone?: string;
   real_name?: string;
   avatar?: string;
+  ding_id?: string;
   status: number;
   last_login_at?: number;
   last_login_ip?: string;
   created_at: number;
   updated_at: number;
+  departments?: string[]; // 用户所属部门名称列表
 }
 
 export interface UserListRequest {
-  username?: string;
-  real_name?: string;
+  keyword?: string;
   status?: number;
   page?: number;
   page_size?: number;
