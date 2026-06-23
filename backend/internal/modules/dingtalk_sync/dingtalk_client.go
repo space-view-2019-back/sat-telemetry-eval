@@ -235,59 +235,72 @@ func (c *DingTalkClient) getDepartmentDetail(accessToken string, deptID int64) (
 	return result.Result, nil
 }
 
-// GetDepartmentUserList 获取部门下的用户列表
+// GetDepartmentUserList 获取部门下的用户列表（支持分页）
 func (c *DingTalkClient) GetDepartmentUserList(deptID int64) ([]*DingTalkUserListItem, error) {
 	accessToken, err := c.getAccessToken()
 	if err != nil {
 		return nil, err
 	}
 
-	apiURL := fmt.Sprintf("https://oapi.dingtalk.com/topapi/v2/user/list?access_token=%s", accessToken)
-	requestBody := map[string]any{
-		"dept_id": deptID,
-		"cursor":  0,
-		"size":    100,
-	}
-
-	requestBodyJSON, err := json.Marshal(requestBody)
-	if err != nil {
-		return nil, fmt.Errorf("构造请求体失败: %v", err)
-	}
-
 	log.Info("[DingTalkClient] 获取部门用户列表: deptID=%d", deptID)
 
-	req, err := http.NewRequest("POST", apiURL, strings.NewReader(string(requestBodyJSON)))
-	if err != nil {
-		return nil, fmt.Errorf("创建请求失败: %v", err)
-	}
-	req.Header.Set("Content-Type", "application/json")
+	var allUsers []*DingTalkUserListItem
+	cursor := int64(0)
 
-	resp, err := c.client.Do(req)
-	if err != nil {
-		return nil, fmt.Errorf("请求钉钉API失败: %v", err)
-	}
-	defer resp.Body.Close()
+	for {
+		apiURL := fmt.Sprintf("https://oapi.dingtalk.com/topapi/v2/user/list?access_token=%s", accessToken)
+		requestBody := map[string]any{
+			"dept_id": deptID,
+			"cursor":  cursor,
+			"size":    100,
+		}
 
-	body, err := io.ReadAll(resp.Body)
-	if err != nil {
-		return nil, fmt.Errorf("读取响应失败: %v", err)
+		requestBodyJSON, err := json.Marshal(requestBody)
+		if err != nil {
+			return nil, fmt.Errorf("构造请求体失败: %v", err)
+		}
+
+		req, err := http.NewRequest("POST", apiURL, strings.NewReader(string(requestBodyJSON)))
+		if err != nil {
+			return nil, fmt.Errorf("创建请求失败: %v", err)
+		}
+		req.Header.Set("Content-Type", "application/json")
+
+		resp, err := c.client.Do(req)
+		if err != nil {
+			return nil, fmt.Errorf("请求钉钉API失败: %v", err)
+		}
+		defer resp.Body.Close()
+
+		body, err := io.ReadAll(resp.Body)
+		if err != nil {
+			return nil, fmt.Errorf("读取响应失败: %v", err)
+		}
+
+		if resp.StatusCode != http.StatusOK {
+			return nil, fmt.Errorf("获取部门用户列表失败, HTTP状态码: %d", resp.StatusCode)
+		}
+
+		var result DingTalkDeptUserListResponse
+		if err := json.Unmarshal(body, &result); err != nil {
+			return nil, fmt.Errorf("解析用户列表失败: %v", err)
+		}
+
+		if result.ErrCode != 0 {
+			return nil, fmt.Errorf("钉钉API错误: errcode=%d, errmsg=%s", result.ErrCode, result.ErrMsg)
+		}
+
+		allUsers = append(allUsers, result.Result.UserList...)
+
+		// 检查是否还有更多数据
+		if !result.Result.HasMore {
+			break
+		}
+		cursor = result.Result.Cursor
 	}
 
-	if resp.StatusCode != http.StatusOK {
-		return nil, fmt.Errorf("获取部门用户列表失败, HTTP状态码: %d", resp.StatusCode)
-	}
-
-	var result DingTalkDeptUserListResponse
-	if err := json.Unmarshal(body, &result); err != nil {
-		return nil, fmt.Errorf("解析用户列表失败: %v", err)
-	}
-
-	if result.ErrCode != 0 {
-		return nil, fmt.Errorf("钉钉API错误: errcode=%d, errmsg=%s", result.ErrCode, result.ErrMsg)
-	}
-
-	log.Info("[DingTalkClient] 获取部门用户列表成功: deptID=%d, count=%d", deptID, len(result.Result.UserList))
-	return result.Result.UserList, nil
+	log.Info("[DingTalkClient] 获取部门用户列表成功: deptID=%d, count=%d", deptID, len(allUsers))
+	return allUsers, nil
 }
 
 // GetUserDetail 获取用户详情
