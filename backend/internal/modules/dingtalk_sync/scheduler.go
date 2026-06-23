@@ -1,10 +1,10 @@
 package dingtalk_sync
 
 import (
-	"context"
 	"fmt"
 	"sync"
 
+	"github.com/gin-gonic/gin"
 	"github.com/robfig/cron/v3"
 	"sat-telemetry-eval/backend/internal/platform/log"
 )
@@ -63,7 +63,6 @@ func (s *Scheduler) runSync() {
 
 	log.Info("[Scheduler] 开始执行定时同步任务")
 
-	ctx := context.Background()
 	ginCtx := &gin.Context{} // 创建一个空的gin.Context用于定时任务
 
 	result, err := s.service.SyncAll(ginCtx)
