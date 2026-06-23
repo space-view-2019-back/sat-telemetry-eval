@@ -7,6 +7,7 @@ import (
 	"sat-telemetry-eval/backend/internal/modules/dingtalk_sync"
 	"sat-telemetry-eval/backend/internal/modules/ruleengine"
 	"sat-telemetry-eval/backend/internal/modules/user"
+	"sat-telemetry-eval/backend/internal/platform/database"
 	"sat-telemetry-eval/backend/internal/platform/jwt"
 	"sat-telemetry-eval/backend/internal/platform/middleware"
 	"sat-telemetry-eval/backend/internal/platform/redis"
@@ -14,6 +15,9 @@ import (
 
 func SetupRouter(deps *Dependencies) *gin.Engine {
 	r := gin.Default()
+
+	// 数据源路由中间件（从 X-Style-Code header 或 style_code 参数选择 SQL Server 数据源）
+	r.Use(database.DatasourceMiddleware())
 
 	// API 路由组
 	api := r.Group("/api")

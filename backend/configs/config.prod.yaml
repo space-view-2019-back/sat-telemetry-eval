@@ -18,6 +18,17 @@ database:
     max_open_conns: 100
     max_idle_conns: 20
     conn_max_lifetime: 3600
+  sqlserver:
+    enabled: false  # 使用环境变量SQLSERVER_ENABLED=true启用
+    host: ""  # 使用环境变量SQLSERVER_HOST覆盖
+    port: 1433  # 使用环境变量SQLSERVER_PORT覆盖
+    database: ""  # 使用环境变量SQLSERVER_DBNAME覆盖
+    username: ""  # 使用环境变量SQLSERVER_USER覆盖
+    password: ""  # 使用环境变量SQLSERVER_PASSWORD覆盖
+    max_open_conns: 30
+    max_idle_conns: 5
+    conn_max_lifetime: 3600
+    styles: []
 
 redis:
   host: ""  # 使用环境变量REDIS_HOST覆盖

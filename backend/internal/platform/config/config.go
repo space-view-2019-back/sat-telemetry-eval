@@ -5,6 +5,7 @@ import (
 	"os"
 	"path/filepath"
 	"strconv"
+	"strings"
 
 	"gopkg.in/yaml.v3"
 )
@@ -32,6 +33,7 @@ type ServerConfig struct {
 // DatabaseConfig 数据库配置
 type DatabaseConfig struct {
 	PostgreSQL PostgreSQLConfig `yaml:"postgresql"`
+	SQLServer  SQLServerConfig  `yaml:"sqlserver"`
 }
 
 // PostgreSQLConfig PostgreSQL配置
@@ -47,6 +49,30 @@ type PostgreSQLConfig struct {
 	MaxOpenConns    int    `yaml:"max_open_conns"`
 	MaxIdleConns    int    `yaml:"max_idle_conns"`
 	ConnMaxLifetime int    `yaml:"conn_max_lifetime"`
+}
+
+// SQLServerConfig SQL Server配置
+type SQLServerConfig struct {
+	Enabled         bool                   `yaml:"enabled"`
+	Host            string                 `yaml:"host"`
+	Port            int                    `yaml:"port"`
+	Database        string                 `yaml:"database"`
+	Username        string                 `yaml:"username"`
+	Password        string                 `yaml:"password"`
+	MaxOpenConns    int                    `yaml:"max_open_conns"`
+	MaxIdleConns    int                    `yaml:"max_idle_conns"`
+	ConnMaxLifetime int                    `yaml:"conn_max_lifetime"`
+	Styles          []SQLServerStyleConfig `yaml:"styles"`
+}
+
+// SQLServerStyleConfig SQL Server子数据源静态配置（可选，用于覆盖数据库中的配置）
+type SQLServerStyleConfig struct {
+	StyleCode string `yaml:"style_code"`
+	Host      string `yaml:"host"`
+	Port      int    `yaml:"port"`
+	Database  string `yaml:"database"`
+	Username  string `yaml:"username"`
+	Password  string `yaml:"password"`
 }
 
 // RedisConfig Redis配置
@@ -205,6 +231,28 @@ func overrideByEnv(cfg *Config) {
 		cfg.Database.PostgreSQL.SSLMode = sslmode
 	}
 
+	// SQL Server配置
+	if enabled := os.Getenv("SQLSERVER_ENABLED"); enabled != "" {
+		cfg.Database.SQLServer.Enabled = strings.ToLower(enabled) == "true"
+	}
+	if host := os.Getenv("SQLSERVER_HOST"); host != "" {
+		cfg.Database.SQLServer.Host = host
+	}
+	if port := os.Getenv("SQLSERVER_PORT"); port != "" {
+		if p, err := strconv.Atoi(port); err == nil {
+			cfg.Database.SQLServer.Port = p
+		}
+	}
+	if user := os.Getenv("SQLSERVER_USER"); user != "" {
+		cfg.Database.SQLServer.Username = user
+	}
+	if password := os.Getenv("SQLSERVER_PASSWORD"); password != "" {
+		cfg.Database.SQLServer.Password = password
+	}
+	if dbname := os.Getenv("SQLSERVER_DBNAME"); dbname != "" {
+		cfg.Database.SQLServer.Database = dbname
+	}
+
 	// Redis配置
 	if host := os.Getenv("REDIS_HOST"); host != "" {
 		cfg.Redis.Host = host
@@ -259,6 +307,23 @@ func validateConfig(cfg *Config) error {
 	if cfg.Database.PostgreSQL.Database == "" {
 		return fmt.Errorf("数据库名称不能为空")
 	}
+
+	// SQL Server 可选校验：仅在启用时验证必填字段
+	if cfg.Database.SQLServer.Enabled {
+		if cfg.Database.SQLServer.Host == "" {
+			return fmt.Errorf("SQL Server主机地址不能为空")
+		}
+		if cfg.Database.SQLServer.Port == 0 {
+			return fmt.Errorf("SQL Server端口不能为空")
+		}
+		if cfg.Database.SQLServer.Username == "" {
+			return fmt.Errorf("SQL Server用户名不能为空")
+		}
+		if cfg.Database.SQLServer.Database == "" {
+			return fmt.Errorf("SQL Server数据库名称不能为空")
+		}
+	}
+
 	return nil
 }
 
@@ -276,4 +341,10 @@ func (c *RedisConfig) GetAddr() string {
 // GetRedisDB 获取Redis数据库编号
 func (c *RedisConfig) GetRedisDB() int {
 	return c.Database
+}
+
+// GetDSN 获取SQL Server连接字符串
+func (c *SQLServerConfig) GetDSN() string {
+	return fmt.Sprintf("sqlserver://%s:%s@%s:%d?database=%s&encrypt=disable",
+		c.Username, c.Password, c.Host, c.Port, c.Database)
 }

@@ -19,6 +19,8 @@ type Dependencies struct {
 	RuleEngineHandler   *ruleengine.Handler
 	DingTalkSyncHandler *dingtalk_sync.Handler
 	Scheduler           *dingtalk_sync.Scheduler
+	DataSourceManager *database.DataSourceManager
+    	// 其他模块 Handler 将在实现后添加
 }
 
 // InitDependencies 初始化应用依赖
@@ -59,5 +61,6 @@ func InitDependencies() *Dependencies {
 		RuleEngineHandler:   ruleEngineHandler,
 		DingTalkSyncHandler: dingTalkSyncHandler,
 		Scheduler:           dingTalkSyncScheduler,
+		DataSourceManager: database.GetManager(),
 	}
 }

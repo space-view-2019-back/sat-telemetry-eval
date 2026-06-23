@@ -27,14 +27,19 @@ func main() {
 	// 3. 初始化数据库
 	database.InitDB()
 
-	// 4. 初始化 Redis
+	// 4. 初始化 SQL Server 多数据源
+	if err := database.InitSQLServer(); err != nil {
+		panic(fmt.Sprintf("SQL Server 初始化失败: %v", err))
+	}
+
+	// 5. 初始化 Redis
 	redis.InitRedis()
 
-	// 5. 初始化 JWT
+	// 6. 初始化 JWT
 	jwtCfg := cfg.JWT
 	jwt.InitJWT(jwtCfg.Secret, time.Duration(jwtCfg.Expiration)*time.Second, jwtCfg.Issuer)
 	fmt.Println("JWT 初始化成功")
 
-	// 6. 启动服务器
+	// 7. 启动服务器
 	app.StartServer()
 }
