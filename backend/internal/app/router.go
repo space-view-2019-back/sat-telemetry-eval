@@ -4,6 +4,7 @@ import (
 	"github.com/gin-gonic/gin"
 
 	"sat-telemetry-eval/backend/internal/modules/auth"
+	"sat-telemetry-eval/backend/internal/modules/dingtalk_sync"
 	"sat-telemetry-eval/backend/internal/modules/ruleengine"
 	"sat-telemetry-eval/backend/internal/modules/user"
 	"sat-telemetry-eval/backend/internal/platform/jwt"
@@ -35,6 +36,9 @@ func SetupRouter(deps *Dependencies) *gin.Engine {
 
 		// 注册规则引擎路由（需要认证）
 		ruleengine.RegisterRoutes(authorized, deps.RuleEngineHandler, middleware.RequireAdmin())
+
+		// 注册钉钉同步路由（需要认证，仅管理员）
+		dingtalk_sync.RegisterRoutes(authorized, deps.DingTalkSyncHandler)
 	}
 	// 其他模块暂未实现，注释掉
 	// file.RegisterRoutes(api, deps.FileHandler)

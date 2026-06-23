@@ -18,6 +18,10 @@ func StartServer() {
 	// 初始化依赖
 	deps := InitDependencies()
 
+	// 启动定时任务调度器
+	deps.Scheduler.Start()
+	defer deps.Scheduler.Stop()
+
 	// 设置路由
 	r := SetupRouter(deps)
 
