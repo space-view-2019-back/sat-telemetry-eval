@@ -12,14 +12,15 @@ import (
 
 // Config 应用配置
 type Config struct {
-	Server   ServerConfig   `yaml:"server"`
-	Database DatabaseConfig `yaml:"database"`
-	Redis    RedisConfig    `yaml:"redis"`
-	Log      LogConfig      `yaml:"log"`
-	Frontend FrontendConfig `yaml:"frontend"`
-	Backend  BackendConfig  `yaml:"backend"`
-	DingTalk DingTalkConfig `yaml:"dingtalk"`
-	JWT      JWTConfig      `yaml:"jwt"`
+	Server    ServerConfig    `yaml:"server"`
+	Database  DatabaseConfig  `yaml:"database"`
+	Redis     RedisConfig     `yaml:"redis"`
+	Log       LogConfig       `yaml:"log"`
+	Frontend  FrontendConfig  `yaml:"frontend"`
+	Backend   BackendConfig   `yaml:"backend"`
+	DingTalk  DingTalkConfig  `yaml:"dingtalk"`
+	JWT       JWTConfig       `yaml:"jwt"`
+	WebSocket WebSocketConfig `yaml:"websocket"`
 }
 
 // ServerConfig 服务器配置
@@ -117,6 +118,14 @@ type JWTConfig struct {
 	Secret     string `yaml:"secret"`
 	Expiration int    `yaml:"expiration"` // 过期时间（秒）
 	Issuer     string `yaml:"issuer"`
+}
+
+// WebSocketConfig WebSocket配置
+type WebSocketConfig struct {
+	Path            string `yaml:"path"`
+	ReadBufferSize  int    `yaml:"read_buffer_size"`
+	WriteBufferSize int    `yaml:"write_buffer_size"`
+	CheckOrigin     bool   `yaml:"check_origin"`
 }
 
 var globalConfig *Config

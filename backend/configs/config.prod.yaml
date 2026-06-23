@@ -41,6 +41,12 @@ redis:
   read_timeout: 3
   write_timeout: 3
 
+websocket:
+  path: /socket/ait-info
+  read_buffer_size: 1024
+  write_buffer_size: 1024
+  check_origin: false
+
 log:
   level: warn
   format: json
