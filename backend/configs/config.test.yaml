@@ -38,5 +38,5 @@ log:
 dingtalk:
   app_key: "dingdvybe7yf9crstz7c"
   app_secret: "p1EMToxBpDQ8u5DgDQKa1uvOPDQ9vnQZZsA9D9PS6ztxvdLXEl0vSrmF11vFVvHx"
-  corp_id: "your_corp_id_here"
+  corp_id: "ding04fe3fbe9375715235c2f4657eb6378f"
   redirect_url: "http://localhost:8001/api/auth/dingtalk/callback"
