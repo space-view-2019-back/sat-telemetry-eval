@@ -38,6 +38,9 @@ const BasicLayout: React.FC = () => {
       ...(isAdmin ? [{ path: '/user', name: '用户管理' }] : []),
       // 规则引擎仅管理员可见
       ...(isAdmin ? [{ path: '/rule-engine/list', name: '规则引擎' }] : []),
+      // 钉钉组织架构管理仅管理员可见
+      ...(isAdmin ? [{ path: '/dingtalk-sync/departments', name: '部门管理' }] : []),
+      ...(isAdmin ? [{ path: '/dingtalk-sync/logs', name: '同步日志' }] : []),
     ],
   };
 
