@@ -3,14 +3,15 @@
 // DO NOT CHANGE IT MANUALLY!
 import React, { useEffect, useState } from 'react';
 import { ApplyPluginsType } from 'umi';
-import { renderClient, RenderClientOpts } from 'D:/UseWorkSpace/WorkspaceForGo/sat-telemetry-eval/frontend/node_modules/@umijs/renderer-react';
+import { renderClient, RenderClientOpts } from 'H:/proCode/sat-telemetry-eval/frontend/node_modules/@umijs/renderer-react';
 import { createHistory } from './core/history';
 import { createPluginManager } from './core/plugin';
 import { getRoutes } from './core/route';
 import type { Location } from 'history';
 
 
-import 'D:/UseWorkSpace/WorkspaceForGo/sat-telemetry-eval/frontend/src/global.tsx';
+import 'H:/proCode/sat-telemetry-eval/frontend/src/global.css';
+import 'H:/proCode/sat-telemetry-eval/frontend/src/global.tsx';
 const publicPath = '/';
 const runtimePublicPath = false;
 

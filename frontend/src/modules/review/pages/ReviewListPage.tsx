@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { ProTable, ProColumns } from '@ant-design/pro-table';
+import { ProTable, ProColumns } from '@ant-design/pro-components';
 import { Tag, message } from 'antd';
 import { queryReviews } from '../api';
 import { ReviewDTO, ReviewQueryDTO, ReviewStatus } from '../types';

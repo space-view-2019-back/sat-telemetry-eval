@@ -1,17 +1,40 @@
-import { useMemo } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { InputNumber } from 'antd';
 import ReactECharts from 'echarts-for-react';
 import type { FrameData } from '../types';
-
-const CHART_LENGTH_KEY = 'ait-telemetry-frame-monitor-chart-length';
+import styles from '../pages/FrameMonitorPage.module.css';
 
 interface FrameChartProps {
   data: FrameData[];
-  height?: number;
   maxPoints?: number;
+  onChartLengthChange?: (val: number) => void;
 }
 
-const FrameChart: React.FC<FrameChartProps> = ({ data, height = 200, maxPoints }) => {
-  // 从 localStorage 读取或使用默认值
+const CHART_LENGTH_KEY = 'ait-telemetry-frame-monitor-chart-length';
+
+const FrameChart: React.FC<FrameChartProps> = ({
+  data,
+  maxPoints,
+  onChartLengthChange,
+}) => {
+  const chartWrapperRef = useRef<HTMLDivElement>(null);
+  const [chartHeight, setChartHeight] = useState(200);
+
+  // 监听图表容器尺寸变化
+  useEffect(() => {
+    const el = chartWrapperRef.current;
+    if (!el) return;
+
+    const updateHeight = () => {
+      setChartHeight(Math.max(60, el.clientHeight));
+    };
+
+    updateHeight();
+
+    const observer = new ResizeObserver(updateHeight);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
   const effectiveMaxPoints = useMemo(() => {
     if (maxPoints) return maxPoints;
     const stored = localStorage.getItem(CHART_LENGTH_KEY);
@@ -20,10 +43,8 @@ const FrameChart: React.FC<FrameChartProps> = ({ data, height = 200, maxPoints }
   }, [maxPoints]);
 
   const option = useMemo(() => {
-    // 取最新的 maxPoints 条数据
     const visibleData = data.slice(-effectiveMaxPoints);
 
-    // 检测异常帧：帧长与前一帧差异过大视为异常
     const isError = (d: FrameData, idx: number): boolean => {
       if (idx === 0) return false;
       const prevLen = visibleData[idx - 1].frameLength;
@@ -34,7 +55,7 @@ const FrameChart: React.FC<FrameChartProps> = ({ data, height = 200, maxPoints }
     const seriesData = visibleData.map((d, i) => ({
       value: d.frameLength,
       itemStyle: {
-        color: isError(d, i) ? '#F56C6C' : '#409EFF',
+        color: isError(d, i) ? '#F56C6C' : '#1677ff',
       },
     }));
 
@@ -44,9 +65,9 @@ const FrameChart: React.FC<FrameChartProps> = ({ data, height = 200, maxPoints }
       tooltip: {
         trigger: 'axis' as const,
         axisPointer: { type: 'shadow' as const },
-        formatter: (params: any) => {
-          if (!params || params.length === 0) return '';
-          const p = params[0];
+        formatter: (params: unknown) => {
+          const p = (params as Array<{ dataIndex: number; value: number }>)[0];
+          if (!p) return '';
           const idx = p.dataIndex;
           const frame = visibleData[idx];
           return [
@@ -54,7 +75,9 @@ const FrameChart: React.FC<FrameChartProps> = ({ data, height = 200, maxPoints }
             `帧长: ${p.value} 字节`,
             `时间: ${frame?.frameTime ?? '-'}`,
             isError(frame, idx) ? '<span style="color:#F56C6C">异常帧</span>' : '',
-          ].filter(Boolean).join('<br/>');
+          ]
+            .filter(Boolean)
+            .join('<br/>');
         },
       },
       grid: {
@@ -108,20 +131,54 @@ const FrameChart: React.FC<FrameChartProps> = ({ data, height = 200, maxPoints }
     };
   }, [data, effectiveMaxPoints]);
 
-  if (data.length === 0) {
-    return (
-      <div style={{ height, display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#999' }}>
-        暂无帧数据
-      </div>
-    );
-  }
-
   return (
-    <ReactECharts
-      option={option}
-      style={{ height, width: '100%' }}
-      opts={{ renderer: 'canvas' }}
-    />
+    <div className={styles.frameChartContainer}>
+      {/* 图表头部 */}
+      <div className={styles.chartHeader}>
+        <span className={styles.chartTitle}>遥测帧计数柱状图</span>
+        <div className={styles.chartHeaderActions}>
+          <span className={styles.actionLabel}>图表长度</span>
+          <InputNumber
+            value={effectiveMaxPoints}
+            onChange={(v) => {
+              if (v && onChartLengthChange) {
+                onChartLengthChange(v);
+                localStorage.setItem(CHART_LENGTH_KEY, String(v));
+              }
+            }}
+            min={10}
+            max={1000}
+            size="small"
+            placeholder="请输入"
+            style={{ width: 120 }}
+          />
+        </div>
+      </div>
+
+      {/* 图表主体 */}
+      <div ref={chartWrapperRef} className={styles.chartWrapper}>
+        {data.length === 0 ? (
+          <div
+            style={{
+              height: '100%',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              color: '#999',
+              fontSize: 12,
+            }}
+          >
+            暂无帧数据
+          </div>
+        ) : (
+          <ReactECharts
+            option={option}
+            style={{ height: chartHeight, width: '100%' }}
+            opts={{ renderer: 'canvas' }}
+          />
+        )}
+      </div>
+    </div>
   );
 };
 

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { ProTable, ProColumns } from '@ant-design/pro-table';
+import { ProTable, ProColumns } from '@ant-design/pro-components';
 import { Tag, message, Popconfirm } from 'antd';
 import { queryArchives, deleteArchive } from '../api';
 import { ArchiveDTO, ArchiveQueryDTO, ArchiveStatus } from '../types';

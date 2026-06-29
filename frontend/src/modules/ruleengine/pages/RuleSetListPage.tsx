@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { ProTable, ProColumns } from '@ant-design/pro-table';
+import { ProTable, ProColumns } from '@ant-design/pro-components';
 import { Button, Space, Tag, Popconfirm, message } from 'antd';
 import { PlusOutlined, SettingOutlined, DeleteOutlined, StopOutlined, PlayCircleOutlined } from '@ant-design/icons';
 import { useNavigate } from 'react-router-dom';
