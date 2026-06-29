@@ -227,8 +227,9 @@ func toStarCodeString(v interface{}) string {
 
 // Handler Redis 消息处理器
 type Handler struct {
-	hub    *ws.Hub
-	cache  *commandCache
+	hub        *ws.Hub
+	cache      *commandCache
+	frameCache *FrameCache
 }
 
 // NewHandler 创建 Handler 实例
@@ -237,6 +238,11 @@ func NewHandler(hub *ws.Hub) *Handler {
 		hub:   hub,
 		cache: newCommandCache(),
 	}
+}
+
+// SetFrameCache 设置帧数据缓存（在 Subscriber 初始化后调用）
+func (h *Handler) SetFrameCache(fc *FrameCache) {
+	h.frameCache = fc
 }
 
 // tmParamPayload Redis TM_PARAM 消息结构
@@ -369,8 +375,13 @@ func (h *Handler) handleTmParam(channel, payload string) {
 }
 
 func (h *Handler) handleTmFrame(channel, payload string) {
-	satID := extractSatelliteID(channel)
-	h.hub.BroadcastToSubscribedClients(satID, ws.MsgTypeFrame, json.RawMessage(payload))
+	if h.frameCache == nil {
+		log.Printf("[Redis] handleTmFrame: FrameCache 未初始化，使用透传模式")
+		satID := extractSatelliteID(channel)
+		h.hub.BroadcastToSubscribedClients(satID, ws.MsgTypeFrame, json.RawMessage(payload))
+		return
+	}
+	h.frameCache.ParseAndBroadcastFrame(h.hub, channel, payload)
 }
 
 func (h *Handler) handleFrameJumpAlert(channel, payload string) {
