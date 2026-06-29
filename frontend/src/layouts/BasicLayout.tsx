@@ -50,6 +50,9 @@ const BasicLayout: React.FC = () => {
             { path: '/rule-engine/list', name: '规则引擎' },
           ]
         : []),
+      // 钉钉组织架构管理仅管理员可见
+      ...(isAdmin ? [{ path: '/dingtalk-sync/departments', name: '部门管理' }] : []),
+      ...(isAdmin ? [{ path: '/dingtalk-sync/logs', name: '同步日志' }] : []),
     ],
   };
 

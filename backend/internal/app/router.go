@@ -4,6 +4,7 @@ import (
 	"github.com/gin-gonic/gin"
 
 	"sat-telemetry-eval/backend/internal/modules/auth"
+	"sat-telemetry-eval/backend/internal/modules/dingtalk_sync"
 	"sat-telemetry-eval/backend/internal/modules/ruleengine"
 	"sat-telemetry-eval/backend/internal/modules/satellite"
 	"sat-telemetry-eval/backend/internal/modules/telemetry"
@@ -53,6 +54,9 @@ func SetupRouter(deps *Dependencies) *gin.Engine {
 		if deps.TelemetryHandler != nil {
 			telemetry.RegisterRoutes(authorized, deps.TelemetryHandler)
 		}
+
+		// 注册钉钉同步路由（需要认证，仅管理员）
+		dingtalk_sync.RegisterRoutes(authorized, deps.DingTalkSyncHandler)
 	}
 
 	// WebSocket 路由（公共，无需认证）

@@ -108,8 +108,9 @@ type BackendConfig struct {
 
 // DingTalkConfig 钉钉配置
 type DingTalkConfig struct {
-	AppKey     string `yaml:"app_key"`
-	AppSecret  string `yaml:"app_secret"`
+	AppKey      string `yaml:"app_key"`
+	AppSecret   string `yaml:"app_secret"`
+	CorpID      string `yaml:"corp_id"`       // 企业ID（用于获取企业内部access_token）
 	RedirectURL string `yaml:"redirect_url"`
 }
 
@@ -299,6 +300,9 @@ func overrideByEnv(cfg *Config) {
 	}
 	if appSecret := os.Getenv("DINGTALK_APP_SECRET"); appSecret != "" {
 		cfg.DingTalk.AppSecret = appSecret
+	}
+	if corpID := os.Getenv("DINGTALK_CORP_ID"); corpID != "" {
+		cfg.DingTalk.CorpID = corpID
 	}
 }
 

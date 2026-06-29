@@ -5,6 +5,7 @@ import (
 	"fmt"
 
 	"sat-telemetry-eval/backend/internal/modules/auth"
+	"sat-telemetry-eval/backend/internal/modules/dingtalk_sync"
 	"sat-telemetry-eval/backend/internal/modules/ruleengine"
 	"sat-telemetry-eval/backend/internal/modules/satellite"
 	"sat-telemetry-eval/backend/internal/modules/telemetry"
@@ -18,14 +19,16 @@ import (
 
 // Dependencies 应用依赖
 type Dependencies struct {
-	AuthHandler       *auth.Handler
-	UserHandler       *user.Handler
-	RuleEngineHandler *ruleengine.Handler
-	SatelliteHandler  *satellite.Handler
-	SatelliteService  *satellite.Service
-	TelemetryHandler  *telemetry.Handler
-	WSHub             *websocket.Hub
-	RedisSubscriber   *redissubscriber.Subscriber
+	AuthHandler         *auth.Handler
+	UserHandler         *user.Handler
+	RuleEngineHandler   *ruleengine.Handler
+	DingTalkSyncHandler *dingtalk_sync.Handler
+	Scheduler           *dingtalk_sync.Scheduler
+	SatelliteHandler    *satellite.Handler
+	SatelliteService    *satellite.Service
+	TelemetryHandler    *telemetry.Handler
+	WSHub               *websocket.Hub
+	RedisSubscriber     *redissubscriber.Subscriber
 	// SQL Server 数据源管理器（供需要访问 SQL Server 的业务模块使用）
 	DataSourceManager *database.DataSourceManager
 }
@@ -40,10 +43,17 @@ func InitDependencies() *Dependencies {
 	}
 	authHandler := auth.NewHandler(authService)
 
-	// 初始化用户管理模块（注入authService用于会话管理）
+	// 初始化用户管理模块（注入authService用于会话管理，dingTalkService用于钉钉集成）
 	userRepo := user.NewRepository(database.DB)
-	userService := user.NewService(userRepo, authService)
+	dingTalkSvc := user.NewDingTalkService()
+	userService := user.NewService(userRepo, authService, dingTalkSvc)
 	userHandler := user.NewHandler(userService)
+
+	// 初始化钉钉同步模块
+	dingTalkSyncRepo := dingtalk_sync.NewRepository(database.DB)
+	dingTalkSyncService := dingtalk_sync.NewService(dingTalkSyncRepo, userRepo)
+	dingTalkSyncScheduler := dingtalk_sync.NewScheduler(dingTalkSyncService)
+	dingTalkSyncHandler := dingtalk_sync.NewHandler(dingTalkSyncService, dingTalkSyncScheduler)
 
 	// 初始化规则引擎模块
 	ruleEngineService, ruleEngineHandler, err := ruleengine.NewWithDB(database.DB)
@@ -86,14 +96,16 @@ func InitDependencies() *Dependencies {
 	redisSub := redissubscriber.NewSubscriber(redis.RedisClient, wsHub)
 
 	return &Dependencies{
-		AuthHandler:       authHandler,
-		UserHandler:       userHandler,
-		RuleEngineHandler: ruleEngineHandler,
-		SatelliteHandler:  satHandler,
-		SatelliteService:  satService,
-		TelemetryHandler:  telHandler,
-		WSHub:             wsHub,
-		RedisSubscriber:   redisSub,
+		AuthHandler:         authHandler,
+		UserHandler:         userHandler,
+		RuleEngineHandler:   ruleEngineHandler,
+		DingTalkSyncHandler: dingTalkSyncHandler,
+		Scheduler:           dingTalkSyncScheduler,
+		SatelliteHandler:    satHandler,
+		SatelliteService:    satService,
+		TelemetryHandler:    telHandler,
+		WSHub:               wsHub,
+		RedisSubscriber:     redisSub,
 		DataSourceManager: database.GetManager(),
 	}
 }

@@ -15,5 +15,7 @@ func RegisterRoutes(r *gin.RouterGroup, h *Handler) {
 		users.DELETE("/:id", h.DeleteUser)                 // 删除用户
 		users.GET("", h.ListUsers)                         // 获取用户列表
 		users.POST("/:id/reset-password", h.ResetPassword) // 重置密码
+		users.POST("/:id/sync-dinginfo", h.SyncDingInfo)  // 同步钉钉信息
+		users.PATCH("/:id/phone", h.UpdatePhone)           // 修改手机号并同步钉钉
 	}
 }

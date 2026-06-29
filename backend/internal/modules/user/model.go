@@ -9,6 +9,7 @@ type User struct {
 	Phone        string  `db:"phone" json:"phone"`
 	RealName     string  `db:"real_name" json:"real_name"`
 	Avatar       string  `db:"avatar" json:"avatar"`
+	DingID       string  `db:"ding_id" json:"ding_id"`   // 钉钉用户ID
 	Role         string  `db:"role" json:"role"`       // 用户角色: admin, user, guest
 	Status       int     `db:"status" json:"status"`   // 1:正常 0:禁用
 	LastLoginAt  *int64  `db:"last_login_at" json:"last_login_at"` // Unix时间戳，可能为NULL
