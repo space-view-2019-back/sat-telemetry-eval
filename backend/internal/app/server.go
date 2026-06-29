@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"strconv"
 
+	redissubscriber "sat-telemetry-eval/backend/internal/platform/redis-subscriber"
 	"sat-telemetry-eval/backend/internal/platform/config"
 	"sat-telemetry-eval/backend/internal/platform/log"
 	"sat-telemetry-eval/backend/internal/platform/migrations"
@@ -78,6 +79,19 @@ func startRedisSubscription(deps *Dependencies) {
 
 	// 订阅 Redis 通道
 	log.Info("开始订阅 Redis 遥测通道，卫星数量: %d", len(serialNums))
+
+	// 初始化帧数据解析缓存（对应 Java RunAtStart 中的 satCodeMap 初始化）
+	if deps.DataSourceManager != nil {
+		satInfos := make([]redissubscriber.SatelliteInfo, 0, len(satellites))
+		for _, sat := range satellites {
+			satInfos = append(satInfos, redissubscriber.SatelliteInfo{
+				GUID:      sat.ID,
+				SerialNum: sat.SerialNum,
+			})
+		}
+		deps.RedisSubscriber.InitFrameCache(deps.DataSourceManager, satInfos)
+	}
+
 	if err := deps.RedisSubscriber.SubscribeSatellites(serialNums); err != nil {
 		log.Error("Redis 订阅失败: %v", err)
 		return

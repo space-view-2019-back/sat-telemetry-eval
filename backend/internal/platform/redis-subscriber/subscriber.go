@@ -7,6 +7,7 @@ import (
 	"strings"
 
 	"github.com/go-redis/redis/v8"
+	"sat-telemetry-eval/backend/internal/platform/database"
 	ws "sat-telemetry-eval/backend/internal/platform/websocket"
 )
 
@@ -38,6 +39,15 @@ func NewSubscriber(client *redis.Client, hub *ws.Hub) *Subscriber {
 		handler: NewHandler(hub),
 		ctx:     context.Background(),
 	}
+}
+
+// InitFrameCache 初始化帧数据解析缓存（对应 Java RunAtStart 中的 satCodeMap 初始化）
+// 必须在 SubscribeSatellites 之前调用
+func (s *Subscriber) InitFrameCache(manager *database.DataSourceManager, satellites []SatelliteInfo) {
+	fc := NewFrameCache(manager)
+	fc.InitSatCodeMap(satellites)
+	s.handler.SetFrameCache(fc)
+	log.Printf("[Redis] FrameCache 已初始化，卫星数量: %d", len(satellites))
 }
 
 // SubscribeAll 订阅指定卫星的所有遥测通道
