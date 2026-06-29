@@ -1,0 +1,20 @@
+[project]
+name = "telemetry-analysis-service"
+version = "0.1.0"
+description = "卫星遥测数据智能分析服务"
+requires-python = ">=3.11"
+dependencies = [
+    "cachetools>=6.1.0",
+    "fastapi>=0.116.1",
+    "pandas>=2.3.1",
+    "plotly>=6.2.0",
+    "prophet>=1.1.7",
+    "pydantic-settings>=2.10.1",
+    "pyod>=2.0.5",
+    "python-dotenv>=1.1.1",
+    "python-multipart>=0.0.20",
+    "rich>=14.0.0",
+    "scipy>=1.16.0",
+    "uvicorn>=0.35.0",
+    "numba>=0.61.2"
+]

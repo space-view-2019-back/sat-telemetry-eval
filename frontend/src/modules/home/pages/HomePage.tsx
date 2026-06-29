@@ -7,6 +7,7 @@ import {
 } from '@ant-design/icons';
 import { useNavigate } from 'umi';
 import { logout as logoutAPI } from '@/modules/auth/api';
+import { queryUsers } from '@/modules/user/api';
 
 const { Text, Title } = Typography;
 const { Statistic } = StatisticCard;
@@ -14,6 +15,7 @@ const { Statistic } = StatisticCard;
 const HomePage: React.FC = () => {
   const navigate = useNavigate();
   const [userInfo, setUserInfo] = useState<any>(null);
+  const [userCount, setUserCount] = useState<number>(0);
 
   useEffect(() => {
     const token = localStorage.getItem('token');
@@ -30,6 +32,13 @@ const HomePage: React.FC = () => {
         console.error('解析用户信息失败:', e);
       }
     }
+
+    // 获取用户总数
+    queryUsers({ page: 1, page_size: 1 }).then((res) => {
+      setUserCount(res.total);
+    }).catch((err) => {
+      console.error('获取用户数失败:', err);
+    });
   }, [navigate]);
 
   const handleLogout = async () => {
@@ -46,7 +55,7 @@ const HomePage: React.FC = () => {
 
   // 统计数据
   const statistics = [
-    { title: '用户数', value: 23, icon: <UserOutlined />, color: '#722ed1' },
+    { title: '用户数', value: userCount, icon: <UserOutlined />, color: '#722ed1' },
   ];
 
   return (

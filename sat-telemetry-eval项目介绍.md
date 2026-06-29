@@ -68,6 +68,15 @@ sat-telemetry-eval/
 │   │   │   └── ruleengine/         # 规则引擎管理
 │   │   └── platform/               # 平台层（请求封装、权限）
 │   └── config/                     # UmiJS 配置（路由、代理）
+├── telemetry-analysis-service/     # 遥测分析服务（Python FastAPI）
+│   ├── app/                        # API 路由层
+│   │   └── api/                    # 参数分类、异常检测接口
+│   ├── algorithms/                 # 异常检测算法（3-Sigma、IQR、MAD、Prophet）
+│   ├── models/ / schemas/          # 数据模型与 DTO
+│   ├── services/                   # 业务服务层
+│   ├── tests/                      # 单元测试
+│   ├── main.py                     # 启动入口（0.0.0.0:8002，热重载）
+│   └── pyproject.toml              # Python 项目配置（UV 管理）
 ├── docs/                           # 设计文档
 ├── md/                             # 算法设计文档
 └── create_db.py                    # Python 建库脚本
@@ -159,6 +168,43 @@ npm run dev
 ```
 
 前端默认运行在 `http://localhost:8000`，API 请求自动代理到后端 8001 端口。
+
+### 遥测分析服务启动（telemetry-analysis-service）
+
+遥测分析服务是一个独立的 Python FastAPI 服务，提供基于 AI 的卫星遥测数据异常检测、参数分类等高级分析功能。
+
+**启动方式：**
+
+```bash
+cd telemetry-analysis-service
+
+# 1. 安装 UV（如未安装）
+powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+
+# 2. 激活虚拟环境
+.venv\Scripts\Activate.ps1   # Windows PowerShell
+
+# 3. 同步依赖
+uv sync
+
+# 4. 启动服务
+uv run python main.py
+```
+
+服务默认运行在 `http://0.0.0.0:8002`，支持热重载（`reload=True`）。
+
+**主要 API（前缀 `/analysis-hub`）：**
+
+| 方法 | 路径 | 说明 |
+|------|------|------|
+| GET  | `/analysis-hub/classify` | 参数分类 |
+| POST | `/analysis-hub/anomaly/detect` | 智能异常检测 |
+| GET  | `/` | 服务欢迎信息 |
+
+**技术栈：**
+- Python 3.11+ / FastAPI / Uvicorn
+- 算法：3-Sigma、IQR、MAD、Prophet 异常检测
+- 依赖管理：UV
 
 ### 环境配置
 
