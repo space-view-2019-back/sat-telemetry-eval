@@ -51,7 +51,7 @@ func (s *Service) GetAuthedSatellites() ([]SatelliteGroupNode, error) {
 			for _, sat := range satellites {
 				satNode := SatelliteGroupNode{
 					Label: sat.Name,
-					Value: fmt.Sprintf("%d", sat.ID),
+					Value: fmt.Sprintf("%d", sat.SerialNum), // 使用序列号作为 value（WebSocket 订阅需要）
 				}
 				bathNode.Children = append(bathNode.Children, satNode)
 			}
@@ -63,4 +63,9 @@ func (s *Service) GetAuthedSatellites() ([]SatelliteGroupNode, error) {
 	}
 
 	return result, nil
+}
+
+// QueryAllSatellitesWithSerialNum 查询所有有序列号的卫星
+func (s *Service) QueryAllSatellitesWithSerialNum() ([]Satellite, error) {
+	return s.repo.QueryAllSatellitesWithSerialNum()
 }

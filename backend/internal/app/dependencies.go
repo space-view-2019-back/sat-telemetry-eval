@@ -22,6 +22,7 @@ type Dependencies struct {
 	UserHandler       *user.Handler
 	RuleEngineHandler *ruleengine.Handler
 	SatelliteHandler  *satellite.Handler
+	SatelliteService  *satellite.Service
 	TelemetryHandler  *telemetry.Handler
 	WSHub             *websocket.Hub
 	RedisSubscriber   *redissubscriber.Subscriber
@@ -54,16 +55,27 @@ func InitDependencies() *Dependencies {
 		fmt.Printf("警告: 规则引擎加载已发布规则失败: %v\n", err)
 	}
 
-	// 初始化卫星模块
-	_, satHandler, err := satellite.NewWithManager(database.GetManager())
-	if err != nil {
-		panic(fmt.Sprintf("初始化satellite模块失败: %v", err))
+	// 初始化卫星模块（依赖 SQL Server 数据源管理器）
+	var satHandler *satellite.Handler
+	var satService *satellite.Service
+	if manager := database.GetManager(); manager != nil {
+		satService, satHandler, err = satellite.NewWithManager(manager)
+		if err != nil {
+			panic(fmt.Sprintf("初始化satellite模块失败: %v", err))
+		}
+	} else {
+		fmt.Println("警告: SQL Server 未启用，跳过satellite模块初始化")
 	}
 
-	// 初始化遥测模块
-	_, telHandler, err := telemetry.NewWithManager(database.GetManager())
-	if err != nil {
-		panic(fmt.Sprintf("初始化telemetry模块失败: %v", err))
+	// 初始化遥测模块（依赖 SQL Server 数据源管理器）
+	var telHandler *telemetry.Handler
+	if manager := database.GetManager(); manager != nil {
+		_, telHandler, err = telemetry.NewWithManager(manager)
+		if err != nil {
+			panic(fmt.Sprintf("初始化telemetry模块失败: %v", err))
+		}
+	} else {
+		fmt.Println("警告: SQL Server 未启用，跳过telemetry模块初始化")
 	}
 
 	// 初始化 WebSocket Hub
@@ -78,6 +90,7 @@ func InitDependencies() *Dependencies {
 		UserHandler:       userHandler,
 		RuleEngineHandler: ruleEngineHandler,
 		SatelliteHandler:  satHandler,
+		SatelliteService:  satService,
 		TelemetryHandler:  telHandler,
 		WSHub:             wsHub,
 		RedisSubscriber:   redisSub,

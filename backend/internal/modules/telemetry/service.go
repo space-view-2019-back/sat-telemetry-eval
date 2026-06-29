@@ -19,6 +19,7 @@ func NewService(repo *Repository) *Service {
 type satelliteInfo struct {
 	dbName    string
 	styleCode string
+	serialNum int64
 }
 
 // GetParamGroups 获取参数包分组
@@ -33,11 +34,11 @@ func (s *Service) GetParamGroups(req ParamGroupRequest) ([]SystemClassGroup, err
 			return nil, fmt.Errorf("无效的卫星ID: %s", idStr)
 		}
 
-		dbName, styleCode, err := s.repo.QuerySatelliteDBName(satID)
+		dbName, styleCode, serialNum, err := s.repo.QuerySatelliteDBName(satID)
 		if err != nil {
 			return nil, fmt.Errorf("查询卫星信息失败(satID=%s): %w", idStr, err)
 		}
-		satInfos[satID] = satelliteInfo{dbName: dbName, styleCode: styleCode}
+		satInfos[satID] = satelliteInfo{dbName: dbName, styleCode: styleCode, serialNum: serialNum}
 	}
 
 	// 2. 按 styleCode 去重查询，避免相同数据源重复查询
@@ -45,7 +46,6 @@ func (s *Service) GetParamGroups(req ParamGroupRequest) ([]SystemClassGroup, err
 		sysClasses  []SysClass
 		paraClasses []ParaClass
 		params      []Param
-		pkgs        []Pkg
 	}
 	styleCache := make(map[string]*styleData)
 
@@ -71,15 +71,10 @@ func (s *Service) GetParamGroups(req ParamGroupRequest) ([]SystemClassGroup, err
 			if err != nil {
 				return nil, fmt.Errorf("查询参数失败(satID=%d): %w", satID, err)
 			}
-			pkgs, err := s.repo.QueryPkgs(info.styleCode)
-			if err != nil {
-				return nil, fmt.Errorf("查询遥测包失败(satID=%d): %w", satID, err)
-			}
 			sd = &styleData{
 				sysClasses:  sysClasses,
 				paraClasses: paraClasses,
 				params:      params,
-				pkgs:        pkgs,
 			}
 			styleCache[info.styleCode] = sd
 		}
@@ -91,24 +86,19 @@ func (s *Service) GetParamGroups(req ParamGroupRequest) ([]SystemClassGroup, err
 		})
 	}
 
-	// 3. 构建树形结构
-	// sysCode -> pkgCode -> paramShowCode -> {param, satID -> paramId}
+	// 3. 构建树形结构（对应 Java: SystemClassGroup -> PackageGroup(ParaClass) -> PackageParamGroup）
+	// pkgCode = ParaClass.ShowCode()（ClassName + ModifyDesc），与 Java BParaClass.showCode() 一致
 	type paramEntry struct {
-		param   Param
-		satIds  map[string]string // satID -> formatted paramId
+		param  Param
+		satIds map[string]string // satID -> formatted paramId
 	}
+	// sysCode -> pkgCode -> paramShowCode -> paramEntry
 	sysPkgParams := make(map[string]map[string]map[string]*paramEntry)
-	// pkgId 映射: sysCode -> pkgCode -> satID -> pkgID
+	// sysCode -> pkgCode -> satID -> pkgID
 	sysPkgIds := make(map[string]map[string]map[string]string)
 
 	for _, data := range allData {
 		satIDStr := fmt.Sprintf("%d", data.satID)
-
-		// 构建 pkgCode -> Pkg.ID 映射
-		pkgIdByCode := make(map[string]string)
-		for _, pkg := range data.data.pkgs {
-			pkgIdByCode[pkg.PkgCode] = fmt.Sprintf("%d", pkg.ID)
-		}
 
 		// 构建 ParaClass.ParentID -> []ParaClass 映射
 		paraClassByParentID := make(map[int64][]ParaClass)
@@ -122,7 +112,7 @@ func (s *Service) GetParamGroups(req ParamGroupRequest) ([]SystemClassGroup, err
 			paramsByClassID[p.ParaClassID] = append(paramsByClassID[p.ParaClassID], p)
 		}
 
-		// 按 sysCode -> pkgCode 组织参数
+		// 按 sysCode -> pkgCode(ParaClass.ShowCode) 组织参数
 		for _, sc := range data.data.sysClasses {
 			if _, ok := sysPkgParams[sc.SysCode]; !ok {
 				sysPkgParams[sc.SysCode] = make(map[string]map[string]*paramEntry)
@@ -131,22 +121,19 @@ func (s *Service) GetParamGroups(req ParamGroupRequest) ([]SystemClassGroup, err
 
 			paraClasses := paraClassByParentID[sc.ID]
 			for _, pc := range paraClasses {
+				pkgCode := pc.ShowCode() // ClassName + ModifyDesc，与 Java 一致
+
+				if _, ok := sysPkgParams[sc.SysCode][pkgCode]; !ok {
+					sysPkgParams[sc.SysCode][pkgCode] = make(map[string]*paramEntry)
+					sysPkgIds[sc.SysCode][pkgCode] = make(map[string]string)
+				}
+
+				// pkgId: {serialNum}_{className}（与原项目一致，WebSocket 订阅使用此格式）
+				sysPkgIds[sc.SysCode][pkgCode][satIDStr] = fmt.Sprintf("%d_%s", data.info.serialNum, pc.ClassName)
+
+				// 收集该 ParaClass 下的参数
 				params := paramsByClassID[pc.ID]
 				for _, p := range params {
-					pkgCode := p.GetPKGCode()
-
-					// 初始化 pkgCode 层
-					if _, ok := sysPkgParams[sc.SysCode][pkgCode]; !ok {
-						sysPkgParams[sc.SysCode][pkgCode] = make(map[string]*paramEntry)
-						sysPkgIds[sc.SysCode][pkgCode] = make(map[string]string)
-					}
-
-					// 填充 pkgId
-					if pkgID, ok := pkgIdByCode[pkgCode]; ok {
-						sysPkgIds[sc.SysCode][pkgCode][satIDStr] = pkgID
-					}
-
-					// 合并参数（同一 showCode 跨卫星合并 ParamId）
 					showCode := p.ShowCode()
 					if _, ok := sysPkgParams[sc.SysCode][pkgCode][showCode]; !ok {
 						sysPkgParams[sc.SysCode][pkgCode][showCode] = &paramEntry{
@@ -154,21 +141,25 @@ func (s *Service) GetParamGroups(req ParamGroupRequest) ([]SystemClassGroup, err
 							satIds: make(map[string]string),
 						}
 					}
-					sysPkgParams[sc.SysCode][pkgCode][showCode].satIds[satIDStr] = fmt.Sprintf("%s_%s", data.info.dbName, p.Code)
+					sysPkgParams[sc.SysCode][pkgCode][showCode].satIds[satIDStr] = fmt.Sprintf("%d_%s", data.info.serialNum, p.Code)
 				}
 			}
 		}
 	}
 
-	// 4. 构建最终结果
-	var result []SystemClassGroup
+	// 4. 构建最终结果（确保 slice 不为 nil，避免前端 JSON 解析 null）
+	result := make([]SystemClassGroup, 0, len(sysPkgParams))
 	for sysCode, pkgMap := range sysPkgParams {
-		scg := SystemClassGroup{SysCode: sysCode}
+		scg := SystemClassGroup{
+			SysCode:       sysCode,
+			PackageGroups: make([]PackageGroup, 0, len(pkgMap)),
+		}
 
 		for pkgCode, paramMap := range pkgMap {
 			pg := PackageGroup{
-				PkgCode: pkgCode,
-				PkgId:   sysPkgIds[sysCode][pkgCode],
+				PkgCode:   pkgCode,
+				PkgId:     sysPkgIds[sysCode][pkgCode],
+				ParamList: make([]PackageParamGroup, 0, len(paramMap)),
 			}
 
 			for _, entry := range paramMap {

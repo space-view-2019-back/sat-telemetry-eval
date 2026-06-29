@@ -15,7 +15,7 @@ func HandleWebSocket(hub *Hub, cfg config.WebSocketConfig) gin.HandlerFunc {
 			ReadBufferSize:  cfg.ReadBufferSize,
 			WriteBufferSize: cfg.WriteBufferSize,
 			CheckOrigin: func(r *http.Request) bool {
-				return cfg.CheckOrigin
+				return !cfg.CheckOrigin // check_origin=false 表示不检查来源（允许所有）
 			},
 		}
 
@@ -25,11 +25,15 @@ func HandleWebSocket(hub *Hub, cfg config.WebSocketConfig) gin.HandlerFunc {
 		}
 
 		client := &Client{
-			Hub:           hub,
-			Conn:          conn,
-			Send:          make(chan []byte, 256),
-			subscriptions: make(map[int]bool),
-			satelliteIDs:  make(map[string]bool),
+			Hub:              hub,
+			Conn:             conn,
+			Send:             make(chan []byte, 256),
+			subscriptions:    make(map[int]bool),
+			satelliteIDs:     make(map[string]bool),
+			typeSatelliteIDs: make(map[int]map[string]bool),
+			pkgCodes:         make(map[string]bool),
+			typePkgCodes:     make(map[int]map[string]bool),
+			customParams:     make(map[string]bool),
 		}
 
 		hub.Register(client)

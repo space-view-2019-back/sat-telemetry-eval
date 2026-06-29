@@ -24,17 +24,19 @@ const (
 
 // Subscriber 订阅 Redis Pub/Sub 通道并将消息分发到 WebSocket Hub
 type Subscriber struct {
-	client *redis.Client
-	hub    *ws.Hub
-	ctx    context.Context
+	client  *redis.Client
+	hub     *ws.Hub
+	handler *Handler
+	ctx     context.Context
 }
 
 // NewSubscriber 创建 Subscriber 实例
 func NewSubscriber(client *redis.Client, hub *ws.Hub) *Subscriber {
 	return &Subscriber{
-		client: client,
-		hub:    hub,
-		ctx:    context.Background(),
+		client:  client,
+		hub:     hub,
+		handler: NewHandler(hub),
+		ctx:     context.Background(),
 	}
 }
 
@@ -84,21 +86,23 @@ func (s *Subscriber) receiveMessages(pubsub *redis.PubSub) {
 
 // handleMessage 根据 channel 前缀分发消息
 func (s *Subscriber) handleMessage(channel, payload string) {
+	log.Printf("[Redis] 收到消息: channel=%s, payload长度=%d", channel, len(payload))
+
 	switch {
 	case strings.Contains(channel, "FRAME_JUMP_ALERT"):
-		s.handleFrameJumpAlert(channel, payload)
+		s.handler.handleFrameJumpAlert(channel, payload)
 	case strings.Contains(channel, "TM_PARAM"):
-		s.handleTmParam(channel, payload)
+		s.handler.handleTmParam(channel, payload)
 	case strings.Contains(channel, "TM_FRAME"):
-		s.handleTmFrame(channel, payload)
+		s.handler.handleTmFrame(channel, payload)
 	case strings.Contains(channel, "TM_PACKAGE"):
-		s.handleTmPackage(channel, payload)
+		s.handler.handleTmPackage(channel, payload)
 	case strings.Contains(channel, "MTP_SEND_COMMAND"):
-		s.handleCommand(channel, payload)
+		s.handler.handleCommand(channel, payload)
 	case strings.Contains(channel, "MTP_COMMAND_CACK"):
-		s.handleCommandCack(channel, payload)
+		s.handler.handleCommandCack(channel, payload)
 	case strings.Contains(channel, "MTP_JUDGE_RESULT"):
-		s.handleJudgeResult(channel, payload)
+		s.handler.handleJudgeResult(channel, payload)
 	default:
 		log.Printf("[Redis] 未知channel: %s", channel)
 	}

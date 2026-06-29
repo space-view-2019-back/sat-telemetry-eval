@@ -29,10 +29,30 @@ type ServerMessage struct {
 }
 
 // InstructionData 监视信息数据（对应 Java InstructionLogs）
+// 合并自 MTP_SEND_COMMAND、MTP_COMMAND_CACK、MTP_JUDGE_RESULT 三路 Redis 消息
 type InstructionData struct {
-	SatelliteID string `json:"satelliteId"`
-	Content     string `json:"content"`
-	Time        string `json:"time"`
+	WaterID           string                  `json:"waterId"`
+	StarCode          string                  `json:"starCode"`
+	StarName          string                  `json:"starName,omitempty"`
+	CommandName       string                  `json:"commandName,omitempty"`
+	UserName          string                  `json:"userName,omitempty"`
+	CommandCode       string                  `json:"commandCode,omitempty"`
+	CommandDataBlock  string                  `json:"commandDataBlock,omitempty"`
+	SendCommandTime   string                  `json:"sendCommandTime,omitempty"`
+	SendType          string                  `json:"sendType,omitempty"`
+	CackDesc          string                  `json:"cackDesc,omitempty"`
+	CackCommandTime   string                  `json:"cackCommandTime,omitempty"`
+	CommandResult     *int                    `json:"commandResult,omitempty"`
+	JudgeLogs         map[string]*JudgeLogData `json:"judgeLogs,omitempty"`
+}
+
+// JudgeLogData 判读日志（对应 Java InstructionJudgeLogs）
+type JudgeLogData struct {
+	WaterID         string `json:"waterId"`
+	JudgeType       int    `json:"judgeType"`
+	JudgeResultDesc string `json:"judgeResultDesc"`
+	JudgeResult     int    `json:"judgeResult"`
+	StarCode        string `json:"starCode"`
 }
 
 // FrameInterruptData 帧中断报警数据

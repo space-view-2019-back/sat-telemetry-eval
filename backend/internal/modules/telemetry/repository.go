@@ -20,7 +20,7 @@ func NewRepository(manager *database.DataSourceManager) *Repository {
 // QuerySysClasses 查询系统分类（动态数据源）
 func (r *Repository) QuerySysClasses(styleCode string) ([]SysClass, error) {
 	result, err := r.manager.Execute(styleCode, func(db *sql.DB) (any, error) {
-		query := `SELECT SYS_CLASS_GUID, PARENT_GUID, SYS_NAME, SYS_CODE, MODIFY_DESC FROM B_SYS_CLASS ORDER BY SYS_CLASS_GUID`
+		query := `SELECT GU_ID, SYS_NAME, SYS_CODE, MODIFY_DESC FROM B_SYS_CLASS ORDER BY GU_ID`
 		rows, err := db.Query(query)
 		if err != nil {
 			return nil, fmt.Errorf("查询B_SYS_CLASS失败: %w", err)
@@ -30,7 +30,7 @@ func (r *Repository) QuerySysClasses(styleCode string) ([]SysClass, error) {
 		var list []SysClass
 		for rows.Next() {
 			var s SysClass
-			if err := rows.Scan(&s.ID, &s.ParentID, &s.SysName, &s.SysCode, &s.ModifyDesc); err != nil {
+			if err := rows.Scan(&s.ID, &s.SysName, &s.SysCode, &s.ModifyDesc); err != nil {
 				return nil, fmt.Errorf("扫描B_SYS_CLASS失败: %w", err)
 			}
 			list = append(list, s)
@@ -149,26 +149,26 @@ func (r *Repository) QueryPkgs(styleCode string) ([]Pkg, error) {
 	return list, nil
 }
 
-// QuerySatelliteDBName 查询卫星数据库名称和样式编码（主数据源）
+// QuerySatelliteDBName 查询卫星数据库名称、样式编码和序列号（主数据源）
 // 通过关联 G_SATELITE、G_BATH、G_STYLE 三表获取
-func (r *Repository) QuerySatelliteDBName(satID int64) (dbName string, styleCode string, err error) {
+func (r *Repository) QuerySatelliteDBName(satID int64) (dbName string, styleCode string, serialNum int64, err error) {
 	db, err := r.manager.GetPrimary()
 	if err != nil {
-		return "", "", fmt.Errorf("获取主数据源失败: %w", err)
+		return "", "", 0, fmt.Errorf("获取主数据源失败: %w", err)
 	}
 
-	query := `SELECT s.SATELITE_DB_NAME, st.STYLE_CODE
+	query := `SELECT s.SATELITE_DB_NAME, st.STYLE_CODE, s.SATELITE_SERIALNUM
 		FROM G_SATELITE s
 		JOIN G_BATH b ON s.PARENT_GUID = b.BATH_GUID
 		JOIN G_STYLE st ON b.STYLE_GUID = st.STYLE_GUID
-		WHERE s.SATELITE_GUID = @p1`
+		WHERE s.SATELITE_SERIALNUM = @p1`
 
-	err = db.QueryRow(query, satID).Scan(&dbName, &styleCode)
+	err = db.QueryRow(query, satID).Scan(&dbName, &styleCode, &serialNum)
 	if err != nil {
 		if err == sql.ErrNoRows {
-			return "", "", fmt.Errorf("卫星不存在: %d", satID)
+			return "", "", 0, fmt.Errorf("卫星不存在: %d", satID)
 		}
-		return "", "", fmt.Errorf("查询卫星信息失败(satID=%d): %w", satID, err)
+		return "", "", 0, fmt.Errorf("查询卫星信息失败(satID=%d): %w", satID, err)
 	}
-	return dbName, styleCode, nil
+	return dbName, styleCode, serialNum, nil
 }

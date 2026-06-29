@@ -44,11 +44,15 @@ func SetupRouter(deps *Dependencies) *gin.Engine {
 		// 注册规则引擎路由（需要认证）
 		ruleengine.RegisterRoutes(authorized, deps.RuleEngineHandler, middleware.RequireAdmin())
 
-		// 注册卫星模块路由（需要认证）
-		satellite.RegisterRoutes(authorized, deps.SatelliteHandler)
+		// 注册卫星模块路由（需要认证，SQL Server 未启用时跳过）
+		if deps.SatelliteHandler != nil {
+			satellite.RegisterRoutes(authorized, deps.SatelliteHandler)
+		}
 
-		// 注册遥测模块路由（需要认证）
-		telemetry.RegisterRoutes(authorized, deps.TelemetryHandler)
+		// 注册遥测模块路由（需要认证，SQL Server 未启用时跳过）
+		if deps.TelemetryHandler != nil {
+			telemetry.RegisterRoutes(authorized, deps.TelemetryHandler)
+		}
 	}
 
 	// WebSocket 路由（公共，无需认证）
