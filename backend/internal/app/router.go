@@ -6,11 +6,15 @@ import (
 	"sat-telemetry-eval/backend/internal/modules/auth"
 	"sat-telemetry-eval/backend/internal/modules/dingtalk_sync"
 	"sat-telemetry-eval/backend/internal/modules/ruleengine"
+	"sat-telemetry-eval/backend/internal/modules/satellite"
+	"sat-telemetry-eval/backend/internal/modules/telemetry"
 	"sat-telemetry-eval/backend/internal/modules/user"
+	"sat-telemetry-eval/backend/internal/platform/config"
 	"sat-telemetry-eval/backend/internal/platform/database"
 	"sat-telemetry-eval/backend/internal/platform/jwt"
 	"sat-telemetry-eval/backend/internal/platform/middleware"
 	"sat-telemetry-eval/backend/internal/platform/redis"
+	"sat-telemetry-eval/backend/internal/platform/websocket"
 )
 
 func SetupRouter(deps *Dependencies) *gin.Engine {
@@ -41,9 +45,23 @@ func SetupRouter(deps *Dependencies) *gin.Engine {
 		// 注册规则引擎路由（需要认证）
 		ruleengine.RegisterRoutes(authorized, deps.RuleEngineHandler, middleware.RequireAdmin())
 
+		// 注册卫星模块路由（需要认证，SQL Server 未启用时跳过）
+		if deps.SatelliteHandler != nil {
+			satellite.RegisterRoutes(authorized, deps.SatelliteHandler)
+		}
+
+		// 注册遥测模块路由（需要认证，SQL Server 未启用时跳过）
+		if deps.TelemetryHandler != nil {
+			telemetry.RegisterRoutes(authorized, deps.TelemetryHandler)
+		}
+
 		// 注册钉钉同步路由（需要认证，仅管理员）
 		dingtalk_sync.RegisterRoutes(authorized, deps.DingTalkSyncHandler)
 	}
+
+	// WebSocket 路由（公共，无需认证）
+	cfg := config.GetConfig()
+	api.GET(cfg.WebSocket.Path, websocket.HandleWebSocket(deps.WSHub, cfg.WebSocket))
 	// 其他模块暂未实现，注释掉
 	// file.RegisterRoutes(api, deps.FileHandler)
 	// template.RegisterRoutes(api, deps.TemplateHandler)

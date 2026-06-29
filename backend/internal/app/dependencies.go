@@ -7,9 +7,14 @@ import (
 	"sat-telemetry-eval/backend/internal/modules/auth"
 	"sat-telemetry-eval/backend/internal/modules/dingtalk_sync"
 	"sat-telemetry-eval/backend/internal/modules/ruleengine"
+	"sat-telemetry-eval/backend/internal/modules/satellite"
+	"sat-telemetry-eval/backend/internal/modules/telemetry"
 	"sat-telemetry-eval/backend/internal/modules/user"
+	"sat-telemetry-eval/backend/internal/platform/config"
 	"sat-telemetry-eval/backend/internal/platform/database"
 	"sat-telemetry-eval/backend/internal/platform/redis"
+	redissubscriber "sat-telemetry-eval/backend/internal/platform/redis-subscriber"
+	"sat-telemetry-eval/backend/internal/platform/websocket"
 )
 
 // Dependencies 应用依赖
@@ -19,8 +24,13 @@ type Dependencies struct {
 	RuleEngineHandler   *ruleengine.Handler
 	DingTalkSyncHandler *dingtalk_sync.Handler
 	Scheduler           *dingtalk_sync.Scheduler
+	SatelliteHandler    *satellite.Handler
+	SatelliteService    *satellite.Service
+	TelemetryHandler    *telemetry.Handler
+	WSHub               *websocket.Hub
+	RedisSubscriber     *redissubscriber.Subscriber
+	// SQL Server 数据源管理器（供需要访问 SQL Server 的业务模块使用）
 	DataSourceManager *database.DataSourceManager
-    	// 其他模块 Handler 将在实现后添加
 }
 
 // InitDependencies 初始化应用依赖
@@ -55,12 +65,47 @@ func InitDependencies() *Dependencies {
 		fmt.Printf("警告: 规则引擎加载已发布规则失败: %v\n", err)
 	}
 
+	// 初始化卫星模块（依赖 SQL Server 数据源管理器）
+	var satHandler *satellite.Handler
+	var satService *satellite.Service
+	if manager := database.GetManager(); manager != nil {
+		satService, satHandler, err = satellite.NewWithManager(manager)
+		if err != nil {
+			panic(fmt.Sprintf("初始化satellite模块失败: %v", err))
+		}
+	} else {
+		fmt.Println("警告: SQL Server 未启用，跳过satellite模块初始化")
+	}
+
+	// 初始化遥测模块（依赖 SQL Server 数据源管理器）
+	var telHandler *telemetry.Handler
+	if manager := database.GetManager(); manager != nil {
+		_, telHandler, err = telemetry.NewWithManager(manager)
+		if err != nil {
+			panic(fmt.Sprintf("初始化telemetry模块失败: %v", err))
+		}
+	} else {
+		fmt.Println("警告: SQL Server 未启用，跳过telemetry模块初始化")
+	}
+
+	// 初始化 WebSocket Hub
+	cfg := config.GetConfig()
+	wsHub := websocket.NewHub(cfg.WebSocket)
+
+	// 初始化 Redis 订阅器
+	redisSub := redissubscriber.NewSubscriber(redis.RedisClient, wsHub)
+
 	return &Dependencies{
 		AuthHandler:         authHandler,
 		UserHandler:         userHandler,
 		RuleEngineHandler:   ruleEngineHandler,
 		DingTalkSyncHandler: dingTalkSyncHandler,
 		Scheduler:           dingTalkSyncScheduler,
+		SatelliteHandler:    satHandler,
+		SatelliteService:    satService,
+		TelemetryHandler:    telHandler,
+		WSHub:               wsHub,
+		RedisSubscriber:     redisSub,
 		DataSourceManager: database.GetManager(),
 	}
 }

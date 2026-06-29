@@ -33,11 +33,23 @@ const BasicLayout: React.FC = () => {
   const menuRoutes = {
     path: '/',
     routes: [
-      { path: '/', name: '工作台' },
-      // 用户管理仅管理员可见
-      ...(isAdmin ? [{ path: '/user', name: '用户管理' }] : []),
-      // 规则引擎仅管理员可见
-      ...(isAdmin ? [{ path: '/rule-engine/list', name: '规则引擎' }] : []),
+      { path: '/home', name: '工作台' },
+      // 遥测相关菜单（非游客可见）
+      ...(!isGuest
+        ? [
+            { path: '/ait-monitor', name: 'AIT多星遥测' },
+            { path: '/frame-monitor', name: '遥测帧监视' },
+            { path: '/package-monitor', name: '遥测包监视' },
+            { path: '/custom-param-monitor', name: '自定义参数监视' },
+          ]
+        : []),
+      // 管理员菜单
+      ...(isAdmin
+        ? [
+            { path: '/user', name: '用户管理' },
+            { path: '/rule-engine/list', name: '规则引擎' },
+          ]
+        : []),
       // 钉钉组织架构管理仅管理员可见
       ...(isAdmin ? [{ path: '/dingtalk-sync/departments', name: '部门管理' }] : []),
       ...(isAdmin ? [{ path: '/dingtalk-sync/logs', name: '同步日志' }] : []),

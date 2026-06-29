@@ -1,8 +1,8 @@
 // routes.ts - 路由配置
 
-import type { RouteConfig } from '@umijs/max';
+import { Route } from '@/types';
 
-const routes: RouteConfig[] = [
+const routes: Route[] = [
   {
     path: '/login',
     component: '@/modules/auth/pages/LoginPage',
@@ -17,8 +17,32 @@ const routes: RouteConfig[] = [
     routes: [
       {
         path: '/',
+        redirect: '/home',
+      },
+      {
+        path: '/home',
         component: '@/modules/home/pages/HomePage',
         name: '工作台',
+      },
+      {
+        path: '/ait-monitor',
+        component: '@/modules/telemetry/pages/TelemetryPage',
+        name: 'AIT多星遥测',
+      },
+      {
+        path: '/frame-monitor',
+        component: '@/modules/telemetry/pages/FrameMonitorPage',
+        name: '遥测帧监视',
+      },
+      {
+        path: '/package-monitor',
+        component: '@/modules/telemetry/pages/PackageMonitorPage',
+        name: '遥测包监视',
+      },
+      {
+        path: '/custom-param-monitor',
+        component: '@/modules/telemetry/pages/CustomParamMonitorPage',
+        name: '自定义参数监视',
       },
       {
         path: '/user',

@@ -1,0 +1,78 @@
+/* frontend/src/modules/telemetry/components/DragSplit/styles.module.css */
+
+.tabBar {
+  padding: 4px 8px 0;
+  height: 48px;
+  background: var(--ant-color-bg-container);
+  border-bottom: 1px solid var(--ant-color-border);
+  border-radius: 8px 8px 0 0;
+  overflow-x: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tab {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-width: 160px;
+  height: 28px;
+  padding: 0 8px;
+  border: 1px solid var(--ant-color-border);
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: all 0.2s;
+}
+
+.tabActive {
+  color: #fff;
+  background: var(--ant-color-primary);
+  border-color: var(--ant-color-primary);
+}
+
+.content {
+  flex: 1;
+  overflow: hidden;
+  border-radius: 0 0 8px 8px;
+  background: var(--ant-color-bg-container);
+}
+
+.resizer {
+  background: transparent;
+  border: 1px solid transparent;
+  flex-shrink: 0;
+}
+
+.resizerHorizontal {
+  width: 4px;
+  cursor: col-resize;
+}
+
+.resizerVertical {
+  height: 4px;
+  cursor: row-resize;
+}
+
+.dropOverlay {
+  position: absolute;
+  background: rgba(24, 144, 255, 0.15);
+  border: 2px dashed var(--ant-color-primary);
+  border-radius: 4px;
+  pointer-events: none;
+  z-index: 100;
+  transition: all 0.15s ease;
+}
+
+.placeholder {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  font-size: 12px;
+  color: var(--ant-color-text-secondary);
+}

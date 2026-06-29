@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useMemo, useCallback, useRef } from 'react';
-import { useParams, useNavigate } from '@umijs/max';
+import { useParams, useNavigate } from 'react-router-dom';
 import {
   Card, Form, Input, Select, Button, Space, Tag, Tabs, Table, message,
   Descriptions, Modal, Typography, Divider, Spin, Popconfirm, InputNumber, Alert,

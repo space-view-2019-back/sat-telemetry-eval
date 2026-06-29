@@ -12,14 +12,15 @@ import (
 
 // Config 应用配置
 type Config struct {
-	Server   ServerConfig   `yaml:"server"`
-	Database DatabaseConfig `yaml:"database"`
-	Redis    RedisConfig    `yaml:"redis"`
-	Log      LogConfig      `yaml:"log"`
-	Frontend FrontendConfig `yaml:"frontend"`
-	Backend  BackendConfig  `yaml:"backend"`
-	DingTalk DingTalkConfig `yaml:"dingtalk"`
-	JWT      JWTConfig      `yaml:"jwt"`
+	Server    ServerConfig    `yaml:"server"`
+	Database  DatabaseConfig  `yaml:"database"`
+	Redis     RedisConfig     `yaml:"redis"`
+	Log       LogConfig       `yaml:"log"`
+	Frontend  FrontendConfig  `yaml:"frontend"`
+	Backend   BackendConfig   `yaml:"backend"`
+	DingTalk  DingTalkConfig  `yaml:"dingtalk"`
+	JWT       JWTConfig       `yaml:"jwt"`
+	WebSocket WebSocketConfig `yaml:"websocket"`
 }
 
 // ServerConfig 服务器配置
@@ -120,6 +121,14 @@ type JWTConfig struct {
 	Issuer     string `yaml:"issuer"`
 }
 
+// WebSocketConfig WebSocket配置
+type WebSocketConfig struct {
+	Path            string `yaml:"path"`
+	ReadBufferSize  int    `yaml:"read_buffer_size"`
+	WriteBufferSize int    `yaml:"write_buffer_size"`
+	CheckOrigin     bool   `yaml:"check_origin"`
+}
+
 var globalConfig *Config
 
 // LoadConfig 加载配置文件
@@ -165,35 +174,39 @@ func GetConfig() *Config {
 // getConfigPath 获取配置文件路径
 func getConfigPath() string {
 	// 获取APP_ENV环境变量，默认为空（使用默认配置文件）
-	appEnv := os.Getenv("APP_ENV")
-	
+	appEnv := strings.TrimSpace(os.Getenv("APP_ENV"))
+
 	// 确定配置文件名
 	configFile := "config.yaml"
 	if appEnv != "" {
 		configFile = fmt.Sprintf("config.%s.yaml", appEnv)
 	}
-	
+
 	// 配置文件路径：backend/configs/config.yaml
 	// 获取当前工作目录，然后构造配置文件路径
 	workDir, err := os.Getwd()
 	if err != nil {
 		panic(fmt.Sprintf("获取工作目录失败: %v", err))
 	}
-	
+
 	// 如果当前工作目录是backend，则配置文件路径为configs/config.yaml
 	// 如果当前工作目录是项目根目录，则配置文件路径为backend/configs/config.yaml
 	configPath := filepath.Join(workDir, "configs", configFile)
-	
+
+	fmt.Printf("[配置] APP_ENV=%q, 配置文件=%q, 工作目录=%q\n", appEnv, configPath, workDir)
+
 	// 检查文件是否存在
 	if _, err := os.Stat(configPath); os.IsNotExist(err) {
 		// 如果文件不存在，尝试另一种路径
 		configPath = filepath.Join(workDir, "backend", "configs", configFile)
+		fmt.Printf("[配置] 文件不存在，尝试: %q\n", configPath)
 		if _, err := os.Stat(configPath); os.IsNotExist(err) {
 			// 如果仍然不存在，使用默认配置文件
 			configPath = filepath.Join(workDir, "configs", "config.yaml")
+			fmt.Printf("[配置] 文件不存在，回退到: %q\n", configPath)
 		}
 	}
-	
+
 	return configPath
 }
 

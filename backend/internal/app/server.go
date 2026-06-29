@@ -5,6 +5,7 @@ package app
 
 import (
 	"fmt"
+	"strconv"
 
 	"sat-telemetry-eval/backend/internal/platform/config"
 	"sat-telemetry-eval/backend/internal/platform/log"
@@ -25,9 +26,61 @@ func StartServer() {
 	// 设置路由
 	r := SetupRouter(deps)
 
+	// 启动 WebSocket Hub
+	go deps.WSHub.Run()
+
+	// 启动 Redis 订阅（订阅所有卫星的遥测通道）
+	startRedisSubscription(deps)
+
 	// 启动服务器
 	cfg := config.GetConfig()
 	addr := fmt.Sprintf(":%d", cfg.Server.Port)
 	log.Info("服务器启动在 %s", addr)
 	r.Run(addr)
+}
+
+// startRedisSubscription 启动 Redis 订阅
+func startRedisSubscription(deps *Dependencies) {
+	if deps.RedisSubscriber == nil {
+		log.Warn("Redis 订阅器未初始化，跳过")
+		return
+	}
+
+	if deps.SatelliteService == nil {
+		log.Warn("Satellite 模块未初始化，跳过 Redis 订阅")
+		return
+	}
+
+	// 从数据库查询所有卫星的序列号
+	satellites, err := deps.SatelliteService.QueryAllSatellitesWithSerialNum()
+	if err != nil {
+		log.Error("查询卫星列表失败: %v", err)
+		return
+	}
+
+	if len(satellites) == 0 {
+		log.Warn("没有找到有序列号的卫星，跳过 Redis 订阅")
+		return
+	}
+
+	// 提取序列号列表
+	serialNums := make([]string, 0, len(satellites))
+	for _, sat := range satellites {
+		if sat.SerialNum > 0 {
+			serialNums = append(serialNums, strconv.FormatInt(int64(sat.SerialNum), 10))
+		}
+	}
+
+	if len(serialNums) == 0 {
+		log.Warn("没有有效的卫星序列号，跳过 Redis 订阅")
+		return
+	}
+
+	// 订阅 Redis 通道
+	log.Info("开始订阅 Redis 遥测通道，卫星数量: %d", len(serialNums))
+	if err := deps.RedisSubscriber.SubscribeSatellites(serialNums); err != nil {
+		log.Error("Redis 订阅失败: %v", err)
+		return
+	}
+	log.Info("Redis 订阅成功")
 }
