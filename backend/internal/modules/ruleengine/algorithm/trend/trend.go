@@ -77,8 +77,11 @@ func (c *increasingCompiled) Execute(facts *algorithm.Facts) algorithm.EvalResul
 }
 
 func (e *increasingExecutor) Compile(def algorithm.RuleDefinition, slots *algorithm.SlotTable) (algorithm.CompiledAlgorithm, error) {
-	inputKey, _ := algorithm.GetStringParam(def.Parameters, "input_key")
+	inputKey := algorithm.ResolveInputKey(def.Parameters)
 	windowSize, _ := algorithm.GetInt64Param(def.Parameters, "window_size")
+	if windowSize == 0 {
+		windowSize = 2
+	}
 	minSlope := 0.0
 	if s, ok := def.Parameters["min_slope"]; ok {
 		if f, ok := s.(float64); ok {
@@ -176,8 +179,11 @@ func (c *decreasingCompiled) Execute(facts *algorithm.Facts) algorithm.EvalResul
 }
 
 func (e *decreasingExecutor) Compile(def algorithm.RuleDefinition, slots *algorithm.SlotTable) (algorithm.CompiledAlgorithm, error) {
-	inputKey, _ := algorithm.GetStringParam(def.Parameters, "input_key")
+	inputKey := algorithm.ResolveInputKey(def.Parameters)
 	windowSize, _ := algorithm.GetInt64Param(def.Parameters, "window_size")
+	if windowSize == 0 {
+		windowSize = 2
+	}
 	minSlope := 0.0
 	if s, ok := def.Parameters["min_slope"]; ok {
 		if f, ok := s.(float64); ok {
@@ -278,8 +284,11 @@ func (c *unchangedCompiled) Execute(facts *algorithm.Facts) algorithm.EvalResult
 }
 
 func (e *unchangedExecutor) Compile(def algorithm.RuleDefinition, slots *algorithm.SlotTable) (algorithm.CompiledAlgorithm, error) {
-	inputKey, _ := algorithm.GetStringParam(def.Parameters, "input_key")
+	inputKey := algorithm.ResolveInputKey(def.Parameters)
 	windowSize, _ := algorithm.GetInt64Param(def.Parameters, "window_size")
+	if windowSize == 0 {
+		windowSize = 2
+	}
 	tolerance := 0.0
 	if t, ok := def.Parameters["tolerance"]; ok {
 		if f, ok := t.(float64); ok {

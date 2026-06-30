@@ -78,7 +78,7 @@ func (c *modAddCompiled) Execute(facts *algorithm.Facts) algorithm.EvalResult {
 }
 
 func (e *modAddExecutor) Compile(def algorithm.RuleDefinition, slots *algorithm.SlotTable) (algorithm.CompiledAlgorithm, error) {
-	inputKey, _ := algorithm.GetStringParam(def.Parameters, "input_key")
+	inputKey := algorithm.ResolveInputKey(def.Parameters)
 	modulus, _ := algorithm.GetFloat64Param(def.Parameters, "modulus")
 	threshold, _ := algorithm.GetFloat64Param(def.Parameters, "threshold")
 	return &modAddCompiled{inputKey: inputKey, modulus: modulus, threshold: threshold}, nil
@@ -173,7 +173,7 @@ func (c *frameInterruptCompiled) Execute(facts *algorithm.Facts) algorithm.EvalR
 }
 
 func (e *frameInterruptExecutor) Compile(def algorithm.RuleDefinition, slots *algorithm.SlotTable) (algorithm.CompiledAlgorithm, error) {
-	inputKey, _ := algorithm.GetStringParam(def.Parameters, "input_key")
+	inputKey := algorithm.ResolveInputKey(def.Parameters)
 	maxGap, _ := algorithm.GetFloat64Param(def.Parameters, "max_gap")
 	interruptCount, _ := algorithm.GetInt64Param(def.Parameters, "interrupt_count")
 	if interruptCount == 0 {
@@ -273,7 +273,7 @@ func (c *packetInterruptCompiled) Execute(facts *algorithm.Facts) algorithm.Eval
 }
 
 func (e *packetInterruptExecutor) Compile(def algorithm.RuleDefinition, slots *algorithm.SlotTable) (algorithm.CompiledAlgorithm, error) {
-	inputKey, _ := algorithm.GetStringParam(def.Parameters, "input_key")
+	inputKey := algorithm.ResolveInputKey(def.Parameters)
 	maxGap, _ := algorithm.GetFloat64Param(def.Parameters, "max_gap")
 	windowSize, _ := algorithm.GetInt64Param(def.Parameters, "window_size")
 	return &packetInterruptCompiled{inputKey: inputKey, maxGap: maxGap, windowSize: windowSize}, nil
@@ -371,7 +371,7 @@ func (c *accumulatedInterruptCompiled) Execute(facts *algorithm.Facts) algorithm
 }
 
 func (e *accumulatedInterruptExecutor) Compile(def algorithm.RuleDefinition, slots *algorithm.SlotTable) (algorithm.CompiledAlgorithm, error) {
-	inputKey, _ := algorithm.GetStringParam(def.Parameters, "input_key")
+	inputKey := algorithm.ResolveInputKey(def.Parameters)
 	maxIncrement, _ := algorithm.GetFloat64Param(def.Parameters, "max_increment")
 	resetValue, _ := algorithm.GetFloat64Param(def.Parameters, "reset_value")
 	_, hasReset := def.Parameters["reset_value"]
@@ -464,7 +464,7 @@ func (c *secondPulseCompiled) Execute(facts *algorithm.Facts) algorithm.EvalResu
 }
 
 func (e *secondPulseExecutor) Compile(def algorithm.RuleDefinition, slots *algorithm.SlotTable) (algorithm.CompiledAlgorithm, error) {
-	inputKey, _ := algorithm.GetStringParam(def.Parameters, "input_key")
+	inputKey := algorithm.ResolveInputKey(def.Parameters)
 	expectedBPS, _ := algorithm.GetFloat64Param(def.Parameters, "expected_bps")
 	tolerance, _ := algorithm.GetFloat64Param(def.Parameters, "tolerance")
 	return &secondPulseCompiled{inputKey: inputKey, expectedBPS: expectedBPS, tolerance: tolerance}, nil

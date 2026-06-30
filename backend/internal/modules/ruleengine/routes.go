@@ -20,7 +20,6 @@ func RegisterRoutes(r *gin.RouterGroup, handler *Handler, adminMiddleware gin.Ha
 			admin.GET("/rule-sets/:code", handler.GetRuleSetDetail)
 			admin.PUT("/rule-sets/:code/draft", handler.SaveDraft)
 			admin.POST("/rule-sets/:code/validate", handler.ValidateRule)
-			admin.POST("/rule-sets/:code/test", handler.TestRule)
 			admin.POST("/rule-sets/:code/publish", handler.PublishRule)
 			admin.POST("/rule-sets/:code/rollback", handler.RollbackRule)
 			admin.DELETE("/rule-sets/:code", handler.DeleteRuleSet)
@@ -31,6 +30,7 @@ func RegisterRoutes(r *gin.RouterGroup, handler *Handler, adminMiddleware gin.Ha
 		}
 
 		// ==================== 执行接口（所有已登录用户） ====================
+		reGroup.POST("/rule-sets/:code/test", handler.TestRule)
 		reGroup.POST("/evaluate", handler.Evaluate)
 		reGroup.POST("/evaluate/batch", handler.EvaluateBatch)
 	}

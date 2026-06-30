@@ -2,6 +2,7 @@ package algorithm
 
 import (
 	"fmt"
+	"strings"
 )
 
 // BaseExecutor 基础执行器，提供通用辅助方法
@@ -102,6 +103,42 @@ func GetStringParam(params map[string]interface{}, key string) (string, error) {
 	return s, nil
 }
 
+// BuildDynamicReplacements 从Facts中提取动态替换变量
+func BuildDynamicReplacements(facts *Facts, params map[string]interface{}) map[string]interface{} {
+	result := make(map[string]interface{})
+	inputKey := ResolveInputKey(params)
+	if inputKey == "" {
+		return result
+	}
+
+	// 从series中提取 previousValue 和 currentValue
+	series, ok := facts.Series[inputKey]
+	if ok && len(series) >= 2 {
+		prev := series[len(series)-2]
+		curr := series[len(series)-1]
+		result["previousValue"] = prev.Value
+		result["currentValue"] = curr.Value
+	} else if ok && len(series) == 1 {
+		result["currentValue"] = series[0].Value
+	}
+
+	// 从inputs中提取 currentValue
+	if v, ok := facts.Inputs[inputKey]; ok {
+		result["currentValue"] = v.Value
+	}
+
+	return result
+}
+func ResolveInputKey(params map[string]interface{}) string {
+	if key, err := GetStringParam(params, "input_key"); err == nil && key != "" {
+		return key
+	}
+	if key, err := GetStringParam(params, "K01"); err == nil && key != "" {
+		return key
+	}
+	return ""
+}
+
 // RequireAnyParam 要求至少存在一个指定的参数（支持 K/V 和旧风格兼容）
 func RequireAnyParam(params map[string]interface{}, keys ...string) (string, error) {
 	for _, key := range keys {
@@ -196,7 +233,6 @@ func SimpleMatchResult(code string, message string) EvalResult {
 		Matched: true,
 		Code:    code,
 		Message: message,
-		Details: make(map[string]Value),
 	}
 }
 
@@ -206,6 +242,42 @@ func NoMatchResult(code string, message string) EvalResult {
 		Matched: false,
 		Code:    code,
 		Message: message,
-		Details: make(map[string]Value),
 	}
+}
+
+// GetOutputFormat 获取输出格式
+func (b *BaseExecutor) GetOutputFormat() *OutputFormat {
+	return b.outputFormat
+}
+
+// BuildKVReplacements 从参数构建KV替换映射
+func BuildKVReplacements(params map[string]interface{}) map[string]string {
+	result := make(map[string]string)
+	for k, v := range params {
+		result[k] = fmt.Sprintf("%v", v)
+	}
+	return result
+}
+
+// FormatMessage 使用OutputFormat模板格式化消息
+func FormatMessage(format *OutputFormat, matched bool, kvReplacements map[string]string, extraVars map[string]interface{}) string {
+	if format == nil {
+		return ""
+	}
+	var template string
+	if matched {
+		template = format.Success
+	} else {
+		template = format.Failure
+	}
+	if template == "" {
+		return ""
+	}
+	for k, v := range kvReplacements {
+		template = strings.ReplaceAll(template, "{"+k+"}", v)
+	}
+	for k, v := range extraVars {
+		template = strings.ReplaceAll(template, "{"+k+"}", fmt.Sprintf("%v", v))
+	}
+	return template
 }

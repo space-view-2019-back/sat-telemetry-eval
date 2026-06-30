@@ -6,6 +6,8 @@ import (
 	"encoding/json"
 	"fmt"
 	"log"
+	"sort"
+	"strings"
 	"sync"
 	"time"
 
@@ -87,6 +89,14 @@ func (s *Service) ListRuleSets(ctx context.Context, req *RuleSetListRequest) (*R
 		return nil, err
 	}
 
+	// 批量获取最新的规则定义和版本数量
+	ruleSetIDs := make([]int64, 0, len(list))
+	for _, rs := range list {
+		ruleSetIDs = append(ruleSetIDs, rs.ID)
+	}
+	defMap, _ := s.repo.GetLatestDefinitions(ctx, ruleSetIDs)
+	versionCountMap, _ := s.repo.GetVersionCounts(ctx, ruleSetIDs)
+
 	resp := &RuleSetListResponse{
 		List:  make([]*RuleSetResponse, 0, len(list)),
 		Total: total,
@@ -94,7 +104,10 @@ func (s *Service) ListRuleSets(ctx context.Context, req *RuleSetListRequest) (*R
 		Limit: req.PageSize,
 	}
 	for _, rs := range list {
-		resp.List = append(resp.List, toRuleSetResponse(rs))
+		rsResp := toRuleSetResponse(rs)
+		rsResp.ParamCodes = extractParamCodes(rs.AlgorithmCode, defMap[rs.ID], s.registry)
+		rsResp.VersionCount = versionCountMap[rs.ID]
+		resp.List = append(resp.List, rsResp)
 	}
 	return resp, nil
 }
@@ -262,10 +275,11 @@ func (s *Service) TestRule(ctx context.Context, code string, req *TestRuleReques
 		algoCode = rs.AlgorithmCode
 	}
 
+	params := extractParameters(req.Definition)
 	ruleDef := algorithm.RuleDefinition{
 		Code:          code,
 		AlgorithmCode: algoCode,
-		Parameters:    extractParameters(req.Definition),
+		Parameters:    params,
 	}
 
 	compiled, err := s.compiler.CompileRuleDef(ruleDef)
@@ -274,6 +288,21 @@ func (s *Service) TestRule(ctx context.Context, code string, req *TestRuleReques
 	}
 
 	result := compiled.Algorithm.Execute(req.TestData)
+
+	// 使用OutputFormat模板格式化消息
+	executor, _ := s.registry.Get(algoCode)
+	if executor != nil {
+		outputFormat := executor.Definition().OutputFormat
+		if outputFormat != nil {
+			kvReplacements := algorithm.BuildKVReplacements(params)
+			extraVars := algorithm.BuildDynamicReplacements(req.TestData, params)
+			formatted := algorithm.FormatMessage(outputFormat, result.Matched, kvReplacements, extraVars)
+			if formatted != "" {
+				result.Message = formatted
+			}
+		}
+	}
+
 	return &TestRuleResponse{Result: &result}, nil
 }
 
@@ -636,4 +665,62 @@ func extractParameters(def interface{}) map[string]interface{} {
 		return nil
 	}
 	return params
+}
+
+// extractParamCodes 从规则定义中提取实际配置的参数代号及其值
+// 返回格式如 "K01=帧计数, V01=1, V02=0, V03=255"
+func extractParamCodes(algoCode algorithm.AlgorithmCode, defJSON string, registry *algorithm.Registry) string {
+	if defJSON == "" {
+		return ""
+	}
+
+	var def map[string]interface{}
+	if err := json.Unmarshal([]byte(defJSON), &def); err != nil {
+		return ""
+	}
+
+	params := extractParameters(def)
+	if params == nil {
+		return ""
+	}
+
+	// 获取算法定义，确定有哪些 kv_params
+	executor, err := registry.Get(algoCode)
+	if err != nil {
+		return ""
+	}
+	algoDef := executor.Definition()
+	if len(algoDef.KVParams) == 0 {
+		return ""
+	}
+
+	// 按 param_code 排序
+	sortedKV := make([]algorithm.KVParamMapping, len(algoDef.KVParams))
+	copy(sortedKV, algoDef.KVParams)
+	sort.Slice(sortedKV, func(i, j int) bool {
+		return sortedKV[i].ParamCode < sortedKV[j].ParamCode
+	})
+
+	// 提取实际配置的值
+	parts := make([]string, 0, len(sortedKV))
+	for _, kv := range sortedKV {
+		val, exists := params[kv.ParamCode]
+		if !exists || val == nil {
+			continue
+		}
+		valStr := fmt.Sprintf("%v", val)
+		// 跳过空值
+		if valStr == "" || valStr == "0" {
+			// 对于 V 参数，0 可能是有效值，仍然显示
+			if strings.HasPrefix(kv.ParamCode, "K") && valStr == "" {
+				continue
+			}
+		}
+		parts = append(parts, kv.ParamCode+"="+valStr)
+	}
+
+	if len(parts) == 0 {
+		return ""
+	}
+	return strings.Join(parts, ", ")
 }

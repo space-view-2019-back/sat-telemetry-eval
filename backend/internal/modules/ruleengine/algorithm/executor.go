@@ -77,10 +77,9 @@ type Facts struct {
 
 // EvalResult 评估结果
 type EvalResult struct {
-	Matched bool              `json:"matched"`
-	Code    string            `json:"code"`
-	Message string            `json:"message"`
-	Details map[string]Value  `json:"details"`
+	Matched bool   `json:"matched"`
+	Code    string `json:"code"`
+	Message string `json:"message"`
 }
 
 // OutputFormat 输出信息格式模板

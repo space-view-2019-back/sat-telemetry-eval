@@ -102,7 +102,7 @@ func (c *slopeChangeCompiled) Execute(facts *algorithm.Facts) algorithm.EvalResu
 }
 
 func (e *slopeChangeExecutor) Compile(def algorithm.RuleDefinition, slots *algorithm.SlotTable) (algorithm.CompiledAlgorithm, error) {
-	inputKey, _ := algorithm.GetStringParam(def.Parameters, "input_key")
+	inputKey := algorithm.ResolveInputKey(def.Parameters)
 	windowSize, _ := algorithm.GetInt64Param(def.Parameters, "window_size")
 	slopeThreshold, _ := algorithm.GetFloat64Param(def.Parameters, "slope_threshold")
 	return &slopeChangeCompiled{inputKey: inputKey, windowSize: int(windowSize), slopeThreshold: slopeThreshold}, nil
@@ -269,7 +269,7 @@ func (c *parameterAggregationCompiled) Execute(facts *algorithm.Facts) algorithm
 }
 
 func (e *parameterAggregationExecutor) Compile(def algorithm.RuleDefinition, slots *algorithm.SlotTable) (algorithm.CompiledAlgorithm, error) {
-	inputKey, _ := algorithm.GetStringParam(def.Parameters, "input_key")
+	inputKey := algorithm.ResolveInputKey(def.Parameters)
 	aggregation, _ := algorithm.GetStringParam(def.Parameters, "aggregation")
 	threshold, _ := algorithm.GetFloat64Param(def.Parameters, "threshold")
 	operator, _ := algorithm.GetStringParam(def.Parameters, "operator")

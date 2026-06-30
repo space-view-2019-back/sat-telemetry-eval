@@ -63,23 +63,19 @@ type rangeCheckCompiled struct {
 func (c *rangeCheckCompiled) Execute(facts *algorithm.Facts) algorithm.EvalResult {
 	allMatch := true
 	anyMatch := false
-	details := make(map[string]algorithm.Value)
 
-	for i, p := range c.params {
+	for _, p := range c.params {
 		v, ok := algorithm.GetInputValue(facts, p.inputKey)
 		if !ok {
 			allMatch = false
-			details[p.inputKey] = algorithm.Value{Type: "string", Value: "NOT_FOUND"}
 			continue
 		}
 		val, ok := algorithm.ToFloat64(v)
 		if !ok {
 			allMatch = false
-			details[p.inputKey] = algorithm.Value{Type: "string", Value: "INVALID_TYPE"}
 			continue
 		}
 		inRange := val >= p.minValue && val <= p.maxValue
-		details[fmt.Sprintf("param_%d", i)] = algorithm.Value{Type: "bool", Value: inRange}
 		if inRange {
 			anyMatch = true
 		} else {
@@ -95,9 +91,9 @@ func (c *rangeCheckCompiled) Execute(facts *algorithm.Facts) algorithm.EvalResul
 	}
 
 	if matched {
-		return algorithm.EvalResult{Matched: true, Code: "MULTI_PARAM_RANGE_CHECK_TRIGGERED", Message: "多参数范围检测触发", Details: details}
+		return algorithm.EvalResult{Matched: true, Code: "MULTI_PARAM_RANGE_CHECK_TRIGGERED", Message: "多参数范围检测触发"}
 	}
-	return algorithm.EvalResult{Matched: false, Code: "MULTI_PARAM_RANGE_CHECK_NORMAL", Message: "多参数范围检测正常", Details: details}
+	return algorithm.EvalResult{Matched: false, Code: "MULTI_PARAM_RANGE_CHECK_NORMAL", Message: "多参数范围检测正常"}
 }
 
 func (e *rangeCheckExecutor) Compile(def algorithm.RuleDefinition, slots *algorithm.SlotTable) (algorithm.CompiledAlgorithm, error) {
@@ -226,18 +222,11 @@ func (c *arithmeticEvalCompiled) Execute(facts *algorithm.Facts) algorithm.EvalR
 		matched = math.Abs(result-c.threshold) < 1e-10
 	}
 
-	details := map[string]algorithm.Value{
-		"result": {Type: "number", Value: result},
-		"a":      {Type: "number", Value: a},
-		"b":      {Type: "number", Value: b},
-	}
-
 	if matched {
 		return algorithm.EvalResult{Matched: true, Code: "ARITHMETIC_EVAL_TRIGGERED",
-			Message: fmt.Sprintf("%.4f %s %.4f = %.4f %s %.4f", a, c.operator, b, result, c.compare, c.threshold),
-			Details: details}
+			Message: fmt.Sprintf("%.4f %s %.4f = %.4f %s %.4f", a, c.operator, b, result, c.compare, c.threshold)}
 	}
-	return algorithm.EvalResult{Matched: false, Code: "ARITHMETIC_EVAL_NORMAL", Message: "算术计算正常", Details: details}
+	return algorithm.EvalResult{Matched: false, Code: "ARITHMETIC_EVAL_NORMAL", Message: "算术计算正常"}
 }
 
 func (e *arithmeticEvalExecutor) Compile(def algorithm.RuleDefinition, slots *algorithm.SlotTable) (algorithm.CompiledAlgorithm, error) {
@@ -333,7 +322,6 @@ type conditionEvalCompiled struct {
 
 func (c *conditionEvalCompiled) Execute(facts *algorithm.Facts) algorithm.EvalResult {
 	results := make([]bool, len(c.conditions))
-	details := make(map[string]algorithm.Value)
 
 	for i, cond := range c.conditions {
 		v, ok := algorithm.GetInputValue(facts, cond.inputKey)
@@ -360,7 +348,6 @@ func (c *conditionEvalCompiled) Execute(facts *algorithm.Facts) algorithm.EvalRe
 		default:
 			results[i] = false
 		}
-		details[fmt.Sprintf("condition_%d", i)] = algorithm.Value{Type: "bool", Value: results[i]}
 	}
 
 	matched := false
@@ -382,9 +369,9 @@ func (c *conditionEvalCompiled) Execute(facts *algorithm.Facts) algorithm.EvalRe
 	}
 
 	if matched {
-		return algorithm.EvalResult{Matched: true, Code: "CONDITION_EVAL_TRIGGERED", Message: "多参数条件判定触发", Details: details}
+		return algorithm.EvalResult{Matched: true, Code: "CONDITION_EVAL_TRIGGERED", Message: "多参数条件判定触发"}
 	}
-	return algorithm.EvalResult{Matched: false, Code: "CONDITION_EVAL_NORMAL", Message: "条件判定正常", Details: details}
+	return algorithm.EvalResult{Matched: false, Code: "CONDITION_EVAL_NORMAL", Message: "条件判定正常"}
 }
 
 func (e *conditionEvalExecutor) Compile(def algorithm.RuleDefinition, slots *algorithm.SlotTable) (algorithm.CompiledAlgorithm, error) {
@@ -494,17 +481,11 @@ func (c *compareEvalCompiled) Execute(facts *algorithm.Facts) algorithm.EvalResu
 		matched = math.Abs(a-adjusted) >= 1e-10
 	}
 
-	details := map[string]algorithm.Value{
-		"a":        {Type: "number", Value: a},
-		"b":        {Type: "number", Value: b},
-		"adjusted": {Type: "number", Value: adjusted},
-	}
-
 	if matched {
 		return algorithm.EvalResult{Matched: true, Code: "COMPARE_EVAL_TRIGGERED",
-			Message: fmt.Sprintf("%.4f %s %.4f(+%.4f)", a, c.operator, b, c.offset), Details: details}
+			Message: fmt.Sprintf("%.4f %s %.4f(+%.4f)", a, c.operator, b, c.offset)}
 	}
-	return algorithm.EvalResult{Matched: false, Code: "COMPARE_EVAL_NORMAL", Message: "比较正常", Details: details}
+	return algorithm.EvalResult{Matched: false, Code: "COMPARE_EVAL_NORMAL", Message: "比较正常"}
 }
 
 func (e *compareEvalExecutor) Compile(def algorithm.RuleDefinition, slots *algorithm.SlotTable) (algorithm.CompiledAlgorithm, error) {
