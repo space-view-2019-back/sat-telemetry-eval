@@ -6,8 +6,9 @@ import (
 	"strings"
 	"time"
 
-	ws "github.com/gorilla/websocket"
 	"sat-telemetry-eval/backend/internal/platform/config"
+
+	ws "github.com/gorilla/websocket"
 )
 
 const (
@@ -294,6 +295,7 @@ func (h *Hub) BroadcastToSubscribedClients(satelliteID string, msgType int, data
 			}
 			continue
 		}
+
 		// 检查包编码匹配（从 data 中提取 packageId 或 pkgCode）
 		if len(client.pkgCodes) > 0 {
 			if pkgData, ok := data.(map[string]interface{}); ok {

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { ProTable, ProColumns } from '@ant-design/pro-table';
+import { ProTable, ProColumns } from '@ant-design/pro-components';
 import { Tag, Space, message } from 'antd';
 import { HistoryOutlined } from '@ant-design/icons';
 import { getSyncLogs, SyncLog, SyncLogListRequest } from '../api';

@@ -37,6 +37,8 @@ Thumbs.db
 
 # Build
 frontend/dist/
+.spec-workflow
+.playwright-mcp
 
 # Docs generated
 docs/superpowers/

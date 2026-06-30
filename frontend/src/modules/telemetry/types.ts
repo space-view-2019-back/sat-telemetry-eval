@@ -98,6 +98,7 @@ export interface FrameData {
   frameLength: number;
   frameData: string;       // 原始帧数据（十六进制字符串）
   frameTime: string;
+  gatherTime?: string;     // 采集时间
   paramValues?: FrameParamValue[];
 }
 

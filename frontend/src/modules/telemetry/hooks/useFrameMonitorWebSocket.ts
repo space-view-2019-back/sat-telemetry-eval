@@ -5,12 +5,20 @@ import { getWebSocketUrl, WS_AIT_INFO_PATH } from '../utils';
 
 export function useFrameMonitorWebSocket(satelliteIds: string[]) {
   const [frameData, setFrameData] = useState<FrameData[]>([]);
+  const [gatherTime, setGatherTime] = useState<string>('');
 
   const handleMessage = useCallback(
     (msg: ServerMessage) => {
+
+      console.log('Received WebSocket message:', msg);
       if (msg.type === WSMessageType.Frame) {
+        const payload = msg.data as FrameData;
+        // 更新采集时间
+        if (payload.gatherTime) {
+          setGatherTime(payload.gatherTime);
+        }
         setFrameData((prev) => {
-          const next = [msg.data as FrameData, ...prev];
+          const next = [payload, ...prev];
           return next.slice(0, 2000);
         });
       }
@@ -39,7 +47,10 @@ export function useFrameMonitorWebSocket(satelliteIds: string[]) {
     }
   }, [satKey]);
 
-  const clearData = useCallback(() => setFrameData([]), []);
+  const clearData = useCallback(() => {
+    setFrameData([]);
+    setGatherTime('');
+  }, []);
 
-  return { frameData, clearData, send };
+  return { frameData, gatherTime, clearData, send };
 }

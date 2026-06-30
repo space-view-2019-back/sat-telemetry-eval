@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useRef } from 'react';
-import { ProTable, ProColumns, ActionType } from '@ant-design/pro-table';
+import { ProTable, ProColumns, ActionType } from '@ant-design/pro-components';
 import type { ProFormInstance } from '@ant-design/pro-form';
 import { Button, Space, Tag, Popconfirm, Switch, Avatar, message, Modal } from 'antd';
 import { PlusOutlined, UserOutlined, SyncOutlined, EditOutlined, ApartmentOutlined } from '@ant-design/icons';
