@@ -6,6 +6,7 @@ import (
 
 	"sat-telemetry-eval/backend/internal/modules/auth"
 	"sat-telemetry-eval/backend/internal/modules/dingtalk_sync"
+	"sat-telemetry-eval/backend/internal/modules/judge"
 	"sat-telemetry-eval/backend/internal/modules/ruleengine"
 	"sat-telemetry-eval/backend/internal/modules/satellite"
 	"sat-telemetry-eval/backend/internal/modules/telemetry"
@@ -27,6 +28,7 @@ type Dependencies struct {
 	SatelliteHandler    *satellite.Handler
 	SatelliteService    *satellite.Service
 	TelemetryHandler    *telemetry.Handler
+	JudgeHandler        *judge.Handler
 	WSHub               *websocket.Hub
 	RedisSubscriber     *redissubscriber.Subscriber
 	// SQL Server 数据源管理器（供需要访问 SQL Server 的业务模块使用）
@@ -88,6 +90,17 @@ func InitDependencies() *Dependencies {
 		fmt.Println("警告: SQL Server 未启用，跳过telemetry模块初始化")
 	}
 
+	// 初始化判读模块（依赖 SQL Server 数据源管理器）
+	var judgeHandler *judge.Handler
+	if manager := database.GetManager(); manager != nil {
+		_, judgeHandler, err = judge.NewWithManager(manager)
+		if err != nil {
+			panic(fmt.Sprintf("初始化judge模块失败: %v", err))
+		}
+	} else {
+		fmt.Println("警告: SQL Server 未启用，跳过judge模块初始化")
+	}
+
 	// 初始化 WebSocket Hub
 	cfg := config.GetConfig()
 	wsHub := websocket.NewHub(cfg.WebSocket)
@@ -104,6 +117,7 @@ func InitDependencies() *Dependencies {
 		SatelliteHandler:    satHandler,
 		SatelliteService:    satService,
 		TelemetryHandler:    telHandler,
+		JudgeHandler:        judgeHandler,
 		WSHub:               wsHub,
 		RedisSubscriber:     redisSub,
 		DataSourceManager: database.GetManager(),

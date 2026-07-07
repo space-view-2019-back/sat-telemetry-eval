@@ -5,6 +5,7 @@ import (
 
 	"sat-telemetry-eval/backend/internal/modules/auth"
 	"sat-telemetry-eval/backend/internal/modules/dingtalk_sync"
+	"sat-telemetry-eval/backend/internal/modules/judge"
 	"sat-telemetry-eval/backend/internal/modules/ruleengine"
 	"sat-telemetry-eval/backend/internal/modules/satellite"
 	"sat-telemetry-eval/backend/internal/modules/telemetry"
@@ -53,6 +54,11 @@ func SetupRouter(deps *Dependencies) *gin.Engine {
 		// 注册遥测模块路由（需要认证，SQL Server 未启用时跳过）
 		if deps.TelemetryHandler != nil {
 			telemetry.RegisterRoutes(authorized, deps.TelemetryHandler)
+		}
+
+		// 注册判读模块路由（需要认证，SQL Server 未启用时跳过）
+		if deps.JudgeHandler != nil {
+			judge.RegisterRoutes(authorized, deps.JudgeHandler)
 		}
 
 		// 注册钉钉同步路由（需要认证，仅管理员）

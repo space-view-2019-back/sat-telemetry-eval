@@ -41,6 +41,8 @@ const BasicLayout: React.FC = () => {
             { path: '/frame-monitor', name: '遥测帧监视' },
             { path: '/package-monitor', name: '遥测包监视' },
             { path: '/custom-param-monitor', name: '自定义参数监视' },
+            { path: '/judge/command-params', name: '指令关联判读参数' },
+            { path: '/judge/monitor-rules', name: '常监视判读规则' },
           ]
         : []),
       // 管理员菜单
