@@ -1,5 +1,5 @@
-import { Modal, Tree, Input, Button, Space, List, Tag, Empty, message, Select, Tabs, Checkbox, Popconfirm } from 'antd';
-import { SaveOutlined, ExportOutlined, ImportOutlined, DeleteOutlined, SearchOutlined } from '@ant-design/icons';
+import { Modal, Tree, Input, Button, Space, List, Tag, Empty, message, Tabs, Checkbox, Popconfirm, Drawer } from 'antd';
+import { SaveOutlined, ExportOutlined, ImportOutlined, DeleteOutlined, SearchOutlined, CloseOutlined, SettingOutlined } from '@ant-design/icons';
 import { useState, useEffect, useCallback, useMemo, useRef, type Key } from 'react';
 import type { DataNode } from 'antd/es/tree';
 import { fetchParamGroups } from '../api';
@@ -37,7 +37,6 @@ const ParamSelectDialog: React.FC<ParamSelectDialogProps> = ({
   const [checkedKeys, setCheckedKeys] = useState<Key[]>([]);
   const [savedGroups, setSavedGroups] = useState<SavedParamGroup[]>([]);
   const [newGroupName, setNewGroupName] = useState('');
-  const [searchText, setSearchText] = useState('');
   const [groupSearchText, setGroupSearchText] = useState('');
   const [activeTab, setActiveTab] = useState('');
   const [focusedPkgCode, setFocusedPkgCode] = useState('');
@@ -46,8 +45,10 @@ const ParamSelectDialog: React.FC<ParamSelectDialogProps> = ({
   const [selectedGroupIds, setSelectedGroupIds] = useState<string[]>([]);
   const [selectedSatelliteIds, setSelectedSatelliteIds] = useState<string[]>([]);
   const [satelliteSearchText, setSatelliteSearchText] = useState('');
+  const [quickSearchText, setQuickSearchText] = useState('');
   const importInputRef = useRef<HTMLInputElement>(null);
   const pendingRestoreGroupRef = useRef<SavedParamGroup | null>(null);
+  const [groupDrawerVisible, setGroupDrawerVisible] = useState(false);
 
   // 加载保存的分组
   useEffect(() => {
@@ -196,40 +197,24 @@ const ParamSelectDialog: React.FC<ParamSelectDialogProps> = ({
     );
   }, [focusedPkgParams, paramSearchText]);
 
-  // 构建参数树形数据（用于左侧树视图）
-  const treeData: DataNode[] = paramGroups.map((sysGroup) => ({
-    title: sysGroup.sysCode,
-    key: sysGroup.sysCode,
-    children: sysGroup.packageGroups.map((pkg) => ({
-      title: pkg.pkgCode,
-      key: `${sysGroup.sysCode}-${pkg.pkgCode}`,
-      children: pkg.paramList.map((param) => ({
-        title: `${param.pc} (${param.pn})`,
-        key: `${sysGroup.sysCode}-${pkg.pkgCode}-${param.pc}`,
-      })),
-    })),
-  }));
-
-  // 过滤树形数据
-  const filteredTreeData = useMemo(() => {
-    if (!searchText.trim()) return treeData;
-    const kw = searchText.toLowerCase();
-    return treeData
-      .map((sys) => {
-        const children = (sys.children as DataNode[])
-          ?.map((pkg) => {
-            const pkgChildren = (pkg.children as DataNode[])?.filter((p) =>
-              String(p.title).toLowerCase().includes(kw),
-            );
-            return pkgChildren && pkgChildren.length > 0
-              ? { ...pkg, children: pkgChildren }
-              : null;
-          })
-          .filter(Boolean) as DataNode[];
-        return children && children.length > 0 ? { ...sys, children } : null;
-      })
-      .filter(Boolean) as DataNode[];
-  }, [treeData, searchText]);
+  // 快速找参数：跨分包全局搜索
+  const quickSearchResults = useMemo(() => {
+    if (!quickSearchText.trim()) return null;
+    const kw = quickSearchText.toLowerCase();
+    const results: { pkgCode: string; param: PackageParamGroup; paramKey: string }[] = [];
+    for (const pkg of currentPackages) {
+      for (const param of pkg.paramList) {
+        if (param.pc.toLowerCase().includes(kw) || param.pn.toLowerCase().includes(kw)) {
+          results.push({
+            pkgCode: pkg.pkgCode,
+            param,
+            paramKey: `${activeTab}-${pkg.pkgCode}-${param.pc}`,
+          });
+        }
+      }
+    }
+    return results;
+  }, [quickSearchText, currentPackages, activeTab]);
 
   // 构建选中参数的行数据
   const buildRows = useCallback((): CustomParamRow[] => {
@@ -372,21 +357,51 @@ const ParamSelectDialog: React.FC<ParamSelectDialogProps> = ({
     }
 
     const paramIdMap = buildParamIdMap();
-    const group: SavedParamGroup = {
-      id: Date.now().toString(),
-      name: newGroupName.trim(),
-      satelliteIds: selectedSatelliteLeafIds,
-      packageValue: focusedPkgCode || paramGroups[0]?.packageGroups[0]?.pkgCode || '',
-      paramIdMap,
-      createdAt: new Date().toISOString(),
-    };
+    const existingIndex = savedGroups.findIndex((g) => g.name === newGroupName.trim());
 
-    const updated = [...savedGroups, group];
-    setSavedGroups(updated);
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
-    setNewGroupName('');
-    message.success('分组已保存');
+    if (existingIndex >= 0) {
+      // 覆盖已有分组
+      const updated = [...savedGroups];
+      updated[existingIndex] = {
+        ...updated[existingIndex],
+        satelliteIds: selectedSatelliteLeafIds,
+        packageValue: focusedPkgCode || paramGroups[0]?.packageGroups[0]?.pkgCode || '',
+        paramIdMap,
+        createdAt: new Date().toISOString(),
+      };
+      setSavedGroups(updated);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
+      setNewGroupName('');
+      message.success('分组已覆盖');
+    } else {
+      // 新增分组
+      const group: SavedParamGroup = {
+        id: Date.now().toString(),
+        name: newGroupName.trim(),
+        satelliteIds: selectedSatelliteLeafIds,
+        packageValue: focusedPkgCode || paramGroups[0]?.packageGroups[0]?.pkgCode || '',
+        paramIdMap,
+        createdAt: new Date().toISOString(),
+      };
+      const updated = [...savedGroups, group];
+      setSavedGroups(updated);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
+      setNewGroupName('');
+      message.success('分组已保存');
+    }
   };
+
+  // 保存按钮标签
+  const saveGroupButtonLabel = useMemo(() => {
+    if (!newGroupName.trim()) return '保存';
+    const exists = savedGroups.some((g) => g.name === newGroupName.trim());
+    return exists ? '覆盖' : '新增';
+  }, [newGroupName, savedGroups]);
+
+  // 是否可以保存
+  const canSaveGroup = useMemo(() => {
+    return newGroupName.trim().length > 0 && selectedParamCount > 0;
+  }, [newGroupName, selectedParamCount]);
 
   // 删除分组
   const deleteGroup = (groupId: string) => {
@@ -563,16 +578,18 @@ const ParamSelectDialog: React.FC<ParamSelectDialogProps> = ({
   };
 
   return (
-    <Modal
-      title="参数选择"
+    <>
+      <Modal
+      title={null}
       open={open}
       onCancel={onClose}
       onOk={handleApply}
-      okText="应用"
+      okText="确定"
       cancelText="取消"
       width="90vw"
       style={{ top: 20 }}
-      styles={{ body: { height: 'calc(80vh - 120px)', padding: 12 } }}
+      closable={false}
+      styles={{ body: { height: 'calc(80vh - 120px)', padding: 0, display: 'flex', flexDirection: 'column' } }}
     >
       <input
         ref={importInputRef}
@@ -581,96 +598,93 @@ const ParamSelectDialog: React.FC<ParamSelectDialogProps> = ({
         style={{ display: 'none' }}
         onChange={handleImportFile}
       />
-      <div style={{ display: 'flex', height: '100%', gap: 8 }}>
-        {/* 左栏：已保存分组 */}
-        <div style={{ width: 280, display: 'flex', flexDirection: 'column', border: '1px solid #f0f0f0', borderRadius: 6, padding: 8, background: '#fafafa' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
-            <span style={{ fontWeight: 600 }}>已有分组 <Tag>{savedGroups.length}</Tag></span>
-            <Space size={4}>
-              {selectedGroupIds.length > 0 && (
-                <Button size="small" onClick={batchExportGroups}>批量导出</Button>
-              )}
-              <Button size="small" icon={<ImportOutlined />} onClick={importGroups}>导入</Button>
-            </Space>
+      {/* 自定义头部栏 — 对齐参考项目 BaseDialog 的 header */}
+      <div style={{
+        display: 'flex',
+        alignItems: 'flex-start',
+        justifyContent: 'space-between',
+        padding: '12px 16px',
+        background: '#fafafa',
+        borderBottom: '1px solid #f0f0f0',
+        flex: 'none',
+      }}>
+        <div style={{ flex: 1, minWidth: 0 }}>
+          <div style={{ fontSize: 16, fontWeight: 600, color: '#1f1f1f', marginBottom: 4 }}>
+            参数选择与配置管理
           </div>
-          <Input
-            size="small"
-            placeholder="搜索分组名称"
-            prefix={<SearchOutlined />}
-            value={groupSearchText}
-            onChange={(e) => setGroupSearchText(e.target.value)}
-            allowClear
-            style={{ marginBottom: 8 }}
-          />
-          <div style={{ flex: 1, overflow: 'auto' }}>
-            {filteredGroups.length === 0 ? (
-              <Empty description="暂无分组" image={Empty.PRESENTED_IMAGE_SIMPLE} />
-            ) : (
-              <List
-                size="small"
-                dataSource={filteredGroups}
-                renderItem={(group) => {
-                  const paramCount = new Set(
-                    Object.values(group.paramIdMap || {}).flatMap((m) => Object.keys(m || {})),
-                  ).size;
-                  const isSelected = selectedGroupIds.includes(group.id);
-                  return (
-                    <List.Item
-                      style={{
-                        cursor: 'pointer',
-                        background: isSelected ? '#e6f7ff' : undefined,
-                        padding: '6px 8px',
-                        borderRadius: 4,
-                      }}
-                      onClick={() => {
-                        setSelectedGroupIds((prev) =>
-                          prev.includes(group.id)
-                            ? prev.filter((id) => id !== group.id)
-                            : [...prev, group.id],
-                        );
-                      }}
-                      actions={[
-                        <Button key="load" size="small" type="link" onClick={(e) => { e.stopPropagation(); loadGroup(group); }}>加载</Button>,
-                        <Button key="export" size="small" type="link" icon={<ExportOutlined />} onClick={(e) => { e.stopPropagation(); exportGroup(group); }} />,
-                        <Popconfirm key="del" title="确认删除?" onConfirm={() => deleteGroup(group.id)}>
-                          <Button size="small" type="link" danger icon={<DeleteOutlined />} onClick={(e) => e.stopPropagation()} />
-                        </Popconfirm>,
-                      ]}
-                    >
-                      <List.Item.Meta
-                        title={<span style={{ fontSize: 13 }}>{group.name}</span>}
-                        description={
-                          <Space size={4}>
-                            <Tag>卫星 {group.satelliteIds.length}</Tag>
-                            <Tag>参数 {paramCount}</Tag>
-                          </Space>
-                        }
-                      />
-                    </List.Item>
-                  );
-                }}
-              />
-            )}
+          <div style={{ fontSize: 13, color: '#8c8c8c' }}>
+            选择自定义监视参数，并复用已有参数分组
           </div>
-          {selectedGroupIds.length > 0 && (
-            <div style={{ borderTop: '1px solid #f0f0f0', paddingTop: 8, marginTop: 8, textAlign: 'right' }}>
-              <Popconfirm title={`确认删除 ${selectedGroupIds.length} 个分组?`} onConfirm={batchDeleteGroups}>
-                <Button size="small" danger>批量删除 ({selectedGroupIds.length})</Button>
-              </Popconfirm>
-            </div>
-          )}
         </div>
-
+        <Space size={8} style={{ flex: 'none', marginLeft: 16 }}>
+          <Button size="small" icon={<SettingOutlined />} onClick={() => setGroupDrawerVisible(true)}>
+            参数配置
+          </Button>
+          <Button type="text" size="small" icon={<CloseOutlined />} onClick={onClose} />
+        </Space>
+      </div>
+      <div style={{ flex: 1, display: 'flex', gap: 8, padding: 12, minHeight: 0 }}>
         {/* 中栏：参数选择 */}
         <div style={{ flex: 1, display: 'flex', flexDirection: 'column', border: '1px solid #f0f0f0', borderRadius: 6, padding: 8, background: '#fafafa' }}>
-          <div style={{ fontWeight: 600, marginBottom: 8 }}>参数选择</div>
+          <div style={{ marginBottom: 8 }}>
+            <div style={{ fontWeight: 600, fontSize: 14 }}>遥测参数</div>
+            <div style={{ fontSize: 12, color: '#8c8c8c', marginTop: 2 }}>先选卫星后可直接搜索参数，也可按遥测包精确筛选</div>
+          </div>
+          <div style={{ marginBottom: 8 }}>
+            <Input
+              size="small"
+              placeholder="快速找参数"
+              prefix={<SearchOutlined />}
+              value={quickSearchText}
+              onChange={(e) => setQuickSearchText(e.target.value)}
+              allowClear
+            />
+          </div>
+          {quickSearchResults ? (
+            /* 快速找参数结果：跨分包展示 */
+            <div style={{ flex: 1, overflow: 'auto', border: '1px solid #f0f0f0', borderRadius: 4, background: '#fff' }}>
+              {quickSearchResults.length === 0 ? (
+                <Empty description="未找到匹配参数" image={Empty.PRESENTED_IMAGE_SIMPLE} style={{ marginTop: 40 }} />
+              ) : (
+                <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13 }}>
+                  <thead>
+                    <tr style={{ background: '#fafafa', position: 'sticky', top: 0 }}>
+                      <th style={{ width: 40, padding: '6px 8px', textAlign: 'center', borderBottom: '1px solid #f0f0f0' }}></th>
+                      <th style={{ padding: '6px 8px', textAlign: 'left', borderBottom: '1px solid #f0f0f0' }}>参数编码</th>
+                      <th style={{ padding: '6px 8px', textAlign: 'left', borderBottom: '1px solid #f0f0f0' }}>参数名称</th>
+                      <th style={{ padding: '6px 8px', textAlign: 'left', borderBottom: '1px solid #f0f0f0' }}>所属分包</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {quickSearchResults.map(({ pkgCode, param, paramKey }) => {
+                      const isChecked = checkedKeys.map(String).includes(paramKey);
+                      return (
+                        <tr
+                          key={paramKey}
+                          style={{ cursor: 'pointer' }}
+                          onClick={() => handleParamCheck(paramKey, !isChecked)}
+                        >
+                          <td style={{ textAlign: 'center', padding: '4px 8px', borderBottom: '1px solid #f0f0f0' }}>
+                            <Checkbox checked={isChecked} />
+                          </td>
+                          <td style={{ padding: '4px 8px', borderBottom: '1px solid #f0f0f0' }}>{param.pc}</td>
+                          <td style={{ padding: '4px 8px', borderBottom: '1px solid #f0f0f0' }}>{param.pn}</td>
+                          <td style={{ padding: '4px 8px', borderBottom: '1px solid #f0f0f0', color: '#8c8c8c' }}>{pkgCode}</td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              )}
+            </div>
+          ) : (
           <div style={{ flex: 1, display: 'flex', gap: 8, minHeight: 0 }}>
             {/* 卫星树 */}
-            <div style={{ width: 180, border: '1px solid #f0f0f0', borderRadius: 4, background: '#fff', display: 'flex', flexDirection: 'column' }}>
+            <div style={{ flex: 3, border: '1px solid #f0f0f0', borderRadius: 4, background: '#fff', display: 'flex', flexDirection: 'column', minWidth: 0 }}>
               <div style={{ padding: 8, borderBottom: '1px solid #f0f0f0' }}>
                 <Input
                   size="small"
-                  placeholder="搜索卫星"
+                  placeholder="请输入卫星搜索"
                   value={satelliteSearchText}
                   onChange={(e) => setSatelliteSearchText(e.target.value)}
                   allowClear
@@ -694,7 +708,7 @@ const ParamSelectDialog: React.FC<ParamSelectDialogProps> = ({
             </div>
 
             {/* 数据源包 */}
-            <div style={{ width: 200, border: '1px solid #f0f0f0', borderRadius: 4, background: '#fff', display: 'flex', flexDirection: 'column' }}>
+            <div style={{ flex: 4, border: '1px solid #f0f0f0', borderRadius: 4, background: '#fff', display: 'flex', flexDirection: 'column', minWidth: 0 }}>
               <div style={{ padding: 8, borderBottom: '1px solid #f0f0f0' }}>
                 <Input
                   size="small"
@@ -708,7 +722,7 @@ const ParamSelectDialog: React.FC<ParamSelectDialogProps> = ({
                 size="small"
                 activeKey={activeTab}
                 onChange={setActiveTab}
-                style={{ flex: 1, display: 'flex', flexDirection: 'column' }}
+                style={{ flex: 'none' }}
                 items={paramGroups.map((g) => ({
                   key: g.sysCode,
                   label: g.sysCode,
@@ -757,11 +771,11 @@ const ParamSelectDialog: React.FC<ParamSelectDialogProps> = ({
             </div>
 
             {/* 参数表 */}
-            <div style={{ flex: 1, border: '1px solid #f0f0f0', borderRadius: 4, background: '#fff', display: 'flex', flexDirection: 'column' }}>
+            <div style={{ flex: 6, border: '1px solid #f0f0f0', borderRadius: 4, background: '#fff', display: 'flex', flexDirection: 'column', minWidth: 0 }}>
               <div style={{ padding: 8, borderBottom: '1px solid #f0f0f0' }}>
                 <Input
                   size="small"
-                  placeholder="搜索参数编码/名称"
+                  placeholder="请输入参数搜索"
                   prefix={<SearchOutlined />}
                   value={paramSearchText}
                   onChange={(e) => setParamSearchText(e.target.value)}
@@ -804,27 +818,30 @@ const ParamSelectDialog: React.FC<ParamSelectDialogProps> = ({
               </div>
             </div>
           </div>
+          )}
         </div>
 
-        {/* 右栏：当前选择 */}
-        <div style={{ width: 300, display: 'flex', flexDirection: 'column', border: '1px solid #f0f0f0', borderRadius: 6, padding: 8, background: '#fafafa' }}>
-          <div style={{ fontWeight: 600, marginBottom: 8 }}>当前选择</div>
+        {/* 右栏：当前选择的参数 */}
+        <div style={{ width: 450, display: 'flex', flexDirection: 'column', border: '1px solid #f0f0f0', borderRadius: 6, padding: 8, background: '#fafafa' }}>
+          <div style={{ fontWeight: 600, marginBottom: 8 }}>当前选择的参数</div>
           <div style={{ display: 'flex', gap: 8, marginBottom: 8 }}>
             <Input
               size="small"
-              placeholder="分组名称"
+              placeholder="请输入分组名称"
               value={newGroupName}
               onChange={(e) => setNewGroupName(e.target.value)}
               maxLength={30}
               showCount
             />
-            <Button size="small" type="primary" icon={<SaveOutlined />} onClick={saveGroup}>
-              保存
+            <Button
+              size="small"
+              type="primary"
+              icon={<SaveOutlined />}
+              disabled={!canSaveGroup}
+              onClick={saveGroup}
+            >
+              {saveGroupButtonLabel}
             </Button>
-          </div>
-          <div style={{ display: 'flex', gap: 8, marginBottom: 8 }}>
-            <Tag>卫星: {selectedSatelliteLeafIds.length}</Tag>
-            <Tag>参数: {selectedParamCount}</Tag>
           </div>
           <div style={{ flex: 1, overflow: 'auto', border: '1px solid #f0f0f0', borderRadius: 4, background: '#fff', padding: 4 }}>
             {selectedTreeData.length === 0 ? (
@@ -838,17 +855,99 @@ const ParamSelectDialog: React.FC<ParamSelectDialogProps> = ({
               />
             )}
           </div>
-          <div style={{ borderTop: '1px solid #f0f0f0', paddingTop: 8, marginTop: 8, display: 'flex', justifyContent: 'space-between' }}>
-            <Button size="small" danger onClick={removeSelectedParams}>清空选择</Button>
-            <Button size="small" onClick={() => {
-              setSearchText('');
+          <div style={{ borderTop: '1px solid #f0f0f0', paddingTop: 8, marginTop: 8, display: 'flex', justifyContent: 'flex-end', gap: 8 }}>
+            <Button size="small" type="link" danger onClick={removeSelectedParams}>移除</Button>
+            <Button size="small" type="link" onClick={() => {
               setPkgSearchText('');
               setParamSearchText('');
-            }}>重置搜索</Button>
+            }}>重置</Button>
           </div>
         </div>
       </div>
     </Modal>
+
+      <Drawer
+        title={
+          <span>已有分组 <Tag>{savedGroups.length}</Tag></span>
+        }
+        open={groupDrawerVisible}
+        onClose={() => setGroupDrawerVisible(false)}
+        width={420}
+        styles={{ body: { padding: 12 } }}
+      >
+        <div style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
+          <div style={{ display: 'flex', justifyContent: 'flex-end', marginBottom: 8 }}>
+            <Space size={4}>
+              {selectedGroupIds.length > 0 && (
+                <Button size="small" onClick={batchExportGroups}>批量导出</Button>
+              )}
+              <Button size="small" icon={<ImportOutlined />} onClick={importGroups}>导入分组</Button>
+            </Space>
+          </div>
+          <Input
+            size="small"
+            placeholder="请输入分组名称搜索"
+            prefix={<SearchOutlined />}
+            value={groupSearchText}
+            onChange={(e) => setGroupSearchText(e.target.value)}
+            allowClear
+            style={{ marginBottom: 8 }}
+          />
+          <div style={{ flex: 1, overflow: 'auto' }}>
+            {filteredGroups.length === 0 ? (
+              <Empty description="暂无分组" image={Empty.PRESENTED_IMAGE_SIMPLE} />
+            ) : (
+              <List
+                size="small"
+                dataSource={filteredGroups}
+                renderItem={(group) => {
+                  const paramCount = new Set(
+                    Object.values(group.paramIdMap || {}).flatMap((m) => Object.keys(m || {})),
+                  ).size;
+                  const isSelected = selectedGroupIds.includes(group.id);
+                  return (
+                    <List.Item
+                      style={{
+                        cursor: 'pointer',
+                        background: isSelected ? '#e6f7ff' : undefined,
+                        padding: '6px 8px',
+                        borderRadius: 4,
+                      }}
+                      onClick={() => {
+                        setSelectedGroupIds((prev) =>
+                          prev.includes(group.id)
+                            ? prev.filter((id) => id !== group.id)
+                            : [...prev, group.id],
+                        );
+                      }}
+                      actions={[
+                        <Button key="load" size="small" type="link" onClick={(e) => { e.stopPropagation(); loadGroup(group); }}>加载</Button>,
+                        <Button key="export" size="small" type="link" icon={<ExportOutlined />} onClick={(e) => { e.stopPropagation(); exportGroup(group); }} />,
+                        <Popconfirm key="del" title="确认删除该分组吗？" onConfirm={() => deleteGroup(group.id)}>
+                          <Button size="small" type="link" danger icon={<DeleteOutlined />} onClick={(e) => e.stopPropagation()} />
+                        </Popconfirm>,
+                      ]}
+                    >
+                      <List.Item.Meta
+                        title={<span style={{ fontSize: 13 }}>{group.name}</span>}
+                        description={<span style={{ fontSize: 12, color: '#999' }}>卫星 {group.satelliteIds.length} / 参数 {paramCount}</span>}
+                      />
+                    </List.Item>
+                  );
+                }}
+              />
+            )}
+          </div>
+          {selectedGroupIds.length > 0 && (
+            <div style={{ borderTop: '1px solid #f0f0f0', paddingTop: 8, marginTop: 8, textAlign: 'right' }}>
+              <Popconfirm title={`确认删除 ${selectedGroupIds.length} 个分组?`} onConfirm={batchDeleteGroups}>
+                <Button size="small" danger>批量删除 ({selectedGroupIds.length})</Button>
+              </Popconfirm>
+            </div>
+          )}
+        </div>
+      </Drawer>
+    </>
   );
 };
 
