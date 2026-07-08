@@ -66,7 +66,7 @@ func (c *inValuesCompiled) Execute(facts *algorithm.Facts) algorithm.EvalResult 
 }
 
 func (e *inValuesExecutor) Compile(def algorithm.RuleDefinition, slots *algorithm.SlotTable) (algorithm.CompiledAlgorithm, error) {
-	inputKey, _ := algorithm.GetStringParam(def.Parameters, "input_key")
+	inputKey := algorithm.ResolveInputKey(def.Parameters)
 	valuesRaw, _ := def.Parameters["values"].([]interface{})
 	return &inValuesCompiled{inputKey: inputKey, values: valuesRaw}, nil
 }
@@ -161,7 +161,7 @@ func (c *notInValuesCompiled) Execute(facts *algorithm.Facts) algorithm.EvalResu
 }
 
 func (e *notInValuesExecutor) Compile(def algorithm.RuleDefinition, slots *algorithm.SlotTable) (algorithm.CompiledAlgorithm, error) {
-	inputKey, _ := algorithm.GetStringParam(def.Parameters, "input_key")
+	inputKey := algorithm.ResolveInputKey(def.Parameters)
 	valuesRaw, _ := def.Parameters["values"].([]interface{})
 	return &notInValuesCompiled{inputKey: inputKey, values: valuesRaw}, nil
 }

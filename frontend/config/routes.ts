@@ -45,6 +45,16 @@ const routes: Route[] = [
         name: '自定义参数监视',
       },
       {
+        path: '/judge/command-params',
+        component: '@/modules/judge/pages/CommandJudgePage',
+        name: '指令关联判读参数',
+      },
+      {
+        path: '/judge/monitor-rules',
+        component: '@/modules/judge/pages/MonitorJudgePage',
+        name: '常监视判读规则',
+      },
+      {
         path: '/user',
         component: '@/modules/user/pages/UserListPage',
         name: '用户管理',

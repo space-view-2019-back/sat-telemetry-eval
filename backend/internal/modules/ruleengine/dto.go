@@ -18,6 +18,8 @@ type RuleSetResponse struct {
 	Status         string                 `json:"status"`
 	CreatedAt      int64                  `json:"created_at"`
 	UpdatedAt      int64                  `json:"updated_at"`
+	ParamCodes     string                 `json:"param_codes"`    // 关联参数代号
+	VersionCount   int64                  `json:"version_count"`  // 版本总数
 }
 
 // RuleSetListRequest 规则集列表请求

@@ -1,0 +1,840 @@
+package judge
+
+import (
+	"database/sql"
+	"fmt"
+	"strings"
+
+	"sat-telemetry-eval/backend/internal/platform/database"
+)
+
+// Repository 判读数据访问层
+type Repository struct {
+	manager *database.DataSourceManager
+}
+
+// NewRepository 创建判读数据访问层
+func NewRepository(manager *database.DataSourceManager) *Repository {
+	return &Repository{manager: manager}
+}
+
+// QueryStyles 查询可用型号列表（主数据源 G_STYLE）
+func (r *Repository) QueryStyles() ([]StyleInfo, error) {
+	db, err := r.manager.GetPrimary()
+	if err != nil {
+		return nil, fmt.Errorf("获取主数据源失败: %w", err)
+	}
+
+	query := `SELECT STYLE_GUID, STYLE_CODE, STYLE_NAME FROM G_STYLE ORDER BY STYLE_CODE`
+	rows, err := db.Query(query)
+	if err != nil {
+		return nil, fmt.Errorf("查询G_STYLE失败: %w", err)
+	}
+	defer rows.Close()
+
+	var list []StyleInfo
+	for rows.Next() {
+		var s StyleInfo
+		if err := rows.Scan(&s.StyleGUID, &s.StyleCode, &s.StyleName); err != nil {
+			return nil, fmt.Errorf("扫描G_STYLE失败: %w", err)
+		}
+		list = append(list, s)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, fmt.Errorf("遍历G_STYLE失败: %w", err)
+	}
+	return list, nil
+}
+
+// QueryParaClasses queries parameter package groups (SysClass -> ParaClass tree)
+func (r *Repository) QueryParaClasses(styleCode string) ([]ParaClassGroup, error) {
+	result, err := r.manager.Execute(styleCode, func(db *sql.DB) (any, error) {
+		sysRows, err := db.Query(`SELECT GU_ID, SYS_NAME, SYS_CODE, ISNULL(MODIFY_DESC, '') FROM B_SYS_CLASS ORDER BY SYS_CODE`)
+		if err != nil {
+			return nil, fmt.Errorf("查询B_SYS_CLASS失败: %w", err)
+		}
+		defer sysRows.Close()
+
+		var sysClasses []SysClass
+		for sysRows.Next() {
+			var sc SysClass
+			if err := sysRows.Scan(&sc.GUID, &sc.SYSName, &sc.SYSCode, &sc.ModifyDesc); err != nil {
+				return nil, fmt.Errorf("扫描B_SYS_CLASS失败: %w", err)
+			}
+			sysClasses = append(sysClasses, sc)
+		}
+
+		pkgRows, err := db.Query(`SELECT PARA_CLASS_GUID, PARENT_GUID, STYLE_GUID, CLASS_NAME, ISNULL(MODIFY_DESC, '') FROM B_PARA_CLASS ORDER BY CLASS_NAME`)
+		if err != nil {
+			return nil, fmt.Errorf("查询B_PARA_CLASS失败: %w", err)
+		}
+		defer pkgRows.Close()
+
+		pkgMap := make(map[int64][]ParaClassDTO)
+		for pkgRows.Next() {
+			var pc ParaClass
+			if err := pkgRows.Scan(&pc.ParaClassGUID, &pc.ParentGUID, &pc.StyleGUID, &pc.ClassName, &pc.ModifyDesc); err != nil {
+				return nil, fmt.Errorf("扫描B_PARA_CLASS失败: %w", err)
+			}
+			pkgMap[pc.ParentGUID] = append(pkgMap[pc.ParentGUID], ParaClassDTO{
+				ParaClassGUID: pc.ParaClassGUID,
+				ClassName:     pc.ClassName,
+			})
+		}
+
+		var groups []ParaClassGroup
+		for _, sc := range sysClasses {
+			children := pkgMap[sc.GUID]
+			if len(children) == 0 {
+				continue
+			}
+			groups = append(groups, ParaClassGroup{
+				SysClassGUID: sc.GUID,
+				SysClassName: sc.SYSName,
+				SysClassCode: sc.SYSCode,
+				Children:     children,
+			})
+		}
+		return groups, nil
+	})
+	if err != nil {
+		return nil, err
+	}
+	groups, ok := result.([]ParaClassGroup)
+	if !ok {
+		return nil, fmt.Errorf("QueryParaClasses: unexpected result type")
+	}
+	return groups, nil
+}
+
+// QueryCmdClasses queries command class groups (SysClass -> CmdClass tree) for command judging
+func (r *Repository) QueryCmdClasses(styleCode string) ([]CmdClassGroup, error) {
+	result, err := r.manager.Execute(styleCode, func(db *sql.DB) (any, error) {
+		sysRows, err := db.Query(`SELECT GU_ID, SYS_NAME, SYS_CODE, ISNULL(MODIFY_DESC, '') FROM B_SYS_CLASS ORDER BY SYS_CODE`)
+		if err != nil {
+			return nil, fmt.Errorf("查询B_SYS_CLASS失败: %w", err)
+		}
+		defer sysRows.Close()
+
+		var sysClasses []SysClass
+		for sysRows.Next() {
+			var sc SysClass
+			if err := sysRows.Scan(&sc.GUID, &sc.SYSName, &sc.SYSCode, &sc.ModifyDesc); err != nil {
+				return nil, fmt.Errorf("扫描B_SYS_CLASS失败: %w", err)
+			}
+			sysClasses = append(sysClasses, sc)
+		}
+
+		cmdRows, err := db.Query(`SELECT CMD_CLASS_GUID, PARENT_GUID, STYLE_GUID, ISNULL(CMD_CLASS_NAME, ''), ISNULL(INHERIT_TYPE, 0), ISNULL(CMD_CLASS__DESC, ''), ISNULL(UPDATE_TIME, ''), ISNULL(UPDATEUSER_GUID, 0), ISNULL(CMD_CLASS_OTHERNAME, '') FROM B_CMD_CLASS ORDER BY CMD_CLASS_NAME`)
+		if err != nil {
+			return nil, fmt.Errorf("查询B_CMD_CLASS失败: %w", err)
+		}
+		defer cmdRows.Close()
+
+		cmdMap := make(map[int64][]CmdClassDTO)
+		for cmdRows.Next() {
+			var cc CmdClass
+			if err := cmdRows.Scan(&cc.CmdClassGUID, &cc.ParentGUID, &cc.StyleGUID, &cc.CmdClassName, &cc.InheritType, &cc.CmdClassDesc, &cc.UpdateTime, &cc.UpdateUserGUID, &cc.CmdClassOtherName); err != nil {
+				return nil, fmt.Errorf("扫描B_CMD_CLASS失败: %w", err)
+			}
+			cmdMap[cc.ParentGUID] = append(cmdMap[cc.ParentGUID], CmdClassDTO{
+				CmdClassGUID: cc.CmdClassGUID,
+				ClassName:    cc.CmdClassName.String,
+				OtherName:    cc.CmdClassOtherName.String,
+			})
+		}
+
+		var groups []CmdClassGroup
+		for _, sc := range sysClasses {
+			children := cmdMap[sc.GUID]
+			if len(children) == 0 {
+				continue
+			}
+			groups = append(groups, CmdClassGroup{
+				SysClassGUID: sc.GUID,
+				SysClassName: sc.SYSName,
+				SysClassCode: sc.SYSCode,
+				Children:     children,
+			})
+		}
+		return groups, nil
+	})
+	if err != nil {
+		return nil, err
+	}
+	groups, ok := result.([]CmdClassGroup)
+	if !ok {
+		return nil, fmt.Errorf("QueryCmdClasses: unexpected result type")
+	}
+	return groups, nil
+}
+
+// QueryDataVersions 查询指定型号下的批次列表（B_COMMAND.PARENT_GUID → G_BATH.BATH_GUID）
+func (r *Repository) QueryDataVersions(styleCode string) ([]DataVersion, error) {
+	result, err := r.manager.Execute(styleCode, func(db *sql.DB) (any, error) {
+		query := `
+			SELECT DISTINCT c.PARENT_GUID
+			FROM B_COMMAND c
+			WHERE c.PARENT_GUID IS NOT NULL AND c.PARENT_GUID != 0
+			ORDER BY c.PARENT_GUID
+		`
+		rows, err := db.Query(query)
+		if err != nil {
+			return nil, fmt.Errorf("查询批次列表失败: %w", err)
+		}
+		defer rows.Close()
+
+		var versions []DataVersion
+		for rows.Next() {
+			var parentGUID int64
+			if err := rows.Scan(&parentGUID); err != nil {
+				return nil, fmt.Errorf("扫描批次列表失败: %w", err)
+			}
+			versions = append(versions, DataVersion{
+				ParentGUID: parentGUID,
+			})
+		}
+		if err := rows.Err(); err != nil {
+			return nil, fmt.Errorf("遍历批次列表失败: %w", err)
+		}
+		return versions, nil
+	})
+	if err != nil {
+		return nil, err
+	}
+	versions, ok := result.([]DataVersion)
+	if !ok {
+		return nil, fmt.Errorf("QueryDataVersions: unexpected result type")
+	}
+
+	// 从主库获取标签：G_BATH → G_STYLE → G_SATELLITE → 回退
+	primaryDB, err := r.manager.GetPrimary()
+	if err == nil {
+		for i := range versions {
+			// 先查 G_BATH
+			var bathName string
+			err := primaryDB.QueryRow(`SELECT BATH_NAME FROM G_BATH WHERE BATH_GUID = @p1`, versions[i].ParentGUID).Scan(&bathName)
+			if err == nil {
+				versions[i].Label = bathName
+				continue
+			}
+			// 再查 G_STYLE（有些数据直接挂 STYLE_GUID）
+			var styleName string
+			err = primaryDB.QueryRow(`SELECT STYLE_NAME FROM G_STYLE WHERE STYLE_GUID = @p1`, versions[i].ParentGUID).Scan(&styleName)
+			if err == nil {
+				versions[i].Label = styleName
+				continue
+			}
+			// 再查 G_SATELLITE
+			var satName string
+			err = primaryDB.QueryRow(`SELECT SATELITE_NAME FROM G_SATELITE WHERE SATELITE_GUID = @p1`, versions[i].ParentGUID).Scan(&satName)
+			if err == nil {
+				versions[i].Label = satName
+				continue
+			}
+			// 回退
+			versions[i].Label = fmt.Sprintf("批次-%d", versions[i].ParentGUID)
+		}
+	} else {
+		for i := range versions {
+			versions[i].Label = fmt.Sprintf("批次-%d", versions[i].ParentGUID)
+		}
+	}
+
+	return versions, nil
+}
+
+// QueryAlgorithms 从主数据源加载 B_ALGORITHM（18 条，可缓存）
+func (r *Repository) QueryAlgorithms() ([]Algorithm, error) {
+	db, err := r.manager.GetPrimary()
+	if err != nil {
+		return nil, fmt.Errorf("获取主数据源失败: %w", err)
+	}
+
+	query := `SELECT ALGORITHM_GUID, ALGORITHM_NAME, ALGORITHM_FUN, ALGORITHM_USETYPE, ALGORITHM_DESC
+		FROM B_ALGORITHM ORDER BY ALGORITHM_GUID`
+	rows, err := db.Query(query)
+	if err != nil {
+		return nil, fmt.Errorf("查询B_ALGORITHM失败: %w", err)
+	}
+	defer rows.Close()
+
+	var list []Algorithm
+	for rows.Next() {
+		var a Algorithm
+		if err := rows.Scan(&a.AlgorithmGUID, &a.AlgorithmName, &a.AlgorithmFun,
+			&a.AlgorithmUseType, &a.AlgorithmDesc); err != nil {
+			return nil, fmt.Errorf("扫描B_ALGORITHM失败: %w", err)
+		}
+		list = append(list, a)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, fmt.Errorf("遍历B_ALGORITHM失败: %w", err)
+	}
+	return list, nil
+}
+
+// QueryCommandJudges 查询指令关联判读参数（按 CMD_GUID 分组聚合，DENSE_RANK 分页）
+func (r *Repository) QueryCommandJudges(styleCode string, parentGUID int64, cmdClassGUID int64, page, pageSize int, keyword string) ([]CommandJudgeListItem, error) {
+	if page < 1 {
+		page = 1
+	}
+	if pageSize < 1 {
+		pageSize = 20
+	}
+	offset := (page - 1) * pageSize
+
+	result, err := r.manager.Execute(styleCode, func(db *sql.DB) (any, error) {
+		argIdx := 1
+		var args []any
+		var conditions []string
+
+		if parentGUID > 0 {
+			conditions = append(conditions, fmt.Sprintf("c.PARENT_GUID = @p%d", argIdx))
+			args = append(args, parentGUID)
+			argIdx++
+		}
+		if keyword != "" {
+			conditions = append(conditions, fmt.Sprintf("(c.CMD_CODE LIKE @p%d OR c.CMD_NAME LIKE @p%d)", argIdx, argIdx))
+			args = append(args, "%"+keyword+"%")
+			argIdx++
+		}
+		if cmdClassGUID > 0 {
+			conditions = append(conditions, fmt.Sprintf("c.CMD_CLASS_GUID = @p%d", argIdx))
+			args = append(args, cmdClassGUID)
+			argIdx++
+		}
+
+		whereClause := ""
+		if len(conditions) > 0 {
+			whereClause = "WHERE " + conditions[0]
+			for i := 1; i < len(conditions); i++ {
+				whereClause += " AND " + conditions[i]
+			}
+		}
+
+		query := fmt.Sprintf(`
+			SELECT CMD_GUID, CMD_CODE, CMD_NAME, JUDGE_CODES, JUDGE_COUNT
+			FROM (
+				SELECT c.CMD_GUID, c.CMD_CODE, c.CMD_NAME,
+					ISNULL(STUFF((
+						SELECT ',' + j2.JUDGE_CODE
+						FROM B_JUDGE j2
+						WHERE j2.CMD_GUID = c.CMD_GUID
+						ORDER BY j2.JUDGE_CODE
+						FOR XML PATH(''), TYPE
+					).value('.', 'NVARCHAR(MAX)'), 1, 1, ''), '') AS JUDGE_CODES,
+					COUNT(*) AS JUDGE_COUNT,
+					DENSE_RANK() OVER (ORDER BY c.CMD_GUID) AS RN
+				FROM B_JUDGE j
+				INNER JOIN B_COMMAND c ON j.CMD_GUID = c.CMD_GUID
+				%s
+				GROUP BY c.CMD_GUID, c.CMD_CODE, c.CMD_NAME
+			) sub
+			WHERE RN BETWEEN @p%d AND @p%d
+			ORDER BY RN
+		`, whereClause, argIdx, argIdx+1)
+		args = append(args, offset+1, offset+pageSize)
+
+		rows, err := db.Query(query, args...)
+		if err != nil {
+			return nil, fmt.Errorf("查询B_JUDGE失败: %w", err)
+		}
+		defer rows.Close()
+
+		var list []CommandJudgeListItem
+		for rows.Next() {
+			var item CommandJudgeListItem
+			if err := rows.Scan(&item.CmdGUID, &item.CmdCode, &item.CmdName, &item.JudgeCodes, &item.JudgeCount); err != nil {
+				return nil, fmt.Errorf("扫描B_JUDGE失败: %w", err)
+			}
+			list = append(list, item)
+		}
+		if err := rows.Err(); err != nil {
+			return nil, fmt.Errorf("遍历B_JUDGE失败: %w", err)
+		}
+		return list, nil
+	})
+	if err != nil {
+		return nil, err
+	}
+	list, ok := result.([]CommandJudgeListItem)
+	if !ok {
+		return nil, fmt.Errorf("QueryCommandJudges: unexpected result type")
+	}
+	return list, nil
+}
+
+// CountCommandJudges 统计指令关联判读参数分组数（按 CMD_GUID 去重）
+func (r *Repository) CountCommandJudges(styleCode string, parentGUID int64, cmdClassGUID int64, keyword string) (int64, error) {
+	result, err := r.manager.Execute(styleCode, func(db *sql.DB) (any, error) {
+		argIdx := 1
+		var args []any
+		var conditions []string
+
+		if parentGUID > 0 {
+			conditions = append(conditions, fmt.Sprintf("c.PARENT_GUID = @p%d", argIdx))
+			args = append(args, parentGUID)
+			argIdx++
+		}
+		if keyword != "" {
+			conditions = append(conditions, fmt.Sprintf("(c.CMD_CODE LIKE @p%d OR c.CMD_NAME LIKE @p%d)", argIdx, argIdx))
+			args = append(args, "%"+keyword+"%")
+			argIdx++
+		}
+		if cmdClassGUID > 0 {
+			conditions = append(conditions, fmt.Sprintf("c.CMD_CLASS_GUID = @p%d", argIdx))
+			args = append(args, cmdClassGUID)
+			argIdx++
+		}
+
+		whereClause := ""
+		if len(conditions) > 0 {
+			whereClause = "WHERE " + conditions[0]
+			for i := 1; i < len(conditions); i++ {
+				whereClause += " AND " + conditions[i]
+			}
+		}
+
+		query := fmt.Sprintf(`
+			SELECT COUNT(DISTINCT c.CMD_GUID)
+			FROM B_JUDGE j
+			INNER JOIN B_COMMAND c ON j.CMD_GUID = c.CMD_GUID
+			%s
+		`, whereClause)
+
+		var count int64
+		if err := db.QueryRow(query, args...).Scan(&count); err != nil {
+			return nil, fmt.Errorf("统计B_JUDGE失败: %w", err)
+		}
+		return count, nil
+	})
+	if err != nil {
+		return 0, err
+	}
+	count, ok := result.(int64)
+	if !ok {
+		return 0, fmt.Errorf("CountCommandJudges: unexpected result type")
+	}
+	return count, nil
+}
+
+// QueryJudgesByCmdGUID 查询指定 CMD_GUID 下的所有判据记录，同时返回指令编码和名称
+func (r *Repository) QueryJudgesByCmdGUID(styleCode string, cmdGUID int64) ([]JudgeDetailItem, string, string, error) {
+	result, err := r.manager.Execute(styleCode, func(db *sql.DB) (any, error) {
+		query := `
+			SELECT j.JUDGE_GUID, j.JUDGE_CODE,
+			       ISNULL(NULLIF(j.EXP_TEXT, ''), ''), ISNULL(NULLIF(j.TIME_OUT, ''), ''),
+			       ISNULL(j.PRENEXFLAG, 0), ISNULL(j.IS_EFT_SEQ, 0),
+			       ISNULL(NULLIF(c.CMD_CODE, ''), ''), ISNULL(NULLIF(c.CMD_NAME, ''), '')
+			FROM B_JUDGE j
+			INNER JOIN B_COMMAND c ON j.CMD_GUID = c.CMD_GUID
+			WHERE j.CMD_GUID = @p1
+			ORDER BY j.JUDGE_CODE
+		`
+		rows, err := db.Query(query, cmdGUID)
+		if err != nil {
+			return nil, fmt.Errorf("查询B_JUDGE失败: %w", err)
+		}
+		defer rows.Close()
+
+		var cmdCode, cmdName string
+		var list []JudgeDetailItem
+		for rows.Next() {
+			var item JudgeDetailItem
+			var code, name string
+			if err := rows.Scan(&item.JudgeGUID, &item.JudgeCode,
+				&item.ExpText, &item.TimeOut, &item.PrenexFlag, &item.IsEftSeq,
+				&code, &name); err != nil {
+				return nil, fmt.Errorf("扫描B_JUDGE失败: %w", err)
+			}
+			if cmdCode == "" {
+				cmdCode = code
+				cmdName = name
+			}
+			list = append(list, item)
+		}
+		if err := rows.Err(); err != nil {
+			return nil, fmt.Errorf("遍历B_JUDGE失败: %w", err)
+		}
+		return &cmdJudgeResult{Judges: list, CmdCode: cmdCode, CmdName: cmdName}, nil
+	})
+	if err != nil {
+		return nil, "", "", err
+	}
+	res, ok := result.(*cmdJudgeResult)
+	if !ok {
+		return nil, "", "", fmt.Errorf("QueryJudgesByCmdGUID: unexpected result type")
+	}
+	return res.Judges, res.CmdCode, res.CmdName, nil
+}
+
+// cmdJudgeResult 内部使用的结果结构
+type cmdJudgeResult struct {
+	Judges  []JudgeDetailItem
+	CmdCode string
+	CmdName string
+}
+
+// QueryJudgeItemsByJudgeGUID 查询指定判读的所有判读项
+func (r *Repository) QueryJudgeItemsByJudgeGUID(styleCode string, judgeGUID int64) ([]JudgeItem, error) {
+	result, err := r.manager.Execute(styleCode, func(db *sql.DB) (any, error) {
+		query := `
+			SELECT GUID, JUDGE_GUID, ALGORITHM_GUID, ISNULL(NULLIF(ITEM_DESC, ''), ''),
+			       VALUE01, VALUE02, VALUE03, VALUE04, VALUE05,
+			       VALUE06, VALUE07, VALUE08, VALUE09, VALUE10,
+			       VALUE11, VALUE12, VALUE13, VALUE14, VALUE15,
+			       VALUE16, VALUE17, VALUE18, VALUE19, VALUE20,
+			       ISNULL(ORDER_BY, 0),
+			       ISNULL(INHERIT_TYPE, 0)
+			FROM B_JUDGE_ITEM
+			WHERE JUDGE_GUID = @p1
+			ORDER BY ORDER_BY
+		`
+		rows, err := db.Query(query, judgeGUID)
+		if err != nil {
+			return nil, fmt.Errorf("查询B_JUDGE_ITEM失败: %w", err)
+		}
+		defer rows.Close()
+
+		var list []JudgeItem
+		for rows.Next() {
+			var item JudgeItem
+			var orderBy, inheritType int64
+			err := rows.Scan(
+				&item.GUID, &item.JudgeGUID, &item.AlgorithmGUID, &item.ItemDesc,
+				&item.Values[0], &item.Values[1], &item.Values[2], &item.Values[3], &item.Values[4],
+				&item.Values[5], &item.Values[6], &item.Values[7], &item.Values[8], &item.Values[9],
+				&item.Values[10], &item.Values[11], &item.Values[12], &item.Values[13], &item.Values[14],
+				&item.Values[15], &item.Values[16], &item.Values[17], &item.Values[18], &item.Values[19],
+				&orderBy, &inheritType,
+			)
+			if err != nil {
+				return nil, fmt.Errorf("扫描B_JUDGE_ITEM失败: %w", err)
+			}
+			item.OrderBy = sql.NullInt64{Int64: orderBy, Valid: true}
+			item.InheritType = sql.NullInt64{Int64: inheritType, Valid: true}
+			list = append(list, item)
+		}
+		if err := rows.Err(); err != nil {
+			return nil, fmt.Errorf("遍历B_JUDGE_ITEM失败: %w", err)
+		}
+		return list, nil
+	})
+	if err != nil {
+		return nil, err
+	}
+	items, ok := result.([]JudgeItem)
+	if !ok {
+		return nil, fmt.Errorf("QueryJudgeItemsByJudgeGUID: unexpected result type")
+	}
+	return items, nil
+}
+
+// QueryMonitorJudges 查询常监视判读规则（UNION ALL B_USU_JUDGE + B_NOCMD_JUDGE，分页）
+func (r *Repository) QueryMonitorJudges(styleCode string, paraClassGUID int64, page, pageSize int, keyword, monType string) ([]MonitorJudgeListItem, error) {
+	if page < 1 {
+		page = 1
+	}
+	if pageSize < 1 {
+		pageSize = 20
+	}
+	offset := (page - 1) * pageSize
+
+	result, err := r.manager.Execute(styleCode, func(db *sql.DB) (any, error) {
+		var args []any
+		argIdx := 1
+		whereClause := ""
+		if keyword != "" {
+			whereClause = fmt.Sprintf(`WHERE t.JUG_CODE LIKE @p%d OR t.JUG_DESC LIKE @p%d`, argIdx, argIdx)
+			args = append(args, "%"+keyword+"%")
+			argIdx++
+		}
+		var paraFilterUSU, paraFilterNoCmd string
+		if paraClassGUID > 0 {
+			filterUSU, nextIdx, val := buildValueColumnFilter("", argIdx, paraClassGUID)
+			paraFilterUSU = "AND " + filterUSU
+			args = append(args, val)
+			argIdx = nextIdx
+
+			filterNoCmd, nextIdx2, val2 := buildValueColumnFilter("", argIdx, paraClassGUID)
+			paraFilterNoCmd = "AND " + filterNoCmd
+			args = append(args, val2)
+			argIdx = nextIdx2
+		}
+
+
+		var typeFilterUSU, typeFilterNoCmd string
+		if monType == "usu" {
+			typeFilterNoCmd = "AND 1=0 " // 排除 nocmd
+		} else if monType == "nocmd" {
+			typeFilterUSU = "AND 1=0 " // 排除 usu
+		}
+
+		query := fmt.Sprintf(`
+			WITH Combined AS (
+				SELECT GU_ID, JUG_CODE, ISNULL(NULLIF(JUG_DESC, ''), '') AS JUG_DESC,
+				       ALG_GUID, '' AS TIME_OUT, B_JUDGE_CLASS_GUID, 'usu' AS judge_type
+				FROM B_USU_JUDGE %s %s %s
+				UNION ALL
+				SELECT GU_ID, JUG_CODE, ISNULL(NULLIF(JUG_DESC, ''), '') AS JUG_DESC,
+				       ALG_GUID, ISNULL(NULLIF(TIME_OUT, ''), '') AS TIME_OUT, B_JUDGE_CLASS_GUID, 'nocmd' AS judge_type
+				FROM B_NOCMD_JUDGE %s %s %s
+			)
+			SELECT t.GU_ID, t.JUG_CODE, t.JUG_DESC, t.ALG_GUID, t.TIME_OUT,
+			       t.B_JUDGE_CLASS_GUID, t.judge_type
+			FROM Combined t
+			%s
+			ORDER BY t.judge_type, t.JUG_CODE
+			OFFSET %d ROWS FETCH NEXT %d ROWS ONLY
+		`, typeFilterUSU, paraFilterUSU, whereClause, typeFilterNoCmd, paraFilterNoCmd, whereClause, whereClause, offset, pageSize)
+
+		rows, err := db.Query(query, args...)
+		if err != nil {
+			return nil, fmt.Errorf("查询常监视判读失败: %w", err)
+		}
+		defer rows.Close()
+
+		var list []MonitorJudgeListItem
+		for rows.Next() {
+			var item MonitorJudgeListItem
+			var classGUID sql.NullInt64
+			err := rows.Scan(&item.GUID, &item.JugCode, &item.JugDesc,
+				&item.AlgGUID, &item.TimeOut, &classGUID, &item.Type)
+			if err != nil {
+				return nil, fmt.Errorf("扫描常监视判读失败: %w", err)
+			}
+			if classGUID.Valid {
+				item.JudgeClassGUID = classGUID.Int64
+			}
+			list = append(list, item)
+		}
+		if err := rows.Err(); err != nil {
+			return nil, fmt.Errorf("遍历常监视判读失败: %w", err)
+		}
+		return list, nil
+	})
+	if err != nil {
+		return nil, err
+	}
+	list, ok := result.([]MonitorJudgeListItem)
+	if !ok {
+		return nil, fmt.Errorf("QueryMonitorJudges: unexpected result type")
+	}
+	return list, nil
+}
+
+// CountMonitorJudges 统计常监视判读规则总数
+func (r *Repository) CountMonitorJudges(styleCode string, paraClassGUID int64, keyword, monType string) (int64, error) {
+	result, err := r.manager.Execute(styleCode, func(db *sql.DB) (any, error) {
+		var paraWhere string
+		var paraArg any
+		var filter string
+		if paraClassGUID > 0 {
+			var val any
+			filter, _, val = buildValueColumnFilter("", 1, paraClassGUID)
+			paraWhere = " AND " + filter
+			paraArg = val
+		}
+
+		var usuCount, nocmdCount int64
+
+		// 统计 B_USU_JUDGE
+		if monType == "" || monType == "usu" {
+			var args []any
+			whereClause := ""
+			if keyword != "" {
+				whereClause = `WHERE JUG_CODE LIKE @p1 OR JUG_DESC LIKE @p1`
+				args = append(args, "%"+keyword+"%")
+			}
+			if paraClassGUID > 0 {
+				if whereClause == "" {
+					whereClause = "WHERE " + filter
+				} else {
+					whereClause += paraWhere
+				}
+				args = append(args, paraArg)
+			}
+			query := fmt.Sprintf(`SELECT COUNT(*) FROM B_USU_JUDGE %s`, whereClause)
+			if err := db.QueryRow(query, args...).Scan(&usuCount); err != nil {
+				return nil, fmt.Errorf("统计B_USU_JUDGE失败: %w", err)
+			}
+		}
+
+		// 统计 B_NOCMD_JUDGE
+		if monType == "" || monType == "nocmd" {
+			var args []any
+			whereClause := ""
+			if keyword != "" {
+				whereClause = `WHERE JUG_CODE LIKE @p1 OR JUG_DESC LIKE @p1`
+				args = append(args, "%"+keyword+"%")
+			}
+			if paraClassGUID > 0 {
+				if whereClause == "" {
+					whereClause = "WHERE " + filter
+				} else {
+					whereClause += paraWhere
+				}
+				args = append(args, paraArg)
+			}
+			query := fmt.Sprintf(`SELECT COUNT(*) FROM B_NOCMD_JUDGE %s`, whereClause)
+			if err := db.QueryRow(query, args...).Scan(&nocmdCount); err != nil {
+				return nil, fmt.Errorf("统计B_NOCMD_JUDGE失败: %w", err)
+			}
+		}
+
+		return usuCount + nocmdCount, nil
+	})
+	if err != nil {
+		return 0, err
+	}
+	count, ok := result.(int64)
+	if !ok {
+		return 0, fmt.Errorf("CountMonitorJudges: unexpected result type")
+	}
+	return count, nil
+}
+
+// QueryJudgeClasses 查询判读分类列表（子数据源）
+func (r *Repository) QueryJudgeClasses(styleCode string) ([]JudgeClass, error) {
+	result, err := r.manager.Execute(styleCode, func(db *sql.DB) (any, error) {
+		query := `SELECT B_JUDGE_CLASS_GUID, JUDGE_CLASS_NAME, JUDGE_CLASS_TYPE
+			FROM B_JUDGE_CLASS ORDER BY B_JUDGE_CLASS_GUID`
+		rows, err := db.Query(query)
+		if err != nil {
+			return nil, fmt.Errorf("查询B_JUDGE_CLASS失败: %w", err)
+		}
+		defer rows.Close()
+
+		var list []JudgeClass
+		for rows.Next() {
+			var jc JudgeClass
+			if err := rows.Scan(&jc.GUID, &jc.ClassName, &jc.ClassType); err != nil {
+				return nil, fmt.Errorf("扫描B_JUDGE_CLASS失败: %w", err)
+			}
+			list = append(list, jc)
+		}
+		if err := rows.Err(); err != nil {
+			return nil, fmt.Errorf("遍历B_JUDGE_CLASS失败: %w", err)
+		}
+		return list, nil
+	})
+	if err != nil {
+		return nil, err
+	}
+	list, ok := result.([]JudgeClass)
+	if !ok {
+		return nil, fmt.Errorf("QueryJudgeClasses: unexpected result type")
+	}
+	return list, nil
+}
+// QueryVersionChildren 查询版本树子节点（G_STYLE → G_BATH / G_SATELLITE）
+// parentType: "style" 查 G_BATH + G_SATELLITE, "bath" 查 G_SATELLITE
+func (r *Repository) QueryVersionChildren(parentGUID int64, parentType string) ([]VersionTreeNode, error) {
+	db, err := r.manager.GetPrimary()
+	if err != nil {
+		return nil, fmt.Errorf("获取主数据源失败: %w", err)
+	}
+
+	var nodes []VersionTreeNode
+
+	switch parentType {
+	case "style":
+		// 查 G_BATH（STYLE_GUID = parentGUID）
+		bathRows, err := db.Query(`SELECT BATH_GUID, BATH_NAME FROM G_BATH WHERE STYLE_GUID = @p1 ORDER BY BATH_NAME`, parentGUID)
+		if err != nil {
+			return nil, fmt.Errorf("查询G_BATH失败: %w", err)
+		}
+		defer bathRows.Close()
+		for bathRows.Next() {
+			var guid int64
+			var name string
+			if err := bathRows.Scan(&guid, &name); err != nil {
+				return nil, fmt.Errorf("扫描G_BATH失败: %w", err)
+			}
+			nodes = append(nodes, VersionTreeNode{
+				Label:    name,
+				Value:    fmt.Sprintf("%d", guid),
+				NodeType: "bath",
+				IsLeaf:   false,
+			})
+		}
+		if err := bathRows.Err(); err != nil {
+			return nil, fmt.Errorf("遍历G_BATH失败: %w", err)
+		}
+
+		// 查 G_SATELLITE（PARENT_GUID = parentGUID，直接挂在 G_STYLE 下）
+		satRows, err := db.Query(`SELECT SATELITE_GUID, SATELITE_NAME FROM G_SATELITE WHERE PARENT_GUID = @p1 ORDER BY SATELITE_NAME`, parentGUID)
+		if err != nil {
+			return nil, fmt.Errorf("查询G_SATELLITE失败: %w", err)
+		}
+		defer satRows.Close()
+		for satRows.Next() {
+			var guid int64
+			var name sql.NullString
+			if err := satRows.Scan(&guid, &name); err != nil {
+				return nil, fmt.Errorf("扫描G_SATELLITE失败: %w", err)
+			}
+			label := name.String
+			if label == "" {
+				label = fmt.Sprintf("卫星-%d", guid)
+			}
+			nodes = append(nodes, VersionTreeNode{
+				Label:    label,
+				Value:    fmt.Sprintf("%d", guid),
+				NodeType: "satellite",
+				IsLeaf:   true,
+			})
+		}
+		if err := satRows.Err(); err != nil {
+			return nil, fmt.Errorf("遍历G_SATELLITE失败: %w", err)
+		}
+
+	case "bath":
+		// 查 G_SATELLITE（PARENT_GUID = parentGUID，挂在 G_BATH 下）
+		satRows, err := db.Query(`SELECT SATELITE_GUID, SATELITE_NAME FROM G_SATELITE WHERE PARENT_GUID = @p1 ORDER BY SATELITE_NAME`, parentGUID)
+		if err != nil {
+			return nil, fmt.Errorf("查询G_SATELLITE失败: %w", err)
+		}
+		defer satRows.Close()
+		for satRows.Next() {
+			var guid int64
+			var name sql.NullString
+			if err := satRows.Scan(&guid, &name); err != nil {
+				return nil, fmt.Errorf("扫描G_SATELLITE失败: %w", err)
+			}
+			label := name.String
+			if label == "" {
+				label = fmt.Sprintf("卫星-%d", guid)
+			}
+			nodes = append(nodes, VersionTreeNode{
+				Label:    label,
+				Value:    fmt.Sprintf("%d", guid),
+				NodeType: "satellite",
+				IsLeaf:   true,
+			})
+		}
+		if err := satRows.Err(); err != nil {
+			return nil, fmt.Errorf("遍历G_SATELLITE失败: %w", err)
+		}
+	}
+
+	return nodes, nil
+}
+
+// buildValueColumnFilter 构建参数包 VALUE 列过滤条件
+// 检查 VALUE01~VALUE20 中是否包含属于指定参数包的参数编码
+func buildValueColumnFilter(tableAlias string, argIdx int, paraClassGUID int64) (string, int, any) {
+	var parts []string
+	prefix := ""
+	if tableAlias != "" {
+		prefix = tableAlias + "."
+	}
+	for i := 1; i <= 20; i++ {
+		parts = append(parts, fmt.Sprintf(
+			"%sVALUE%02d IN (SELECT PARA_CODE FROM B_PARAM WHERE PARA_CLASS_GUID = @p%d)",
+			prefix, i, argIdx))
+	}
+	return "(" + strings.Join(parts, " OR ") + ")", argIdx + 1, paraClassGUID
+}
+

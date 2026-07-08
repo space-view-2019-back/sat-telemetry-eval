@@ -10,6 +10,7 @@ import { getRoutes } from './core/route';
 import type { Location } from 'history';
 
 
+import 'D:/UseWorkSpace/WorkspaceForGo/sat-telemetry-eval/frontend/src/global.css';
 import 'D:/UseWorkSpace/WorkspaceForGo/sat-telemetry-eval/frontend/src/global.tsx';
 const publicPath = '/';
 const runtimePublicPath = false;

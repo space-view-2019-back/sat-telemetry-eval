@@ -68,7 +68,7 @@ func (c *gteCompiled) Execute(facts *algorithm.Facts) algorithm.EvalResult {
 }
 
 func (e *gteExecutor) Compile(def algorithm.RuleDefinition, slots *algorithm.SlotTable) (algorithm.CompiledAlgorithm, error) {
-	inputKey, _ := algorithm.GetStringParam(def.Parameters, "input_key")
+	inputKey := algorithm.ResolveInputKey(def.Parameters)
 	threshold, _ := algorithm.GetFloat64Param(def.Parameters, "threshold")
 	return &gteCompiled{inputKey: inputKey, threshold: threshold}, nil
 }
@@ -150,7 +150,7 @@ func (c *lteCompiled) Execute(facts *algorithm.Facts) algorithm.EvalResult {
 }
 
 func (e *lteExecutor) Compile(def algorithm.RuleDefinition, slots *algorithm.SlotTable) (algorithm.CompiledAlgorithm, error) {
-	inputKey, _ := algorithm.GetStringParam(def.Parameters, "input_key")
+	inputKey := algorithm.ResolveInputKey(def.Parameters)
 	threshold, _ := algorithm.GetFloat64Param(def.Parameters, "threshold")
 	return &lteCompiled{inputKey: inputKey, threshold: threshold}, nil
 }
@@ -243,7 +243,7 @@ func (c *inRangeCompiled) Execute(facts *algorithm.Facts) algorithm.EvalResult {
 }
 
 func (e *inRangeExecutor) Compile(def algorithm.RuleDefinition, slots *algorithm.SlotTable) (algorithm.CompiledAlgorithm, error) {
-	inputKey, _ := algorithm.GetStringParam(def.Parameters, "input_key")
+	inputKey := algorithm.ResolveInputKey(def.Parameters)
 	minValue, _ := algorithm.GetFloat64Param(def.Parameters, "min_value")
 	maxValue, _ := algorithm.GetFloat64Param(def.Parameters, "max_value")
 	inclusive := true
@@ -348,7 +348,7 @@ func (c *outOfRangeCompiled) Execute(facts *algorithm.Facts) algorithm.EvalResul
 }
 
 func (e *outOfRangeExecutor) Compile(def algorithm.RuleDefinition, slots *algorithm.SlotTable) (algorithm.CompiledAlgorithm, error) {
-	inputKey, _ := algorithm.GetStringParam(def.Parameters, "input_key")
+	inputKey := algorithm.ResolveInputKey(def.Parameters)
 	minValue, _ := algorithm.GetFloat64Param(def.Parameters, "min_value")
 	maxValue, _ := algorithm.GetFloat64Param(def.Parameters, "max_value")
 	inclusive := true

@@ -35,6 +35,11 @@ const (
 	// Audit 模块 8xxxx
 	AuditLogError = 80001
 
+	// Judge 模块 10xxxx
+	JudgeDatasourceNotFound = 100001
+	JudgeQueryFailed        = 100002
+	JudgeNotFound           = 100003
+
 	// 系统错误 9xxxx
 	InternalError = 90001
 	DatabaseError = 90002

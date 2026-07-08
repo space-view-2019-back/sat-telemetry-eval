@@ -4,6 +4,7 @@ import (
 	"context"
 	"database/sql"
 	"fmt"
+	"strings"
 	"time"
 )
 
@@ -31,6 +32,10 @@ type Repository interface {
 
 	// 批量加载
 	ListPublishedRuleSets(ctx context.Context) ([]*RuleSet, error)
+	// 批量获取最新规则定义
+	GetLatestDefinitions(ctx context.Context, ruleSetIDs []int64) (map[int64]string, error)
+	// 批量获取版本数量
+	GetVersionCounts(ctx context.Context, ruleSetIDs []int64) (map[int64]int64, error)
 }
 
 type repository struct {
@@ -337,4 +342,77 @@ func (r *repository) ListPublishedRuleSets(ctx context.Context) ([]*RuleSet, err
 		list = append(list, rs)
 	}
 	return list, nil
+}
+
+// GetLatestDefinitions 批量获取规则集的最新规则定义
+func (r *repository) GetLatestDefinitions(ctx context.Context, ruleSetIDs []int64) (map[int64]string, error) {
+	if len(ruleSetIDs) == 0 {
+		return map[int64]string{}, nil
+	}
+
+	// 为每个规则集获取最新版本的 definition
+	placeholders := make([]string, len(ruleSetIDs))
+	args := make([]interface{}, len(ruleSetIDs))
+	for i, id := range ruleSetIDs {
+		placeholders[i] = fmt.Sprintf("$%d", i+1)
+		args[i] = id
+	}
+
+	// 使用 DISTINCT ON 获取每个 rule_set_id 的最新版本
+	query := fmt.Sprintf(`
+		SELECT DISTINCT ON (rule_set_id) rule_set_id, definition
+		FROM rule_version
+		WHERE rule_set_id IN (%s)
+		ORDER BY rule_set_id, version DESC`, strings.Join(placeholders, ","))
+
+	rows, err := r.db.QueryContext(ctx, query, args...)
+	if err != nil {
+		return nil, fmt.Errorf("批量查询规则定义失败: %w", err)
+	}
+	defer rows.Close()
+
+	result := make(map[int64]string, len(ruleSetIDs))
+	for rows.Next() {
+		var ruleSetID int64
+		var definition string
+		if err := rows.Scan(&ruleSetID, &definition); err != nil {
+			return nil, fmt.Errorf("扫描规则定义失败: %w", err)
+		}
+		result[ruleSetID] = definition
+	}
+	return result, nil
+}
+
+// GetVersionCounts 批量获取规则集的版本数量
+func (r *repository) GetVersionCounts(ctx context.Context, ruleSetIDs []int64) (map[int64]int64, error) {
+	if len(ruleSetIDs) == 0 {
+		return map[int64]int64{}, nil
+	}
+
+	placeholders := make([]string, len(ruleSetIDs))
+	args := make([]interface{}, len(ruleSetIDs))
+	for i, id := range ruleSetIDs {
+		placeholders[i] = fmt.Sprintf("$%d", i+1)
+		args[i] = id
+	}
+
+	query := fmt.Sprintf(`
+		SELECT rule_set_id, COUNT(*) FROM rule_version
+		WHERE rule_set_id IN (%s) GROUP BY rule_set_id`, strings.Join(placeholders, ","))
+
+	rows, err := r.db.QueryContext(ctx, query, args...)
+	if err != nil {
+		return nil, fmt.Errorf("批量查询版本数量失败: %w", err)
+	}
+	defer rows.Close()
+
+	result := make(map[int64]int64, len(ruleSetIDs))
+	for rows.Next() {
+		var ruleSetID, count int64
+		if err := rows.Scan(&ruleSetID, &count); err != nil {
+			return nil, fmt.Errorf("扫描版本数量失败: %w", err)
+		}
+		result[ruleSetID] = count
+	}
+	return result, nil
 }

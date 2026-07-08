@@ -98,7 +98,7 @@ func (c *deltaCompiled) Execute(facts *algorithm.Facts) algorithm.EvalResult {
 }
 
 func (e *deltaExecutor) Compile(def algorithm.RuleDefinition, slots *algorithm.SlotTable) (algorithm.CompiledAlgorithm, error) {
-	inputKey, _ := algorithm.GetStringParam(def.Parameters, "input_key")
+	inputKey := algorithm.ResolveInputKey(def.Parameters)
 	threshold, _ := algorithm.GetFloat64Param(def.Parameters, "threshold")
 	direction, _ := algorithm.GetStringParam(def.Parameters, "direction")
 	if direction == "" {
@@ -194,7 +194,7 @@ func (c *digitalValueCompiled) Execute(facts *algorithm.Facts) algorithm.EvalRes
 }
 
 func (e *digitalValueExecutor) Compile(def algorithm.RuleDefinition, slots *algorithm.SlotTable) (algorithm.CompiledAlgorithm, error) {
-	inputKey, _ := algorithm.GetStringParam(def.Parameters, "input_key")
+	inputKey := algorithm.ResolveInputKey(def.Parameters)
 	targetValue, hasTarget := def.Parameters["target_value"]
 	return &digitalValueCompiled{inputKey: inputKey, hasTarget: hasTarget, targetValue: targetValue}, nil
 }
@@ -297,7 +297,7 @@ func (c *cyclicCompiled) Execute(facts *algorithm.Facts) algorithm.EvalResult {
 }
 
 func (e *cyclicExecutor) Compile(def algorithm.RuleDefinition, slots *algorithm.SlotTable) (algorithm.CompiledAlgorithm, error) {
-	inputKey, _ := algorithm.GetStringParam(def.Parameters, "input_key")
+	inputKey := algorithm.ResolveInputKey(def.Parameters)
 	cycleLength, _ := algorithm.GetInt64Param(def.Parameters, "cycle_length")
 	tolerance := 0.0
 	if t, ok := def.Parameters["tolerance"]; ok {

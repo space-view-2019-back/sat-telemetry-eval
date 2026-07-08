@@ -4,7 +4,7 @@
 import React from 'react';
 
 export async function getRoutes() {
-  const routes = {"1":{"path":"/login","id":"1"},"2":{"path":"/auth/dingtalk/callback","id":"2"},"3":{"path":"/","id":"3"},"4":{"path":"/","redirect":"/home","parentId":"3","id":"4"},"5":{"path":"/home","name":"工作台","parentId":"3","id":"5"},"6":{"path":"/ait-monitor","name":"AIT多星遥测","parentId":"3","id":"6"},"7":{"path":"/frame-monitor","name":"遥测帧监视","parentId":"3","id":"7"},"8":{"path":"/package-monitor","name":"遥测包监视","parentId":"3","id":"8"},"9":{"path":"/custom-param-monitor","name":"自定义参数监视","parentId":"3","id":"9"},"10":{"path":"/user","name":"用户管理","parentId":"3","id":"10"},"11":{"path":"/rule-engine/list","name":"规则引擎","parentId":"3","id":"11"},"12":{"path":"/rule-engine/detail/:code","name":"规则详情","hideInMenu":true,"parentId":"3","id":"12"},"13":{"path":"/dingtalk-sync/departments","name":"部门管理","parentId":"3","id":"13"},"14":{"path":"/dingtalk-sync/logs","name":"同步日志","parentId":"3","id":"14"}} as const;
+  const routes = {"1":{"path":"/login","id":"1"},"2":{"path":"/auth/dingtalk/callback","id":"2"},"3":{"path":"/","id":"3"},"4":{"path":"/","redirect":"/home","parentId":"3","id":"4"},"5":{"path":"/home","name":"工作台","parentId":"3","id":"5"},"6":{"path":"/ait-monitor","name":"AIT多星遥测","parentId":"3","id":"6"},"7":{"path":"/frame-monitor","name":"遥测帧监视","parentId":"3","id":"7"},"8":{"path":"/package-monitor","name":"遥测包监视","parentId":"3","id":"8"},"9":{"path":"/custom-param-monitor","name":"自定义参数监视","parentId":"3","id":"9"},"10":{"path":"/judge/command-params","name":"指令关联判读参数","parentId":"3","id":"10"},"11":{"path":"/judge/monitor-rules","name":"常监视判读规则","parentId":"3","id":"11"},"12":{"path":"/user","name":"用户管理","parentId":"3","id":"12"},"13":{"path":"/rule-engine/list","name":"规则引擎","parentId":"3","id":"13"},"14":{"path":"/rule-engine/detail/:code","name":"规则详情","hideInMenu":true,"parentId":"3","id":"14"},"15":{"path":"/dingtalk-sync/departments","name":"部门管理","parentId":"3","id":"15"},"16":{"path":"/dingtalk-sync/logs","name":"同步日志","parentId":"3","id":"16"}} as const;
   return {
     routes,
     routeComponents: {
@@ -17,11 +17,13 @@ export async function getRoutes() {
 '7': React.lazy(() => import(/* webpackChunkName: "modules__telemetry__pages__FrameMonitorPage" */'@/modules/telemetry/pages/FrameMonitorPage.tsx')),
 '8': React.lazy(() => import(/* webpackChunkName: "modules__telemetry__pages__PackageMonitorPage" */'@/modules/telemetry/pages/PackageMonitorPage.tsx')),
 '9': React.lazy(() => import(/* webpackChunkName: "modules__telemetry__pages__CustomParamMonitorPage" */'@/modules/telemetry/pages/CustomParamMonitorPage.tsx')),
-'10': React.lazy(() => import(/* webpackChunkName: "modules__user__pages__UserListPage" */'@/modules/user/pages/UserListPage.tsx')),
-'11': React.lazy(() => import(/* webpackChunkName: "modules__ruleengine__pages__RuleSetListPage" */'@/modules/ruleengine/pages/RuleSetListPage.tsx')),
-'12': React.lazy(() => import(/* webpackChunkName: "modules__ruleengine__pages__RuleSetDetailPage" */'@/modules/ruleengine/pages/RuleSetDetailPage.tsx')),
-'13': React.lazy(() => import(/* webpackChunkName: "modules__dingtalk-sync__pages__DepartmentListPage" */'@/modules/dingtalk-sync/pages/DepartmentListPage.tsx')),
-'14': React.lazy(() => import(/* webpackChunkName: "modules__dingtalk-sync__pages__SyncLogListPage" */'@/modules/dingtalk-sync/pages/SyncLogListPage.tsx')),
+'10': React.lazy(() => import(/* webpackChunkName: "modules__judge__pages__CommandJudgePage" */'@/modules/judge/pages/CommandJudgePage.tsx')),
+'11': React.lazy(() => import(/* webpackChunkName: "modules__judge__pages__MonitorJudgePage" */'@/modules/judge/pages/MonitorJudgePage.tsx')),
+'12': React.lazy(() => import(/* webpackChunkName: "modules__user__pages__UserListPage" */'@/modules/user/pages/UserListPage.tsx')),
+'13': React.lazy(() => import(/* webpackChunkName: "modules__ruleengine__pages__RuleSetListPage" */'@/modules/ruleengine/pages/RuleSetListPage.tsx')),
+'14': React.lazy(() => import(/* webpackChunkName: "modules__ruleengine__pages__RuleSetDetailPage" */'@/modules/ruleengine/pages/RuleSetDetailPage.tsx')),
+'15': React.lazy(() => import(/* webpackChunkName: "modules__dingtalk-sync__pages__DepartmentListPage" */'@/modules/dingtalk-sync/pages/DepartmentListPage.tsx')),
+'16': React.lazy(() => import(/* webpackChunkName: "modules__dingtalk-sync__pages__SyncLogListPage" */'@/modules/dingtalk-sync/pages/SyncLogListPage.tsx')),
 },
   };
 }
