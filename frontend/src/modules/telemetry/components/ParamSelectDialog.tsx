@@ -277,6 +277,17 @@ const ParamSelectDialog: React.FC<ParamSelectDialogProps> = ({
     return new Set(checkedKeys.filter((k) => String(k).split('-').length === 3)).size;
   }, [checkedKeys]);
 
+  // 全部可选参数总数
+  const totalParamCount = useMemo(() => {
+    let count = 0;
+    for (const sysGroup of paramGroups) {
+      for (const pkg of sysGroup.packageGroups) {
+        count += pkg.paramList.length;
+      }
+    }
+    return count;
+  }, [paramGroups]);
+
   // 包的 checkbox 状态
   const getPackageCheckState = useCallback(
     (pkg: PackageItem) => {
@@ -390,13 +401,6 @@ const ParamSelectDialog: React.FC<ParamSelectDialogProps> = ({
       message.success('分组已保存');
     }
   };
-
-  // 保存按钮标签
-  const saveGroupButtonLabel = useMemo(() => {
-    if (!newGroupName.trim()) return '保存';
-    const exists = savedGroups.some((g) => g.name === newGroupName.trim());
-    return exists ? '覆盖' : '新增';
-  }, [newGroupName, savedGroups]);
 
   // 是否可以保存
   const canSaveGroup = useMemo(() => {
@@ -626,19 +630,29 @@ const ParamSelectDialog: React.FC<ParamSelectDialogProps> = ({
       <div style={{ flex: 1, display: 'flex', gap: 8, padding: 12, minHeight: 0 }}>
         {/* 中栏：参数选择 */}
         <div style={{ flex: 1, display: 'flex', flexDirection: 'column', border: '1px solid #f0f0f0', borderRadius: 6, padding: 8, background: '#fafafa' }}>
-          <div style={{ marginBottom: 8 }}>
-            <div style={{ fontWeight: 600, fontSize: 14 }}>遥测参数</div>
-            <div style={{ fontSize: 12, color: '#8c8c8c', marginTop: 2 }}>先选卫星后可直接搜索参数，也可按遥测包精确筛选</div>
+          <div style={{ marginBottom: 8, display: 'flex', alignItems: 'baseline', justifyContent: 'space-between' }}>
+            <div>
+              <span style={{ fontWeight: 600, fontSize: 14 }}>遥测参数</span>
+              <span style={{ fontSize: 12, color: '#8c8c8c', marginLeft: 8 }}>先选卫星后可直接搜索参数，也可按遥测包精确筛选</span>
+            </div>
+            <span style={{ fontSize: 12, color: '#8c8c8c', flex: 'none', marginLeft: 8 }}>
+              {selectedParamCount} / {totalParamCount}
+            </span>
           </div>
           <div style={{ marginBottom: 8 }}>
             <Input
               size="small"
-              placeholder="快速找参数"
+              placeholder="输入参数名称或编码快速查找"
               prefix={<SearchOutlined />}
               value={quickSearchText}
               onChange={(e) => setQuickSearchText(e.target.value)}
               allowClear
             />
+            <div style={{ fontSize: 12, color: '#8c8c8c', marginTop: 4 }}>
+              {quickSearchResults
+                ? `找到 ${quickSearchResults.length} 个匹配参数，点击结果即可加入或取消`
+                : `已加载 ${totalParamCount} 个可选参数，点击结果即可加入或取消`}
+            </div>
           </div>
           {quickSearchResults ? (
             /* 快速找参数结果：跨分包展示 */
@@ -701,7 +715,6 @@ const ParamSelectDialog: React.FC<ParamSelectDialogProps> = ({
                     checkedKeys={selectedSatelliteIds}
                     onCheck={handleSatelliteCheck}
                     defaultExpandAll
-                    height={300}
                   />
                 )}
               </div>
@@ -823,7 +836,11 @@ const ParamSelectDialog: React.FC<ParamSelectDialogProps> = ({
 
         {/* 右栏：当前选择的参数 */}
         <div style={{ width: 450, display: 'flex', flexDirection: 'column', border: '1px solid #f0f0f0', borderRadius: 6, padding: 8, background: '#fafafa' }}>
-          <div style={{ fontWeight: 600, marginBottom: 8 }}>当前选择的参数</div>
+          <div style={{ fontWeight: 600, marginBottom: 2, display: 'flex', alignItems: 'center', gap: 8 }}>
+            <span>已选参数</span>
+            {selectedParamCount > 0 && <Tag color="blue">{selectedParamCount}</Tag>}
+          </div>
+          <div style={{ fontSize: 12, color: '#8c8c8c', marginBottom: 8 }}>按卫星与遥测包自动归类展示</div>
           <div style={{ display: 'flex', gap: 8, marginBottom: 8 }}>
             <Input
               size="small"
@@ -840,7 +857,7 @@ const ParamSelectDialog: React.FC<ParamSelectDialogProps> = ({
               disabled={!canSaveGroup}
               onClick={saveGroup}
             >
-              {saveGroupButtonLabel}
+              新增参数配置
             </Button>
           </div>
           <div style={{ flex: 1, overflow: 'auto', border: '1px solid #f0f0f0', borderRadius: 4, background: '#fff', padding: 4 }}>
@@ -850,17 +867,15 @@ const ParamSelectDialog: React.FC<ParamSelectDialogProps> = ({
               <Tree
                 treeData={selectedTreeData}
                 defaultExpandAll
-                height={300}
                 selectable={false}
               />
             )}
           </div>
-          <div style={{ borderTop: '1px solid #f0f0f0', paddingTop: 8, marginTop: 8, display: 'flex', justifyContent: 'flex-end', gap: 8 }}>
-            <Button size="small" type="link" danger onClick={removeSelectedParams}>移除</Button>
-            <Button size="small" type="link" onClick={() => {
-              setPkgSearchText('');
-              setParamSearchText('');
-            }}>重置</Button>
+          <div style={{ borderTop: '1px solid #f0f0f0', paddingTop: 8, marginTop: 8, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <span style={{ fontSize: 12, color: '#8c8c8c' }}>
+              {selectedParamCount} 个参数，{selectedSatelliteLeafIds.length} 颗卫星
+            </span>
+            <Button size="small" type="link" danger onClick={removeSelectedParams}>清空</Button>
           </div>
         </div>
       </div>
