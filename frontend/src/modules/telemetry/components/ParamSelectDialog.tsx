@@ -4,6 +4,7 @@ import { useState, useEffect, useCallback, useMemo, useRef, type Key } from 'rea
 import type { DataNode } from 'antd/es/tree';
 import { fetchParamGroups } from '../api';
 import type { ParamGroupRes, SavedParamGroup, CustomParamRow, PackageParamGroup } from '../types';
+import type { SatelliteGroupNode } from '@/modules/satellite/types';
 
 const STORAGE_KEY = 'custom_param_groups';
 
@@ -13,6 +14,7 @@ interface ParamSelectDialogProps {
   onApply: (payload: { rows: CustomParamRow[]; satelliteCount: number; paramCount: number }) => void;
   satelliteIds: string[];
   satelliteIdNameMap?: Record<string, { cnName?: string }>;
+  satelliteGroups?: SatelliteGroupNode[];
 }
 
 // 包项接口
@@ -28,6 +30,7 @@ const ParamSelectDialog: React.FC<ParamSelectDialogProps> = ({
   onApply,
   satelliteIds,
   satelliteIdNameMap = {},
+  satelliteGroups = [],
 }) => {
   const [paramGroups, setParamGroups] = useState<ParamGroupRes[]>([]);
   const [loading, setLoading] = useState(false);
@@ -41,7 +44,10 @@ const ParamSelectDialog: React.FC<ParamSelectDialogProps> = ({
   const [pkgSearchText, setPkgSearchText] = useState('');
   const [paramSearchText, setParamSearchText] = useState('');
   const [selectedGroupIds, setSelectedGroupIds] = useState<string[]>([]);
+  const [selectedSatelliteIds, setSelectedSatelliteIds] = useState<string[]>([]);
+  const [satelliteSearchText, setSatelliteSearchText] = useState('');
   const importInputRef = useRef<HTMLInputElement>(null);
+  const pendingRestoreGroupRef = useRef<SavedParamGroup | null>(null);
 
   // 加载保存的分组
   useEffect(() => {
@@ -51,13 +57,98 @@ const ParamSelectDialog: React.FC<ParamSelectDialogProps> = ({
     } catch {}
   }, []);
 
+  // 将卫星分组数据递归转为 Ant Design Tree 的 DataNode 格式
+  const buildSatelliteTree = useCallback((nodes: SatelliteGroupNode[]): DataNode[] => {
+    return nodes.map((node) => ({
+      title: node.label,
+      key: node.value,
+      children: node.children?.length ? buildSatelliteTree(node.children) : undefined,
+      isLeaf: !node.children?.length,
+    }));
+  }, []);
+
+  // 递归过滤卫星树
+  const filterSatelliteTree = useCallback((nodes: DataNode[], keyword: string): DataNode[] => {
+    if (!keyword) return nodes;
+    return nodes
+      .map((node) => {
+        const children = node.children ? filterSatelliteTree(node.children, keyword) : undefined;
+        const selfMatch = String(node.title).toLowerCase().includes(keyword);
+        if (selfMatch || (children && children.length > 0)) {
+          return { ...node, children };
+        }
+        return null;
+      })
+      .filter(Boolean) as DataNode[];
+  }, []);
+
+  // 收集树中所有叶子节点的 key
+  const collectLeafKeys = useCallback((nodes: DataNode[]): Set<string> => {
+    const leafSet = new Set<string>();
+    const walk = (nodeList: DataNode[]) => {
+      nodeList.forEach((node) => {
+        if (!node.children?.length) {
+          leafSet.add(String(node.key));
+        } else {
+          walk(node.children);
+        }
+      });
+    };
+    walk(nodes);
+    return leafSet;
+  }, []);
+
+  // 完整卫星树
+  const fullSatelliteTree = useMemo(() => buildSatelliteTree(satelliteGroups), [satelliteGroups, buildSatelliteTree]);
+
+  // 过滤后的卫星树
+  const filteredSatelliteTree = useMemo(() => {
+    const keyword = satelliteSearchText.trim().toLowerCase();
+    return filterSatelliteTree(fullSatelliteTree, keyword);
+  }, [fullSatelliteTree, satelliteSearchText, filterSatelliteTree]);
+
+  // 所有叶子节点 key 集合
+  const allLeafKeys = useMemo(() => collectLeafKeys(fullSatelliteTree), [fullSatelliteTree, collectLeafKeys]);
+
+  // 当前选中的卫星中只保留叶子节点
+  const selectedSatelliteLeafIds = useMemo(() => {
+    return selectedSatelliteIds.filter((id) => allLeafKeys.has(id));
+  }, [selectedSatelliteIds, allLeafKeys]);
+
+  // 卫星 checkbox 变化
+  const handleSatelliteCheck = useCallback((checked: any) => {
+    const keys: string[] = Array.isArray(checked) ? checked.map(String) : (checked as any)?.checked?.map?.(String) || [];
+    setSelectedSatelliteIds(keys);
+  }, []);
+
+  // 卫星名称查找（从卫星树中构建）
+  const satelliteNameLookup = useMemo(() => {
+    const map = new Map<string, string>();
+    const walk = (nodes: SatelliteGroupNode[]) => {
+      nodes.forEach((node) => {
+        map.set(node.value, node.label);
+        if (node.children) walk(node.children);
+      });
+    };
+    walk(satelliteGroups);
+    Object.entries(satelliteIdNameMap).forEach(([key, val]) => {
+      if (!map.has(key) && val.cnName) map.set(key, val.cnName);
+    });
+    return map;
+  }, [satelliteGroups, satelliteIdNameMap]);
+
   // 加载参数包
   useEffect(() => {
-    if (!open || satelliteIds.length === 0) return;
+    if (!open || selectedSatelliteLeafIds.length === 0) {
+      if (open && selectedSatelliteLeafIds.length === 0) {
+        setParamGroups([]);
+      }
+      return;
+    }
     const load = async () => {
       setLoading(true);
       try {
-        const data = await fetchParamGroups(satelliteIds, true);
+        const data = await fetchParamGroups(selectedSatelliteLeafIds, true);
         setParamGroups(data);
         if (data.length > 0 && !activeTab) {
           setActiveTab(data[0].sysCode);
@@ -69,7 +160,7 @@ const ParamSelectDialog: React.FC<ParamSelectDialogProps> = ({
       }
     };
     load();
-  }, [open, satelliteIds]);
+  }, [open, selectedSatelliteLeafIds]);
 
   // 当前 Tab 下的包列表
   const currentPackages = useMemo((): PackageItem[] => {
@@ -104,15 +195,6 @@ const ParamSelectDialog: React.FC<ParamSelectDialogProps> = ({
       (p) => p.pc.toLowerCase().includes(kw) || p.pn.toLowerCase().includes(kw),
     );
   }, [focusedPkgParams, paramSearchText]);
-
-  // 构建卫星树形数据
-  const satelliteTreeData = useMemo((): DataNode[] => {
-    // 使用 satelliteIdNameMap 构建简单列表
-    return satelliteIds.map((satId) => ({
-      title: satelliteIdNameMap[satId]?.cnName || satId,
-      key: `sat_${satId}`,
-    }));
-  }, [satelliteIds, satelliteIdNameMap]);
 
   // 构建参数树形数据（用于左侧树视图）
   const treeData: DataNode[] = paramGroups.map((sysGroup) => ({
@@ -160,8 +242,8 @@ const ParamSelectDialog: React.FC<ParamSelectDialogProps> = ({
         for (const param of pkg.paramList) {
           const paramKey = `${sysGroup.sysCode}-${pkg.pkgCode}-${param.pc}`;
           if (keySet.has(sysGroup.sysCode) || keySet.has(pkgKey) || keySet.has(paramKey)) {
-            for (const satId of satelliteIds) {
-              const satName = satelliteIdNameMap[satId]?.cnName || satId;
+            for (const satId of selectedSatelliteLeafIds) {
+              const satName = satelliteNameLookup.get(satId) || satId;
               rows.push({
                 satelliteName: satName,
                 satelliteId: satId,
@@ -181,7 +263,7 @@ const ParamSelectDialog: React.FC<ParamSelectDialogProps> = ({
       }
     }
     return rows;
-  }, [checkedKeys, paramGroups, satelliteIds, satelliteIdNameMap]);
+  }, [checkedKeys, paramGroups, selectedSatelliteLeafIds, satelliteNameLookup]);
 
   // 从选中构建保存分组的 paramIdMap
   const buildParamIdMap = useCallback((): Record<string, Record<string, string>> => {
@@ -194,7 +276,7 @@ const ParamSelectDialog: React.FC<ParamSelectDialogProps> = ({
         for (const param of pkg.paramList) {
           const paramKey = `${sysGroup.sysCode}-${pkg.pkgCode}-${param.pc}`;
           if (keySet.has(sysGroup.sysCode) || keySet.has(pkgKey) || keySet.has(paramKey)) {
-            for (const satId of satelliteIds) {
+            for (const satId of selectedSatelliteLeafIds) {
               if (!paramIdMap[satId]) paramIdMap[satId] = {};
               paramIdMap[satId][param.pn] = param.paramId?.[satId] || `${satId}_${param.pc}`;
             }
@@ -203,7 +285,7 @@ const ParamSelectDialog: React.FC<ParamSelectDialogProps> = ({
       }
     }
     return paramIdMap;
-  }, [checkedKeys, paramGroups, satelliteIds]);
+  }, [checkedKeys, paramGroups, selectedSatelliteLeafIds]);
 
   // 已选参数数量
   const selectedParamCount = useMemo(() => {
@@ -293,7 +375,7 @@ const ParamSelectDialog: React.FC<ParamSelectDialogProps> = ({
     const group: SavedParamGroup = {
       id: Date.now().toString(),
       name: newGroupName.trim(),
-      satelliteIds,
+      satelliteIds: selectedSatelliteLeafIds,
       packageValue: focusedPkgCode || paramGroups[0]?.packageGroups[0]?.pkgCode || '',
       paramIdMap,
       createdAt: new Date().toISOString(),
@@ -324,6 +406,16 @@ const ParamSelectDialog: React.FC<ParamSelectDialogProps> = ({
 
   // 加载分组
   const loadGroup = (group: SavedParamGroup) => {
+    // 同步卫星选择（会触发 paramGroups 重新加载）
+    setSelectedSatelliteIds(group.satelliteIds);
+    // 保存待恢复的分组，等 paramGroups 加载完成后恢复参数勾选
+    pendingRestoreGroupRef.current = group;
+    // 尝试立即匹配（如果当前 paramGroups 已包含所需数据）
+    restoreParamsFromGroup(group);
+  };
+
+  // 从分组恢复参数勾选
+  const restoreParamsFromGroup = useCallback((group: SavedParamGroup) => {
     const keys: Key[] = [];
     for (const sysGroup of paramGroups) {
       for (const pkg of sysGroup.packageGroups) {
@@ -338,9 +430,20 @@ const ParamSelectDialog: React.FC<ParamSelectDialogProps> = ({
         }
       }
     }
-    setCheckedKeys(keys);
-    message.success(`已加载分组 "${group.name}"`);
-  };
+    if (keys.length > 0) {
+      setCheckedKeys(keys);
+      pendingRestoreGroupRef.current = null;
+      message.success(`已加载分组 "${group.name}"`);
+    }
+  }, [paramGroups]);
+
+  // 当 paramGroups 更新后，检查是否有待恢复的分组
+  useEffect(() => {
+    const pending = pendingRestoreGroupRef.current;
+    if (pending && paramGroups.length > 0) {
+      restoreParamsFromGroup(pending);
+    }
+  }, [paramGroups, restoreParamsFromGroup]);
 
   // 导出单个分组
   const exportGroup = (group: SavedParamGroup) => {
@@ -453,7 +556,7 @@ const ParamSelectDialog: React.FC<ParamSelectDialogProps> = ({
     const paramIds = [...new Set(rows.map((r) => r.paramId))];
     onApply({
       rows,
-      satelliteCount: satelliteIds.length,
+      satelliteCount: selectedSatelliteLeafIds.length,
       paramCount: paramIds.length,
     });
     onClose();
@@ -563,17 +666,30 @@ const ParamSelectDialog: React.FC<ParamSelectDialogProps> = ({
           <div style={{ fontWeight: 600, marginBottom: 8 }}>参数选择</div>
           <div style={{ flex: 1, display: 'flex', gap: 8, minHeight: 0 }}>
             {/* 卫星树 */}
-            <div style={{ width: 160, border: '1px solid #f0f0f0', borderRadius: 4, background: '#fff', display: 'flex', flexDirection: 'column' }}>
+            <div style={{ width: 180, border: '1px solid #f0f0f0', borderRadius: 4, background: '#fff', display: 'flex', flexDirection: 'column' }}>
               <div style={{ padding: 8, borderBottom: '1px solid #f0f0f0' }}>
-                <Input size="small" placeholder="搜索卫星" allowClear />
+                <Input
+                  size="small"
+                  placeholder="搜索卫星"
+                  value={satelliteSearchText}
+                  onChange={(e) => setSatelliteSearchText(e.target.value)}
+                  allowClear
+                />
               </div>
               <div style={{ flex: 1, overflow: 'auto', padding: 4 }}>
-                <Tree
-                  checkable
-                  treeData={satelliteTreeData}
-                  defaultExpandAll
-                  height={300}
-                />
+                {filteredSatelliteTree.length === 0 ? (
+                  <Empty description="暂无卫星数据" image={Empty.PRESENTED_IMAGE_SIMPLE} style={{ marginTop: 20 }} />
+                ) : (
+                  <Tree
+                    checkable
+                    checkStrictly
+                    treeData={filteredSatelliteTree}
+                    checkedKeys={selectedSatelliteIds}
+                    onCheck={handleSatelliteCheck}
+                    defaultExpandAll
+                    height={300}
+                  />
+                )}
               </div>
             </div>
 
@@ -707,7 +823,7 @@ const ParamSelectDialog: React.FC<ParamSelectDialogProps> = ({
             </Button>
           </div>
           <div style={{ display: 'flex', gap: 8, marginBottom: 8 }}>
-            <Tag>卫星: {satelliteIds.length}</Tag>
+            <Tag>卫星: {selectedSatelliteLeafIds.length}</Tag>
             <Tag>参数: {selectedParamCount}</Tag>
           </div>
           <div style={{ flex: 1, overflow: 'auto', border: '1px solid #f0f0f0', borderRadius: 4, background: '#fff', padding: 4 }}>

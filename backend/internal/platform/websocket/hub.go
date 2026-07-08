@@ -379,12 +379,15 @@ func (h *Hub) BroadcastCustomParam(paramID string, data any) {
 		return
 	}
 
+	log.Printf("[WebSocket] BroadcastCustomParam: paramID=%s, 总客户端数=%d", paramID, len(h.clients))
+	matchCount := 0
 	for client := range h.clients {
 		if !client.subscriptions[MsgTypeCustomParam] {
 			continue
 		}
 		// 如果客户端没有指定关注的参数ID，则发送所有 CustomParam 消息
 		if len(client.customParams) == 0 {
+			matchCount++
 			select {
 			case client.Send <- payload:
 			default:
@@ -395,6 +398,7 @@ func (h *Hub) BroadcastCustomParam(paramID string, data any) {
 		}
 		// 否则只发送客户端关注的参数
 		if client.customParams[paramID] {
+			matchCount++
 			select {
 			case client.Send <- payload:
 			default:
@@ -403,6 +407,7 @@ func (h *Hub) BroadcastCustomParam(paramID string, data any) {
 			}
 		}
 	}
+	log.Printf("[WebSocket] BroadcastCustomParam完成: paramID=%s, 匹配客户端数=%d", paramID, matchCount)
 }
 
 // WritePump 从 client.Send 通道读取消息并写入 WebSocket
@@ -580,6 +585,7 @@ func (h *Hub) handleClientMessage(client *Client, msg *ClientMessage) {
 			return
 		}
 		client.subscriptions[MsgTypeCustomParam] = true
+		client.customParams = make(map[string]bool)
 		for _, pid := range paramIDs {
 			client.customParams[pid] = true
 		}

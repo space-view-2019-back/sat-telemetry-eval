@@ -41,7 +41,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 1
+        "register": 0
       },
       "enableBy": "register"
     },
@@ -54,7 +54,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 25
+        "register": 26
       },
       "enableBy": "register"
     },
@@ -85,10 +85,10 @@
       "time": {
         "hooks": {
           "onStart": [
-            36
+            3
           ]
         },
-        "register": 3
+        "register": 4
       },
       "enableBy": "register"
     },
@@ -105,7 +105,7 @@
             0
           ]
         },
-        "register": 1
+        "register": 0
       },
       "enableBy": "register"
     },
@@ -118,7 +118,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 1
+        "register": 4
       },
       "enableBy": "register"
     },
@@ -132,10 +132,10 @@
       "time": {
         "hooks": {
           "modifyAppData": [
-            229
+            213
           ]
         },
-        "register": 24
+        "register": 31
       },
       "enableBy": "register"
     },
@@ -185,7 +185,7 @@
             0
           ]
         },
-        "register": 0
+        "register": 1
       },
       "enableBy": "register"
     },
@@ -215,7 +215,7 @@
             0
           ]
         },
-        "register": 12
+        "register": 14
       },
       "enableBy": "register"
     },
@@ -1081,7 +1081,7 @@
       "time": {
         "hooks": {
           "onStart": [
-            1
+            0
           ]
         },
         "register": 1
@@ -1110,7 +1110,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 76
+        "register": 82
       },
       "enableBy": "register"
     },
@@ -1123,7 +1123,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 48
+        "register": 58
       },
       "enableBy": "config"
     },
@@ -1136,7 +1136,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 22
+        "register": 24
       },
       "enableBy": "config"
     },
@@ -1153,7 +1153,7 @@
             0
           ]
         },
-        "register": 1
+        "register": 0
       },
       "enableBy": "register"
     },
@@ -1166,7 +1166,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 1
+        "register": 2
       },
       "enableBy": "register"
     },
@@ -1179,7 +1179,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 3
+        "register": 2
       },
       "enableBy": "config"
     },
@@ -1193,10 +1193,10 @@
       "time": {
         "hooks": {
           "onStart": [
-            1
+            2
           ]
         },
-        "register": 30
+        "register": 35
       }
     },
     "./node_modules/@umijs/preset-umi/dist/features/mpa/mpa": {
@@ -1208,7 +1208,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 2
+        "register": 5
       },
       "enableBy": "config"
     },
@@ -1221,7 +1221,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 1
+        "register": 2
       }
     },
     "./node_modules/@umijs/preset-umi/dist/features/overrides/overrides": {
@@ -1246,7 +1246,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 1
+        "register": 2
       },
       "enableBy": "config"
     },
@@ -1260,7 +1260,7 @@
       "time": {
         "hooks": {
           "modifyConfig": [
-            0
+            1
           ]
         },
         "register": 3
@@ -1275,7 +1275,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 0
+        "register": 1
       },
       "enableBy": "register"
     },
@@ -1288,7 +1288,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 2
+        "register": 3
       },
       "enableBy": "register"
     },
@@ -1301,7 +1301,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 1
+        "register": 0
       },
       "enableBy": "config"
     },
@@ -1314,7 +1314,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 0
+        "register": 1
       },
       "enableBy": "config"
     },
@@ -1327,7 +1327,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 2
+        "register": 1
       },
       "enableBy": "register"
     },
@@ -1340,7 +1340,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 6
+        "register": 7
       },
       "enableBy": "register"
     },
@@ -1366,7 +1366,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 0
+        "register": 1
       }
     },
     "./node_modules/@umijs/preset-umi/dist/features/ssr/ssr": {
@@ -1417,7 +1417,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 3
+        "register": 4
       },
       "enableBy": "config"
     },
@@ -1430,7 +1430,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 1
+        "register": 0
       },
       "enableBy": "config"
     },
@@ -1443,7 +1443,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 8
+        "register": 10
       }
     },
     "./node_modules/@umijs/preset-umi/dist/features/monorepo/redirect": {
@@ -1455,7 +1455,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 22
+        "register": 27
       },
       "enableBy": "config"
     },
@@ -1506,7 +1506,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 0
+        "register": 1
       },
       "enableBy": "config"
     },
@@ -1519,7 +1519,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 2
+        "register": 1
       }
     },
     "./node_modules/@umijs/preset-umi/dist/features/swc/swc": {
@@ -1573,7 +1573,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 1
+        "register": 2
       }
     },
     "./node_modules/@umijs/preset-umi/dist/features/hmrGuardian/hmrGuardian": {
@@ -1585,7 +1585,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 4
+        "register": 5
       }
     },
     "./node_modules/@umijs/preset-umi/dist/features/routePreloadOnLoad/routePreloadOnLoad": {
@@ -1597,7 +1597,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 28
+        "register": 32
       }
     },
     "./node_modules/@umijs/preset-umi/dist/features/forget/forget": {
@@ -1609,7 +1609,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 1
+        "register": 2
       },
       "enableBy": "config"
     },
@@ -1635,7 +1635,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 5
+        "register": 6
       },
       "enableBy": "register"
     },
@@ -1648,7 +1648,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 36
+        "register": 40
       },
       "enableBy": "register"
     },
@@ -1662,10 +1662,10 @@
       "time": {
         "hooks": {
           "modifyAppData": [
-            23
+            22
           ]
         },
-        "register": 51
+        "register": 54
       }
     },
     "./node_modules/@umijs/preset-umi/dist/commands/help": {
@@ -1677,7 +1677,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 0
+        "register": 1
       },
       "enableBy": "register"
     },
@@ -1690,7 +1690,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 1
+        "register": 0
       },
       "enableBy": "register"
     },
@@ -1703,7 +1703,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 0
+        "register": 1
       },
       "enableBy": "register"
     },
@@ -1742,7 +1742,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 3
+        "register": 4
       },
       "enableBy": "register"
     },
@@ -1794,7 +1794,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 0
+        "register": 1
       },
       "enableBy": "register"
     },
@@ -1807,7 +1807,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 1
+        "register": 0
       },
       "enableBy": "register"
     },
@@ -1820,7 +1820,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 0
+        "register": 1
       },
       "enableBy": "register"
     },
@@ -1911,7 +1911,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 23
+        "register": 28
       },
       "enableBy": "register"
     },
@@ -1924,7 +1924,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 1
+        "register": 2
       },
       "enableBy": "register"
     },
@@ -1937,7 +1937,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 5
+        "register": 4
       },
       "enableBy": "register"
     },
@@ -1950,7 +1950,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 0
+        "register": 1
       },
       "enableBy": "register"
     }
@@ -2257,7 +2257,7 @@
       "parentId": "3",
       "id": "9",
       "absPath": "/custom-param-monitor",
-      "__content": "import { PageContainer } from '@ant-design/pro-components';\nimport { Splitter, message } from 'antd';\nimport { useState, useCallback, useRef } from 'react';\nimport { useSatelliteStore } from '@/modules/satellite/store';\nimport ConfigToolbarPanel from '../components/ConfigToolbarPanel';\nimport CustomParamDisplayTable from '../components/CustomParamDisplayTable';\nimport ParamSelectDialog from '../components/ParamSelectDialog';\nimport { useCustomParamWebSocket, type CustomParamUpdate } from '../hooks/useCustomParamWebSocket';\nimport type { CustomParamRow, SavedParamGroup } from '../types';\n\nconst STORAGE_KEY = 'custom_param_groups';\n\nconst CustomParamMonitorPage: React.FC = () => {\n  const [configDialogVisible, setConfigDialogVisible] = useState(false);\n  const [displayRows, setDisplayRows] = useState<CustomParamRow[]>([]);\n  const [activeGroupId, setActiveGroupId] = useState<string>();\n  const selectedSatelliteIds = useSatelliteStore((s) => s.selectedSatelliteIds);\n  const satelliteGroups = useSatelliteStore((s) => s.satelliteGroups);\n\n  const satelliteIds = selectedSatelliteIds.map((ids) => ids[ids.length - 1] || '');\n\n  // 构建卫星ID到名称的映射\n  const satelliteIdNameMap: Record<string, { cnName?: string }> = {};\n  const buildNameMap = (nodes: any[]) => {\n    for (const node of nodes) {\n      if (node.value) {\n        satelliteIdNameMap[String(node.value)] = { cnName: node.label };\n      }\n      if (node.children) buildNameMap(node.children);\n    }\n  };\n  buildNameMap(satelliteGroups);\n\n  // 处理 WebSocket 推送的自定义参数数据\n  const handleCustomParamData = useCallback((update: CustomParamUpdate) => {\n    setDisplayRows((prev) => {\n      const idx = prev.findIndex((r) => r.paramId === update.paramId);\n      if (idx === -1) return prev;\n      const next = [...prev];\n      next[idx] = {\n        ...next[idx],\n        currentValue: update.paramValue,\n        rawValue: update.rawValue,\n        updateTime: update.satelliteTime || new Date().toLocaleString(),\n      };\n      return next;\n    });\n  }, []);\n\n  const { subscribeParams } = useCustomParamWebSocket(handleCustomParamData);\n\n  const handleApply = useCallback(\n    (payload: { rows: CustomParamRow[]; satelliteCount: number; paramCount: number }) => {\n      setDisplayRows(payload.rows);\n      // 订阅选中的参数\n      const paramIds = [...new Set(payload.rows.map((r) => r.paramId))];\n      subscribeParams(paramIds);\n      message.success(`已订阅 ${payload.paramCount} 个参数`);\n    },\n    [subscribeParams],\n  );\n\n  const handleSelectGroup = useCallback(\n    (group: SavedParamGroup) => {\n      setActiveGroupId(group.id);\n      // 从保存的分组恢复行数据\n      const rows: CustomParamRow[] = [];\n      for (const satId of group.satelliteIds) {\n        const satName = satelliteIdNameMap[satId]?.cnName || satId;\n        for (const [paramName, paramId] of Object.entries(group.paramIdMap?.[satId] || {})) {\n          rows.push({\n            satelliteName: satName,\n            satelliteId: satId,\n            modelName: '',\n            sourceLabel: group.packageValue || '',\n            paramName,\n            paramCode: '',\n            paramId: String(paramId),\n            currentValue: '',\n            rawValue: '',\n            unit: '',\n            updateTime: '',\n          });\n        }\n      }\n      handleApply({\n        rows,\n        satelliteCount: group.satelliteIds.length,\n        paramCount: rows.length,\n      });\n    },\n    [satelliteIdNameMap, handleApply],\n  );\n\n  const handleDeleteGroup = useCallback((groupId: string) => {\n    try {\n      const stored = localStorage.getItem(STORAGE_KEY);\n      if (stored) {\n        const groups = JSON.parse(stored) as SavedParamGroup[];\n        const updated = groups.filter((g) => g.id !== groupId);\n        localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));\n        message.success('分组已删除');\n      }\n    } catch {\n      // ignore\n    }\n  }, []);\n\n  return (\n    <PageContainer title=\"自定义参数监视\">\n      <Splitter style={{ height: 'calc(100vh - 220px)', background: '#fff', borderRadius: 8 }}>\n        <Splitter.Panel defaultSize={240} min={200} collapsible>\n          <ConfigToolbarPanel\n            savedGroups={(() => {\n              try {\n                const stored = localStorage.getItem(STORAGE_KEY);\n                return stored ? JSON.parse(stored) : [];\n              } catch {\n                return [];\n              }\n            })()}\n            activeGroupId={activeGroupId}\n            onOpenConfig={() => setConfigDialogVisible(true)}\n            onSelectGroup={handleSelectGroup}\n            onDeleteGroup={handleDeleteGroup}\n          />\n        </Splitter.Panel>\n        <Splitter.Panel>\n          <div style={{ padding: '0 8px', height: '100%', overflow: 'auto' }}>\n            <CustomParamDisplayTable rows={displayRows} height={500} />\n          </div>\n        </Splitter.Panel>\n      </Splitter>\n\n      <ParamSelectDialog\n        open={configDialogVisible}\n        onClose={() => setConfigDialogVisible(false)}\n        onApply={handleApply}\n        satelliteIds={satelliteIds}\n        satelliteIdNameMap={satelliteIdNameMap}\n      />\n    </PageContainer>\n  );\n};\n\nexport default CustomParamMonitorPage;\n",
+      "__content": "import { PageContainer } from '@ant-design/pro-components';\nimport { Splitter, message } from 'antd';\nimport { useState, useCallback, useRef, useEffect } from 'react';\nimport { useSatelliteStore } from '@/modules/satellite/store';\nimport ConfigToolbarPanel from '../components/ConfigToolbarPanel';\nimport CustomParamDisplayTable from '../components/CustomParamDisplayTable';\nimport ParamSelectDialog from '../components/ParamSelectDialog';\nimport { useCustomParamWebSocket, type CustomParamUpdate } from '../hooks/useCustomParamWebSocket';\nimport type { CustomParamRow, SavedParamGroup } from '../types';\n\nconst STORAGE_KEY = 'custom_param_groups';\n\nconst CustomParamMonitorPage: React.FC = () => {\n  const [configDialogVisible, setConfigDialogVisible] = useState(false);\n  const [displayRows, setDisplayRows] = useState<CustomParamRow[]>([]);\n  const [activeGroupId, setActiveGroupId] = useState<string>();\n  const selectedSatelliteIds = useSatelliteStore((s) => s.selectedSatelliteIds);\n  const satelliteGroups = useSatelliteStore((s) => s.satelliteGroups);\n  const fetchSatelliteGroups = useSatelliteStore((s) => s.fetchSatelliteGroups);\n\n  const satelliteIds = selectedSatelliteIds.map((ids) => ids[ids.length - 1] || '');\n\n  // 页面加载时获取卫星数据\n  useEffect(() => {\n    fetchSatelliteGroups();\n  }, [fetchSatelliteGroups]);\n\n  // 构建卫星ID到名称的映射\n  const satelliteIdNameMap: Record<string, { cnName?: string }> = {};\n  const buildNameMap = (nodes: any[]) => {\n    for (const node of nodes) {\n      if (node.value) {\n        satelliteIdNameMap[String(node.value)] = { cnName: node.label };\n      }\n      if (node.children) buildNameMap(node.children);\n    }\n  };\n  buildNameMap(satelliteGroups);\n\n  // 处理 WebSocket 推送的自定义参数数据\n  const handleCustomParamData = useCallback((update: CustomParamUpdate) => {\n    setDisplayRows((prev) => {\n      const idx = prev.findIndex((r) => r.paramId === update.paramId);\n      if (idx === -1) return prev;\n      const next = [...prev];\n      next[idx] = {\n        ...next[idx],\n        currentValue: update.paramValue,\n        rawValue: update.rawValue,\n        updateTime: update.satelliteTime || new Date().toLocaleString(),\n      };\n      return next;\n    });\n  }, []);\n\n  const { subscribeParams } = useCustomParamWebSocket(handleCustomParamData);\n\n  const handleApply = useCallback(\n    (payload: { rows: CustomParamRow[]; satelliteCount: number; paramCount: number }) => {\n      setDisplayRows(payload.rows);\n      // 订阅选中的参数\n      const paramIds = [...new Set(payload.rows.map((r) => r.paramId))];\n      subscribeParams(paramIds);\n      message.success(`已订阅 ${payload.paramCount} 个参数`);\n    },\n    [subscribeParams],\n  );\n\n  const handleSelectGroup = useCallback(\n    (group: SavedParamGroup) => {\n      setActiveGroupId(group.id);\n      // 从保存的分组恢复行数据\n      const rows: CustomParamRow[] = [];\n      for (const satId of group.satelliteIds) {\n        const satName = satelliteIdNameMap[satId]?.cnName || satId;\n        for (const [paramName, paramId] of Object.entries(group.paramIdMap?.[satId] || {})) {\n          rows.push({\n            satelliteName: satName,\n            satelliteId: satId,\n            modelName: '',\n            sourceLabel: group.packageValue || '',\n            paramName,\n            paramCode: '',\n            paramId: String(paramId),\n            currentValue: '',\n            rawValue: '',\n            unit: '',\n            updateTime: '',\n          });\n        }\n      }\n      handleApply({\n        rows,\n        satelliteCount: group.satelliteIds.length,\n        paramCount: rows.length,\n      });\n    },\n    [satelliteIdNameMap, handleApply],\n  );\n\n  const handleDeleteGroup = useCallback((groupId: string) => {\n    try {\n      const stored = localStorage.getItem(STORAGE_KEY);\n      if (stored) {\n        const groups = JSON.parse(stored) as SavedParamGroup[];\n        const updated = groups.filter((g) => g.id !== groupId);\n        localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));\n        message.success('分组已删除');\n      }\n    } catch {\n      // ignore\n    }\n  }, []);\n\n  return (\n    <PageContainer title=\"自定义参数监视\">\n      <Splitter style={{ height: 'calc(100vh - 220px)', background: '#fff', borderRadius: 8 }}>\n        <Splitter.Panel defaultSize={240} min={200} collapsible>\n          <ConfigToolbarPanel\n            savedGroups={(() => {\n              try {\n                const stored = localStorage.getItem(STORAGE_KEY);\n                return stored ? JSON.parse(stored) : [];\n              } catch {\n                return [];\n              }\n            })()}\n            activeGroupId={activeGroupId}\n            onOpenConfig={() => setConfigDialogVisible(true)}\n            onSelectGroup={handleSelectGroup}\n            onDeleteGroup={handleDeleteGroup}\n          />\n        </Splitter.Panel>\n        <Splitter.Panel>\n          <div style={{ padding: '0 8px', height: '100%', overflow: 'auto' }}>\n            <CustomParamDisplayTable rows={displayRows} height={500} />\n          </div>\n        </Splitter.Panel>\n      </Splitter>\n\n      <ParamSelectDialog\n        open={configDialogVisible}\n        onClose={() => setConfigDialogVisible(false)}\n        onApply={handleApply}\n        satelliteIds={satelliteIds}\n        satelliteIdNameMap={satelliteIdNameMap}\n        satelliteGroups={satelliteGroups}\n      />\n    </PageContainer>\n  );\n};\n\nexport default CustomParamMonitorPage;\n",
       "__isJSFile": true,
       "__absFile": "D:/UseWorkSpace/WorkspaceForGo/sat-telemetry-eval/frontend/src/modules/telemetry/pages/CustomParamMonitorPage.tsx"
     },

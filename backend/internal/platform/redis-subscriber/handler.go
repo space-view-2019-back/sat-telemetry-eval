@@ -368,6 +368,7 @@ func (h *Handler) handleTmParam(channel, payload string) {
 					"satelliteTime": satelliteTime,
 					"error":        param.Error,
 				}
+				log.Printf("[Redis] CustomParam广播: paramID=%s, rawValue=%s, paramValue=%s", param.ParamID, param.RawValue, param.ParamValue)
 				h.hub.BroadcastCustomParam(param.ParamID, customParamData)
 			}
 		}
