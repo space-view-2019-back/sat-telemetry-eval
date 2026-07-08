@@ -1,36 +1,56 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { Table } from 'antd';
-import type { ColumnsType } from 'antd/es/table';
-import type { FrameData, ShowType } from '../types';
-import { useSatelliteStore } from '../../satellite/store';
-import styles from '../pages/FrameMonitorPage.module.css';
+import { useEffect, useMemo, useRef, useState } from "react";
+import { Table } from "antd";
+import type { ColumnsType } from "antd/es/table";
+import type { FrameRow, ShowType } from "../types";
+import { useSatelliteStore } from "../../satellite/store";
+import styles from "../pages/FrameMonitorPage.module.css";
 
 interface FrameTableProps {
-  data: FrameData[];
+  frameRowsMap: Record<string, FrameRow[]>;
   showType: ShowType;
   rowLength: number;
-  gatherTime?: string;
   satelliteIds?: string[];
+  activeSatelliteId?: string;
+  onSatelliteChange?: (satelliteId: string) => void;
 }
 
 const FrameTable: React.FC<FrameTableProps> = ({
-  data,
-  showType,
+  frameRowsMap,
   rowLength,
-  gatherTime = '',
   satelliteIds = [],
+  activeSatelliteId = "",
+  onSatelliteChange,
 }) => {
-  const [selectedSatelliteId, setSelectedSatelliteId] = useState<string>('');
   const tableWrapRef = useRef<HTMLDivElement>(null);
   const [tableHeight, setTableHeight] = useState(300);
 
+  useEffect(() => {
+    console.log(frameRowsMap, "frameRowsMap");
+  }, [frameRowsMap]);
+
+  const satelliteNameMap = useSatelliteStore((s) => s.satelliteNameMap);
+
+  // 获取所有唯一的卫星 ID
+  const satelliteIdList = useMemo(() => {
+    const idSet = new Set<string>();
+    satelliteIds.forEach((id) => idSet.add(id));
+    return Array.from(idSet).map((id) => ({
+      value: id,
+      label: satelliteNameMap[id] || id,
+    }));
+  }, [satelliteIds, satelliteNameMap]);
+
   // 监听容器尺寸变化，动态计算表格高度
+  // 依赖 satelliteIdList.length：当卫星列表从空变为非空时，tableWrap div 才挂载到 DOM
   useEffect(() => {
     const el = tableWrapRef.current;
     if (!el) return;
 
     const updateHeight = () => {
-      setTableHeight(Math.max(120, el.clientHeight - 10));
+      // 动态获取表头高度，确保 body 填满剩余空间
+      const headerEl = el.querySelector(".ant-table-header");
+      const headerHeight = headerEl ? headerEl.clientHeight : 0;
+      setTableHeight(Math.max(120, el.clientHeight - headerHeight));
     };
 
     updateHeight();
@@ -38,80 +58,34 @@ const FrameTable: React.FC<FrameTableProps> = ({
     const observer = new ResizeObserver(updateHeight);
     observer.observe(el);
     return () => observer.disconnect();
-  }, []);
+  }, [satelliteIdList.length]);
 
-  const satelliteNameMap = useSatelliteStore((s) => s.satelliteNameMap);
+  // 选中卫星最新一帧切分好的网格行（在 hook 收到消息时已按行长度切分）
+  const rows = frameRowsMap[activeSatelliteId] || [];
+  const heightgatherTime = rows[0]?.gatherTime || "";
 
-  // 获取所有唯一的卫星 ID
-  const satelliteIdList = useMemo(() => {
-    const idSet = new Set<string>();
-    data.forEach((d) => {
-      if (d.satelliteId) idSet.add(d.satelliteId);
-    });
-    satelliteIds.forEach((id) => idSet.add(id));
-    return Array.from(idSet).map((id) => ({
-      value: id,
-      label: satelliteNameMap[id] || id,
-    }));
-  }, [data, satelliteIds, satelliteNameMap]);
-
-
-  // 自动选择第一个卫星
-  const activeSatelliteId = selectedSatelliteId || satelliteIdList[0]?.value || '';
-
-  // 过滤当前卫星的数据
-  const filteredData = useMemo(() => {
-    if (!activeSatelliteId) return data;
-    return data.filter((d) => d.satelliteId === activeSatelliteId);
-  }, [data, activeSatelliteId]);
-
-  const columns = useMemo<ColumnsType<FrameData>>(() => {
-    const cols: ColumnsType<FrameData> = [
+  const columns = useMemo<ColumnsType<FrameRow>>(() => {
+    const cols: ColumnsType<FrameRow> = [
       {
-        title: '序号',
-        key: 'seq',
+        title: "序号",
+        key: "seq",
         width: 60,
-        fixed: 'left',
-        align: 'center',
+        fixed: "left",
+        align: "center",
         render: (_: unknown, __: unknown, index: number) => index + 1,
-      },
-      {
-        title: '帧号',
-        dataIndex: 'frameNum',
-        key: 'frameNum',
-        width: 80,
-        fixed: 'left',
-        align: 'center',
-      },
-      {
-        title: '帧长',
-        dataIndex: 'frameLength',
-        key: 'frameLength',
-        width: 70,
-        align: 'center',
-      },
-      {
-        title: '时间',
-        dataIndex: 'frameTime',
-        key: 'frameTime',
-        width: 170,
       },
     ];
 
-    // 根据 rowLength 生成字节列
-    const byteCount = Math.min(rowLength, 64);
-    for (let i = 0; i < byteCount; i++) {
-      const byteIndex = i;
+    // 根据行长度生成字节列 W0..W{rowLength-1}
+    for (let i = 0; i < rowLength; i++) {
       cols.push({
         title: `W${i}`,
-        key: `byte_${i}`,
+        dataIndex: `W${i}`,
+        key: `W${i}`,
         width: Math.max(50, String(i).length * 8 + 40),
-        align: 'center',
-        render: (_: unknown, record: FrameData) => {
-          const hex = record.frameData || '';
-          const start = byteIndex * 2;
-          return hex.substring(start, start + 2) || '-';
-        },
+        align: "center",
+        render: (val: unknown) =>
+          val === "" || val == null ? "-" : String(val),
       });
     }
 
@@ -125,7 +99,7 @@ const FrameTable: React.FC<FrameTableProps> = ({
         <div className={styles.tableHeader}>
           <div className={styles.gatherTimeBox}>
             <span className={styles.gatherTimeLabel}>采集时间</span>
-            <span className={styles.gatherTimeValue}>{gatherTime || '--'}</span>
+            <span className={styles.gatherTimeValue}>{heightgatherTime || "--"}</span>
           </div>
           <div className={styles.satelliteTags}>
             {satelliteIdList.map((option) => (
@@ -133,9 +107,11 @@ const FrameTable: React.FC<FrameTableProps> = ({
                 key={option.value}
                 type="button"
                 className={`${styles.satelliteTag} ${
-                  activeSatelliteId === option.value ? styles.satelliteTagActive : ''
+                  activeSatelliteId === option.value
+                    ? styles.satelliteTagActive
+                    : ""
                 }`}
-                onClick={() => setSelectedSatelliteId(option.value)}
+                onClick={() => onSatelliteChange?.(option.value)}
               >
                 {option.label}
               </button>
@@ -147,13 +123,14 @@ const FrameTable: React.FC<FrameTableProps> = ({
       {/* 表格主体 */}
       {satelliteIdList.length > 0 ? (
         <div ref={tableWrapRef} className={styles.tableWrap}>
-          <Table<FrameData>
+          <Table<FrameRow>
             columns={columns}
-            dataSource={filteredData}
-            rowKey={(r) => `${r.satelliteId}-${r.frameNum}`}
+            dataSource={rows}
+            rowKey={(r) => r._key}
             pagination={false}
             size="small"
-            scroll={{ x: 'max-content', y: tableHeight }}
+            sticky={true}
+            scroll={{ x: "max-content", y: tableHeight }}
             bordered={false}
           />
         </div>

@@ -40,7 +40,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 14
+        "register": 0
       },
       "enableBy": "register"
     },
@@ -53,7 +53,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 58
+        "register": 25
       },
       "enableBy": "register"
     },
@@ -70,7 +70,7 @@
             0
           ]
         },
-        "register": 57
+        "register": 5
       },
       "enableBy": "register"
     },
@@ -84,10 +84,10 @@
       "time": {
         "hooks": {
           "onStart": [
-            3
+            4
           ]
         },
-        "register": 31
+        "register": 3
       },
       "enableBy": "register"
     },
@@ -104,7 +104,7 @@
             0
           ]
         },
-        "register": 9
+        "register": 1
       },
       "enableBy": "register"
     },
@@ -117,7 +117,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 13
+        "register": 1
       },
       "enableBy": "register"
     },
@@ -131,10 +131,10 @@
       "time": {
         "hooks": {
           "modifyAppData": [
-            63
+            33
           ]
         },
-        "register": 237
+        "register": 31
       },
       "enableBy": "register"
     },
@@ -147,7 +147,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 54
+        "register": 0
       },
       "enableBy": "register"
     },
@@ -167,7 +167,7 @@
             0
           ]
         },
-        "register": 19
+        "register": 2
       },
       "enableBy": "register"
     },
@@ -184,7 +184,7 @@
             0
           ]
         },
-        "register": 14
+        "register": 1
       },
       "enableBy": "register"
     },
@@ -197,7 +197,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 13
+        "register": 1
       },
       "enableBy": "config"
     },
@@ -211,10 +211,10 @@
       "time": {
         "hooks": {
           "modifyConfig": [
-            0
+            1
           ]
         },
-        "register": 100
+        "register": 12
       },
       "enableBy": "register"
     },
@@ -1066,7 +1066,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 19
+        "register": 1
       },
       "enableBy": "config"
     },
@@ -1080,7 +1080,7 @@
       "time": {
         "hooks": {
           "onStart": [
-            1
+            0
           ]
         },
         "register": 1
@@ -1096,7 +1096,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 16
+        "register": 2
       },
       "enableBy": "register"
     },
@@ -1109,7 +1109,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 156
+        "register": 113
       },
       "enableBy": "register"
     },
@@ -1122,7 +1122,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 1017
+        "register": 61
       },
       "enableBy": "config"
     },
@@ -1135,7 +1135,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 596
+        "register": 23
       },
       "enableBy": "config"
     },
@@ -1149,10 +1149,10 @@
       "time": {
         "hooks": {
           "modifyAppData": [
-            1
+            0
           ]
         },
-        "register": 25
+        "register": 1
       },
       "enableBy": "register"
     },
@@ -1165,7 +1165,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 14
+        "register": 1
       },
       "enableBy": "register"
     },
@@ -1178,7 +1178,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 12
+        "register": 3
       },
       "enableBy": "config"
     },
@@ -1192,10 +1192,10 @@
       "time": {
         "hooks": {
           "onStart": [
-            1
+            2
           ]
         },
-        "register": 131
+        "register": 41
       }
     },
     "./node_modules/@umijs/preset-umi/dist/features/mpa/mpa": {
@@ -1207,7 +1207,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 7
+        "register": 1
       },
       "enableBy": "config"
     },
@@ -1220,7 +1220,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 29
+        "register": 2
       }
     },
     "./node_modules/@umijs/preset-umi/dist/features/overrides/overrides": {
@@ -1232,7 +1232,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 1
+        "register": 0
       },
       "enableBy": "register"
     },
@@ -1245,7 +1245,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 12
+        "register": 2
       },
       "enableBy": "config"
     },
@@ -1262,7 +1262,7 @@
             1
           ]
         },
-        "register": 25
+        "register": 3
       }
     },
     "./node_modules/@umijs/preset-umi/dist/features/polyfill/publicPathPolyfill": {
@@ -1274,7 +1274,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 18
+        "register": 1
       },
       "enableBy": "register"
     },
@@ -1287,7 +1287,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 3
+        "register": 2
       },
       "enableBy": "register"
     },
@@ -1300,7 +1300,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 0
+        "register": 1
       },
       "enableBy": "config"
     },
@@ -1313,7 +1313,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 39
+        "register": 1
       },
       "enableBy": "config"
     },
@@ -1326,7 +1326,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 4
+        "register": 1
       },
       "enableBy": "register"
     },
@@ -1339,7 +1339,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 67
+        "register": 8
       },
       "enableBy": "register"
     },
@@ -1352,7 +1352,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 34
+        "register": 2
       },
       "enableBy": "config"
     },
@@ -1377,7 +1377,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 43
+        "register": 5
       },
       "enableBy": "config"
     },
@@ -1390,7 +1390,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 30
+        "register": 4
       },
       "enableBy": "register"
     },
@@ -1403,7 +1403,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 70
+        "register": 6
       },
       "enableBy": "register"
     },
@@ -1416,7 +1416,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 23
+        "register": 4
       },
       "enableBy": "config"
     },
@@ -1429,7 +1429,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 13
+        "register": 1
       },
       "enableBy": "config"
     },
@@ -1442,7 +1442,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 96
+        "register": 8
       }
     },
     "./node_modules/@umijs/preset-umi/dist/features/monorepo/redirect": {
@@ -1454,7 +1454,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 50
+        "register": 27
       },
       "enableBy": "config"
     },
@@ -1467,7 +1467,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 1
+        "register": 2
       }
     },
     "./node_modules/@umijs/preset-umi/dist/features/clickToComponent/clickToComponent": {
@@ -1518,7 +1518,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 6
+        "register": 1
       }
     },
     "./node_modules/@umijs/preset-umi/dist/features/swc/swc": {
@@ -1534,7 +1534,7 @@
             0
           ]
         },
-        "register": 17
+        "register": 1
       },
       "enableBy": "register"
     },
@@ -1547,7 +1547,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 51
+        "register": 4
       }
     },
     "./node_modules/@umijs/preset-umi/dist/features/mako/mako": {
@@ -1559,7 +1559,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 2
+        "register": 1
       },
       "enableBy": "config"
     },
@@ -1572,7 +1572,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 18
+        "register": 2
       }
     },
     "./node_modules/@umijs/preset-umi/dist/features/hmrGuardian/hmrGuardian": {
@@ -1584,7 +1584,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 17
+        "register": 3
       }
     },
     "./node_modules/@umijs/preset-umi/dist/features/routePreloadOnLoad/routePreloadOnLoad": {
@@ -1596,7 +1596,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 66
+        "register": 35
       }
     },
     "./node_modules/@umijs/preset-umi/dist/features/forget/forget": {
@@ -1608,7 +1608,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 26
+        "register": 2
       },
       "enableBy": "config"
     },
@@ -1621,7 +1621,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 22
+        "register": 2
       },
       "enableBy": "register"
     },
@@ -1634,7 +1634,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 120
+        "register": 5
       },
       "enableBy": "register"
     },
@@ -1647,7 +1647,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 342
+        "register": 46
       },
       "enableBy": "register"
     },
@@ -1661,10 +1661,10 @@
       "time": {
         "hooks": {
           "modifyAppData": [
-            30
+            34
           ]
         },
-        "register": 637
+        "register": 50
       }
     },
     "./node_modules/@umijs/preset-umi/dist/commands/help": {
@@ -1676,7 +1676,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 7
+        "register": 1
       },
       "enableBy": "register"
     },
@@ -1689,7 +1689,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 20
+        "register": 1
       },
       "enableBy": "register"
     },
@@ -1702,7 +1702,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 1
+        "register": 0
       },
       "enableBy": "register"
     },
@@ -1715,7 +1715,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 10
+        "register": 1
       },
       "enableBy": "register"
     },
@@ -1741,7 +1741,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 4
+        "register": 3
       },
       "enableBy": "register"
     },
@@ -1754,7 +1754,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 10
+        "register": 1
       },
       "enableBy": "register"
     },
@@ -1767,7 +1767,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 1
+        "register": 0
       },
       "enableBy": "register"
     },
@@ -1780,7 +1780,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 0
+        "register": 1
       },
       "enableBy": "register"
     },
@@ -1806,7 +1806,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 19
+        "register": 0
       },
       "enableBy": "register"
     },
@@ -1819,7 +1819,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 11
+        "register": 1
       },
       "enableBy": "register"
     },
@@ -1832,7 +1832,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 12
+        "register": 0
       },
       "enableBy": "register"
     },
@@ -1858,7 +1858,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 15
+        "register": 1
       },
       "enableBy": "register"
     },
@@ -1897,7 +1897,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 14
+        "register": 1
       },
       "enableBy": "register"
     },
@@ -1910,7 +1910,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 60
+        "register": 28
       },
       "enableBy": "register"
     },
@@ -1923,7 +1923,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 9
+        "register": 2
       },
       "enableBy": "register"
     },
@@ -1936,7 +1936,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 18
+        "register": 5
       },
       "enableBy": "register"
     },
@@ -1949,7 +1949,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 12
+        "register": 0
       },
       "enableBy": "register"
     }
@@ -2192,7 +2192,7 @@
       "parentId": "3",
       "id": "5",
       "absPath": "/home",
-      "__content": "import React, { useEffect, useState } from 'react';\r\nimport { PageContainer, ProCard, StatisticCard } from '@ant-design/pro-components';\r\nimport { Button, Space, Typography, Avatar, message, Row, Col } from 'antd';\r\nimport {\r\n  UserOutlined,\r\n  LogoutOutlined,\r\n} from '@ant-design/icons';\r\nimport { useNavigate } from 'umi';\r\nimport { logout as logoutAPI } from '@/modules/auth/api';\r\n\r\nconst { Text, Title } = Typography;\r\nconst { Statistic } = StatisticCard;\r\n\r\nconst HomePage: React.FC = () => {\r\n  const navigate = useNavigate();\r\n  const [userInfo, setUserInfo] = useState<any>(null);\r\n\r\n  useEffect(() => {\r\n    const token = localStorage.getItem('token');\r\n    if (!token) {\r\n      message.warning('请先登录');\r\n      navigate('/login');\r\n      return;\r\n    }\r\n    const userStr = localStorage.getItem('user');\r\n    if (userStr) {\r\n      try {\r\n        setUserInfo(JSON.parse(userStr));\r\n      } catch (e) {\r\n        console.error('解析用户信息失败:', e);\r\n      }\r\n    }\r\n  }, [navigate]);\r\n\r\n  const handleLogout = async () => {\r\n    try {\r\n      await logoutAPI();\r\n    } catch {\r\n      // 即使后端调用失败也继续清理\r\n    }\r\n    localStorage.removeItem('token');\r\n    localStorage.removeItem('user');\r\n    message.success('已退出登录');\r\n    navigate('/login');\r\n  };\r\n\r\n  // 统计数据\r\n  const statistics = [\r\n    { title: '用户数', value: 23, icon: <UserOutlined />, color: '#722ed1' },\r\n  ];\r\n\r\n  return (\r\n    <PageContainer\r\n      header={{\r\n        title: '工作台',\r\n        breadcrumb: { items: [{ title: '首页' }] },\r\n      }}\r\n    >\r\n      {/* 欢迎卡片 */}\r\n      <ProCard style={{ marginBottom: 16 }}>\r\n        <Row align=\"middle\" gutter={16}>\r\n          <Col flex=\"none\">\r\n            <Avatar size={64} icon={<UserOutlined />} src={userInfo?.avatar} />\r\n          </Col>\r\n          <Col flex=\"auto\">\r\n            <Title level={4} style={{ marginBottom: 0 }}>\r\n              欢迎回来，{userInfo?.real_name || userInfo?.username || '用户'}\r\n            </Title>\r\n            <Text type=\"secondary\">\r\n              卫星遥测数据评估系统 · 今天是 {new Date().toLocaleDateString('zh-CN', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}\r\n            </Text>\r\n            {userInfo?.email && (\r\n              <div style={{ marginTop: 4 }}>\r\n                <Text type=\"secondary\" style={{ fontSize: 13 }}>\r\n                  邮箱：{userInfo.email}\r\n                  {userInfo.phone ? ` · 手机：${userInfo.phone}` : ''}\r\n                </Text>\r\n              </div>\r\n            )}\r\n          </Col>\r\n          <Col flex=\"none\">\r\n            <Button\r\n              danger\r\n              icon={<LogoutOutlined />}\r\n              onClick={handleLogout}\r\n            >\r\n              退出登录\r\n            </Button>\r\n          </Col>\r\n        </Row>\r\n      </ProCard>\r\n\r\n      {/* 统计卡片 */}\r\n      <Row gutter={16} style={{ marginBottom: 16 }}>\r\n        {statistics.map((stat, index) => (\r\n          <Col xs={24} sm={12} lg={6} key={index}>\r\n            <ProCard hoverable>\r\n              <Statistic\r\n                title={stat.title}\r\n                value={stat.value}\r\n                icon={\r\n                  <div\r\n                    style={{\r\n                      width: 48,\r\n                      height: 48,\r\n                      borderRadius: 8,\r\n                      background: `${stat.color}15`,\r\n                      display: 'flex',\r\n                      alignItems: 'center',\r\n                      justifyContent: 'center',\r\n                      fontSize: 24,\r\n                      color: stat.color,\r\n                    }}\r\n                  >\r\n                    {stat.icon}\r\n                  </div>\r\n                }\r\n              />\r\n            </ProCard>\r\n          </Col>\r\n        ))}\r\n      </Row>\r\n\r\n      {/* 快捷操作 */}\r\n      <ProCard title=\"快捷操作\" style={{ marginBottom: 16 }}>\r\n        <Space wrap>\r\n          <Button type=\"primary\" icon={<UserOutlined />} onClick={() => navigate('/user')}>\r\n            用户管理\r\n          </Button>\r\n        </Space>\r\n      </ProCard>\r\n\r\n      {/* 最近动态 */}\r\n      <ProCard title=\"最近动态\">\r\n        <Text type=\"secondary\">暂无最近动态</Text>\r\n      </ProCard>\r\n    </PageContainer>\r\n  );\r\n};\r\n\r\nexport default HomePage;\r\n",
+      "__content": "import React, { useEffect, useState } from 'react';\r\nimport { PageContainer, ProCard, StatisticCard } from '@ant-design/pro-components';\r\nimport { Button, Space, Typography, Avatar, message, Row, Col } from 'antd';\r\nimport {\r\n  UserOutlined,\r\n  LogoutOutlined,\r\n} from '@ant-design/icons';\r\nimport { useNavigate } from 'umi';\r\nimport { logout as logoutAPI } from '@/modules/auth/api';\r\nimport { queryUsers } from '@/modules/user/api';\r\n\r\nconst { Text, Title } = Typography;\r\nconst { Statistic } = StatisticCard;\r\n\r\nconst HomePage: React.FC = () => {\r\n  const navigate = useNavigate();\r\n  const [userInfo, setUserInfo] = useState<any>(null);\r\n  const [userCount, setUserCount] = useState<number>(0);\r\n\r\n  useEffect(() => {\r\n    const token = localStorage.getItem('token');\r\n    if (!token) {\r\n      message.warning('请先登录');\r\n      navigate('/login');\r\n      return;\r\n    }\r\n    const userStr = localStorage.getItem('user');\r\n    if (userStr) {\r\n      try {\r\n        setUserInfo(JSON.parse(userStr));\r\n      } catch (e) {\r\n        console.error('解析用户信息失败:', e);\r\n      }\r\n    }\r\n\r\n    // 获取用户总数\r\n    queryUsers({ page: 1, page_size: 1 }).then((res) => {\r\n      setUserCount(res.total);\r\n    }).catch((err) => {\r\n      console.error('获取用户数失败:', err);\r\n    });\r\n  }, [navigate]);\r\n\r\n  const handleLogout = async () => {\r\n    try {\r\n      await logoutAPI();\r\n    } catch {\r\n      // 即使后端调用失败也继续清理\r\n    }\r\n    localStorage.removeItem('token');\r\n    localStorage.removeItem('user');\r\n    message.success('已退出登录');\r\n    navigate('/login');\r\n  };\r\n\r\n  // 统计数据\r\n  const statistics = [\r\n    { title: '用户数', value: userCount, icon: <UserOutlined />, color: '#722ed1' },\r\n  ];\r\n\r\n  return (\r\n    <PageContainer\r\n      header={{\r\n        title: '工作台',\r\n        breadcrumb: { items: [{ title: '首页' }] },\r\n      }}\r\n    >\r\n      {/* 欢迎卡片 */}\r\n      <ProCard style={{ marginBottom: 16 }}>\r\n        <Row align=\"middle\" gutter={16}>\r\n          <Col flex=\"none\">\r\n            <Avatar size={64} icon={<UserOutlined />} src={userInfo?.avatar} />\r\n          </Col>\r\n          <Col flex=\"auto\">\r\n            <Title level={4} style={{ marginBottom: 0 }}>\r\n              欢迎回来，{userInfo?.real_name || userInfo?.username || '用户'}\r\n            </Title>\r\n            <Text type=\"secondary\">\r\n              卫星遥测数据评估系统 · 今天是 {new Date().toLocaleDateString('zh-CN', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}\r\n            </Text>\r\n            {userInfo?.email && (\r\n              <div style={{ marginTop: 4 }}>\r\n                <Text type=\"secondary\" style={{ fontSize: 13 }}>\r\n                  邮箱：{userInfo.email}\r\n                  {userInfo.phone ? ` · 手机：${userInfo.phone}` : ''}\r\n                </Text>\r\n              </div>\r\n            )}\r\n          </Col>\r\n          <Col flex=\"none\">\r\n            <Button\r\n              danger\r\n              icon={<LogoutOutlined />}\r\n              onClick={handleLogout}\r\n            >\r\n              退出登录\r\n            </Button>\r\n          </Col>\r\n        </Row>\r\n      </ProCard>\r\n\r\n      {/* 统计卡片 */}\r\n      <Row gutter={16} style={{ marginBottom: 16 }}>\r\n        {statistics.map((stat, index) => (\r\n          <Col xs={24} sm={12} lg={6} key={index}>\r\n            <ProCard hoverable>\r\n              <Statistic\r\n                title={stat.title}\r\n                value={stat.value}\r\n                icon={\r\n                  <div\r\n                    style={{\r\n                      width: 48,\r\n                      height: 48,\r\n                      borderRadius: 8,\r\n                      background: `${stat.color}15`,\r\n                      display: 'flex',\r\n                      alignItems: 'center',\r\n                      justifyContent: 'center',\r\n                      fontSize: 24,\r\n                      color: stat.color,\r\n                    }}\r\n                  >\r\n                    {stat.icon}\r\n                  </div>\r\n                }\r\n              />\r\n            </ProCard>\r\n          </Col>\r\n        ))}\r\n      </Row>\r\n\r\n      {/* 快捷操作 */}\r\n      <ProCard title=\"快捷操作\" style={{ marginBottom: 16 }}>\r\n        <Space wrap>\r\n          <Button type=\"primary\" icon={<UserOutlined />} onClick={() => navigate('/user')}>\r\n            用户管理\r\n          </Button>\r\n        </Space>\r\n      </ProCard>\r\n\r\n      {/* 最近动态 */}\r\n      <ProCard title=\"最近动态\">\r\n        <Text type=\"secondary\">暂无最近动态</Text>\r\n      </ProCard>\r\n    </PageContainer>\r\n  );\r\n};\r\n\r\nexport default HomePage;\r\n",
       "__isJSFile": true,
       "__absFile": "H:/proCode/sat-telemetry-eval/frontend/src/modules/home/pages/HomePage.tsx"
     },
@@ -2214,7 +2214,7 @@
       "parentId": "3",
       "id": "7",
       "absPath": "/frame-monitor",
-      "__content": "import { useCallback, useMemo, useRef, useState } from 'react';\nimport { useSatelliteStore } from '@/modules/satellite/store';\nimport FrameSearchPanel from '../components/FrameSearchPanel';\nimport FrameTable from '../components/FrameTable';\nimport FrameChart from '../components/FrameChart';\nimport { useFrameMonitorWebSocket } from '../hooks/useFrameMonitorWebSocket';\nimport type { ShowType } from '../types';\nimport styles from './FrameMonitorPage.module.css';\n\nconst CHART_LENGTH_KEY = 'ait-telemetry-frame-monitor-chart-length';\n\nconst FrameMonitorPage: React.FC = () => {\n  const [rowLength, setRowLength] = useState(16);\n  const [showType, setShowType] = useState<ShowType>('paramValue');\n  const [chartLength, setChartLength] = useState(() => {\n    const stored = localStorage.getItem(CHART_LENGTH_KEY);\n    const parsed = stored ? parseInt(stored, 10) : 0;\n    return parsed > 0 ? parsed : 100;\n  });\n\n  const { selectedSatelliteIds, setSelectedSatelliteIds } = useSatelliteStore();\n\n  // 将级联选择的二维数组展平为卫星ID列表\n  const satelliteIds = useMemo(\n    () => selectedSatelliteIds.map((ids: string[]) => ids[ids.length - 1] || ''),\n    [selectedSatelliteIds],\n  );\n\n  const { frameData, gatherTime } = useFrameMonitorWebSocket(satelliteIds);\n\n  // 表格/图表垂直分割比例\n  const [splitRatio, setSplitRatio] = useState(65);\n  const contentRef = useRef<HTMLDivElement>(null);\n\n  const handleResizerMouseDown = useCallback((e: React.MouseEvent) => {\n    e.preventDefault();\n    const startY = e.clientY;\n    const startRatio = splitRatio;\n\n    const handleMouseMove = (ev: MouseEvent) => {\n      if (!contentRef.current) return;\n      const rect = contentRef.current.getBoundingClientRect();\n      const delta = ev.clientY - startY;\n      const deltaPercent = (delta / rect.height) * 100;\n      const newRatio = Math.min(85, Math.max(15, startRatio + deltaPercent));\n      setSplitRatio(newRatio);\n    };\n\n    const handleMouseUp = () => {\n      document.removeEventListener('mousemove', handleMouseMove);\n      document.removeEventListener('mouseup', handleMouseUp);\n    };\n\n    document.addEventListener('mousemove', handleMouseMove);\n    document.addEventListener('mouseup', handleMouseUp);\n  }, [splitRatio]);\n\n  return (\n    <div className={styles.frameMonitorPage}>\n      {/* 搜索面板 */}\n      <div className={styles.searchPanel}>\n        <FrameSearchPanel\n          rowLength={rowLength}\n          onRowLengthChange={setRowLength}\n          showType={showType}\n          onShowTypeChange={setShowType}\n          satelliteIds={selectedSatelliteIds}\n          onSatelliteIdsChange={setSelectedSatelliteIds}\n        />\n      </div>\n\n      {/* 内容区域：表格 + 可拖拽分隔条 + 图表 */}\n      <div ref={contentRef} className={styles.contentArea}>\n        <div\n          className={styles.tablePanel}\n          style={{ flex: `0 0 ${splitRatio}%` }}\n        >\n          <FrameTable\n            data={frameData}\n            showType={showType}\n            rowLength={rowLength}\n            gatherTime={gatherTime}\n            satelliteIds={satelliteIds}\n          />\n        </div>\n\n        <div\n          className={styles.resizer}\n          onMouseDown={handleResizerMouseDown}\n        />\n\n        <div\n          className={styles.chartPanel}\n          style={{ flex: 1, minHeight: 80 }}\n        >\n          <FrameChart\n            data={frameData}\n            maxPoints={chartLength}\n            onChartLengthChange={setChartLength}\n          />\n        </div>\n      </div>\n    </div>\n  );\n};\n\nexport default FrameMonitorPage;\n",
+      "__content": "import { useCallback, useEffect, useMemo, useRef, useState } from \"react\";\nimport { useSatelliteStore } from \"@/modules/satellite/store\";\nimport FrameSearchPanel from \"../components/FrameSearchPanel\";\nimport FrameTable from \"../components/FrameTable\";\nimport FrameChart from \"../components/FrameChart\";\nimport { useFrameMonitorWebSocket } from \"../hooks/useFrameMonitorWebSocket\";\nimport type { ShowType } from \"../types\";\nimport styles from \"./FrameMonitorPage.module.css\";\n\nconst CHART_LENGTH_KEY = \"ait-telemetry-frame-monitor-chart-length\";\n\nconst FrameMonitorPage: React.FC = () => {\n  const [rowLength, setRowLength] = useState(16);\n  const [showType, setShowType] = useState<ShowType>(\"rawValue\");\n  const [chartLength, setChartLength] = useState(() => {\n    const stored = localStorage.getItem(CHART_LENGTH_KEY);\n    const parsed = stored ? parseInt(stored, 10) : 0;\n    return parsed > 0 ? parsed : 100;\n  });\n\n  const { selectedSatelliteIds, setSelectedSatelliteIds } = useSatelliteStore();\n\n  // 将级联选择的二维数组展平为卫星ID列表\n  const satelliteIds = useMemo(\n    () =>\n      selectedSatelliteIds.map((ids: string[]) => ids[ids.length - 1] || \"\"),\n    [selectedSatelliteIds],\n  );\n\n  // 用户手动点击的卫星标签（覆盖下拉框选择）\n  const [userSelectedId, setUserSelectedId] = useState<string>(\"\");\n\n  // 下拉框变化时清除用户手动选择（同步，避免订阅指向旧卫星）\n  useEffect(() => {\n    setUserSelectedId(\"\");\n  }, [satelliteIds]);\n\n  // 实际订阅目标：优先用户点击，否则取下拉框最后一个（最新选择的）\n  const activeSatelliteId = useMemo(() => {\n    if (userSelectedId && satelliteIds.includes(userSelectedId)) {\n      return userSelectedId;\n    }\n    return satelliteIds[satelliteIds.length - 1] || \"\";\n  }, [userSelectedId, satelliteIds]);\n\n  const { frameRowsMap, frames, clearData } = useFrameMonitorWebSocket(\n    activeSatelliteId ? [activeSatelliteId] : [],\n    rowLength,\n  );\n\n  // 切换订阅卫星时自动清空旧数据（下拉框切换和按钮点击均触发）\n  useEffect(() => {\n    clearData();\n  }, [activeSatelliteId, clearData]);\n\n  // 点击卫星标签：切换活跃卫星（subscribedSatelliteId 变化自动触发 clearData）\n  const handleSatelliteChange = useCallback(\n    (satelliteId: string) => {\n      setUserSelectedId(satelliteId);\n    },\n    [],\n  );\n\n  // 表格/图表垂直分割比例\n  const [splitRatio, setSplitRatio] = useState(65);\n  const contentRef = useRef<HTMLDivElement>(null);\n\n  const handleResizerMouseDown = useCallback(\n    (e: React.MouseEvent) => {\n      e.preventDefault();\n      const startY = e.clientY;\n      const startRatio = splitRatio;\n\n      const handleMouseMove = (ev: MouseEvent) => {\n        if (!contentRef.current) return;\n        const rect = contentRef.current.getBoundingClientRect();\n        const delta = ev.clientY - startY;\n        const deltaPercent = (delta / rect.height) * 100;\n        const newRatio = Math.min(100, Math.max(0, startRatio + deltaPercent));\n        setSplitRatio(newRatio);\n      };\n\n      const handleMouseUp = () => {\n        document.removeEventListener(\"mousemove\", handleMouseMove);\n        document.removeEventListener(\"mouseup\", handleMouseUp);\n      };\n\n      document.addEventListener(\"mousemove\", handleMouseMove);\n      document.addEventListener(\"mouseup\", handleMouseUp);\n    },\n    [splitRatio],\n  );\n\n  return (\n    <div className={styles.frameMonitorPage}>\n      {/* 搜索面板 */}\n      <div className={styles.searchPanel}>\n        <FrameSearchPanel\n          rowLength={rowLength}\n          onRowLengthChange={setRowLength}\n          showType={showType}\n          onShowTypeChange={setShowType}\n          chartLength={chartLength}\n          onChartLengthChange={setChartLength}\n          satelliteIds={selectedSatelliteIds}\n          onSatelliteIdsChange={setSelectedSatelliteIds}\n        />\n      </div>\n\n      {/* 内容区域：表格 + 可拖拽分隔条 + 图表 */}\n      <div ref={contentRef} className={styles.contentArea}>\n        <div\n          className={styles.tablePanel}\n          style={{\n            flex: `0 0 ${splitRatio}%`,\n            minHeight: splitRatio === 0 ? 0 : undefined,\n          }}\n        >\n          <FrameTable\n            frameRowsMap={frameRowsMap}\n            showType={showType}\n            rowLength={rowLength}\n            satelliteIds={satelliteIds}\n            activeSatelliteId={activeSatelliteId}\n            onSatelliteChange={handleSatelliteChange}\n          />\n        </div>\n\n        <div\n          className={styles.resizer}\n          onMouseDown={handleResizerMouseDown}\n          style={\n            splitRatio === 0\n              ? { position: \"absolute\", top: 0, left: 0, right: 0, zIndex: 2 }\n              : splitRatio === 100\n                ? {\n                    position: \"absolute\",\n                    bottom: 0,\n                    left: 0,\n                    right: 0,\n                    zIndex: 2,\n                  }\n                : undefined\n          }\n        />\n\n        <div\n          className={styles.chartPanel}\n          style={{ flex: 1, minHeight: splitRatio === 100 ? 0 : 80 }}\n        >\n          <FrameChart\n            data={frames}\n            maxPoints={chartLength}\n            onChartLengthChange={setChartLength}\n          />\n        </div>\n      </div>\n    </div>\n  );\n};\n\nexport default FrameMonitorPage;\n",
       "__isJSFile": true,
       "__absFile": "H:/proCode/sat-telemetry-eval/frontend/src/modules/telemetry/pages/FrameMonitorPage.tsx"
     },
@@ -2225,7 +2225,7 @@
       "parentId": "3",
       "id": "8",
       "absPath": "/package-monitor",
-      "__content": "import { PageContainer } from '@ant-design/pro-components';\r\nimport { Card, List, Tag, Splitter, Empty, Spin } from 'antd';\r\nimport { useEffect, useState, useMemo } from 'react';\r\nimport { useSatelliteStore } from '@/modules/satellite/store';\r\nimport SatelliteCascader from '@/modules/satellite/components/SatelliteCascader';\r\nimport PackageSearch from '../components/PackageSearch';\r\nimport SubpackageParamTable from '../components/SubpackageParamTable';\r\nimport { useSubpackageWebSocket } from '../hooks/useSubpackageWebSocket';\r\nimport { fetchParamGroups } from '../api';\r\nimport type { ParamGroupRes, PackageGroup, SubpackageParam } from '../types';\r\nimport { useTelemetryStore } from '../store';\r\n\r\nconst PackageMonitorPage: React.FC = () => {\r\n  const [loading, setLoading] = useState(false);\r\n  const [paramGroups, setParamGroups] = useState<ParamGroupRes[]>([]);\r\n  const [selectedPkg, setSelectedPkg] = useState<PackageGroup | null>(null);\r\n  const [searchText, setSearchText] = useState('');\r\n  const selectedSatelliteIds = useSatelliteStore((s) => s.selectedSatelliteIds);\r\n  const setSelectedSatelliteIds = useSatelliteStore((s) => s.setSelectedSatelliteIds);\r\n\r\n  const satelliteIds = useMemo(() => selectedSatelliteIds.map((ids) => ids[ids.length - 1] || ''), [selectedSatelliteIds]);\r\n  const activeSatId = satelliteIds[0] || '';\r\n\r\n  // 加载参数包\r\n  useEffect(() => {\r\n    if (satelliteIds.length === 0) return;\r\n    const load = async () => {\r\n      setLoading(true);\r\n      try {\r\n        const data = await fetchParamGroups(satelliteIds, true);\r\n        setParamGroups(data);\r\n        // 自动选中第一个包\r\n        if (data.length > 0 && data[0].packageGroups.length > 0) {\r\n          setSelectedPkg(data[0].packageGroups[0]);\r\n        }\r\n      } catch (err) {\r\n        console.error('[PackageMonitor] 加载参数包失败:', err);\r\n      } finally {\r\n        setLoading(false);\r\n      }\r\n    };\r\n    load();\r\n  }, [satelliteIds]);\r\n\r\n  const { subpackageData } = useSubpackageWebSocket(satelliteIds);\r\n\r\n  // 获取当前选中包的参数数据\r\n  const currentParams = useMemo<SubpackageParam[]>(() => {\r\n    if (!selectedPkg) return [];\r\n    const pkgId = selectedPkg.pkgId?.[activeSatId] || `${activeSatId}_${selectedPkg.pkgCode}`;\r\n    const pkgData = subpackageData[pkgId];\r\n    if (!pkgData?.params) return [];\r\n    return pkgData.params;\r\n  }, [selectedPkg, subpackageData, activeSatId]);\r\n\r\n  return (\r\n    <PageContainer\r\n      title=\"遥测包监视\"\r\n      extra={<SatelliteCascader value={selectedSatelliteIds} onChange={setSelectedSatelliteIds} />}\r\n    >\r\n      <Splitter style={{ height: 'calc(100vh - 220px)', background: '#fff', borderRadius: 8 }}>\r\n        <Splitter.Panel defaultSize={280} min={200} collapsible>\r\n          <Card title=\"参数包\" size=\"small\" bordered={false} style={{ height: '100%', overflow: 'auto' }}>\r\n            <Spin spinning={loading}>\r\n              {paramGroups.length === 0 ? (\r\n                <Empty description=\"请选择卫星\" image={Empty.PRESENTED_IMAGE_SIMPLE} />\r\n              ) : (\r\n                paramGroups.map((sysGroup) => (\r\n                  <div key={sysGroup.sysCode} style={{ marginBottom: 12 }}>\r\n                    <Tag color=\"blue\" style={{ marginBottom: 4 }}>{sysGroup.sysCode}</Tag>\r\n                    <List\r\n                      size=\"small\"\r\n                      dataSource={sysGroup.packageGroups}\r\n                      renderItem={(pkg) => (\r\n                        <List.Item\r\n                          onClick={() => setSelectedPkg(pkg)}\r\n                          style={{\r\n                            cursor: 'pointer',\r\n                            padding: '4px 8px',\r\n                            background: selectedPkg?.pkgCode === pkg.pkgCode ? '#e6f4ff' : 'transparent',\r\n                            borderRadius: 4,\r\n                          }}\r\n                        >\r\n                          <span style={{ fontSize: 13 }}>{pkg.pkgCode}</span>\r\n                        </List.Item>\r\n                      )}\r\n                    />\r\n                  </div>\r\n                ))\r\n              )}\r\n            </Spin>\r\n          </Card>\r\n        </Splitter.Panel>\r\n        <Splitter.Panel>\r\n          <div style={{ padding: '0 8px', height: '100%', display: 'flex', flexDirection: 'column' }}>\r\n            <PackageSearch value={searchText} onChange={setSearchText} />\r\n            <div style={{ flex: 1, overflow: 'auto' }}>\r\n              {selectedPkg ? (\r\n                <SubpackageParamTable\r\n                  data={currentParams}\r\n                  searchText={searchText}\r\n                  height={500}\r\n                />\r\n              ) : (\r\n                <Empty description=\"请在左侧选择参数包\" style={{ marginTop: 80 }} />\r\n              )}\r\n            </div>\r\n          </div>\r\n        </Splitter.Panel>\r\n      </Splitter>\r\n    </PageContainer>\r\n  );\r\n};\r\n\r\nexport default PackageMonitorPage;\r\n",
+      "__content": "import { List, Tag, Splitter, Empty, Spin } from \"antd\";\nimport { useEffect, useState, useMemo } from \"react\";\nimport { useSatelliteStore } from \"@/modules/satellite/store\";\nimport SatelliteCascader from \"@/modules/satellite/components/SatelliteCascader\";\nimport PackageSearch from \"../components/PackageSearch\";\nimport SubpackageParamTable from \"../components/SubpackageParamTable\";\nimport { useSubpackageWebSocket } from \"../hooks/useSubpackageWebSocket\";\nimport { fetchParamGroups } from \"../api\";\nimport type { ParamGroupRes, PackageGroup, SubpackageParam } from \"../types\";\nimport { useTelemetryStore } from \"../store\";\nimport styles from \"./PackageMonitorPage.module.css\";\n\nconst PackageMonitorPage: React.FC = () => {\n  const [loading, setLoading] = useState(false);\n  const [paramGroups, setParamGroups] = useState<ParamGroupRes[]>([]);\n  const [selectedPkg, setSelectedPkg] = useState<PackageGroup | null>(null);\n  const [searchText, setSearchText] = useState(\"\");\n  const selectedSatelliteIds = useSatelliteStore((s) => s.selectedSatelliteIds);\n  const setSelectedSatelliteIds = useSatelliteStore(\n    (s) => s.setSelectedSatelliteIds,\n  );\n\n  const satelliteIds = useMemo(\n    () => selectedSatelliteIds.map((ids) => ids[ids.length - 1] || \"\"),\n    [selectedSatelliteIds],\n  );\n  const activeSatId = satelliteIds[0] || \"\";\n\n  // 加载参数包\n  useEffect(() => {\n    if (satelliteIds.length === 0) return;\n    const load = async () => {\n      setLoading(true);\n      try {\n        const data = await fetchParamGroups(satelliteIds, true);\n        setParamGroups(data);\n        // 自动选中第一个包\n        if (data.length > 0 && data[0].packageGroups.length > 0) {\n          setSelectedPkg(data[0].packageGroups[0]);\n        }\n      } catch (err) {\n        console.error(\"[PackageMonitor] 加载参数包失败:\", err);\n      } finally {\n        setLoading(false);\n      }\n    };\n    load();\n  }, [satelliteIds]);\n\n  const { subpackageData } = useSubpackageWebSocket(satelliteIds);\n\n  // 获取当前选中包的参数数据\n  const currentParams = useMemo<SubpackageParam[]>(() => {\n    if (!selectedPkg) return [];\n    const pkgId =\n      selectedPkg.pkgId?.[activeSatId] ||\n      `${activeSatId}_${selectedPkg.pkgCode}`;\n    const pkgData = subpackageData[pkgId];\n    if (!pkgData?.params) return [];\n    return pkgData.params;\n  }, [selectedPkg, subpackageData, activeSatId]);\n\n  return (\n    <div className={styles.packageMonitorPage}>\n      {/* 顶部操作栏 - 对齐 FrameMonitorPage 搜索面板样式 */}\n      <div className={styles.header}>\n        {/* 🔴 红框1: 搜索框当前位置 — 将要移到左侧面板 */}\n        <div style={{ outline: '3px solid red', outlineOffset: '2px', boxShadow: '0 0 10px rgba(255,0,0,0.5)', position: 'relative' }}>\n          <div style={{ position: 'absolute', top: -12, left: -12, background: 'red', color: 'white', width: 24, height: 24, borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 12, fontWeight: 'bold', zIndex: 99999 }}>1</div>\n          <PackageSearch\n            value={searchText}\n            onChange={setSearchText}\n          />\n        </div>\n        <SatelliteCascader\n          value={selectedSatelliteIds}\n          onChange={setSelectedSatelliteIds}\n          style={{ padding: 0 }}\n        />\n      </div>\n\n      {/* 内容区域 - 水平分割 */}\n      <Splitter className={styles.contentArea}>\n        <Splitter.Panel defaultSize={280} min={200} collapsible>\n          <div className={styles.leftPanel} style={{ outline: '3px solid red', outlineOffset: '2px', boxShadow: '0 0 10px rgba(255,0,0,0.5)', position: 'relative' }}>\n            <div style={{ position: 'absolute', top: -12, left: -12, background: 'red', color: 'white', width: 24, height: 24, borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 12, fontWeight: 'bold', zIndex: 99999 }}>2</div>\n            <div className={styles.leftPanelHeader}>参数包</div>\n            <div className={styles.leftPanelBody}>\n              <Spin spinning={loading}>\n                {paramGroups.length === 0 ? (\n                  <Empty\n                    description=\"请选择卫星\"\n                    image={Empty.PRESENTED_IMAGE_SIMPLE}\n                  />\n                ) : (\n                  paramGroups.map((sysGroup) => (\n                    <div key={sysGroup.sysCode} className={styles.pkgGroup}>\n                      <Tag color=\"blue\" className={styles.pkgGroupTag}>\n                        {sysGroup.sysCode}\n                      </Tag>\n                      <List\n                        size=\"small\"\n                        dataSource={sysGroup.packageGroups}\n                        renderItem={(pkg) => (\n                          <List.Item\n                            onClick={() => setSelectedPkg(pkg)}\n                            className={`${styles.pkgItem} ${selectedPkg?.pkgCode === pkg.pkgCode ? styles.pkgItemActive : \"\"}`}\n                            style={{ border: \"none\" }}\n                          >\n                            <span className={styles.pkgItemText}>\n                              {pkg.pkgCode}\n                            </span>\n                          </List.Item>\n                        )}\n                      />\n                    </div>\n                  ))\n                )}\n              </Spin>\n            </div>\n          </div>\n        </Splitter.Panel>\n        <Splitter.Panel>\n          <div className={styles.rightPanel}>\n            <div className={styles.rightPanelContent}>\n              {selectedPkg ? (\n                <SubpackageParamTable\n                  data={currentParams}\n                  searchText={searchText}\n                  height={500}\n                />\n              ) : (\n                <div className={styles.emptyState}>\n                  <Empty description=\"请在左侧选择参数包\" />\n                </div>\n              )}\n            </div>\n          </div>\n        </Splitter.Panel>\n      </Splitter>\n    </div>\n  );\n};\n\nexport default PackageMonitorPage;\n",
       "__isJSFile": true,
       "__absFile": "H:/proCode/sat-telemetry-eval/frontend/src/modules/telemetry/pages/PackageMonitorPage.tsx"
     },
@@ -2338,11 +2338,10 @@
   },
   "framework": "react",
   "typescript": {
-    "tsVersion": "5.9.3",
     "tslibVersion": "2.8.1"
   },
   "faviconFiles": [],
   "port": 8000,
   "host": "0.0.0.0",
-  "ip": "10.67.206.152"
+  "ip": "198.18.0.1"
 }

@@ -1,5 +1,9 @@
-import { useEffect, useRef, useCallback } from 'react';
-import { WSMessageType, type ClientMessage, type ServerMessage } from '../types';
+import { useEffect, useRef, useCallback } from "react";
+import {
+  WSMessageType,
+  type ClientMessage,
+  type ServerMessage,
+} from "../types";
 
 interface UseWebSocketOptions {
   url: string;
@@ -31,10 +35,18 @@ export function useWebSocket(options: UseWebSocketOptions) {
   const onCloseRef = useRef(onClose);
   const onErrorRef = useRef(onError);
 
-  useEffect(() => { onMessageRef.current = onMessage; }, [onMessage]);
-  useEffect(() => { onOpenRef.current = onOpen; }, [onOpen]);
-  useEffect(() => { onCloseRef.current = onClose; }, [onClose]);
-  useEffect(() => { onErrorRef.current = onError; }, [onError]);
+  useEffect(() => {
+    onMessageRef.current = onMessage;
+  }, [onMessage]);
+  useEffect(() => {
+    onOpenRef.current = onOpen;
+  }, [onOpen]);
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  }, [onClose]);
+  useEffect(() => {
+    onErrorRef.current = onError;
+  }, [onError]);
 
   // send 必须在 connect 之前定义，因为 onopen 中调用了 send
   const send = useCallback((msg: ClientMessage) => {
@@ -49,7 +61,7 @@ export function useWebSocket(options: UseWebSocketOptions) {
     wsRef.current = ws;
 
     ws.onopen = () => {
-      console.log('[WebSocket] 连接已建立');
+      console.log("[WebSocket] 连接已建立");
       onOpenRef.current?.();
       send({ type: WSMessageType.Heartbeat });
     };
@@ -60,12 +72,12 @@ export function useWebSocket(options: UseWebSocketOptions) {
         if (msg.type === WSMessageType.Heartbeat) return;
         onMessageRef.current?.(msg);
       } catch (e) {
-        console.error('[WebSocket] 消息解析失败:', e);
+        console.error("[WebSocket] 消息解析失败:", e);
       }
     };
 
     ws.onclose = () => {
-      console.log('[WebSocket] 连接已关闭');
+      console.log("[WebSocket] 连接已关闭");
       onCloseRef.current?.();
       if (autoReconnect) {
         reconnectTimerRef.current = setTimeout(connect, reconnectInterval);
@@ -73,7 +85,7 @@ export function useWebSocket(options: UseWebSocketOptions) {
     };
 
     ws.onerror = (err) => {
-      console.error('[WebSocket] 错误:', err);
+      console.error("[WebSocket] 错误:", err);
       onErrorRef.current?.(err);
     };
   }, [url, autoReconnect, reconnectInterval, send]);

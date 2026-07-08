@@ -1,51 +1,85 @@
-import { useMemo } from 'react';
-import { ProTable } from '@ant-design/pro-components';
-import type { ProColumns } from '@ant-design/pro-components';
-import type { SubpackageParam } from '../types';
+import { useMemo, useRef, useState, useEffect } from 'react';
+import { Table } from 'antd';
+import type { ColumnsType } from 'antd/es/table';
+import type { FrameRow } from '../types';
+import styles from '../pages/PackageMonitorPage.module.css';
 
 interface SubpackageParamTableProps {
-  data: SubpackageParam[];
-  searchText?: string;
-  height?: number;
+  /** 字节行数据（已按 rowLength 切分） */
+  dataRows: FrameRow[];
+  rowLength: number;
+  height?: number | string;
 }
 
 const SubpackageParamTable: React.FC<SubpackageParamTableProps> = ({
-  data,
-  searchText = '',
-  height = 500,
+  dataRows,
+  rowLength,
+  height = '100%',
 }) => {
-  const filteredData = useMemo(() => {
-    if (!searchText) return data;
-    const keyword = searchText.toLowerCase();
-    return data.filter(
-      (p) =>
-        p.paramName.toLowerCase().includes(keyword) ||
-        p.paramCode.toLowerCase().includes(keyword) ||
-        p.paramId.toLowerCase().includes(keyword),
-    );
-  }, [data, searchText]);
+  const tableWrapRef = useRef<HTMLDivElement>(null);
+  const [tableHeight, setTableHeight] = useState(300);
 
-  const columns = useMemo<ProColumns<SubpackageParam>[]>(() => [
-    { title: '参数编码', dataIndex: 'paramCode', key: 'paramCode', width: 150 },
-    { title: '参数名称', dataIndex: 'paramName', key: 'paramName', width: 200 },
-    { title: '工程值', dataIndex: 'paramValue', key: 'paramValue', width: 120 },
-    { title: '源码值', dataIndex: 'rawValue', key: 'rawValue', width: 120 },
-    { title: '单位', dataIndex: 'unit', key: 'unit', width: 80 },
-    { title: '更新时间', dataIndex: 'updateTime', key: 'updateTime', width: 180 },
-  ], []);
+  // 监听容器尺寸变化，动态计算表格高度
+  useEffect(() => {
+    const el = tableWrapRef.current;
+    if (!el) return;
+
+    const updateHeight = () => {
+      const headerEl = el.querySelector('.ant-table-header');
+      const headerHeight = headerEl ? headerEl.clientHeight : 0;
+      setTableHeight(Math.max(120, el.clientHeight - headerHeight));
+    };
+
+    updateHeight();
+
+    const observer = new ResizeObserver(updateHeight);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [dataRows.length]);
+
+  // 根据行长度生成列：序号 + W0..W{rowLength-1}
+  const columns = useMemo<ColumnsType<FrameRow>>(() => {
+    const cols: ColumnsType<FrameRow> = [
+      {
+        title: '序号',
+        key: 'seq',
+        width: 60,
+        fixed: 'left',
+        align: 'center',
+        render: (_: unknown, __: unknown, index: number) => index + 1,
+      },
+    ];
+
+    for (let i = 0; i < rowLength; i++) {
+      cols.push({
+        title: `W${i}`,
+        dataIndex: `W${i}`,
+        key: `W${i}`,
+        width: Math.max(50, String(i).length * 8 + 40),
+        align: 'center',
+        render: (val: unknown) =>
+          val === '' || val == null ? '-' : String(val),
+      });
+    }
+
+    return cols;
+  }, [rowLength]);
 
   return (
-    <ProTable<SubpackageParam>
-      columns={columns}
-      dataSource={filteredData}
-      rowKey="paramId"
-      search={false}
-      options={false}
-      pagination={false}
-      size="small"
-      scroll={{ y: height }}
-      headerTitle="分包参数"
-    />
+    <div className={styles.pkgTableContainer}>
+      <div ref={tableWrapRef} className={styles.pkgTableWrap} style={{ height }}>
+        <Table<FrameRow>
+          columns={columns}
+          dataSource={dataRows}
+          rowKey={(r) => r._key}
+          pagination={false}
+          size="small"
+          sticky={true}
+          scroll={{ x: 'max-content', y: tableHeight }}
+          bordered={false}
+        />
+      </div>
+    </div>
   );
 };
 

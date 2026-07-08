@@ -389,12 +389,35 @@ func (h *Handler) handleFrameJumpAlert(channel, payload string) {
 	h.hub.BroadcastToSubscribedClients(satID, ws.MsgTypeFrameJumpAlert, json.RawMessage(payload))
 }
 
+// extractPkgCodeFromChannel 从 TM_PACKAGE channel 中提取包编码
+// Channel 格式: MTP:TM:TM_PACKAGE:{serialNum}:{pkgKey}:{48|49}
+// 返回 packageId = {serialNum}_{pkgKey}，例如 "1245707_AS"
+func extractPkgCodeFromChannel(channel string) string {
+	parts := strings.Split(channel, ":")
+	// 至少需要 6 段: MTP:TM:TM_PACKAGE:satID:pkgKey:type
+	if len(parts) >= 6 {
+		satID := parts[3]
+		pkgKey := parts[4]
+		return satID + "_" + pkgKey
+	}
+	return ""
+}
+
 func (h *Handler) handleTmPackage(channel, payload string) {
 	satID := extractSatelliteID(channel)
+	pkgCode := extractPkgCodeFromChannel(channel)
+
+	msgType := ws.MsgTypePackageData
 	if strings.Contains(channel, "49") {
-		h.hub.BroadcastToSubscribedClients(satID, ws.MsgTypeDelayedPkgData, json.RawMessage(payload))
+		msgType = ws.MsgTypeDelayedPkgData
+	}
+
+	if pkgCode != "" {
+		// 按包编码精确广播（支持包级别订阅）
+		h.hub.BroadcastToSubscribedClientsByPkgCode(pkgCode, msgType, json.RawMessage(payload))
 	} else {
-		h.hub.BroadcastToSubscribedClients(satID, ws.MsgTypePackageData, json.RawMessage(payload))
+		// 无法提取包编码：回退到按卫星ID广播
+		h.hub.BroadcastToSubscribedClients(satID, msgType, json.RawMessage(payload))
 	}
 }
 

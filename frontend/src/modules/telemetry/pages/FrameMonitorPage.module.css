@@ -131,6 +131,7 @@
   border: 1px solid var(--ant-color-border, #d9d9d9);
   border-radius: 4px;
   min-width: 80px;
+  flex-shrink: 0;
   background: transparent;
   color: var(--ant-color-text, #333);
   font-size: 12px;
@@ -160,6 +161,17 @@
   min-height: 0;
   overflow: hidden;
   padding: 0 8px 8px;
+}
+
+/* 确保 Ant Table 包装链高度 100% 传递 */
+.tableWrap :global(.ant-table-wrapper),
+.tableWrap :global(.ant-spin-nested-loading),
+.tableWrap :global(.ant-spin-container) {
+  height: 100%;
+}
+
+.tableWrap :global(.ant-table) {
+  height: 100%;
 }
 
 .placeholder {

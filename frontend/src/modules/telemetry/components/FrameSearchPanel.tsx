@@ -1,4 +1,4 @@
-import { InputNumber, Select } from 'antd';
+import { Button, InputNumber, Select, Space } from 'antd';
 import SatelliteCascader from '@/modules/satellite/components/SatelliteCascader';
 import type { ShowType } from '../types';
 
@@ -32,14 +32,18 @@ const FrameSearchPanel: React.FC<FrameSearchPanelProps> = ({
 
       {/* 行长度 */}
       <div style={{ width: 200, flexShrink: 0 }}>
-        <InputNumber
-          value={rowLength}
-          onChange={(v) => v && onRowLengthChange(v)}
-          min={8}
-          max={64}
-          addonBefore="行长度"
-          style={{ width: '100%' }}
-        />
+        <Space.Compact style={{ width: '100%' }}>
+          <Button disabled style={{ backgroundColor: '#fafafa', color: 'rgba(0,0,0,0.88)' }}>
+            行长度
+          </Button>
+          <InputNumber
+            value={rowLength}
+            onChange={(v) => v && onRowLengthChange(v)}
+            min={8}
+            max={64}
+            style={{ flex: 1 }}
+          />
+        </Space.Compact>
       </div>
 
       {/* 显示类型 */}
@@ -48,9 +52,7 @@ const FrameSearchPanel: React.FC<FrameSearchPanelProps> = ({
           value={showType}
           onChange={onShowTypeChange}
           options={[
-            { label: '工程值', value: 'paramValue' },
             { label: '源码值', value: 'rawValue' },
-            { label: '工程值+源码值', value: 'paramValueAndRawValue' },
           ]}
           style={{ width: '100%' }}
           placeholder="显示类型"
