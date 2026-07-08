@@ -1,5 +1,5 @@
-import { Input, Space } from 'antd';
-import { SearchOutlined } from '@ant-design/icons';
+import { Input } from "antd";
+import { SearchOutlined } from "@ant-design/icons";
 
 interface PackageSearchProps {
   value: string;
@@ -10,19 +10,16 @@ interface PackageSearchProps {
 const PackageSearch: React.FC<PackageSearchProps> = ({
   value,
   onChange,
-  placeholder = '搜索参数...',
+  placeholder = "搜索包...",
 }) => {
   return (
-    <Space style={{ padding: '8px 0' }}>
-      <Input
-        prefix={<SearchOutlined />}
-        value={value}
-        onChange={(e) => onChange(e.target.value)}
-        placeholder={placeholder}
-        allowClear
-        style={{ width: 300 }}
-      />
-    </Space>
+    <Input
+      prefix={<SearchOutlined />}
+      value={value}
+      onChange={(e) => onChange(e.target.value)}
+      placeholder={placeholder}
+      allowClear
+    />
   );
 };
 

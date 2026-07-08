@@ -1,0 +1,231 @@
+/* 遥测包监视页面 - 样式对齐 FrameMonitorPage */
+
+.packageMonitorPage {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: calc(100vh - 56px);
+  min-height: 0;
+}
+
+/* 顶部操作栏 */
+.header {
+  display: flex;
+  gap: 8px;
+  min-height: 50px;
+  align-items: center;
+  justify-content: flex-start;
+  border-radius: 8px;
+  border: 1px solid var(--ant-color-border, #e8e8e8);
+  background: var(--ant-color-bg-container, #fff);
+  padding: 12px;
+  flex-shrink: 0;
+}
+
+.headerControl {
+  width: 180px;
+  flex-shrink: 0;
+}
+
+/* 内容区域 - 水平分割 */
+.contentArea {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  overflow: hidden;
+  position: relative;
+  border-radius: 8px;
+  border: 1px solid var(--ant-color-border, #e8e8e8);
+  background: var(--ant-color-bg-container, #fff);
+}
+
+/* S-001: 通过 :global 直接为分隔板设置 padding */
+.contentArea :global(.ant-splitter-panel:first-child) {
+  /* padding-right: 8px; */
+  margin-right: 8px;
+}
+.contentArea :global(.ant-splitter-panel:last-child) {
+}
+
+/* 左侧面板 */
+.leftPanel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border-right: 1px solid var(--ant-color-border, #e8e8e8);
+}
+
+.leftPanelHeader {
+  display: flex;
+  align-items: center;
+  height: 40px;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--ant-color-border, #e8e8e8);
+  background: var(--ant-color-bg-container, #fafafa);
+  flex-shrink: 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ant-color-text, #000);
+}
+
+.leftPanelSearch {
+  padding: 8px;
+  flex-shrink: 0;
+  border-bottom: 1px solid var(--ant-color-border, #e8e8e8);
+}
+
+.leftPanelBody {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 8px;
+}
+
+/* 包分组 Tabs */
+.pkgTabs {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.pkgTabs :global(.ant-tabs-content-holder) {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+
+.pkgTabs :global(.ant-tabs-nav) {
+  margin-bottom: 0;
+  padding: 0 4px;
+}
+
+.pkgTabs :global(.ant-tabs-tab) {
+  padding: 6px 10px;
+  font-size: 12px;
+}
+
+.pkgTabs :global(.ant-tabs-content) {
+  height: 100%;
+}
+
+.pkgTabs :global(.ant-tabs-tabpane) {
+  height: 100%;
+  overflow: auto;
+}
+
+/* 包列表项 */
+.pkgItem {
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+}
+
+.pkgItem:hover {
+  background: var(--ant-color-fill-secondary, #f5f5f5);
+}
+
+.pkgItemActive {
+  background: var(--ant-color-primary-bg, #e6f4ff);
+}
+
+.pkgItemActive:hover {
+  background: var(--ant-color-primary-bg, #e6f4ff);
+}
+
+.pkgItemText {
+  font-size: 13px;
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 右侧面板 */
+.rightPanel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  flex: 1;
+  min-width: 0;
+}
+
+.rightPanelContent {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* 空状态 */
+.emptyState {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  width: 100%;
+}
+
+/* 元数据展示区 */
+.metaCollapseWrap {
+  flex-shrink: 0;
+  border-bottom: 1px solid var(--ant-color-border, #e8e8e8);
+  background: var(--ant-color-bg-container, #fafafa);
+  padding: 8px 12px;
+}
+
+.packetMetaInfo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 24px;
+}
+
+.metaItem {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  white-space: nowrap;
+  width: 300px;
+}
+
+.metaLabel {
+  color: var(--ant-color-text-secondary, #666);
+  font-size: 12px;
+  width: 60px;
+  flex-shrink: 0;
+}
+
+.metaValue {
+  color: var(--ant-color-text, #000);
+  font-size: 13px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 包数据表格容器 */
+.pkgTableContainer {
+  position: relative;
+  height: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.pkgTableWrap {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* 确保 Ant Table 包装链高度 100% 传递 */
+.pkgTableWrap :global(.ant-table-wrapper),
+.pkgTableWrap :global(.ant-spin-nested-loading),
+.pkgTableWrap :global(.ant-spin-container) {
+  height: 100%;
+}
+
+.pkgTableWrap :global(.ant-table) {
+  height: 100%;
+}

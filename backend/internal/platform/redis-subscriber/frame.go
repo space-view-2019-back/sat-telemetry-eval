@@ -32,7 +32,7 @@ type TelemetryFrameData struct {
 
 // AitFrameDataVO 推送给前端的帧数据（对应 Java AitFrameDataVO）
 type AitFrameDataVO struct {
-	SatelliteID   int64    `json:"satelliteId"`
+	SatelliteID   string   `json:"satelliteId"`
 	TestLevel     string   `json:"testLevel"`
 	FrameIdx      int      `json:"frameIdx"`
 	FrameIdxError bool     `json:"frameIdxError"`
@@ -172,7 +172,7 @@ func (c *FrameCache) ParseAndBroadcastFrame(hub *ws.Hub, channel, payload string
 
 	// Step 6: 构建 AitFrameDataVO（对应 Java telemetryFrameData.makeVo()）
 	vo := &AitFrameDataVO{
-		SatelliteID: satelliteGUID,
+		SatelliteID: strconv.FormatInt(starCode, 10),
 		TestLevel:   frameData.TestLevel,
 		GatherTime:  frameData.GatherTime,
 		TmFrameData: splitHex(frameData.TmFrameData, 2),

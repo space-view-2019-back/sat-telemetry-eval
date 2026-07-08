@@ -54,7 +54,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 26
+        "register": 25
       },
       "enableBy": "register"
     },
@@ -71,7 +71,7 @@
             0
           ]
         },
-        "register": 4
+        "register": 5
       },
       "enableBy": "register"
     },
@@ -85,10 +85,10 @@
       "time": {
         "hooks": {
           "onStart": [
-            3
+            4
           ]
         },
-        "register": 4
+        "register": 3
       },
       "enableBy": "register"
     },
@@ -105,7 +105,7 @@
             0
           ]
         },
-        "register": 0
+        "register": 1
       },
       "enableBy": "register"
     },
@@ -118,7 +118,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 4
+        "register": 1
       },
       "enableBy": "register"
     },
@@ -132,7 +132,7 @@
       "time": {
         "hooks": {
           "modifyAppData": [
-            213
+            33
           ]
         },
         "register": 31
@@ -148,7 +148,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 1
+        "register": 0
       },
       "enableBy": "register"
     },
@@ -212,10 +212,10 @@
       "time": {
         "hooks": {
           "modifyConfig": [
-            0
+            1
           ]
         },
-        "register": 14
+        "register": 12
       },
       "enableBy": "register"
     },
@@ -1110,7 +1110,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 82
+        "register": 113
       },
       "enableBy": "register"
     },
@@ -1123,7 +1123,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 58
+        "register": 61
       },
       "enableBy": "config"
     },
@@ -1136,7 +1136,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 24
+        "register": 23
       },
       "enableBy": "config"
     },
@@ -1150,10 +1150,11 @@
       "time": {
         "hooks": {
           "modifyAppData": [
+            0,
             0
           ]
         },
-        "register": 0
+        "register": 1
       },
       "enableBy": "register"
     },
@@ -1166,7 +1167,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 2
+        "register": 1
       },
       "enableBy": "register"
     },
@@ -1179,7 +1180,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 2
+        "register": 3
       },
       "enableBy": "config"
     },
@@ -1196,7 +1197,7 @@
             2
           ]
         },
-        "register": 35
+        "register": 41
       }
     },
     "./node_modules/@umijs/preset-umi/dist/features/mpa/mpa": {
@@ -1208,7 +1209,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 5
+        "register": 1
       },
       "enableBy": "config"
     },
@@ -1260,7 +1261,7 @@
       "time": {
         "hooks": {
           "modifyConfig": [
-            1
+            0
           ]
         },
         "register": 3
@@ -1288,7 +1289,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 3
+        "register": 2
       },
       "enableBy": "register"
     },
@@ -1301,7 +1302,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 0
+        "register": 1
       },
       "enableBy": "config"
     },
@@ -1340,7 +1341,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 7
+        "register": 8
       },
       "enableBy": "register"
     },
@@ -1366,7 +1367,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 1
+        "register": 0
       }
     },
     "./node_modules/@umijs/preset-umi/dist/features/ssr/ssr": {
@@ -1378,7 +1379,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 4
+        "register": 5
       },
       "enableBy": "config"
     },
@@ -1404,7 +1405,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 4
+        "register": 6
       },
       "enableBy": "register"
     },
@@ -1430,7 +1431,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 0
+        "register": 1
       },
       "enableBy": "config"
     },
@@ -1443,7 +1444,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 10
+        "register": 8
       }
     },
     "./node_modules/@umijs/preset-umi/dist/features/monorepo/redirect": {
@@ -1506,7 +1507,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 1
+        "register": 0
       },
       "enableBy": "config"
     },
@@ -1535,7 +1536,7 @@
             0
           ]
         },
-        "register": 0
+        "register": 1
       },
       "enableBy": "register"
     },
@@ -1585,7 +1586,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 5
+        "register": 3
       }
     },
     "./node_modules/@umijs/preset-umi/dist/features/routePreloadOnLoad/routePreloadOnLoad": {
@@ -1597,7 +1598,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 32
+        "register": 35
       }
     },
     "./node_modules/@umijs/preset-umi/dist/features/forget/forget": {
@@ -1635,7 +1636,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 6
+        "register": 5
       },
       "enableBy": "register"
     },
@@ -1648,7 +1649,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 40
+        "register": 46
       },
       "enableBy": "register"
     },
@@ -1662,10 +1663,10 @@
       "time": {
         "hooks": {
           "modifyAppData": [
-            22
+            34
           ]
         },
-        "register": 54
+        "register": 50
       }
     },
     "./node_modules/@umijs/preset-umi/dist/commands/help": {
@@ -1690,7 +1691,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 0
+        "register": 1
       },
       "enableBy": "register"
     },
@@ -1703,7 +1704,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 1
+        "register": 0
       },
       "enableBy": "register"
     },
@@ -1742,7 +1743,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 4
+        "register": 3
       },
       "enableBy": "register"
     },
@@ -1794,7 +1795,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 1
+        "register": 0
       },
       "enableBy": "register"
     },
@@ -1833,7 +1834,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 1
+        "register": 0
       },
       "enableBy": "register"
     },
@@ -1937,7 +1938,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 4
+        "register": 5
       },
       "enableBy": "register"
     },
@@ -1950,7 +1951,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 1
+        "register": 0
       },
       "enableBy": "register"
     }
@@ -2214,6 +2215,7 @@
       "id": "5",
       "absPath": "/home",
       "__content": "import React, { useEffect, useState } from 'react';\r\nimport { PageContainer, ProCard, StatisticCard } from '@ant-design/pro-components';\r\nimport { Button, Space, Typography, Avatar, message, Row, Col } from 'antd';\r\nimport {\r\n  UserOutlined,\r\n  LogoutOutlined,\r\n} from '@ant-design/icons';\r\nimport { useNavigate } from 'umi';\r\nimport { logout as logoutAPI } from '@/modules/auth/api';\r\nimport { queryUsers } from '@/modules/user/api';\r\n\r\nconst { Text, Title } = Typography;\r\nconst { Statistic } = StatisticCard;\r\n\r\nconst HomePage: React.FC = () => {\r\n  const navigate = useNavigate();\r\n  const [userInfo, setUserInfo] = useState<any>(null);\r\n  const [userCount, setUserCount] = useState<number>(0);\r\n\r\n  useEffect(() => {\r\n    const token = localStorage.getItem('token');\r\n    if (!token) {\r\n      message.warning('请先登录');\r\n      navigate('/login');\r\n      return;\r\n    }\r\n    const userStr = localStorage.getItem('user');\r\n    if (userStr) {\r\n      try {\r\n        setUserInfo(JSON.parse(userStr));\r\n      } catch (e) {\r\n        console.error('解析用户信息失败:', e);\r\n      }\r\n    }\r\n\r\n    // 获取用户总数\r\n    queryUsers({ page: 1, page_size: 1 }).then((res) => {\r\n      setUserCount(res.total);\r\n    }).catch((err) => {\r\n      console.error('获取用户数失败:', err);\r\n    });\r\n  }, [navigate]);\r\n\r\n  const handleLogout = async () => {\r\n    try {\r\n      await logoutAPI();\r\n    } catch {\r\n      // 即使后端调用失败也继续清理\r\n    }\r\n    localStorage.removeItem('token');\r\n    localStorage.removeItem('user');\r\n    message.success('已退出登录');\r\n    navigate('/login');\r\n  };\r\n\r\n  // 统计数据\r\n  const statistics = [\r\n    { title: '用户数', value: userCount, icon: <UserOutlined />, color: '#722ed1' },\r\n  ];\r\n\r\n  return (\r\n    <PageContainer\r\n      header={{\r\n        title: '工作台',\r\n        breadcrumb: { items: [{ title: '首页' }] },\r\n      }}\r\n    >\r\n      {/* 欢迎卡片 */}\r\n      <ProCard style={{ marginBottom: 16 }}>\r\n        <Row align=\"middle\" gutter={16}>\r\n          <Col flex=\"none\">\r\n            <Avatar size={64} icon={<UserOutlined />} src={userInfo?.avatar} />\r\n          </Col>\r\n          <Col flex=\"auto\">\r\n            <Title level={4} style={{ marginBottom: 0 }}>\r\n              欢迎回来，{userInfo?.real_name || userInfo?.username || '用户'}\r\n            </Title>\r\n            <Text type=\"secondary\">\r\n              卫星遥测数据评估系统 · 今天是 {new Date().toLocaleDateString('zh-CN', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}\r\n            </Text>\r\n            {userInfo?.email && (\r\n              <div style={{ marginTop: 4 }}>\r\n                <Text type=\"secondary\" style={{ fontSize: 13 }}>\r\n                  邮箱：{userInfo.email}\r\n                  {userInfo.phone ? ` · 手机：${userInfo.phone}` : ''}\r\n                </Text>\r\n              </div>\r\n            )}\r\n          </Col>\r\n          <Col flex=\"none\">\r\n            <Button\r\n              danger\r\n              icon={<LogoutOutlined />}\r\n              onClick={handleLogout}\r\n            >\r\n              退出登录\r\n            </Button>\r\n          </Col>\r\n        </Row>\r\n      </ProCard>\r\n\r\n      {/* 统计卡片 */}\r\n      <Row gutter={16} style={{ marginBottom: 16 }}>\r\n        {statistics.map((stat, index) => (\r\n          <Col xs={24} sm={12} lg={6} key={index}>\r\n            <ProCard hoverable>\r\n              <Statistic\r\n                title={stat.title}\r\n                value={stat.value}\r\n                icon={\r\n                  <div\r\n                    style={{\r\n                      width: 48,\r\n                      height: 48,\r\n                      borderRadius: 8,\r\n                      background: `${stat.color}15`,\r\n                      display: 'flex',\r\n                      alignItems: 'center',\r\n                      justifyContent: 'center',\r\n                      fontSize: 24,\r\n                      color: stat.color,\r\n                    }}\r\n                  >\r\n                    {stat.icon}\r\n                  </div>\r\n                }\r\n              />\r\n            </ProCard>\r\n          </Col>\r\n        ))}\r\n      </Row>\r\n\r\n      {/* 快捷操作 */}\r\n      <ProCard title=\"快捷操作\" style={{ marginBottom: 16 }}>\r\n        <Space wrap>\r\n          <Button type=\"primary\" icon={<UserOutlined />} onClick={() => navigate('/user')}>\r\n            用户管理\r\n          </Button>\r\n        </Space>\r\n      </ProCard>\r\n\r\n      {/* 最近动态 */}\r\n      <ProCard title=\"最近动态\">\r\n        <Text type=\"secondary\">暂无最近动态</Text>\r\n      </ProCard>\r\n    </PageContainer>\r\n  );\r\n};\r\n\r\nexport default HomePage;\r\n",
+      "__content": "import React, { useEffect, useState } from 'react';\r\nimport { PageContainer, ProCard, StatisticCard } from '@ant-design/pro-components';\r\nimport { Button, Space, Typography, Avatar, message, Row, Col } from 'antd';\r\nimport {\r\n  UserOutlined,\r\n  LogoutOutlined,\r\n} from '@ant-design/icons';\r\nimport { useNavigate } from 'umi';\r\nimport { logout as logoutAPI } from '@/modules/auth/api';\r\nimport { queryUsers } from '@/modules/user/api';\r\n\r\nconst { Text, Title } = Typography;\r\nconst { Statistic } = StatisticCard;\r\n\r\nconst HomePage: React.FC = () => {\r\n  const navigate = useNavigate();\r\n  const [userInfo, setUserInfo] = useState<any>(null);\r\n  const [userCount, setUserCount] = useState<number>(0);\r\n\r\n  useEffect(() => {\r\n    const token = localStorage.getItem('token');\r\n    if (!token) {\r\n      message.warning('请先登录');\r\n      navigate('/login');\r\n      return;\r\n    }\r\n    const userStr = localStorage.getItem('user');\r\n    if (userStr) {\r\n      try {\r\n        setUserInfo(JSON.parse(userStr));\r\n      } catch (e) {\r\n        console.error('解析用户信息失败:', e);\r\n      }\r\n    }\r\n\r\n    // 获取用户总数\r\n    queryUsers({ page: 1, page_size: 1 }).then((res) => {\r\n      setUserCount(res.total);\r\n    }).catch((err) => {\r\n      console.error('获取用户数失败:', err);\r\n    });\r\n  }, [navigate]);\r\n\r\n  const handleLogout = async () => {\r\n    try {\r\n      await logoutAPI();\r\n    } catch {\r\n      // 即使后端调用失败也继续清理\r\n    }\r\n    localStorage.removeItem('token');\r\n    localStorage.removeItem('user');\r\n    message.success('已退出登录');\r\n    navigate('/login');\r\n  };\r\n\r\n  // 统计数据\r\n  const statistics = [\r\n    { title: '用户数', value: userCount, icon: <UserOutlined />, color: '#722ed1' },\r\n  ];\r\n\r\n  return (\r\n    <PageContainer\r\n      header={{\r\n        title: '工作台',\r\n        breadcrumb: { items: [{ title: '首页' }] },\r\n      }}\r\n    >\r\n      {/* 欢迎卡片 */}\r\n      <ProCard style={{ marginBottom: 16 }}>\r\n        <Row align=\"middle\" gutter={16}>\r\n          <Col flex=\"none\">\r\n            <Avatar size={64} icon={<UserOutlined />} src={userInfo?.avatar} />\r\n          </Col>\r\n          <Col flex=\"auto\">\r\n            <Title level={4} style={{ marginBottom: 0 }}>\r\n              欢迎回来，{userInfo?.real_name || userInfo?.username || '用户'}\r\n            </Title>\r\n            <Text type=\"secondary\">\r\n              卫星遥测数据评估系统 · 今天是 {new Date().toLocaleDateString('zh-CN', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}\r\n            </Text>\r\n            {userInfo?.email && (\r\n              <div style={{ marginTop: 4 }}>\r\n                <Text type=\"secondary\" style={{ fontSize: 13 }}>\r\n                  邮箱：{userInfo.email}\r\n                  {userInfo.phone ? ` · 手机：${userInfo.phone}` : ''}\r\n                </Text>\r\n              </div>\r\n            )}\r\n          </Col>\r\n          <Col flex=\"none\">\r\n            <Button\r\n              danger\r\n              icon={<LogoutOutlined />}\r\n              onClick={handleLogout}\r\n            >\r\n              退出登录\r\n            </Button>\r\n          </Col>\r\n        </Row>\r\n      </ProCard>\r\n\r\n      {/* 统计卡片 */}\r\n      <Row gutter={16} style={{ marginBottom: 16 }}>\r\n        {statistics.map((stat, index) => (\r\n          <Col xs={24} sm={12} lg={6} key={index}>\r\n            <ProCard hoverable>\r\n              <Statistic\r\n                title={stat.title}\r\n                value={stat.value}\r\n                icon={\r\n                  <div\r\n                    style={{\r\n                      width: 48,\r\n                      height: 48,\r\n                      borderRadius: 8,\r\n                      background: `${stat.color}15`,\r\n                      display: 'flex',\r\n                      alignItems: 'center',\r\n                      justifyContent: 'center',\r\n                      fontSize: 24,\r\n                      color: stat.color,\r\n                    }}\r\n                  >\r\n                    {stat.icon}\r\n                  </div>\r\n                }\r\n              />\r\n            </ProCard>\r\n          </Col>\r\n        ))}\r\n      </Row>\r\n\r\n      {/* 快捷操作 */}\r\n      <ProCard title=\"快捷操作\" style={{ marginBottom: 16 }}>\r\n        <Space wrap>\r\n          <Button type=\"primary\" icon={<UserOutlined />} onClick={() => navigate('/user')}>\r\n            用户管理\r\n          </Button>\r\n        </Space>\r\n      </ProCard>\r\n\r\n      {/* 最近动态 */}\r\n      <ProCard title=\"最近动态\">\r\n        <Text type=\"secondary\">暂无最近动态</Text>\r\n      </ProCard>\r\n    </PageContainer>\r\n  );\r\n};\r\n\r\nexport default HomePage;\r\n",
       "__isJSFile": true,
       "__absFile": "D:/UseWorkSpace/WorkspaceForGo/sat-telemetry-eval/frontend/src/modules/home/pages/HomePage.tsx"
     },
@@ -2235,7 +2237,7 @@
       "parentId": "3",
       "id": "7",
       "absPath": "/frame-monitor",
-      "__content": "import { useCallback, useMemo, useRef, useState } from 'react';\r\nimport { useSatelliteStore } from '@/modules/satellite/store';\r\nimport FrameSearchPanel from '../components/FrameSearchPanel';\r\nimport FrameTable from '../components/FrameTable';\r\nimport FrameChart from '../components/FrameChart';\r\nimport { useFrameMonitorWebSocket } from '../hooks/useFrameMonitorWebSocket';\r\nimport type { ShowType } from '../types';\r\nimport styles from './FrameMonitorPage.module.css';\r\n\r\nconst CHART_LENGTH_KEY = 'ait-telemetry-frame-monitor-chart-length';\r\n\r\nconst FrameMonitorPage: React.FC = () => {\r\n  const [rowLength, setRowLength] = useState(16);\r\n  const [showType, setShowType] = useState<ShowType>('paramValue');\r\n  const [chartLength, setChartLength] = useState(() => {\r\n    const stored = localStorage.getItem(CHART_LENGTH_KEY);\r\n    const parsed = stored ? parseInt(stored, 10) : 0;\r\n    return parsed > 0 ? parsed : 100;\r\n  });\r\n\r\n  const { selectedSatelliteIds, setSelectedSatelliteIds } = useSatelliteStore();\r\n\r\n  // 将级联选择的二维数组展平为卫星ID列表\r\n  const satelliteIds = useMemo(\r\n    () => selectedSatelliteIds.map((ids) => ids[ids.length - 1] || ''),\r\n    [selectedSatelliteIds],\r\n  );\r\n\r\n  const { frameData, gatherTime } = useFrameMonitorWebSocket(satelliteIds);\r\n\r\n  // 表格/图表垂直分割比例\r\n  const [splitRatio, setSplitRatio] = useState(65);\r\n  const contentRef = useRef<HTMLDivElement>(null);\r\n\r\n  const handleResizerMouseDown = useCallback((e: React.MouseEvent) => {\r\n    e.preventDefault();\r\n    const startY = e.clientY;\r\n    const startRatio = splitRatio;\r\n\r\n    const handleMouseMove = (ev: MouseEvent) => {\r\n      if (!contentRef.current) return;\r\n      const rect = contentRef.current.getBoundingClientRect();\r\n      const delta = ev.clientY - startY;\r\n      const deltaPercent = (delta / rect.height) * 100;\r\n      const newRatio = Math.min(100, Math.max(0, startRatio + deltaPercent));\r\n      setSplitRatio(newRatio);\r\n    };\r\n\r\n    const handleMouseUp = () => {\r\n      document.removeEventListener('mousemove', handleMouseMove);\r\n      document.removeEventListener('mouseup', handleMouseUp);\r\n    };\r\n\r\n    document.addEventListener('mousemove', handleMouseMove);\r\n    document.addEventListener('mouseup', handleMouseUp);\r\n  }, [splitRatio]);\r\n\r\n  return (\r\n    <div className={styles.frameMonitorPage}>\r\n      {/* 搜索面板 */}\r\n      <div className={styles.searchPanel}>\r\n        <FrameSearchPanel\r\n          rowLength={rowLength}\r\n          onRowLengthChange={setRowLength}\r\n          showType={showType}\r\n          onShowTypeChange={setShowType}\r\n          chartLength={chartLength}\r\n          onChartLengthChange={setChartLength}\r\n          satelliteIds={selectedSatelliteIds}\r\n          onSatelliteIdsChange={setSelectedSatelliteIds}\r\n        />\r\n      </div>\r\n\r\n      {/* 内容区域：表格 + 可拖拽分隔条 + 图表 */}\r\n      <div ref={contentRef} className={styles.contentArea}>\r\n        <div\r\n          className={styles.tablePanel}\r\n          style={{ flex: `0 0 ${splitRatio}%`, minHeight: splitRatio === 0 ? 0 : undefined }}\r\n        >\r\n          <FrameTable\r\n            data={frameData}\r\n            showType={showType}\r\n            rowLength={rowLength}\r\n            gatherTime={gatherTime}\r\n            satelliteIds={satelliteIds}\r\n          />\r\n        </div>\r\n\r\n        <div\r\n          className={styles.resizer}\r\n          onMouseDown={handleResizerMouseDown}\r\n          style={\r\n            splitRatio === 0\r\n              ? { position: 'absolute', top: 0, left: 0, right: 0, zIndex: 2 }\r\n              : splitRatio === 100\r\n                ? { position: 'absolute', bottom: 0, left: 0, right: 0, zIndex: 2 }\r\n                : undefined\r\n          }\r\n        />\r\n\r\n        <div\r\n          className={styles.chartPanel}\r\n          style={{ flex: 1, minHeight: splitRatio === 100 ? 0 : 80 }}\r\n        >\r\n          <FrameChart\r\n            data={frameData}\r\n            maxPoints={chartLength}\r\n            onChartLengthChange={setChartLength}\r\n          />\r\n        </div>\r\n      </div>\r\n    </div>\r\n  );\r\n};\r\n\r\nexport default FrameMonitorPage;\r\n",
+      "__content": "import { useCallback, useEffect, useMemo, useRef, useState } from \"react\";\nimport { useSatelliteStore } from \"@/modules/satellite/store\";\nimport FrameSearchPanel from \"../components/FrameSearchPanel\";\nimport FrameTable from \"../components/FrameTable\";\nimport FrameChart from \"../components/FrameChart\";\nimport { useFrameMonitorWebSocket } from \"../hooks/useFrameMonitorWebSocket\";\nimport type { ShowType } from \"../types\";\nimport styles from \"./FrameMonitorPage.module.css\";\n\nconst CHART_LENGTH_KEY = \"ait-telemetry-frame-monitor-chart-length\";\n\nconst FrameMonitorPage: React.FC = () => {\n  const [rowLength, setRowLength] = useState(16);\n  const [showType, setShowType] = useState<ShowType>(\"rawValue\");\n  const [chartLength, setChartLength] = useState(() => {\n    const stored = localStorage.getItem(CHART_LENGTH_KEY);\n    const parsed = stored ? parseInt(stored, 10) : 0;\n    return parsed > 0 ? parsed : 100;\n  });\n\n  const { selectedSatelliteIds, setSelectedSatelliteIds } = useSatelliteStore();\n\n  // 将级联选择的二维数组展平为卫星ID列表\n  const satelliteIds = useMemo(\n    () =>\n      selectedSatelliteIds.map((ids: string[]) => ids[ids.length - 1] || \"\"),\n    [selectedSatelliteIds],\n  );\n\n  // 用户手动点击的卫星标签（覆盖下拉框选择）\n  const [userSelectedId, setUserSelectedId] = useState<string>(\"\");\n\n  // 下拉框变化时清除用户手动选择（同步，避免订阅指向旧卫星）\n  useEffect(() => {\n    setUserSelectedId(\"\");\n  }, [satelliteIds]);\n\n  // 实际订阅目标：优先用户点击，否则取下拉框最后一个（最新选择的）\n  const activeSatelliteId = useMemo(() => {\n    if (userSelectedId && satelliteIds.includes(userSelectedId)) {\n      return userSelectedId;\n    }\n    return satelliteIds[satelliteIds.length - 1] || \"\";\n  }, [userSelectedId, satelliteIds]);\n\n  const { frameRowsMap, frames, clearData } = useFrameMonitorWebSocket(\n    activeSatelliteId ? [activeSatelliteId] : [],\n    rowLength,\n  );\n\n  // 切换订阅卫星时自动清空旧数据（下拉框切换和按钮点击均触发）\n  useEffect(() => {\n    clearData();\n  }, [activeSatelliteId, clearData]);\n\n  // 点击卫星标签：切换活跃卫星（subscribedSatelliteId 变化自动触发 clearData）\n  const handleSatelliteChange = useCallback(\n    (satelliteId: string) => {\n      setUserSelectedId(satelliteId);\n    },\n    [],\n  );\n\n  // 表格/图表垂直分割比例\n  const [splitRatio, setSplitRatio] = useState(65);\n  const contentRef = useRef<HTMLDivElement>(null);\n\n  const handleResizerMouseDown = useCallback(\n    (e: React.MouseEvent) => {\n      e.preventDefault();\n      const startY = e.clientY;\n      const startRatio = splitRatio;\n\n      const handleMouseMove = (ev: MouseEvent) => {\n        if (!contentRef.current) return;\n        const rect = contentRef.current.getBoundingClientRect();\n        const delta = ev.clientY - startY;\n        const deltaPercent = (delta / rect.height) * 100;\n        const newRatio = Math.min(100, Math.max(0, startRatio + deltaPercent));\n        setSplitRatio(newRatio);\n      };\n\n      const handleMouseUp = () => {\n        document.removeEventListener(\"mousemove\", handleMouseMove);\n        document.removeEventListener(\"mouseup\", handleMouseUp);\n      };\n\n      document.addEventListener(\"mousemove\", handleMouseMove);\n      document.addEventListener(\"mouseup\", handleMouseUp);\n    },\n    [splitRatio],\n  );\n\n  return (\n    <div className={styles.frameMonitorPage}>\n      {/* 搜索面板 */}\n      <div className={styles.searchPanel}>\n        <FrameSearchPanel\n          rowLength={rowLength}\n          onRowLengthChange={setRowLength}\n          showType={showType}\n          onShowTypeChange={setShowType}\n          chartLength={chartLength}\n          onChartLengthChange={setChartLength}\n          satelliteIds={selectedSatelliteIds}\n          onSatelliteIdsChange={setSelectedSatelliteIds}\n        />\n      </div>\n\n      {/* 内容区域：表格 + 可拖拽分隔条 + 图表 */}\n      <div ref={contentRef} className={styles.contentArea}>\n        <div\n          className={styles.tablePanel}\n          style={{\n            flex: `0 0 ${splitRatio}%`,\n            minHeight: splitRatio === 0 ? 0 : undefined,\n          }}\n        >\n          <FrameTable\n            frameRowsMap={frameRowsMap}\n            showType={showType}\n            rowLength={rowLength}\n            satelliteIds={satelliteIds}\n            activeSatelliteId={activeSatelliteId}\n            onSatelliteChange={handleSatelliteChange}\n          />\n        </div>\n\n        <div\n          className={styles.resizer}\n          onMouseDown={handleResizerMouseDown}\n          style={\n            splitRatio === 0\n              ? { position: \"absolute\", top: 0, left: 0, right: 0, zIndex: 2 }\n              : splitRatio === 100\n                ? {\n                    position: \"absolute\",\n                    bottom: 0,\n                    left: 0,\n                    right: 0,\n                    zIndex: 2,\n                  }\n                : undefined\n          }\n        />\n\n        <div\n          className={styles.chartPanel}\n          style={{ flex: 1, minHeight: splitRatio === 100 ? 0 : 80 }}\n        >\n          <FrameChart\n            data={frames}\n            maxPoints={chartLength}\n            onChartLengthChange={setChartLength}\n          />\n        </div>\n      </div>\n    </div>\n  );\n};\n\nexport default FrameMonitorPage;\n",
       "__isJSFile": true,
       "__absFile": "D:/UseWorkSpace/WorkspaceForGo/sat-telemetry-eval/frontend/src/modules/telemetry/pages/FrameMonitorPage.tsx"
     },
@@ -2246,7 +2248,7 @@
       "parentId": "3",
       "id": "8",
       "absPath": "/package-monitor",
-      "__content": "import { PageContainer } from '@ant-design/pro-components';\nimport { Card, List, Tag, Splitter, Empty, Spin } from 'antd';\nimport { useEffect, useState, useMemo } from 'react';\nimport { useSatelliteStore } from '@/modules/satellite/store';\nimport SatelliteCascader from '@/modules/satellite/components/SatelliteCascader';\nimport PackageSearch from '../components/PackageSearch';\nimport SubpackageParamTable from '../components/SubpackageParamTable';\nimport { useSubpackageWebSocket } from '../hooks/useSubpackageWebSocket';\nimport { fetchParamGroups } from '../api';\nimport type { ParamGroupRes, PackageGroup, SubpackageParam } from '../types';\nimport { useTelemetryStore } from '../store';\n\nconst PackageMonitorPage: React.FC = () => {\n  const [loading, setLoading] = useState(false);\n  const [paramGroups, setParamGroups] = useState<ParamGroupRes[]>([]);\n  const [selectedPkg, setSelectedPkg] = useState<PackageGroup | null>(null);\n  const [searchText, setSearchText] = useState('');\n  const selectedSatelliteIds = useSatelliteStore((s) => s.selectedSatelliteIds);\n  const setSelectedSatelliteIds = useSatelliteStore((s) => s.setSelectedSatelliteIds);\n\n  const satelliteIds = useMemo(() => selectedSatelliteIds.map((ids) => ids[ids.length - 1] || ''), [selectedSatelliteIds]);\n  const activeSatId = satelliteIds[0] || '';\n\n  // 加载参数包\n  useEffect(() => {\n    if (satelliteIds.length === 0) return;\n    const load = async () => {\n      setLoading(true);\n      try {\n        const data = await fetchParamGroups(satelliteIds, true);\n        setParamGroups(data);\n        // 自动选中第一个包\n        if (data.length > 0 && data[0].packageGroups.length > 0) {\n          setSelectedPkg(data[0].packageGroups[0]);\n        }\n      } catch (err) {\n        console.error('[PackageMonitor] 加载参数包失败:', err);\n      } finally {\n        setLoading(false);\n      }\n    };\n    load();\n  }, [satelliteIds]);\n\n  const { subpackageData } = useSubpackageWebSocket(satelliteIds);\n\n  // 获取当前选中包的参数数据\n  const currentParams = useMemo<SubpackageParam[]>(() => {\n    if (!selectedPkg) return [];\n    const pkgId = selectedPkg.pkgId?.[activeSatId] || `${activeSatId}_${selectedPkg.pkgCode}`;\n    const pkgData = subpackageData[pkgId];\n    if (!pkgData?.params) return [];\n    return pkgData.params;\n  }, [selectedPkg, subpackageData, activeSatId]);\n\n  return (\n    <PageContainer\n      title=\"遥测包监视\"\n      extra={<SatelliteCascader value={selectedSatelliteIds} onChange={setSelectedSatelliteIds} />}\n    >\n      <Splitter style={{ height: 'calc(100vh - 220px)', background: '#fff', borderRadius: 8 }}>\n        <Splitter.Panel defaultSize={280} min={200} collapsible>\n          <Card title=\"参数包\" size=\"small\" bordered={false} style={{ height: '100%', overflow: 'auto' }}>\n            <Spin spinning={loading}>\n              {paramGroups.length === 0 ? (\n                <Empty description=\"请选择卫星\" image={Empty.PRESENTED_IMAGE_SIMPLE} />\n              ) : (\n                paramGroups.map((sysGroup) => (\n                  <div key={sysGroup.sysCode} style={{ marginBottom: 12 }}>\n                    <Tag color=\"blue\" style={{ marginBottom: 4 }}>{sysGroup.sysCode}</Tag>\n                    <List\n                      size=\"small\"\n                      dataSource={sysGroup.packageGroups}\n                      renderItem={(pkg) => (\n                        <List.Item\n                          onClick={() => setSelectedPkg(pkg)}\n                          style={{\n                            cursor: 'pointer',\n                            padding: '4px 8px',\n                            background: selectedPkg?.pkgCode === pkg.pkgCode ? '#e6f4ff' : 'transparent',\n                            borderRadius: 4,\n                          }}\n                        >\n                          <span style={{ fontSize: 13 }}>{pkg.pkgCode}</span>\n                        </List.Item>\n                      )}\n                    />\n                  </div>\n                ))\n              )}\n            </Spin>\n          </Card>\n        </Splitter.Panel>\n        <Splitter.Panel>\n          <div style={{ padding: '0 8px', height: '100%', display: 'flex', flexDirection: 'column' }}>\n            <PackageSearch value={searchText} onChange={setSearchText} />\n            <div style={{ flex: 1, overflow: 'auto' }}>\n              {selectedPkg ? (\n                <SubpackageParamTable\n                  data={currentParams}\n                  searchText={searchText}\n                  height={500}\n                />\n              ) : (\n                <Empty description=\"请在左侧选择参数包\" style={{ marginTop: 80 }} />\n              )}\n            </div>\n          </div>\n        </Splitter.Panel>\n      </Splitter>\n    </PageContainer>\n  );\n};\n\nexport default PackageMonitorPage;\n",
+      "__content": "import { List, Tag, Splitter, Empty, Spin } from \"antd\";\nimport { useEffect, useState, useMemo } from \"react\";\nimport { useSatelliteStore } from \"@/modules/satellite/store\";\nimport SatelliteCascader from \"@/modules/satellite/components/SatelliteCascader\";\nimport PackageSearch from \"../components/PackageSearch\";\nimport SubpackageParamTable from \"../components/SubpackageParamTable\";\nimport { useSubpackageWebSocket } from \"../hooks/useSubpackageWebSocket\";\nimport { fetchParamGroups } from \"../api\";\nimport type { ParamGroupRes, PackageGroup, SubpackageParam } from \"../types\";\nimport { useTelemetryStore } from \"../store\";\nimport styles from \"./PackageMonitorPage.module.css\";\n\nconst PackageMonitorPage: React.FC = () => {\n  const [loading, setLoading] = useState(false);\n  const [paramGroups, setParamGroups] = useState<ParamGroupRes[]>([]);\n  const [selectedPkg, setSelectedPkg] = useState<PackageGroup | null>(null);\n  const [searchText, setSearchText] = useState(\"\");\n  const selectedSatelliteIds = useSatelliteStore((s) => s.selectedSatelliteIds);\n  const setSelectedSatelliteIds = useSatelliteStore(\n    (s) => s.setSelectedSatelliteIds,\n  );\n\n  const satelliteIds = useMemo(\n    () => selectedSatelliteIds.map((ids) => ids[ids.length - 1] || \"\"),\n    [selectedSatelliteIds],\n  );\n  const activeSatId = satelliteIds[0] || \"\";\n\n  // 加载参数包\n  useEffect(() => {\n    if (satelliteIds.length === 0) return;\n    const load = async () => {\n      setLoading(true);\n      try {\n        const data = await fetchParamGroups(satelliteIds, true);\n        setParamGroups(data);\n        // 自动选中第一个包\n        if (data.length > 0 && data[0].packageGroups.length > 0) {\n          setSelectedPkg(data[0].packageGroups[0]);\n        }\n      } catch (err) {\n        console.error(\"[PackageMonitor] 加载参数包失败:\", err);\n      } finally {\n        setLoading(false);\n      }\n    };\n    load();\n  }, [satelliteIds]);\n\n  const { subpackageData } = useSubpackageWebSocket(satelliteIds);\n\n  // 获取当前选中包的参数数据\n  const currentParams = useMemo<SubpackageParam[]>(() => {\n    if (!selectedPkg) return [];\n    const pkgId =\n      selectedPkg.pkgId?.[activeSatId] ||\n      `${activeSatId}_${selectedPkg.pkgCode}`;\n    const pkgData = subpackageData[pkgId];\n    if (!pkgData?.params) return [];\n    return pkgData.params;\n  }, [selectedPkg, subpackageData, activeSatId]);\n\n  return (\n    <div className={styles.packageMonitorPage}>\n      {/* 顶部操作栏 - 对齐 FrameMonitorPage 搜索面板样式 */}\n      <div className={styles.header}>\n        {/* 🔴 红框1: 搜索框当前位置 — 将要移到左侧面板 */}\n        <div style={{ outline: '3px solid red', outlineOffset: '2px', boxShadow: '0 0 10px rgba(255,0,0,0.5)', position: 'relative' }}>\n          <div style={{ position: 'absolute', top: -12, left: -12, background: 'red', color: 'white', width: 24, height: 24, borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 12, fontWeight: 'bold', zIndex: 99999 }}>1</div>\n          <PackageSearch\n            value={searchText}\n            onChange={setSearchText}\n          />\n        </div>\n        <SatelliteCascader\n          value={selectedSatelliteIds}\n          onChange={setSelectedSatelliteIds}\n          style={{ padding: 0 }}\n        />\n      </div>\n\n      {/* 内容区域 - 水平分割 */}\n      <Splitter className={styles.contentArea}>\n        <Splitter.Panel defaultSize={280} min={200} collapsible>\n          <div className={styles.leftPanel} style={{ outline: '3px solid red', outlineOffset: '2px', boxShadow: '0 0 10px rgba(255,0,0,0.5)', position: 'relative' }}>\n            <div style={{ position: 'absolute', top: -12, left: -12, background: 'red', color: 'white', width: 24, height: 24, borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 12, fontWeight: 'bold', zIndex: 99999 }}>2</div>\n            <div className={styles.leftPanelHeader}>参数包</div>\n            <div className={styles.leftPanelBody}>\n              <Spin spinning={loading}>\n                {paramGroups.length === 0 ? (\n                  <Empty\n                    description=\"请选择卫星\"\n                    image={Empty.PRESENTED_IMAGE_SIMPLE}\n                  />\n                ) : (\n                  paramGroups.map((sysGroup) => (\n                    <div key={sysGroup.sysCode} className={styles.pkgGroup}>\n                      <Tag color=\"blue\" className={styles.pkgGroupTag}>\n                        {sysGroup.sysCode}\n                      </Tag>\n                      <List\n                        size=\"small\"\n                        dataSource={sysGroup.packageGroups}\n                        renderItem={(pkg) => (\n                          <List.Item\n                            onClick={() => setSelectedPkg(pkg)}\n                            className={`${styles.pkgItem} ${selectedPkg?.pkgCode === pkg.pkgCode ? styles.pkgItemActive : \"\"}`}\n                            style={{ border: \"none\" }}\n                          >\n                            <span className={styles.pkgItemText}>\n                              {pkg.pkgCode}\n                            </span>\n                          </List.Item>\n                        )}\n                      />\n                    </div>\n                  ))\n                )}\n              </Spin>\n            </div>\n          </div>\n        </Splitter.Panel>\n        <Splitter.Panel>\n          <div className={styles.rightPanel}>\n            <div className={styles.rightPanelContent}>\n              {selectedPkg ? (\n                <SubpackageParamTable\n                  data={currentParams}\n                  searchText={searchText}\n                  height={500}\n                />\n              ) : (\n                <div className={styles.emptyState}>\n                  <Empty description=\"请在左侧选择参数包\" />\n                </div>\n              )}\n            </div>\n          </div>\n        </Splitter.Panel>\n      </Splitter>\n    </div>\n  );\n};\n\nexport default PackageMonitorPage;\n",
       "__isJSFile": true,
       "__absFile": "D:/UseWorkSpace/WorkspaceForGo/sat-telemetry-eval/frontend/src/modules/telemetry/pages/PackageMonitorPage.tsx"
     },
@@ -2257,7 +2259,7 @@
       "parentId": "3",
       "id": "9",
       "absPath": "/custom-param-monitor",
-      "__content": "import { PageContainer } from '@ant-design/pro-components';\nimport { Splitter, message } from 'antd';\nimport { useState, useCallback, useRef, useEffect } from 'react';\nimport { useSatelliteStore } from '@/modules/satellite/store';\nimport ConfigToolbarPanel from '../components/ConfigToolbarPanel';\nimport CustomParamDisplayTable from '../components/CustomParamDisplayTable';\nimport ParamSelectDialog from '../components/ParamSelectDialog';\nimport { useCustomParamWebSocket, type CustomParamUpdate } from '../hooks/useCustomParamWebSocket';\nimport type { CustomParamRow, SavedParamGroup } from '../types';\n\nconst STORAGE_KEY = 'custom_param_groups';\n\nconst CustomParamMonitorPage: React.FC = () => {\n  const [configDialogVisible, setConfigDialogVisible] = useState(false);\n  const [displayRows, setDisplayRows] = useState<CustomParamRow[]>([]);\n  const [activeGroupId, setActiveGroupId] = useState<string>();\n  const selectedSatelliteIds = useSatelliteStore((s) => s.selectedSatelliteIds);\n  const satelliteGroups = useSatelliteStore((s) => s.satelliteGroups);\n  const fetchSatelliteGroups = useSatelliteStore((s) => s.fetchSatelliteGroups);\n\n  const satelliteIds = selectedSatelliteIds.map((ids) => ids[ids.length - 1] || '');\n\n  // 页面加载时获取卫星数据\n  useEffect(() => {\n    fetchSatelliteGroups();\n  }, [fetchSatelliteGroups]);\n\n  // 构建卫星ID到名称的映射\n  const satelliteIdNameMap: Record<string, { cnName?: string }> = {};\n  const buildNameMap = (nodes: any[]) => {\n    for (const node of nodes) {\n      if (node.value) {\n        satelliteIdNameMap[String(node.value)] = { cnName: node.label };\n      }\n      if (node.children) buildNameMap(node.children);\n    }\n  };\n  buildNameMap(satelliteGroups);\n\n  // 处理 WebSocket 推送的自定义参数数据\n  const handleCustomParamData = useCallback((update: CustomParamUpdate) => {\n    setDisplayRows((prev) => {\n      const idx = prev.findIndex((r) => r.paramId === update.paramId);\n      if (idx === -1) return prev;\n      const next = [...prev];\n      next[idx] = {\n        ...next[idx],\n        currentValue: update.paramValue,\n        rawValue: update.rawValue,\n        updateTime: update.satelliteTime || new Date().toLocaleString(),\n      };\n      return next;\n    });\n  }, []);\n\n  const { subscribeParams } = useCustomParamWebSocket(handleCustomParamData);\n\n  const handleApply = useCallback(\n    (payload: { rows: CustomParamRow[]; satelliteCount: number; paramCount: number }) => {\n      setDisplayRows(payload.rows);\n      // 订阅选中的参数\n      const paramIds = [...new Set(payload.rows.map((r) => r.paramId))];\n      subscribeParams(paramIds);\n      message.success(`已订阅 ${payload.paramCount} 个参数`);\n    },\n    [subscribeParams],\n  );\n\n  const handleSelectGroup = useCallback(\n    (group: SavedParamGroup) => {\n      setActiveGroupId(group.id);\n      // 从保存的分组恢复行数据\n      const rows: CustomParamRow[] = [];\n      for (const satId of group.satelliteIds) {\n        const satName = satelliteIdNameMap[satId]?.cnName || satId;\n        for (const [paramName, paramId] of Object.entries(group.paramIdMap?.[satId] || {})) {\n          rows.push({\n            satelliteName: satName,\n            satelliteId: satId,\n            modelName: '',\n            sourceLabel: group.packageValue || '',\n            paramName,\n            paramCode: '',\n            paramId: String(paramId),\n            currentValue: '',\n            rawValue: '',\n            unit: '',\n            updateTime: '',\n          });\n        }\n      }\n      handleApply({\n        rows,\n        satelliteCount: group.satelliteIds.length,\n        paramCount: rows.length,\n      });\n    },\n    [satelliteIdNameMap, handleApply],\n  );\n\n  const handleDeleteGroup = useCallback((groupId: string) => {\n    try {\n      const stored = localStorage.getItem(STORAGE_KEY);\n      if (stored) {\n        const groups = JSON.parse(stored) as SavedParamGroup[];\n        const updated = groups.filter((g) => g.id !== groupId);\n        localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));\n        message.success('分组已删除');\n      }\n    } catch {\n      // ignore\n    }\n  }, []);\n\n  return (\n    <PageContainer title=\"自定义参数监视\">\n      <Splitter style={{ height: 'calc(100vh - 220px)', background: '#fff', borderRadius: 8 }}>\n        <Splitter.Panel defaultSize={240} min={200} collapsible>\n          <ConfigToolbarPanel\n            savedGroups={(() => {\n              try {\n                const stored = localStorage.getItem(STORAGE_KEY);\n                return stored ? JSON.parse(stored) : [];\n              } catch {\n                return [];\n              }\n            })()}\n            activeGroupId={activeGroupId}\n            onOpenConfig={() => setConfigDialogVisible(true)}\n            onSelectGroup={handleSelectGroup}\n            onDeleteGroup={handleDeleteGroup}\n          />\n        </Splitter.Panel>\n        <Splitter.Panel>\n          <div style={{ padding: '0 8px', height: '100%', overflow: 'auto' }}>\n            <CustomParamDisplayTable rows={displayRows} height={500} />\n          </div>\n        </Splitter.Panel>\n      </Splitter>\n\n      <ParamSelectDialog\n        open={configDialogVisible}\n        onClose={() => setConfigDialogVisible(false)}\n        onApply={handleApply}\n        satelliteIds={satelliteIds}\n        satelliteIdNameMap={satelliteIdNameMap}\n        satelliteGroups={satelliteGroups}\n      />\n    </PageContainer>\n  );\n};\n\nexport default CustomParamMonitorPage;\n",
+      "__content": "import { PageContainer } from '@ant-design/pro-components';\nimport { Splitter, message } from 'antd';\nimport { useState, useCallback, useRef } from 'react';\nimport { useSatelliteStore } from '@/modules/satellite/store';\nimport ConfigToolbarPanel from '../components/ConfigToolbarPanel';\nimport CustomParamDisplayTable from '../components/CustomParamDisplayTable';\nimport ParamSelectDialog from '../components/ParamSelectDialog';\nimport { useCustomParamWebSocket, type CustomParamUpdate } from '../hooks/useCustomParamWebSocket';\nimport type { CustomParamRow, SavedParamGroup } from '../types';\n\nconst STORAGE_KEY = 'custom_param_groups';\n\nconst CustomParamMonitorPage: React.FC = () => {\n  const [configDialogVisible, setConfigDialogVisible] = useState(false);\n  const [displayRows, setDisplayRows] = useState<CustomParamRow[]>([]);\n  const [activeGroupId, setActiveGroupId] = useState<string>();\n  const selectedSatelliteIds = useSatelliteStore((s) => s.selectedSatelliteIds);\n  const satelliteGroups = useSatelliteStore((s) => s.satelliteGroups);\n\n  const satelliteIds = selectedSatelliteIds.map((ids) => ids[ids.length - 1] || '');\n\n  // 构建卫星ID到名称的映射\n  const satelliteIdNameMap: Record<string, { cnName?: string }> = {};\n  const buildNameMap = (nodes: any[]) => {\n    for (const node of nodes) {\n      if (node.value) {\n        satelliteIdNameMap[String(node.value)] = { cnName: node.label };\n      }\n      if (node.children) buildNameMap(node.children);\n    }\n  };\n  buildNameMap(satelliteGroups);\n\n  // 处理 WebSocket 推送的自定义参数数据\n  const handleCustomParamData = useCallback((update: CustomParamUpdate) => {\n    setDisplayRows((prev) => {\n      const idx = prev.findIndex((r) => r.paramId === update.paramId);\n      if (idx === -1) return prev;\n      const next = [...prev];\n      next[idx] = {\n        ...next[idx],\n        currentValue: update.paramValue,\n        rawValue: update.rawValue,\n        updateTime: update.satelliteTime || new Date().toLocaleString(),\n      };\n      return next;\n    });\n  }, []);\n\n  const { subscribeParams } = useCustomParamWebSocket(handleCustomParamData);\n\n  const handleApply = useCallback(\n    (payload: { rows: CustomParamRow[]; satelliteCount: number; paramCount: number }) => {\n      setDisplayRows(payload.rows);\n      // 订阅选中的参数\n      const paramIds = [...new Set(payload.rows.map((r) => r.paramId))];\n      subscribeParams(paramIds);\n      message.success(`已订阅 ${payload.paramCount} 个参数`);\n    },\n    [subscribeParams],\n  );\n\n  const handleSelectGroup = useCallback(\n    (group: SavedParamGroup) => {\n      setActiveGroupId(group.id);\n      // 从保存的分组恢复行数据\n      const rows: CustomParamRow[] = [];\n      for (const satId of group.satelliteIds) {\n        const satName = satelliteIdNameMap[satId]?.cnName || satId;\n        for (const [paramName, paramId] of Object.entries(group.paramIdMap?.[satId] || {})) {\n          rows.push({\n            satelliteName: satName,\n            satelliteId: satId,\n            modelName: '',\n            sourceLabel: group.packageValue || '',\n            paramName,\n            paramCode: '',\n            paramId: String(paramId),\n            currentValue: '',\n            rawValue: '',\n            unit: '',\n            updateTime: '',\n          });\n        }\n      }\n      handleApply({\n        rows,\n        satelliteCount: group.satelliteIds.length,\n        paramCount: rows.length,\n      });\n    },\n    [satelliteIdNameMap, handleApply],\n  );\n\n  const handleDeleteGroup = useCallback((groupId: string) => {\n    try {\n      const stored = localStorage.getItem(STORAGE_KEY);\n      if (stored) {\n        const groups = JSON.parse(stored) as SavedParamGroup[];\n        const updated = groups.filter((g) => g.id !== groupId);\n        localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));\n        message.success('分组已删除');\n      }\n    } catch {\n      // ignore\n    }\n  }, []);\n\n  return (\n    <PageContainer title=\"自定义参数监视\">\n      <Splitter style={{ height: 'calc(100vh - 220px)', background: '#fff', borderRadius: 8 }}>\n        <Splitter.Panel defaultSize={240} min={200} collapsible>\n          <ConfigToolbarPanel\n            savedGroups={(() => {\n              try {\n                const stored = localStorage.getItem(STORAGE_KEY);\n                return stored ? JSON.parse(stored) : [];\n              } catch {\n                return [];\n              }\n            })()}\n            activeGroupId={activeGroupId}\n            onOpenConfig={() => setConfigDialogVisible(true)}\n            onSelectGroup={handleSelectGroup}\n            onDeleteGroup={handleDeleteGroup}\n          />\n        </Splitter.Panel>\n        <Splitter.Panel>\n          <div style={{ padding: '0 8px', height: '100%', overflow: 'auto' }}>\n            <CustomParamDisplayTable rows={displayRows} height={500} />\n          </div>\n        </Splitter.Panel>\n      </Splitter>\n\n      <ParamSelectDialog\n        open={configDialogVisible}\n        onClose={() => setConfigDialogVisible(false)}\n        onApply={handleApply}\n        satelliteIds={satelliteIds}\n        satelliteIdNameMap={satelliteIdNameMap}\n      />\n    </PageContainer>\n  );\n};\n\nexport default CustomParamMonitorPage;\n",
       "__isJSFile": true,
       "__absFile": "D:/UseWorkSpace/WorkspaceForGo/sat-telemetry-eval/frontend/src/modules/telemetry/pages/CustomParamMonitorPage.tsx"
     },
@@ -2381,7 +2383,6 @@
   },
   "framework": "react",
   "typescript": {
-    "tsVersion": "5.9.3",
     "tslibVersion": "2.8.1"
   },
   "faviconFiles": [],
