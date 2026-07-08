@@ -55,7 +55,6 @@
       "time": {
         "hooks": {},
         "register": 25
-        "register": 25
       },
       "enableBy": "register"
     },
@@ -90,7 +89,6 @@
           ]
         },
         "register": 3
-        "register": 3
       },
       "enableBy": "register"
     },
@@ -108,7 +106,6 @@
           ]
         },
         "register": 1
-        "register": 1
       },
       "enableBy": "register"
     },
@@ -121,7 +118,6 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 1
         "register": 1
       },
       "enableBy": "register"
@@ -173,7 +169,6 @@
           ]
         },
         "register": 2
-        "register": 2
       },
       "enableBy": "register"
     },
@@ -204,7 +199,6 @@
       "time": {
         "hooks": {},
         "register": 1
-        "register": 1
       },
       "enableBy": "config"
     },
@@ -221,7 +215,6 @@
             1
           ]
         },
-        "register": 12
         "register": 12
       },
       "enableBy": "register"
@@ -1075,7 +1068,6 @@
       "time": {
         "hooks": {},
         "register": 1
-        "register": 1
       },
       "enableBy": "config"
     },
@@ -1105,7 +1097,6 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 2
         "register": 2
       },
       "enableBy": "register"
@@ -1159,11 +1150,10 @@
       "time": {
         "hooks": {
           "modifyAppData": [
-            0
+            0,
             0
           ]
         },
-        "register": 1
         "register": 1
       },
       "enableBy": "register"
@@ -1178,7 +1168,6 @@
       "time": {
         "hooks": {},
         "register": 1
-        "register": 1
       },
       "enableBy": "register"
     },
@@ -1191,7 +1180,6 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 3
         "register": 3
       },
       "enableBy": "config"
@@ -1247,7 +1235,6 @@
       "time": {
         "hooks": {},
         "register": 0
-        "register": 0
       },
       "enableBy": "register"
     },
@@ -1278,7 +1265,6 @@
           ]
         },
         "register": 3
-        "register": 3
       }
     },
     "./node_modules/@umijs/preset-umi/dist/features/polyfill/publicPathPolyfill": {
@@ -1304,7 +1290,6 @@
       "time": {
         "hooks": {},
         "register": 2
-        "register": 2
       },
       "enableBy": "register"
     },
@@ -1317,7 +1302,6 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 1
         "register": 1
       },
       "enableBy": "config"
@@ -1371,7 +1355,6 @@
       "time": {
         "hooks": {},
         "register": 2
-        "register": 2
       },
       "enableBy": "config"
     },
@@ -1409,7 +1392,6 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 4
         "register": 4
       },
       "enableBy": "register"
@@ -1450,7 +1432,6 @@
       "time": {
         "hooks": {},
         "register": 1
-        "register": 1
       },
       "enableBy": "config"
     },
@@ -1463,7 +1444,6 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 8
         "register": 8
       }
     },
@@ -1489,7 +1469,6 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 2
         "register": 2
       }
     },
@@ -1571,7 +1550,6 @@
       "time": {
         "hooks": {},
         "register": 4
-        "register": 4
       }
     },
     "./node_modules/@umijs/preset-umi/dist/features/mako/mako": {
@@ -1583,7 +1561,6 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 1
         "register": 1
       },
       "enableBy": "config"
@@ -1647,7 +1624,6 @@
       "time": {
         "hooks": {},
         "register": 2
-        "register": 2
       },
       "enableBy": "register"
     },
@@ -1660,7 +1636,6 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 5
         "register": 5
       },
       "enableBy": "register"
@@ -1717,7 +1692,6 @@
       "time": {
         "hooks": {},
         "register": 1
-        "register": 1
       },
       "enableBy": "register"
     },
@@ -1731,7 +1705,6 @@
       "time": {
         "hooks": {},
         "register": 0
-        "register": 0
       },
       "enableBy": "register"
     },
@@ -1744,7 +1717,6 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 1
         "register": 1
       },
       "enableBy": "register"
@@ -1772,7 +1744,6 @@
       "time": {
         "hooks": {},
         "register": 3
-        "register": 3
       },
       "enableBy": "register"
     },
@@ -1785,7 +1756,6 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 1
         "register": 1
       },
       "enableBy": "register"
@@ -1800,7 +1770,6 @@
       "time": {
         "hooks": {},
         "register": 0
-        "register": 0
       },
       "enableBy": "register"
     },
@@ -1813,7 +1782,6 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 1
         "register": 1
       },
       "enableBy": "register"
@@ -1893,7 +1861,6 @@
       "time": {
         "hooks": {},
         "register": 1
-        "register": 1
       },
       "enableBy": "register"
     },
@@ -1932,7 +1899,6 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 1
         "register": 1
       },
       "enableBy": "register"
@@ -1973,7 +1939,6 @@
       "time": {
         "hooks": {},
         "register": 5
-        "register": 5
       },
       "enableBy": "register"
     },
@@ -1986,7 +1951,6 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 0
         "register": 0
       },
       "enableBy": "register"
@@ -2424,6 +2388,5 @@
   "faviconFiles": [],
   "port": 8080,
   "host": "0.0.0.0",
-  "ip": "198.18.0.1"
   "ip": "198.18.0.1"
 }
