@@ -6,7 +6,7 @@ import (
 	"sat-telemetry-eval/backend/internal/modules/ruleengine/algorithm"
 )
 
-// ==================== TREND_INCREASING - 递增趋势判定 ====================
+// ==================== TREND_INCREASING - 递增趋势 ====================
 
 type increasingExecutor struct {
 	algorithm.BaseExecutor
@@ -16,7 +16,7 @@ func NewIncreasingExecutor() algorithm.AlgorithmExecutor {
 	return &increasingExecutor{
 		BaseExecutor: algorithm.NewBaseExecutorWithKV(
 			algorithm.AlgorithmTrendIncreasing,
-			"递增趋势判定",
+			"递增趋势",
 			"判断指定参数是否保持递增趋势",
 			"趋势类",
 			map[string]interface{}{
@@ -109,7 +109,7 @@ func (e *increasingExecutor) EmitJavaScript(compiled algorithm.CompiledAlgorithm
 }`, c.inputKey, c.windowSize, c.windowSize, c.windowSize-1), nil
 }
 
-// ==================== TREND_DECREASING - 递减趋势判定 ====================
+// ==================== TREND_DECREASING - 递减趋势 ====================
 
 type decreasingExecutor struct {
 	algorithm.BaseExecutor
@@ -119,7 +119,7 @@ func NewDecreasingExecutor() algorithm.AlgorithmExecutor {
 	return &decreasingExecutor{
 		BaseExecutor: algorithm.NewBaseExecutorWithKV(
 			algorithm.AlgorithmTrendDecreasing,
-			"递减趋势判定",
+			"递减趋势",
 			"判断指定参数是否保持递减趋势",
 			"趋势类",
 			map[string]interface{}{
@@ -210,7 +210,7 @@ func (e *decreasingExecutor) EmitJavaScript(compiled algorithm.CompiledAlgorithm
 }`, c.inputKey, c.windowSize, c.windowSize), nil
 }
 
-// ==================== TREND_UNCHANGED - 趋势不变判定 ====================
+// ==================== TREND_UNCHANGED - 趋势不变 ====================
 
 type unchangedExecutor struct {
 	algorithm.BaseExecutor
@@ -220,7 +220,7 @@ func NewUnchangedExecutor() algorithm.AlgorithmExecutor {
 	return &unchangedExecutor{
 		BaseExecutor: algorithm.NewBaseExecutorWithKV(
 			algorithm.AlgorithmTrendUnchanged,
-			"趋势不变判定",
+			"趋势不变",
 			"判断指定参数是否保持不变",
 			"趋势类",
 			map[string]interface{}{

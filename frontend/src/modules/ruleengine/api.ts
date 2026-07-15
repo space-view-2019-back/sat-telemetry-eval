@@ -15,6 +15,12 @@ import type {
   EvaluateRuleResponse,
   EvaluateBatchRequest,
   EvaluateBatchResponse,
+  ConditionGroupListRequest,
+  ConditionGroupListResponse,
+  ConditionGroupResponse,
+  SaveConditionGroupRequest,
+  EvaluateConditionGroupRequest,
+  EvaluateConditionGroupResponse,
 } from './types';
 
 // ==================== 管理接口 ====================
@@ -131,6 +137,53 @@ export async function evaluateRule(data: EvaluateRuleRequest) {
 // 批量执行规则
 export async function evaluateBatch(data: EvaluateBatchRequest) {
   return request<EvaluateBatchResponse>('/api/rule-engine/evaluate/batch', {
+    method: 'POST',
+    data,
+  });
+}
+
+// ==================== 条件组合接口 ====================
+
+// 获取条件组合列表
+export async function listConditionGroups(params: ConditionGroupListRequest) {
+  return request<ConditionGroupListResponse>('/api/rule-engine/condition-groups', {
+    method: 'GET',
+    params,
+  });
+}
+
+// 获取条件组合详情
+export async function getConditionGroup(code: string) {
+  return request<ConditionGroupResponse>(`/api/rule-engine/condition-groups/${code}`, {
+    method: 'GET',
+  });
+}
+
+// 保存条件组合
+export async function saveConditionGroup(code: string, data: SaveConditionGroupRequest) {
+  return request<void>(`/api/rule-engine/condition-groups/${code}`, {
+    method: 'PUT',
+    data,
+  });
+}
+
+// 删除条件组合
+export async function deleteConditionGroup(code: string) {
+  return request<void>(`/api/rule-engine/condition-groups/${code}`, {
+    method: 'DELETE',
+  });
+}
+
+// 切换条件组合启用/禁用
+export async function toggleConditionGroupStatus(code: string) {
+  return request<void>(`/api/rule-engine/condition-groups/${code}/toggle-status`, {
+    method: 'POST',
+  });
+}
+
+// 评估条件组合
+export async function evaluateConditionGroup(data: EvaluateConditionGroupRequest) {
+  return request<EvaluateConditionGroupResponse>('/api/rule-engine/evaluate/condition-group', {
     method: 'POST',
     data,
   });

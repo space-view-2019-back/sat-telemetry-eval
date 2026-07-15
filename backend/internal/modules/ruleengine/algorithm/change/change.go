@@ -6,7 +6,7 @@ import (
 	"sat-telemetry-eval/backend/internal/modules/ruleengine/algorithm"
 )
 
-// ==================== CHANGE_DELTA - 变化量判定 ====================
+// ==================== CHANGE_DELTA - 变化量 ====================
 
 type deltaExecutor struct {
 	algorithm.BaseExecutor
@@ -16,7 +16,7 @@ func NewDeltaExecutor() algorithm.AlgorithmExecutor {
 	return &deltaExecutor{
 		BaseExecutor: algorithm.NewBaseExecutorWithKV(
 			algorithm.AlgorithmChangeDelta,
-			"变化量判定",
+			"变化量",
 			"判断参数变化量是否位于配置范围内",
 			"变化类",
 			map[string]interface{}{
@@ -131,7 +131,7 @@ func (e *deltaExecutor) EmitJavaScript(compiled algorithm.CompiledAlgorithm) (st
 }`, c.inputKey, c.threshold), nil
 }
 
-// ==================== CHANGE_DIGITAL_VALUE - 数字量变化判定 ====================
+// ==================== CHANGE_DIGITAL_VALUE - 数字量变化 ====================
 
 type digitalValueExecutor struct {
 	algorithm.BaseExecutor
@@ -141,7 +141,7 @@ func NewDigitalValueExecutor() algorithm.AlgorithmExecutor {
 	return &digitalValueExecutor{
 		BaseExecutor: algorithm.NewBaseExecutorWithKV(
 			algorithm.AlgorithmChangeDigitalValue,
-			"数字量变化判定",
+			"数字量变化",
 			"判断数字量参数是否发生变化",
 			"变化类",
 			map[string]interface{}{
@@ -225,7 +225,7 @@ func (e *digitalValueExecutor) EmitJavaScript(compiled algorithm.CompiledAlgorit
 	}()), nil
 }
 
-// ==================== CHANGE_CYCLIC - 循环变化判定 ====================
+// ==================== CHANGE_CYCLIC - 循环变化 ====================
 
 type cyclicExecutor struct {
 	algorithm.BaseExecutor
@@ -235,7 +235,7 @@ func NewCyclicExecutor() algorithm.AlgorithmExecutor {
 	return &cyclicExecutor{
 		BaseExecutor: algorithm.NewBaseExecutorWithKV(
 			algorithm.AlgorithmChangeCyclic,
-			"循环变化判定",
+			"循环变化",
 			"判断参数值是否按配置的状态区间发生循环变化",
 			"变化类",
 			map[string]interface{}{
@@ -327,7 +327,7 @@ func (e *cyclicExecutor) EmitJavaScript(compiled algorithm.CompiledAlgorithm) (s
 }`, c.inputKey, c.cycleLength*2, c.cycleLength, c.cycleLength*2, c.cycleLength, c.tolerance), nil
 }
 
-// ==================== CHANGE_PACKET_STOP - 包停止判定 ====================
+// ==================== CHANGE_PACKET_STOP - 包停止 ====================
 
 type packetStopExecutor struct {
 	algorithm.BaseExecutor
@@ -337,7 +337,7 @@ func NewPacketStopExecutor() algorithm.AlgorithmExecutor {
 	return &packetStopExecutor{
 		BaseExecutor: algorithm.NewBaseExecutorWithKV(
 			algorithm.AlgorithmChangePacketStop,
-			"包停止判定",
+			"包停止",
 			"判断指定包识别ID对应的数据包是否超过配置时间未更新",
 			"变化类",
 			map[string]interface{}{

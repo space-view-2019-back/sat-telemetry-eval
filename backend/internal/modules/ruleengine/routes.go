@@ -29,9 +29,17 @@ func RegisterRoutes(r *gin.RouterGroup, handler *Handler, adminMiddleware gin.Ha
 			admin.GET("/rule-sets/:code/versions", handler.ListRuleVersions)
 		}
 
+		// ==================== 条件组合管理 ====================
+		admin.GET("/condition-groups", handler.ListConditionGroups)
+		admin.GET("/condition-groups/:code", handler.GetConditionGroup)
+		admin.PUT("/condition-groups/:code", handler.SaveConditionGroup)
+		admin.DELETE("/condition-groups/:code", handler.DeleteConditionGroup)
+		admin.POST("/condition-groups/:code/toggle-status", handler.ToggleConditionGroupStatus)
+
 		// ==================== 执行接口（所有已登录用户） ====================
 		reGroup.POST("/rule-sets/:code/test", handler.TestRule)
 		reGroup.POST("/evaluate", handler.Evaluate)
 		reGroup.POST("/evaluate/batch", handler.EvaluateBatch)
+		reGroup.POST("/evaluate/condition-group", handler.EvaluateConditionGroup)
 	}
 }

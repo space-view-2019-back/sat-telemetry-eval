@@ -266,3 +266,89 @@ func getPagination(c *gin.Context) (int, int) {
 	}
 	return page, pageSize
 }
+
+// ==================== 条件组合 Handler ====================
+
+// ListConditionGroups 获取条件组合列表
+func (h *Handler) ListConditionGroups(c *gin.Context) {
+	var req ConditionGroupListRequest
+	if err := c.ShouldBindQuery(&req); err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "无效的请求参数"})
+		return
+	}
+
+	resp, err := h.service.ListConditionGroups(c.Request.Context(), &req)
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+		return
+	}
+	c.JSON(http.StatusOK, resp)
+}
+
+// GetConditionGroup 获取条件组合详情
+func (h *Handler) GetConditionGroup(c *gin.Context) {
+	code := c.Param("code")
+	if code == "" {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "条件组合代码不能为空"})
+		return
+	}
+
+	resp, err := h.service.GetConditionGroup(c.Request.Context(), code)
+	if err != nil {
+		c.JSON(http.StatusNotFound, gin.H{"error": err.Error()})
+		return
+	}
+	c.JSON(http.StatusOK, resp)
+}
+
+// SaveConditionGroup 保存条件组合
+func (h *Handler) SaveConditionGroup(c *gin.Context) {
+	code := c.Param("code")
+	var req SaveConditionGroupRequest
+	if err := c.ShouldBindJSON(&req); err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "无效的请求参数"})
+		return
+	}
+
+	if err := h.service.SaveConditionGroup(c.Request.Context(), code, &req); err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+		return
+	}
+	c.JSON(http.StatusOK, gin.H{"message": "条件组合保存成功"})
+}
+
+// DeleteConditionGroup 删除条件组合
+func (h *Handler) DeleteConditionGroup(c *gin.Context) {
+	code := c.Param("code")
+	if err := h.service.DeleteConditionGroup(c.Request.Context(), code); err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+		return
+	}
+	c.JSON(http.StatusOK, gin.H{"message": "条件组合删除成功"})
+}
+
+// ToggleConditionGroupStatus 切换条件组合启用/禁用
+func (h *Handler) ToggleConditionGroupStatus(c *gin.Context) {
+	code := c.Param("code")
+	if err := h.service.ToggleConditionGroupStatus(c.Request.Context(), code); err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+		return
+	}
+	c.JSON(http.StatusOK, gin.H{"message": "状态切换成功"})
+}
+
+// EvaluateConditionGroup 评估条件组合
+func (h *Handler) EvaluateConditionGroup(c *gin.Context) {
+	var req EvaluateConditionGroupRequest
+	if err := c.ShouldBindJSON(&req); err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "无效的请求参数"})
+		return
+	}
+
+	resp, err := h.service.EvaluateConditionGroup(c.Request.Context(), &req)
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+		return
+	}
+	c.JSON(http.StatusOK, resp)
+}

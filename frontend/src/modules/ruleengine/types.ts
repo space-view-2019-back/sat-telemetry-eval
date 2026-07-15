@@ -28,10 +28,13 @@ export interface RuleSetResponse {
   algorithm_code: string;
   rule_type: string;
   target_object: string;
+  consecutive_count: number;
   current_version: number;
   status: string;
   created_at: number;
   updated_at: number;
+  param_codes?: string;
+  version_count?: number;
 }
 
 export interface RuleSetListRequest {
@@ -98,7 +101,6 @@ export interface TestRuleResponse {
     matched: boolean;
     code: string;
     message: string;
-    details?: Record<string, any>;
   };
 }
 
@@ -118,7 +120,6 @@ export interface EvaluateRuleResponse {
     matched: boolean;
     code: string;
     message: string;
-    details?: Record<string, any>;
   };
 }
 
@@ -138,7 +139,6 @@ export interface EvaluateBatchResponse {
     matched: boolean;
     code: string;
     message: string;
-    details?: Record<string, any>;
   }>;
 }
 
@@ -165,4 +165,67 @@ export enum RuleVersionStatus {
   Validated = 'VALIDATED',
   Published = 'PUBLISHED',
   Archived = 'ARCHIVED',
+}
+
+// ==================== 条件组合类型 ====================
+
+export interface ConditionExpressionNode {
+  type?: 'rule' | 'group';
+  rule_code?: string;
+  rule_name?: string;
+  algorithm_code?: string;
+  params?: Record<string, any>;
+  operator?: 'AND' | 'OR';
+  children?: ConditionExpressionNode[];
+}
+
+export interface ConditionGroupResponse {
+  id: number;
+  code: string;
+  name: string;
+  rule_type: string;
+  target_object: string;
+  expression: ConditionExpressionNode;
+  status: string;
+  created_at: number;
+  updated_at: number;
+}
+
+export interface ConditionGroupListRequest {
+  status?: string;
+  page?: number;
+  page_size?: number;
+}
+
+export interface ConditionGroupListResponse {
+  list: ConditionGroupResponse[];
+  total: number;
+  page: number;
+  limit: number;
+}
+
+export interface SaveConditionGroupRequest {
+  name?: string;
+  rule_type?: string;
+  target_object?: string;
+  expression: ConditionExpressionNode;
+}
+
+export interface EvaluateConditionGroupRequest {
+  condition_group_code: string;
+  facts: {
+    inputs?: Record<string, any>;
+    variables?: Record<string, any>;
+    dynamic_values?: Record<string, any>;
+    series?: Record<string, any[]>;
+    timestamp?: number;
+  };
+}
+
+export interface EvaluateConditionGroupResponse {
+  result: {
+    matched: boolean;
+    code: string;
+    message: string;
+  };
 }

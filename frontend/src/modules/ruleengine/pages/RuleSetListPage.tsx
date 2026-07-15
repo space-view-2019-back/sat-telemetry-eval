@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { ProTable, ProColumns } from '@ant-design/pro-components';
 import { Button, Space, Tag, Popconfirm, message } from 'antd';
-import { PlusOutlined, SettingOutlined, DeleteOutlined, StopOutlined, PlayCircleOutlined } from '@ant-design/icons';
+import { PlusOutlined, SettingOutlined, DeleteOutlined, StopOutlined, PlayCircleOutlined, HistoryOutlined, ApartmentOutlined } from '@ant-design/icons';
 import { useNavigate } from 'react-router-dom';
 import { listRuleSets, publishRule, getDefinitions, deleteRuleSet, toggleRuleSetStatus } from '../api';
 import type { RuleSetResponse, RuleSetListRequest, AlgorithmDefinition } from '../types';
@@ -28,7 +28,7 @@ const RuleSetListPage: React.FC = () => {
       setDataSource(result.list || []);
       setTotal(result.total || 0);
     } catch (error) {
-      message.error('获取规则集列表失败');
+      message.error('获取监视列表失败');
     } finally {
       setLoading(false);
     }
@@ -41,7 +41,7 @@ const RuleSetListPage: React.FC = () => {
   const handlePublish = async (record: RuleSetResponse) => {
     try {
       await publishRule(record.code);
-      message.success(`规则发布成功`);
+      message.success(`监视发布成功`);
       fetchData();
     } catch (error) {
       message.error('发布失败');
@@ -80,7 +80,7 @@ const RuleSetListPage: React.FC = () => {
 
   const columns: ProColumns<RuleSetResponse>[] = [
     {
-      title: '规则代码',
+      title: '监视代码',
       dataIndex: 'code',
       width: 280,
       render: (text, record) => (
@@ -90,12 +90,12 @@ const RuleSetListPage: React.FC = () => {
       ),
     },
     {
-      title: '规则名称',
+      title: '监视名称',
       dataIndex: 'name',
       width: 160,
     },
     {
-      title: '规则类型',
+      title: '监视类型',
       dataIndex: 'rule_type',
       width: 100,
       valueType: 'select',
@@ -124,6 +124,16 @@ const RuleSetListPage: React.FC = () => {
         options: algorithms.map((a) => ({ label: a.name, value: a.code })),
       },
       render: (_, record) => algorithmNameMap[record.algorithm_code] || record.algorithm_code || '-',
+    },
+    {
+      title: '关联参数',
+      dataIndex: 'param_codes',
+      width: 200,
+      search: false,
+      render: (text) => {
+        const val = text as string;
+        return val ? <span style={{ fontSize: 12, color: '#666' }}>{val}</span> : '-';
+      },
     },
     {
       title: '当前版本',
@@ -156,27 +166,31 @@ const RuleSetListPage: React.FC = () => {
     },
     {
       title: '操作',
-      width: 260,
+      width: 340,
       search: false,
       render: (_, record) => (
         <Space>
           <a onClick={() => navigate(`/rule-engine/detail/${record.code}`)}>
             <SettingOutlined /> 编辑
           </a>
+          <a onClick={() => navigate(`/rule-engine/detail/${record.code}#versions`)}>
+            <HistoryOutlined /> 版本历史
+            {(record.version_count ?? 0) > 0 && <span style={{ marginLeft: 2, fontSize: 11, color: '#999' }}>({record.version_count})</span>}
+          </a>
           {record.current_version > 0 && record.status === RuleSetStatus.Disabled && (
-            <Popconfirm title="确定发布此规则？" onConfirm={() => handlePublish(record)}>
+            <Popconfirm title="确定发布此监视？" onConfirm={() => handlePublish(record)}>
               <a style={{ color: '#52c41a' }}>发布</a>
             </Popconfirm>
           )}
           <Popconfirm
-            title={record.status === RuleSetStatus.Enabled ? '确定禁用此规则？' : '确定启用此规则？'}
+            title={record.status === RuleSetStatus.Enabled ? '确定禁用此监视？' : '确定启用此监视？'}
             onConfirm={() => handleToggleStatus(record)}
           >
             <a style={{ color: record.status === RuleSetStatus.Enabled ? '#faad14' : '#52c41a' }}>
               {record.status === RuleSetStatus.Enabled ? <><StopOutlined /> 禁用</> : <><PlayCircleOutlined /> 启用</>}
             </a>
           </Popconfirm>
-          <Popconfirm title="确定删除此规则？删除后不可恢复。" onConfirm={() => handleDelete(record)}>
+          <Popconfirm title="确定删除此监视？删除后不可恢复。" onConfirm={() => handleDelete(record)}>
             <a style={{ color: '#ff4d4f' }}><DeleteOutlined /> 删除</a>
           </Popconfirm>
         </Space>
@@ -186,7 +200,7 @@ const RuleSetListPage: React.FC = () => {
 
   return (
     <ProTable<RuleSetResponse>
-      headerTitle="规则集管理"
+      headerTitle="监视管理"
       rowKey="id"
       columns={columns}
       dataSource={dataSource}
@@ -212,7 +226,10 @@ const RuleSetListPage: React.FC = () => {
       }}
       toolBarRender={() => [
         <Button type="primary" key="create" onClick={() => navigate('/rule-engine/detail/_new')}>
-          <PlusOutlined /> 新建规则
+          <PlusOutlined /> 新建监视
+        </Button>,
+        <Button key="condition-group" onClick={() => navigate('/rule-engine/condition-group/list')}>
+          <ApartmentOutlined /> 条件组合
         </Button>,
       ]}
     />

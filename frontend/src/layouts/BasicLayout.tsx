@@ -47,7 +47,14 @@ const BasicLayout: React.FC = () => {
       ...(isAdmin
         ? [
             { path: '/user', name: '用户管理' },
-            { path: '/rule-engine/list', name: '规则引擎' },
+            { path: '/rule-engine/list', name: '遥测参数监视' },
+          ]
+        : []),
+      // 消息中心菜单（需要管理员权限）
+      ...(isAdmin
+        ? [
+            { path: '/message-center/robots', name: '钉钉机器人' },
+            { path: '/message-center/messages', name: '历史消息' },
           ]
         : []),
       // 钉钉组织架构管理仅管理员可见

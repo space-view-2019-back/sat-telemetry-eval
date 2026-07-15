@@ -52,12 +52,24 @@ const routes: Route[] = [
       {
         path: '/rule-engine/list',
         component: '@/modules/ruleengine/pages/RuleSetListPage',
-        name: '规则引擎',
+        name: '遥测参数监视',
       },
       {
         path: '/rule-engine/detail/:code',
         component: '@/modules/ruleengine/pages/RuleSetDetailPage',
-        name: '规则详情',
+        name: '监视详情',
+        hideInMenu: true,
+      },
+      {
+        path: '/rule-engine/condition-group/list',
+        component: '@/modules/ruleengine/pages/ConditionGroupListPage',
+        name: '条件组合管理',
+        hideInMenu: true,
+      },
+      {
+        path: '/rule-engine/condition-group/detail/:code',
+        component: '@/modules/ruleengine/pages/ConditionGroupDetailPage',
+        name: '条件组合详情',
         hideInMenu: true,
       },
       {
@@ -69,6 +81,16 @@ const routes: Route[] = [
         path: '/dingtalk-sync/logs',
         component: '@/modules/dingtalk-sync/pages/SyncLogListPage',
         name: '同步日志',
+      },
+      {
+        path: '/message-center/robots',
+        component: '@/modules/message-center/pages/RobotListPage',
+        name: '钉钉机器人',
+      },
+      {
+        path: '/message-center/messages',
+        component: '@/modules/message-center/pages/MessageHistoryPage',
+        name: '历史消息',
       },
     ],
   },

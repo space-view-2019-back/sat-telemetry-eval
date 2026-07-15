@@ -6,7 +6,7 @@ import (
 	"sat-telemetry-eval/backend/internal/modules/ruleengine/algorithm"
 )
 
-// ==================== THRESHOLD_GTE - 大于等于阈值判定 ====================
+// ==================== THRESHOLD_GTE - 大于等于阈值 ====================
 
 type gteExecutor struct {
 	algorithm.BaseExecutor
@@ -16,7 +16,7 @@ func NewGTEExecutor() algorithm.AlgorithmExecutor {
 	return &gteExecutor{
 		BaseExecutor: algorithm.NewBaseExecutorWithKV(
 			algorithm.AlgorithmThresholdGTE,
-			"大于等于阈值判定",
+			"大于等于阈值",
 			"检测参数是否大于等于阈值",
 			"阈值类",
 			map[string]interface{}{
@@ -88,7 +88,7 @@ func (e *gteExecutor) EmitJavaScript(compiled algorithm.CompiledAlgorithm) (stri
 }`, c.inputKey, c.threshold), nil
 }
 
-// ==================== THRESHOLD_LTE - 小于等于阈值判定 ====================
+// ==================== THRESHOLD_LTE - 小于等于阈值 ====================
 
 type lteExecutor struct {
 	algorithm.BaseExecutor
@@ -98,7 +98,7 @@ func NewLTEExecutor() algorithm.AlgorithmExecutor {
 	return &lteExecutor{
 		BaseExecutor: algorithm.NewBaseExecutorWithKV(
 			algorithm.AlgorithmThresholdLTE,
-			"小于等于阈值判定",
+			"小于等于阈值",
 			"检测参数是否小于等于阈值",
 			"阈值类",
 			map[string]interface{}{
@@ -170,7 +170,7 @@ func (e *lteExecutor) EmitJavaScript(compiled algorithm.CompiledAlgorithm) (stri
 }`, c.inputKey, c.threshold), nil
 }
 
-// ==================== THRESHOLD_IN_RANGE - 范围内阈值判定 ====================
+// ==================== THRESHOLD_IN_RANGE - 范围内阈值 ====================
 
 type inRangeExecutor struct {
 	algorithm.BaseExecutor
@@ -180,7 +180,7 @@ func NewInRangeExecutor() algorithm.AlgorithmExecutor {
 	return &inRangeExecutor{
 		BaseExecutor: algorithm.NewBaseExecutorWithKV(
 			algorithm.AlgorithmThresholdInRange,
-			"范围内阈值判定",
+			"范围内阈值",
 			"检测参数是否在指定范围内",
 			"阈值类",
 			map[string]interface{}{
@@ -275,7 +275,7 @@ func (e *inRangeExecutor) EmitJavaScript(compiled algorithm.CompiledAlgorithm) (
 }`, c.inputKey, op1, c.minValue, op2, c.maxValue), nil
 }
 
-// ==================== THRESHOLD_OUT_OF_RANGE - 范围外阈值判定 ====================
+// ==================== THRESHOLD_OUT_OF_RANGE - 范围外阈值 ====================
 
 type outOfRangeExecutor struct {
 	algorithm.BaseExecutor
@@ -285,7 +285,7 @@ func NewOutOfRangeExecutor() algorithm.AlgorithmExecutor {
 	return &outOfRangeExecutor{
 		BaseExecutor: algorithm.NewBaseExecutorWithKV(
 			algorithm.AlgorithmThresholdOutOfRange,
-			"范围外阈值判定",
+			"范围外阈值",
 			"检测参数是否在指定范围外",
 			"阈值类",
 			map[string]interface{}{

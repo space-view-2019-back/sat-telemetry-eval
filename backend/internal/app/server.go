@@ -33,6 +33,12 @@ func StartServer() {
 	// 启动 Redis 订阅（订阅所有卫星的遥测通道）
 	startRedisSubscription(deps)
 
+	// 启动消息中心队列管理器
+	if deps.MessageCenterQueue != nil {
+		go deps.MessageCenterQueue.Start()
+		defer deps.MessageCenterQueue.Stop()
+	}
+
 	// 启动服务器
 	cfg := config.GetConfig()
 	addr := fmt.Sprintf(":%d", cfg.Server.Port)

@@ -6,7 +6,7 @@ import (
 	"sat-telemetry-eval/backend/internal/modules/ruleengine/algorithm"
 )
 
-// ==================== STATUS_IN_VALUES - 给定值命中判定 ====================
+// ==================== STATUS_IN_VALUES - 给定值命中 ====================
 
 type inValuesExecutor struct {
 	algorithm.BaseExecutor
@@ -16,7 +16,7 @@ func NewInValuesExecutor() algorithm.AlgorithmExecutor {
 	return &inValuesExecutor{
 		BaseExecutor: algorithm.NewBaseExecutorWithKV(
 			algorithm.AlgorithmStatusInValues,
-			"给定值命中判定",
+			"给定值命中",
 			"判断指定参数当前值是否在设定值集合中",
 			"状态类",
 			map[string]interface{}{
@@ -101,7 +101,7 @@ func (e *inValuesExecutor) EmitJavaScript(compiled algorithm.CompiledAlgorithm) 
 }`, c.inputKey, valuesJSON), nil
 }
 
-// ==================== STATUS_NOT_IN_VALUES - 给定值未命中判定 ====================
+// ==================== STATUS_NOT_IN_VALUES - 给定值未命中 ====================
 
 type notInValuesExecutor struct {
 	algorithm.BaseExecutor
@@ -111,7 +111,7 @@ func NewNotInValuesExecutor() algorithm.AlgorithmExecutor {
 	return &notInValuesExecutor{
 		BaseExecutor: algorithm.NewBaseExecutorWithKV(
 			algorithm.AlgorithmStatusNotInValues,
-			"给定值未命中判定",
+			"给定值未命中",
 			"判断指定参数当前值是否不在设定值集合中",
 			"状态类",
 			map[string]interface{}{

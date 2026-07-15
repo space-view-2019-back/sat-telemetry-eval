@@ -5,6 +5,7 @@ import (
 
 	"sat-telemetry-eval/backend/internal/modules/auth"
 	"sat-telemetry-eval/backend/internal/modules/dingtalk_sync"
+	"sat-telemetry-eval/backend/internal/modules/messagecenter"
 	"sat-telemetry-eval/backend/internal/modules/ruleengine"
 	"sat-telemetry-eval/backend/internal/modules/satellite"
 	"sat-telemetry-eval/backend/internal/modules/telemetry"
@@ -57,6 +58,11 @@ func SetupRouter(deps *Dependencies) *gin.Engine {
 
 		// 注册钉钉同步路由（需要认证，仅管理员）
 		dingtalk_sync.RegisterRoutes(authorized, deps.DingTalkSyncHandler)
+
+		// 注册消息中心路由（需要认证，仅管理员）
+		if deps.MessageCenterHandler != nil {
+			messagecenter.RegisterRoutes(authorized, deps.MessageCenterHandler)
+		}
 	}
 
 	// WebSocket 路由（公共，无需认证）
