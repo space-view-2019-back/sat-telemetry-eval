@@ -1,6 +1,6 @@
 import { PageContainer } from '@ant-design/pro-components';
 import { Splitter, message } from 'antd';
-import { useState, useCallback, useRef } from 'react';
+import { useState, useCallback, useRef, useEffect } from 'react';
 import { useSatelliteStore } from '@/modules/satellite/store';
 import ConfigToolbarPanel from '../components/ConfigToolbarPanel';
 import CustomParamDisplayTable from '../components/CustomParamDisplayTable';
@@ -16,8 +16,14 @@ const CustomParamMonitorPage: React.FC = () => {
   const [activeGroupId, setActiveGroupId] = useState<string>();
   const selectedSatelliteIds = useSatelliteStore((s) => s.selectedSatelliteIds);
   const satelliteGroups = useSatelliteStore((s) => s.satelliteGroups);
+  const fetchSatelliteGroups = useSatelliteStore((s) => s.fetchSatelliteGroups);
 
   const satelliteIds = selectedSatelliteIds.map((ids) => ids[ids.length - 1] || '');
+
+  // 页面加载时获取卫星数据
+  useEffect(() => {
+    fetchSatelliteGroups();
+  }, [fetchSatelliteGroups]);
 
   // 构建卫星ID到名称的映射
   const satelliteIdNameMap: Record<string, { cnName?: string }> = {};
@@ -138,6 +144,7 @@ const CustomParamMonitorPage: React.FC = () => {
         onApply={handleApply}
         satelliteIds={satelliteIds}
         satelliteIdNameMap={satelliteIdNameMap}
+        satelliteGroups={satelliteGroups}
       />
     </PageContainer>
   );

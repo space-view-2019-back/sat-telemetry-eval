@@ -32,9 +32,9 @@ export function useCustomParamWebSocket(onCustomParamData?: (update: CustomParam
 
   const subscribeParams = useCallback(
     (paramIds: string[]) => {
-      // 先取消旧的订阅（发送空列表）
+      // 先取消旧的订阅（发送空字符串清空后端订阅）
       if (subscribedParamsRef.current.length > 0) {
-        send({ type: WSMessageType.CustomParam, params: subscribedParamsRef.current.join(',') });
+        send({ type: WSMessageType.CustomParam, params: '' });
       }
       subscribedParamsRef.current = paramIds;
       if (paramIds.length > 0) {

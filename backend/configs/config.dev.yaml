@@ -31,7 +31,7 @@ database:
     styles: []
 
 redis:
-  host: 127.0.0.1
+  host: 10.67.206.152
   port: 6379
   password: ""
   database: 0
@@ -60,5 +60,5 @@ dingtalk:
 
 jwt:
   secret: "sat-telemetry-eval-jwt-secret-key-2026-dev"
-  expiration: 86400 # 24小时
+  expiration: 86400  # 24小时
   issuer: "sat-telemetry-eval"
