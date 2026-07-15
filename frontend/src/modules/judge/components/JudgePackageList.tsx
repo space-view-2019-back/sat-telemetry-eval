@@ -68,9 +68,9 @@ const JudgePackageList: React.FC<JudgePackageListProps> = ({
                   textOverflow: 'ellipsis',
                   whiteSpace: 'nowrap',
                 }}
-                title={pkg.className}
+                title={`${pkg.className}_${pkg.modifyDesc}`}
               >
-                {pkg.className}
+                {pkg.className}_{pkg.modifyDesc}
               </div>
             );
           })}

@@ -146,12 +146,12 @@ func (s *Service) GetCommandJudgeDetail(styleCode string, cmdGUID int64) (*Comma
 
 // GetMonitorJudgeList 获取常监视判读规则列表
 func (s *Service) GetMonitorJudgeList(req MonitorJudgeListRequest) (*PaginatedResponse, error) {
-	items, err := s.repo.QueryMonitorJudges(req.StyleCode, req.ParaClassGUID, req.Page, req.PageSize, req.Keyword, req.Type)
+	items, err := s.repo.QueryMonitorJudges(req.StyleCode, req.ParentGUID, req.ParaClassGUID, req.Page, req.PageSize, req.Keyword, req.Type)
 	if err != nil {
 		return nil, fmt.Errorf("查询常监视判读规则失败: %w", err)
 	}
 
-	total, err := s.repo.CountMonitorJudges(req.StyleCode, req.ParaClassGUID, req.Keyword, req.Type)
+	total, err := s.repo.CountMonitorJudges(req.StyleCode, req.ParentGUID, req.ParaClassGUID, req.Keyword, req.Type)
 	if err != nil {
 		return nil, fmt.Errorf("统计常监视判读规则失败: %w", err)
 	}

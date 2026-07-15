@@ -1,8 +1,8 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ProTable, ProColumns, ActionType } from '@ant-design/pro-table';
 import { PageContainer } from '@ant-design/pro-components';
-import { Select, Tag, Splitter, message } from 'antd';
-import { fetchStyles, fetchMonitorJudges } from '../api';
+import { Cascader, Select, Tag, Splitter, message } from 'antd';
+import { fetchStyles, fetchMonitorJudges, fetchVersionChildren } from '../api';
 import { useJudgeStore } from '../store';
 import type { MonitorJudgeItem, StyleOption } from '../types';
 import JudgePackageList from '../components/JudgePackageList';
@@ -14,7 +14,14 @@ const typeMap: Record<string, { label: string; color: string }> = {
 
 const MonitorJudgePage: React.FC = () => {
   const actionRef = useRef<ActionType>();
-  const { selectedStyleCode, styles, selectedParaClassGUID, setSelectedStyleCode, setStyles, setSelectedParaClassGUID } = useJudgeStore();
+  const {
+    selectedStyleCode, styles,
+    selectedParentGUID,
+    selectedParaClassGUID,
+    setSelectedStyleCode, setStyles,
+    setSelectedParentGUID,
+    setSelectedParaClassGUID,
+  } = useJudgeStore();
   const [loading, setLoading] = useState(false);
   const [dataSource, setDataSource] = useState<MonitorJudgeItem[]>([]);
   const [total, setTotal] = useState(0);
@@ -22,6 +29,8 @@ const MonitorJudgePage: React.FC = () => {
   const [pageSize, setPageSize] = useState(20);
   const [keyword, setKeyword] = useState('');
   const [typeFilter, setTypeFilter] = useState<string>('');
+  const [cascaderOptions, setCascaderOptions] = useState<{ label: string; value: string; isLeaf: boolean; nodeType?: string; styleGUID?: string }[]>([]);
+  const [cascaderValue, setCascaderValue] = useState<(string | number)[] | undefined>(undefined);
 
   // 加载型号列表
   useEffect(() => {
@@ -36,13 +45,76 @@ const MonitorJudgePage: React.FC = () => {
       .catch(() => message.error('加载型号列表失败'));
   }, []);
 
+  // 构建级联选项（G_STYLE 带 nodeType 和 styleGUID）
+  useEffect(() => {
+    setCascaderOptions(
+      styles.map((s: StyleOption) => ({
+        label: `${s.styleName} (${s.styleCode})`,
+        value: s.styleCode,
+        isLeaf: false,
+        nodeType: 'style',
+        styleGUID: s.styleGUID,
+      })),
+    );
+  }, [styles]);
+
+  // 动态加载版本树子节点（G_STYLE → G_BATH / G_SATELLITE, G_BATH → G_SATELLITE）
+  const loadData = async (selectedOptions: any[]) => {
+    const targetOption = selectedOptions[selectedOptions.length - 1];
+    if (!targetOption || targetOption.children) return;
+    targetOption.loading = true;
+    setCascaderOptions([...cascaderOptions]);
+    try {
+      const parentType = targetOption.nodeType;
+      const parentGUID = parentType === 'style' ? targetOption.styleGUID : targetOption.value;
+      const data = await fetchVersionChildren(parentGUID, parentType);
+      const list = data || [];
+      targetOption.children = list.map((node) => ({
+        label: node.label,
+        value: node.value,
+        isLeaf: node.isLeaf,
+        nodeType: node.nodeType,
+      }));
+    } catch {
+      message.error('加载版本树失败');
+    } finally {
+      targetOption.loading = false;
+      setCascaderOptions([...cascaderOptions]);
+    }
+  };
+
+  // 级联选择变更：任意层级均可选中，末级 GUID 作为 parentGUID
+  const handleCascaderChange = (value: (string | number)[] | undefined) => {
+    setCascaderValue(value);
+    if (!value || value.length === 0) {
+      setSelectedStyleCode('');
+      setSelectedParentGUID('');
+      setSelectedParaClassGUID('');
+      setPage(1);
+      return;
+    }
+
+    const styleCode = String(value[0]);
+    setSelectedStyleCode(styleCode);
+
+    if (value.length === 1) {
+      const style = styles.find((s) => s.styleCode === styleCode);
+      setSelectedParentGUID(style?.styleGUID || '');
+    } else {
+      setSelectedParentGUID(String(value[value.length - 1]));
+    }
+    setSelectedParaClassGUID('');
+    setPage(1);
+  };
+
   // 加载数据
   const fetchData = useCallback(async () => {
-    if (!selectedStyleCode) return;
+    if (!selectedStyleCode || !selectedParentGUID) return;
     setLoading(true);
     try {
       const result = await fetchMonitorJudges({
         styleCode: selectedStyleCode,
+        parentGUID: selectedParentGUID || undefined,
         paraClassGUID: selectedParaClassGUID || undefined,
         page,
         pageSize,
@@ -57,17 +129,11 @@ const MonitorJudgePage: React.FC = () => {
     } finally {
       setLoading(false);
     }
-  }, [selectedStyleCode, selectedParaClassGUID, page, pageSize, keyword, typeFilter]);
+  }, [selectedStyleCode, selectedParentGUID, selectedParaClassGUID, page, pageSize, keyword, typeFilter]);
 
   useEffect(() => {
     fetchData();
   }, [fetchData]);
-
-  const handleStyleChange = (value: string) => {
-    setSelectedStyleCode(value);
-    setSelectedParaClassGUID('');
-    setPage(1);
-  };
 
   const columns: ProColumns<MonitorJudgeItem>[] = useMemo(
     () => [
@@ -140,15 +206,15 @@ const MonitorJudgePage: React.FC = () => {
               }}
               headerExtra={
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-                  <Select
+                  <Cascader
                     style={{ width: '100%' }}
-                    placeholder="请选择型号"
-                    value={selectedStyleCode || undefined}
-                    onChange={handleStyleChange}
-                    options={styles.map((s: StyleOption) => ({
-                      label: `${s.styleName} (${s.styleCode})`,
-                      value: s.styleCode,
-                    }))}
+                    placeholder="请选择型号→批次→卫星"
+                    options={cascaderOptions}
+                    loadData={loadData}
+                    value={cascaderValue}
+                    onChange={handleCascaderChange}
+                    changeOnSelect
+                    showSearch
                   />
                   <Select
                     style={{ width: '100%' }}

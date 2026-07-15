@@ -15,6 +15,7 @@ type CommandJudgeListRequest struct {
 // MonitorJudgeListRequest 常监视判读规则列表请求
 type MonitorJudgeListRequest struct {
 	StyleCode     string `form:"styleCode" binding:"required"`
+	ParentGUID    int64  `form:"parentGUID"`
 	ParaClassGUID int64  `form:"paraClassGUID"`
 	Page          int    `form:"page"`
 	PageSize      int    `form:"pageSize"`
@@ -112,6 +113,7 @@ type ParaClassGroup struct {
 type ParaClassDTO struct {
 	ParaClassGUID int64  `json:"paraClassGUID,string"`
 	ClassName     string `json:"className"`
+	ModifyDesc    string `json:"modifyDesc"`
 }
 
 // CmdClassGroup 指令分类分组（系统分类 → 指令分类列表，树形结构）

@@ -88,6 +88,7 @@ export interface DataVersion {
 export interface ParaClassDTO {
   paraClassGUID: string;
   className: string;
+  modifyDesc: string;
 }
 
 /** 参数包分组（系统分类 → 参数包列表，树形结构） */

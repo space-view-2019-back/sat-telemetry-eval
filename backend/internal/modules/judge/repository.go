@@ -79,6 +79,7 @@ func (r *Repository) QueryParaClasses(styleCode string) ([]ParaClassGroup, error
 			pkgMap[pc.ParentGUID] = append(pkgMap[pc.ParentGUID], ParaClassDTO{
 				ParaClassGUID: pc.ParaClassGUID,
 				ClassName:     pc.ClassName,
+				ModifyDesc:    pc.ModifyDesc.String,
 			})
 		}
 
@@ -532,7 +533,7 @@ func (r *Repository) QueryJudgeItemsByJudgeGUID(styleCode string, judgeGUID int6
 }
 
 // QueryMonitorJudges 查询常监视判读规则（UNION ALL B_USU_JUDGE + B_NOCMD_JUDGE，分页）
-func (r *Repository) QueryMonitorJudges(styleCode string, paraClassGUID int64, page, pageSize int, keyword, monType string) ([]MonitorJudgeListItem, error) {
+func (r *Repository) QueryMonitorJudges(styleCode string, parentGUID int64, paraClassGUID int64, page, pageSize int, keyword, monType string) ([]MonitorJudgeListItem, error) {
 	if page < 1 {
 		page = 1
 	}
@@ -544,42 +545,86 @@ func (r *Repository) QueryMonitorJudges(styleCode string, paraClassGUID int64, p
 	result, err := r.manager.Execute(styleCode, func(db *sql.DB) (any, error) {
 		var args []any
 		argIdx := 1
-		whereClause := ""
+
+		// 构建各过滤条件片段
+		var parentFilter string
+		if parentGUID > 0 {
+			parentFilter = fmt.Sprintf("PARENT_GUID = @p%d", argIdx)
+			args = append(args, parentGUID)
+			argIdx++
+		}
+
+		var keywordFilter string
 		if keyword != "" {
-			whereClause = fmt.Sprintf(`WHERE t.JUG_CODE LIKE @p%d OR t.JUG_DESC LIKE @p%d`, argIdx, argIdx)
+			keywordFilter = fmt.Sprintf("(JUG_CODE LIKE @p%d OR JUG_DESC LIKE @p%d)", argIdx, argIdx)
 			args = append(args, "%"+keyword+"%")
 			argIdx++
 		}
-		var paraFilterUSU, paraFilterNoCmd string
+
+		var paraFilter string
 		if paraClassGUID > 0 {
-			filterUSU, nextIdx, val := buildValueColumnFilter("", argIdx, paraClassGUID)
-			paraFilterUSU = "AND " + filterUSU
+			filter, nextIdx, val := buildValueColumnFilter("", argIdx, paraClassGUID)
+			paraFilter = filter
 			args = append(args, val)
 			argIdx = nextIdx
-
-			filterNoCmd, nextIdx2, val2 := buildValueColumnFilter("", argIdx, paraClassGUID)
-			paraFilterNoCmd = "AND " + filterNoCmd
-			args = append(args, val2)
-			argIdx = nextIdx2
 		}
 
+		// 辅助函数：组装 WHERE 子句
+		buildWhere := func(conditions ...string) string {
+			var parts []string
+			for _, c := range conditions {
+				if c != "" {
+					parts = append(parts, c)
+				}
+			}
+			if len(parts) == 0 {
+				return ""
+			}
+			return "WHERE " + parts[0] + func() string {
+				if len(parts) > 1 {
+					result := ""
+					for _, p := range parts[1:] {
+						result += " AND " + p
+					}
+					return result
+				}
+				return ""
+			}()
+		}
 
-		var typeFilterUSU, typeFilterNoCmd string
+		// 为 USU 和 NoCmd 分别构建 WHERE（typeFilter 需要特殊处理）
+		var usuConditions, nocmdConditions []string
 		if monType == "usu" {
-			typeFilterNoCmd = "AND 1=0 " // 排除 nocmd
+			// 只查 USU，排除 NoCmd
+			usuConditions = append(usuConditions, parentFilter, keywordFilter, paraFilter)
+			nocmdConditions = append(nocmdConditions, "1=0")
 		} else if monType == "nocmd" {
-			typeFilterUSU = "AND 1=0 " // 排除 usu
+			// 只查 NoCmd，排除 USU
+			usuConditions = append(usuConditions, "1=0")
+			nocmdConditions = append(nocmdConditions, parentFilter, keywordFilter, paraFilter)
+		} else {
+			usuConditions = append(usuConditions, parentFilter, keywordFilter, paraFilter)
+			nocmdConditions = append(nocmdConditions, parentFilter, keywordFilter, paraFilter)
+		}
+
+		usuWhere := buildWhere(usuConditions...)
+		nocmdWhere := buildWhere(nocmdConditions...)
+
+		// 外层 Combined 的 WHERE（keyword 过滤）
+		outerWhere := ""
+		if keyword != "" {
+			outerWhere = fmt.Sprintf("WHERE t.JUG_CODE LIKE @p%d OR t.JUG_DESC LIKE @p%d", argIdx-1, argIdx-1)
 		}
 
 		query := fmt.Sprintf(`
 			WITH Combined AS (
 				SELECT GU_ID, JUG_CODE, ISNULL(NULLIF(JUG_DESC, ''), '') AS JUG_DESC,
 				       ALG_GUID, '' AS TIME_OUT, B_JUDGE_CLASS_GUID, 'usu' AS judge_type
-				FROM B_USU_JUDGE %s %s %s
+				FROM B_USU_JUDGE %s
 				UNION ALL
 				SELECT GU_ID, JUG_CODE, ISNULL(NULLIF(JUG_DESC, ''), '') AS JUG_DESC,
 				       ALG_GUID, ISNULL(NULLIF(TIME_OUT, ''), '') AS TIME_OUT, B_JUDGE_CLASS_GUID, 'nocmd' AS judge_type
-				FROM B_NOCMD_JUDGE %s %s %s
+				FROM B_NOCMD_JUDGE %s
 			)
 			SELECT t.GU_ID, t.JUG_CODE, t.JUG_DESC, t.ALG_GUID, t.TIME_OUT,
 			       t.B_JUDGE_CLASS_GUID, t.judge_type
@@ -587,7 +632,7 @@ func (r *Repository) QueryMonitorJudges(styleCode string, paraClassGUID int64, p
 			%s
 			ORDER BY t.judge_type, t.JUG_CODE
 			OFFSET %d ROWS FETCH NEXT %d ROWS ONLY
-		`, typeFilterUSU, paraFilterUSU, whereClause, typeFilterNoCmd, paraFilterNoCmd, whereClause, whereClause, offset, pageSize)
+		`, usuWhere, nocmdWhere, outerWhere, offset, pageSize)
 
 		rows, err := db.Query(query, args...)
 		if err != nil {
@@ -625,15 +670,13 @@ func (r *Repository) QueryMonitorJudges(styleCode string, paraClassGUID int64, p
 }
 
 // CountMonitorJudges 统计常监视判读规则总数
-func (r *Repository) CountMonitorJudges(styleCode string, paraClassGUID int64, keyword, monType string) (int64, error) {
+func (r *Repository) CountMonitorJudges(styleCode string, parentGUID int64, paraClassGUID int64, keyword, monType string) (int64, error) {
 	result, err := r.manager.Execute(styleCode, func(db *sql.DB) (any, error) {
-		var paraWhere string
 		var paraArg any
 		var filter string
 		if paraClassGUID > 0 {
 			var val any
 			filter, _, val = buildValueColumnFilter("", 1, paraClassGUID)
-			paraWhere = " AND " + filter
 			paraArg = val
 		}
 
@@ -642,18 +685,25 @@ func (r *Repository) CountMonitorJudges(styleCode string, paraClassGUID int64, k
 		// 统计 B_USU_JUDGE
 		if monType == "" || monType == "usu" {
 			var args []any
-			whereClause := ""
+			var conditions []string
+			if parentGUID > 0 {
+				conditions = append(conditions, fmt.Sprintf("PARENT_GUID = @p%d", len(args)+1))
+				args = append(args, parentGUID)
+			}
 			if keyword != "" {
-				whereClause = `WHERE JUG_CODE LIKE @p1 OR JUG_DESC LIKE @p1`
+				conditions = append(conditions, fmt.Sprintf("(JUG_CODE LIKE @p%d OR JUG_DESC LIKE @p%d)", len(args)+1, len(args)+1))
 				args = append(args, "%"+keyword+"%")
 			}
 			if paraClassGUID > 0 {
-				if whereClause == "" {
-					whereClause = "WHERE " + filter
-				} else {
-					whereClause += paraWhere
-				}
+				conditions = append(conditions, filter)
 				args = append(args, paraArg)
+			}
+			whereClause := ""
+			if len(conditions) > 0 {
+				whereClause = "WHERE " + conditions[0]
+				for i := 1; i < len(conditions); i++ {
+					whereClause += " AND " + conditions[i]
+				}
 			}
 			query := fmt.Sprintf(`SELECT COUNT(*) FROM B_USU_JUDGE %s`, whereClause)
 			if err := db.QueryRow(query, args...).Scan(&usuCount); err != nil {
@@ -664,18 +714,25 @@ func (r *Repository) CountMonitorJudges(styleCode string, paraClassGUID int64, k
 		// 统计 B_NOCMD_JUDGE
 		if monType == "" || monType == "nocmd" {
 			var args []any
-			whereClause := ""
+			var conditions []string
+			if parentGUID > 0 {
+				conditions = append(conditions, fmt.Sprintf("PARENT_GUID = @p%d", len(args)+1))
+				args = append(args, parentGUID)
+			}
 			if keyword != "" {
-				whereClause = `WHERE JUG_CODE LIKE @p1 OR JUG_DESC LIKE @p1`
+				conditions = append(conditions, fmt.Sprintf("(JUG_CODE LIKE @p%d OR JUG_DESC LIKE @p%d)", len(args)+1, len(args)+1))
 				args = append(args, "%"+keyword+"%")
 			}
 			if paraClassGUID > 0 {
-				if whereClause == "" {
-					whereClause = "WHERE " + filter
-				} else {
-					whereClause += paraWhere
-				}
+				conditions = append(conditions, filter)
 				args = append(args, paraArg)
+			}
+			whereClause := ""
+			if len(conditions) > 0 {
+				whereClause = "WHERE " + conditions[0]
+				for i := 1; i < len(conditions); i++ {
+					whereClause += " AND " + conditions[i]
+				}
 			}
 			query := fmt.Sprintf(`SELECT COUNT(*) FROM B_NOCMD_JUDGE %s`, whereClause)
 			if err := db.QueryRow(query, args...).Scan(&nocmdCount); err != nil {

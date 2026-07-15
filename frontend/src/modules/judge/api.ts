@@ -67,6 +67,7 @@ export async function fetchCommandJudgeDetail(styleCode: string, cmdGUID: string
 /** 获取常监视判读规则列表 */
 export async function fetchMonitorJudges(params: {
   styleCode: string;
+  parentGUID?: string;
   paraClassGUID?: string;
   page: number;
   pageSize: number;
