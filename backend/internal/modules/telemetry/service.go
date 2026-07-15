@@ -2,6 +2,7 @@ package telemetry
 
 import (
 	"fmt"
+	"sort"
 	"strconv"
 )
 
@@ -172,6 +173,11 @@ func (s *Service) GetParamGroups(req ParamGroupRequest) ([]SystemClassGroup, err
 
 			scg.PackageGroups = append(scg.PackageGroups, pg)
 		}
+
+		// 按 pkgCode 升序排序
+		sort.Slice(scg.PackageGroups, func(i, j int) bool {
+			return scg.PackageGroups[i].PkgCode < scg.PackageGroups[j].PkgCode
+		})
 
 		result = append(result, scg)
 	}

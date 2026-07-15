@@ -110,12 +110,24 @@ function parseRawPackageData(raw: unknown): SubpackageData | null {
   };
 }
 
+/** 订阅状态机（驱动 UI 空状态文案） */
+export type SubpackageSubscriptionState = 'idle' | 'subscribing' | 'subscribed';
+
 /**
  * 分包数据 WebSocket Hook
  * @param selectedPkgCodes 选中的包编码列表，用于 PackageData 精确订阅
+ *
+ * 返回值：
+ * - subpackageData：按 packageId 索引的分包数据
+ * - subscriptionState：订阅生命周期（idle → subscribing → subscribed），
+ *   用于 UI 在空数据阶段给出"正在订阅 / 已订阅等待推送"等分段文案
+ * - clearData：清空已缓存的分包数据
+ * - send：发送自定义消息
  */
 export function useSubpackageWebSocket(selectedPkgCodes: string[] = []) {
   const [subpackageData, setSubpackageData] = useState<Record<string, SubpackageData>>({});
+  const [subscriptionState, setSubscriptionState] =
+    useState<SubpackageSubscriptionState>('idle');
 
   const handleMessage = useCallback(
     (msg: ServerMessage) => {
@@ -126,6 +138,8 @@ export function useSubpackageWebSocket(selectedPkgCodes: string[] = []) {
             ...prev,
             [parsed.packageId]: parsed,
           }));
+          // 收到任意一帧即视为订阅成功（后续推送会持续保持 subscribed）
+          setSubscriptionState('subscribed');
         }
       }
     },
@@ -138,6 +152,7 @@ export function useSubpackageWebSocket(selectedPkgCodes: string[] = []) {
     onOpen: () => {
       if (selectedPkgCodes.length > 0) {
         send({ type: WSMessageType.PackageData, params: selectedPkgCodes.join(',') });
+        setSubscriptionState('subscribing');
       }
     },
   });
@@ -146,15 +161,23 @@ export function useSubpackageWebSocket(selectedPkgCodes: string[] = []) {
   const sendRef = useRef(send);
   sendRef.current = send;
 
-  // 选中的包编码变化 → 重新订阅 PackageData（精确到包级别）
+  // 选中的包编码变化 → 清空旧数据 + 重新订阅（精确到包级别）
+  // 清空旧数据是为了避免切包后短暂显示上一个包的残留数据
   const pkgKey = JSON.stringify(selectedPkgCodes);
   useEffect(() => {
     if (selectedPkgCodes.length > 0) {
+      setSubpackageData({});
+      setSubscriptionState('subscribing');
       sendRef.current({ type: WSMessageType.PackageData, params: selectedPkgCodes.join(',') });
+    } else {
+      setSubscriptionState('idle');
     }
   }, [pkgKey]);
 
-  const clearData = useCallback(() => setSubpackageData({}), []);
+  const clearData = useCallback(() => {
+    setSubpackageData({});
+    setSubscriptionState('idle');
+  }, []);
 
-  return { subpackageData, clearData, send };
+  return { subpackageData, subscriptionState, clearData, send };
 }

@@ -3,6 +3,7 @@ package websocket
 import (
 	"encoding/json"
 	"log"
+	"reflect"
 	"strings"
 	"time"
 
@@ -123,6 +124,35 @@ func parseParams(params json.RawMessage) (satIDs []string, pkgCodes []string) {
 	return nil, items
 }
 
+// extractPkgCodeFromData 从广播数据中提取 packageId/pkgCode
+// 支持 map[string]interface{} 和带 PackageID/PkgCode 字段的结构体（如 pkgBroadcastData）
+func extractPkgCodeFromData(data any) string {
+	switch v := data.(type) {
+	case map[string]interface{}:
+		// 优先检查 packageId（对应 Java PushPackageDataVo.packageId）
+		if pkgID, ok := v["packageId"].(string); ok && pkgID != "" {
+			return pkgID
+		}
+		// 兼容旧格式 pkgCode
+		if pkgCode, ok := v["pkgCode"].(string); ok && pkgCode != "" {
+			return pkgCode
+		}
+	default:
+		// 处理结构体类型（如 pkgBroadcastData），通过反射提取 PackageID 或 PkgCode 字段
+		val := reflect.ValueOf(data)
+		if val.Kind() == reflect.Struct {
+			for _, fieldName := range []string{"PackageID", "PkgCode"} {
+				if f := val.FieldByName(fieldName); f.IsValid() && f.Kind() == reflect.String {
+					if code := f.String(); code != "" {
+						return code
+					}
+				}
+			}
+		}
+	}
+	return ""
+}
+
 // NewHub 创建 Hub 实例
 func NewHub(cfg config.WebSocketConfig) *Hub {
 	return &Hub{
@@ -201,6 +231,22 @@ func (h *Hub) ClearSatelliteIDsForType(client *Client, msgType int) {
 			}
 		}
 		client.satelliteIDs = newSatIDs
+	}
+}
+
+// ClearPkgCodesForType 清除指定消息类型的包编码订阅，并重建包编码并集
+func (h *Hub) ClearPkgCodesForType(client *Client, msgType int) {
+	if _, ok := client.typePkgCodes[msgType]; ok {
+		delete(client.typePkgCodes, msgType)
+
+		// 重建包编码并集：收集所有剩余类型的包编码
+		newCodes := make(map[string]bool)
+		for _, codes := range client.typePkgCodes {
+			for code := range codes {
+				newCodes[code] = true
+			}
+		}
+		client.pkgCodes = newCodes
 	}
 }
 
@@ -298,28 +344,12 @@ func (h *Hub) BroadcastToSubscribedClients(satelliteID string, msgType int, data
 
 		// 检查包编码匹配（从 data 中提取 packageId 或 pkgCode）
 		if len(client.pkgCodes) > 0 {
-			if pkgData, ok := data.(map[string]interface{}); ok {
-				// 优先检查 packageId（对应 Java PushPackageDataVo.packageId）
-				if pkgID, exists := pkgData["packageId"]; exists {
-					if code, ok := pkgID.(string); ok && client.pkgCodes[code] {
-						select {
-						case client.Send <- payload:
-						default:
-							close(client.Send)
-							delete(h.clients, client)
-						}
-					}
-				}
-				// 兼容旧格式 pkgCode
-				if pkgCode, exists := pkgData["pkgCode"]; exists {
-					if code, ok := pkgCode.(string); ok && client.pkgCodes[code] {
-						select {
-						case client.Send <- payload:
-						default:
-							close(client.Send)
-							delete(h.clients, client)
-						}
-					}
+			if pkgCode := extractPkgCodeFromData(data); pkgCode != "" && client.pkgCodes[pkgCode] {
+				select {
+				case client.Send <- payload:
+				default:
+					close(client.Send)
+					delete(h.clients, client)
 				}
 			}
 		}
@@ -529,21 +559,43 @@ func (h *Hub) handleClientMessage(client *Client, msg *ClientMessage) {
 		}
 
 	case MsgTypeTelemetryPackage, MsgTypeDelayedPackage:
-		// 遥测参数 / 延时遥测参数：按卫星ID订阅（替换式）
-		h.ClearSatelliteIDsForType(client, msg.Type)
-		satIDs := parseSatelliteIDs(msg.Params)
-		if len(satIDs) == 0 {
-			log.Printf("[WebSocket] 遥测参数订阅缺少卫星ID参数")
-			return
+		// 遥测参数 / 延时遥测参数：自动判断是卫星ID（纯数字）还是包编码（含下划线），替换式
+		// 实时与延时互斥：订阅一方时自动清除另一方的旧订阅
+		pairedType := MsgTypeDelayedPackage
+		if msg.Type == MsgTypeDelayedPackage {
+			pairedType = MsgTypeTelemetryPackage
 		}
-		for _, satID := range satIDs {
-			h.SubscribeClient(client, msg.Type, satID)
+		h.ClearSatelliteIDsForType(client, pairedType)
+		h.ClearPkgCodesForType(client, pairedType)
+		client.subscriptions[pairedType] = false
+
+		h.ClearSatelliteIDsForType(client, msg.Type)
+		h.ClearPkgCodesForType(client, msg.Type)
+		satIDs, pkgCodes := parseParams(msg.Params)
+		if len(satIDs) > 0 {
+			for _, satID := range satIDs {
+				h.SubscribeClient(client, msg.Type, satID)
+			}
+		} else if len(pkgCodes) > 0 {
+			h.SubscribeClientPkgCodes(client, msg.Type, pkgCodes)
+		} else {
+			log.Printf("[WebSocket] 遥测参数订阅参数解析失败: %s", string(msg.Params))
 		}
 
 	case MsgTypePackageData, MsgTypeDelayedPkgData:
 		// 包数据 / 延时包数据：解析参数并订阅（替换式）
 		// 自动判断是卫星ID（纯数字）还是包编码（带下划线的字符串）
+		// 实时与延时互斥：订阅一方时自动清除另一方的旧订阅
+		pairedPkgType := MsgTypeDelayedPkgData
+		if msg.Type == MsgTypeDelayedPkgData {
+			pairedPkgType = MsgTypePackageData
+		}
+		h.ClearSatelliteIDsForType(client, pairedPkgType)
+		h.ClearPkgCodesForType(client, pairedPkgType)
+		client.subscriptions[pairedPkgType] = false
+
 		h.ClearSatelliteIDsForType(client, msg.Type)
+		h.ClearPkgCodesForType(client, msg.Type)
 		satIDs, pkgCodes := parseParams(msg.Params)
 		if len(satIDs) > 0 {
 			// 作为卫星ID订阅

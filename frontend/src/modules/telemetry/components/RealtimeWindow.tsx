@@ -53,7 +53,7 @@ const RealtimeWindow: React.FC<RealtimeWindowProps> = ({ packageId, satelliteId,
       if (pkgDataList && pkgDataList.length > 0) {
         const latest = pkgDataList[0];
         for (const param of latest.paramDataList) {
-          map[param.paramId] = {
+          map[`${satId}_${pkgCode || packageId.split('_').pop()}_${param.paramId}`] = {
             paramValue: param.paramValue,
             rawValue: param.rawValue,
           };

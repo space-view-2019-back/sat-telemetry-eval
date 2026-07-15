@@ -82,6 +82,7 @@ func (c *FrameCache) InitSatCodeMap(satellites []SatelliteInfo) {
 type SatelliteInfo struct {
 	GUID      int64
 	SerialNum int64
+	StyleCode string // 样式编码（用于参数解码）
 }
 
 // loadCodec 加载帧序号位置编码（对应 Java BCodecServiceImpl.initFrameByteOffset）

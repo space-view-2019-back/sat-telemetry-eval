@@ -1,18 +1,30 @@
-import { Spin, Input, Tabs } from 'antd';
-import { SearchOutlined } from '@ant-design/icons';
-import { useEffect, useState, useMemo, useCallback } from 'react';
-import { fetchParamGroups } from '../api';
-import type { ParamGroupRes, PackageGroup } from '../types';
-import { useTelemetryStore } from '../store';
+import { Spin, Input, Tabs } from "antd";
+import { SearchOutlined } from "@ant-design/icons";
+import {
+  useEffect,
+  useState,
+  useMemo,
+  useCallback,
+} from "react";
+import { fetchParamGroups } from "../api";
+import type { ParamGroupRes, PackageGroup } from "../types";
+import { useTelemetryStore } from "../store";
 
 interface PackageListProps {
   satelliteIds: string[];
   onSelectionChange: (packages: ParamGroupRes[]) => void;
+  /** 父容器高度（px），用于固定列表滚动区域 */
+  containerHeight?: number;
 }
 
-const PackageList: React.FC<PackageListProps> = ({ satelliteIds, onSelectionChange }) => {
+const PackageList: React.FC<PackageListProps> = ({
+  satelliteIds,
+  onSelectionChange,
+  containerHeight,
+}) => {
   const [loading, setLoading] = useState(false);
-  const [search, setSearch] = useState('');
+  const [search, setSearch] = useState("");
+  const [hoveredTab, setHoveredTab] = useState<string | null>(null);
   const { paramGroups, setParamGroups, selectedPackages } = useTelemetryStore();
 
   // 加载参数包
@@ -29,8 +41,8 @@ const PackageList: React.FC<PackageListProps> = ({ satelliteIds, onSelectionChan
         const data = await fetchParamGroups(satelliteIds, true);
         setParamGroups(data);
       } catch (err) {
-        const msg = err instanceof Error ? err.message : '加载参数包失败';
-        console.error('[PackageList]', msg);
+        const msg = err instanceof Error ? err.message : "加载参数包失败";
+        console.error("[PackageList]", msg);
       } finally {
         setLoading(false);
       }
@@ -55,13 +67,13 @@ const PackageList: React.FC<PackageListProps> = ({ satelliteIds, onSelectionChan
       // 直接从 store 读取最新状态，避免闭包过期问题
       const currentPackages = useTelemetryStore.getState().selectedPackages;
       const isSelected = currentPackages.some((g) =>
-        g.packageGroups.some((p) => p.pkgCode === item.pkgCode)
+        g.packageGroups.some((p) => p.pkgCode === item.pkgCode),
       );
 
       if (isSelected) {
         // 已选中，激活对应窗口
         window.dispatchEvent(
-          new CustomEvent('telemetry:activate-tab', {
+          new CustomEvent("telemetry:activate-tab", {
             detail: { pkgCode: item.pkgCode },
           }),
         );
@@ -77,7 +89,7 @@ const PackageList: React.FC<PackageListProps> = ({ satelliteIds, onSelectionChan
         newPackages = currentPackages.map((g) =>
           g.sysCode === sysCode
             ? { ...g, packageGroups: [...g.packageGroups, item] }
-            : g
+            : g,
         );
       } else {
         // 新增系统分组
@@ -86,7 +98,7 @@ const PackageList: React.FC<PackageListProps> = ({ satelliteIds, onSelectionChan
 
       onSelectionChange(newPackages);
     },
-    [onSelectionChange]
+    [onSelectionChange],
   );
 
   // 过滤参数包
@@ -96,9 +108,8 @@ const PackageList: React.FC<PackageListProps> = ({ satelliteIds, onSelectionChan
     return paramGroups
       .map((group) => ({
         ...group,
-        packageGroups: group.packageGroups.filter(
-          (pkg) =>
-            pkg.pkgCode.toLowerCase().includes(search.toLowerCase())
+        packageGroups: group.packageGroups.filter((pkg) =>
+          pkg.pkgCode.toLowerCase().includes(search.toLowerCase()),
         ),
       }))
       .filter((group) => group.packageGroups.length > 0);
@@ -106,11 +117,27 @@ const PackageList: React.FC<PackageListProps> = ({ satelliteIds, onSelectionChan
 
   // 构建 Tabs items
   const tabItems = useMemo(() => {
-    return filteredGroups.map((group) => ({
+    // 将包含"星上"的分组排在最前面
+    const sortedGroups = [...filteredGroups].sort((a, b) => {
+      const aHasStar = a.sysCode.includes('星上') ? 1 : 0;
+      const bHasStar = b.sysCode.includes('星上') ? 1 : 0;
+      return bHasStar - aHasStar;
+    });
+
+    return sortedGroups.map((group) => ({
       key: group.sysCode,
       label: group.sysCode,
       children: (
-        <div style={{ maxHeight: 400, overflow: 'auto' }}>
+        <div
+          onMouseEnter={() => setHoveredTab(group.sysCode)}
+          onMouseLeave={() => setHoveredTab(null)}
+          style={{
+            height: containerHeight ? containerHeight - 100 : undefined,
+            flex: containerHeight ? undefined : 1,
+            minHeight: 0,
+            overflow: hoveredTab === group.sysCode ? "auto" : "hidden",
+          }}
+        >
           {group.packageGroups.map((pkg) => {
             const isSelected = selectedPkgCodes.has(pkg.pkgCode);
             return (
@@ -118,15 +145,17 @@ const PackageList: React.FC<PackageListProps> = ({ satelliteIds, onSelectionChan
                 key={pkg.pkgCode}
                 onClick={() => handleClick(pkg, group.sysCode)}
                 style={{
-                  padding: '8px 12px',
-                  cursor: 'pointer',
-                  borderRight: isSelected ? '2px solid #1890ff' : '2px solid transparent',
-                  color: isSelected ? '#1890ff' : '#333',
-                  backgroundColor: isSelected ? '#e6f7ff' : 'transparent',
-                  transition: 'all 0.2s',
-                  overflow: 'hidden',
-                  textOverflow: 'ellipsis',
-                  whiteSpace: 'nowrap',
+                  padding: "8px 12px",
+                  cursor: "pointer",
+                  borderRight: isSelected
+                    ? "2px solid #1890ff"
+                    : "2px solid transparent",
+                  color: isSelected ? "#1890ff" : "#333",
+                  backgroundColor: isSelected ? "#e6f7ff" : "transparent",
+                  transition: "all 0.2s",
+                  overflow: "hidden",
+                  textOverflow: "ellipsis",
+                  whiteSpace: "nowrap",
                 }}
                 title={pkg.pkgCode}
               >
@@ -137,11 +166,21 @@ const PackageList: React.FC<PackageListProps> = ({ satelliteIds, onSelectionChan
         </div>
       ),
     }));
-  }, [filteredGroups, selectedPkgCodes, handleClick]);
+  }, [filteredGroups, selectedPkgCodes, handleClick, hoveredTab]);
 
   return (
     <Spin spinning={loading}>
-      <div style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          flex: 1,
+          minHeight: 0,
+          overflow: "hidden",
+          padding: 10,
+          boxSizing: "border-box",
+        }}
+      >
         <Input
           placeholder="搜索参数包"
           prefix={<SearchOutlined />}
@@ -150,12 +189,19 @@ const PackageList: React.FC<PackageListProps> = ({ satelliteIds, onSelectionChan
           allowClear
           style={{ marginBottom: 8 }}
         />
+
         <Tabs
           items={tabItems}
           size="small"
-          style={{ flex: 1, overflow: 'hidden' }}
+          style={{
+            flex: 1,
+            minHeight: 0,
+            overflow: "hidden",
+            display: "flex",
+            flexDirection: "column",
+          }}
           tabBarStyle={{ marginBottom: 0 }}
-        />
+        > </Tabs>
       </div>
     </Spin>
   );

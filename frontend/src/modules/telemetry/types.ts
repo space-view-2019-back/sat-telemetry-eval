@@ -46,13 +46,21 @@ export interface JudgeLog {
   starCode: string;
 }
 
-// 帧中断报警数据
+// 帧中断报警数据（对应 Redis 协议 MTP:TM:TM_FRAME:{serialNum}:FRAME_JUMP_ALERT）
 export interface FrameInterruptData {
   starCode: string;
   starName: string;
   alertContent: string;
   alertTime: string;
   frameNum: number;
+  /** 帧源码（Redis 协议 frameHex） */
+  frameHex?: string;
+  /** 上一帧计数（Redis 协议 lastFrame） */
+  lastFrame?: number;
+  /** 当前帧计数（Redis 协议 currFrame） */
+  currFrame?: number;
+  /** 跳帧发生时间（Redis 协议 jumpTime） */
+  jumpTime?: string;
 }
 
 // 遥测包数据（对应 Java PushPackageDataVo）
@@ -69,7 +77,7 @@ export interface ParamValue {
   error?: boolean;
 }
 
-// 参数包分组响应
+// 参数包分组响应（与 Vue ParamGroupRes 对齐）
 export interface ParamGroupRes {
   sysCode: string;
   packageGroups: PackageGroup[];
@@ -81,10 +89,31 @@ export interface PackageGroup {
   paramList: PackageParamGroup[];
 }
 
+// 参数项（每行参数，包含各卫星的 paramId 映射）
 export interface PackageParamGroup {
-  pc: string;
-  pn: string;
-  paramId: Record<string, string>;
+  pc: string;  // 参数代号
+  pn: string;  // 参数名
+  paramIdMap: Record<string, string>; // satelliteId → paramId
+}
+
+// AIT 实时数据项（dataMap 中的值）
+export interface AITParamDataItem {
+  paramValue: string;
+  rawValue: string;
+}
+
+// AIT WebSocket 消息数据（MSGMap 中的值，对应 Vue onWSAitMessageOBJ）
+export interface AITMessageData {
+  satelliteId: string;
+  packageId: string;
+  satelliteTime: string;
+  insertTime?: string;
+  paramDataList: Array<{
+    paramId: string;
+    rawValue: string;
+    paramValue: string;
+    error?: boolean;
+  }>;
 }
 
 // 显示类型

@@ -55,11 +55,17 @@ type JudgeLogData struct {
 	StarCode        string `json:"starCode"`
 }
 
-// FrameInterruptData 帧中断报警数据
+// FrameInterruptData 帧中断报警数据（对应 Redis 协议 MTP:TM:TM_FRAME:{serialNum}:FRAME_JUMP_ALERT）
 type FrameInterruptData struct {
-	SatelliteID string `json:"satelliteId"`
-	FrameNum    int64  `json:"frameNum"`
-	Time        string `json:"time"`
+	StarCode     string `json:"starCode"`
+	StarName     string `json:"starName"`
+	AlertContent string `json:"alertContent"`
+	FrameNum     int    `json:"frameNum"`
+	AlertTime    string `json:"alertTime"`
+	FrameHex     string `json:"frameHex,omitempty"`
+	LastFrame    int    `json:"lastFrame,omitempty"`
+	CurrFrame    int    `json:"currFrame,omitempty"`
+	JumpTime     string `json:"jumpTime,omitempty"`
 }
 
 // PackageData 遥测包数据（对应 Java PushPackageDataVo）

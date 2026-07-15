@@ -7,15 +7,48 @@ import type {
   InstructionData,
   FrameInterruptData,
   PackageData,
+  AITParamDataItem,
+  AITMessageData,
 } from './types';
 
+// 卫星选项（级联选择器中的卫星项）
+export interface SatelliteOption {
+  value: string;
+  label: string;
+  cnName?: string;
+  children?: SatelliteOption[];
+}
+
 interface TelemetryState {
+  // === 已有字段 ===
   selectedPackages: ParamGroupRes[];
   showType: ShowType;
   surveillanceData: InstructionData[];
   frameInterruptAlarmData: FrameInterruptData[];
   realtimeData: Record<string, PackageData[]>;
   paramGroups: ParamGroupRes[];
+  dragSplitLayout: LayoutNode | null;
+  refreshCounter: number;
+
+  // === AIT 多星遥测新增字段 ===
+  /** 级联选择器值（每个元素是 [parentId, childId] 路径） */
+  satelliteIds: string[][];
+  /** 遥测类型：true=实时(type=2), false=延时(type=21) */
+  telemetryType: boolean;
+  /** 参数实时数据映射：paramId → { paramValue, rawValue } */
+  dataMap: Record<string, AITParamDataItem>;
+  /** 包消息映射：packageId → 完整 WS 消息 */
+  MSGMap: Record<string, AITMessageData>;
+  /** 卫星 ID → 卫星选项信息映射 */
+  satelliteIdMap: Record<string, SatelliteOption>;
+  /** 已选卫星详情列表 */
+  selectedSatelliteList: SatelliteOption[];
+  /** 各卫星订阅的包 ID 列表：satelliteId → pkgId[] */
+  subscribedPackages: Record<string, string[]>;
+  /** 当前激活的窗口 key */
+  currentWindow: string | null;
+
+  // === Actions ===
   setSelectedPackages: (packages: ParamGroupRes[]) => void;
   setShowType: (type: ShowType) => void;
   addSurveillanceData: (data: InstructionData) => void;
@@ -23,21 +56,49 @@ interface TelemetryState {
   updateRealtimeData: (packageId: string, data: PackageData) => void;
   setParamGroups: (groups: ParamGroupRes[]) => void;
   clearData: () => void;
-  dragSplitLayout: LayoutNode | null;
   setDragSplitLayout: (layout: LayoutNode | null) => void;
-  refreshCounter: number;
   incrementRefreshCounter: () => void;
+
+  // AIT 新增 Actions
+  setSatelliteIds: (ids: string[][]) => void;
+  setTelemetryType: (isRealtime: boolean) => void;
+  /** 批量更新 dataMap（WS 数据到达时调用） */
+  updateDataMap: (updates: Record<string, AITParamDataItem>) => void;
+  /** 更新 MSGMap（WS 消息到达时调用） */
+  updateMSGMap: (packageId: string, data: AITMessageData) => void;
+  /** 清空 dataMap 和 MSGMap（遥测类型切换时调用） */
+  clearRealtimeMaps: () => void;
+  setSatelliteIdMap: (map: Record<string, SatelliteOption>) => void;
+  setSelectedSatelliteList: (list: SatelliteOption[]) => void;
+  setSubscribedPackages: (packages: Record<string, string[]>) => void;
+  updateSubscribedPackage: (satelliteId: string, pkgId: string, action: 'add' | 'remove') => void;
+  setCurrentWindow: (key: string | null) => void;
 }
 
 export const useTelemetryStore = create<TelemetryState>()(
   devtools(
     (set) => ({
+      // === 已有字段 ===
       selectedPackages: [],
       showType: 'paramValue',
       surveillanceData: [],
       frameInterruptAlarmData: [],
       realtimeData: {},
       paramGroups: [],
+      dragSplitLayout: null,
+      refreshCounter: 0,
+
+      // === AIT 新增字段 ===
+      satelliteIds: [],
+      telemetryType: true,
+      dataMap: {},
+      MSGMap: {},
+      satelliteIdMap: {},
+      selectedSatelliteList: [],
+      subscribedPackages: {},
+      currentWindow: null,
+
+      // === 已有 Actions ===
       setSelectedPackages: (packages) => set({ selectedPackages: packages }),
       setShowType: (type) => set({ showType: type }),
       addSurveillanceData: (data) =>
@@ -62,10 +123,38 @@ export const useTelemetryStore = create<TelemetryState>()(
           frameInterruptAlarmData: [],
           realtimeData: {},
         }),
-      dragSplitLayout: null,
       setDragSplitLayout: (layout) => set({ dragSplitLayout: layout }),
-      refreshCounter: 0,
       incrementRefreshCounter: () => set((s) => ({ refreshCounter: s.refreshCounter + 1 })),
+
+      // === AIT 新增 Actions ===
+      setSatelliteIds: (ids) => set({ satelliteIds: ids }),
+      setTelemetryType: (isRealtime) => set({ telemetryType: isRealtime }),
+      updateDataMap: (updates) =>
+        set((state) => ({
+          dataMap: { ...state.dataMap, ...updates },
+        })),
+      updateMSGMap: (packageId, data) =>
+        set((state) => ({
+          MSGMap: { ...state.MSGMap, [packageId]: data },
+        })),
+      clearRealtimeMaps: () => set({ dataMap: {}, MSGMap: {} }),
+      setSatelliteIdMap: (map) => set({ satelliteIdMap: map }),
+      setSelectedSatelliteList: (list) => set({ selectedSatelliteList: list }),
+      setSubscribedPackages: (packages) => set({ subscribedPackages: packages }),
+      updateSubscribedPackage: (satelliteId, pkgId, action) =>
+        set((state) => {
+          const current = state.subscribedPackages[satelliteId] || [];
+          const updated = action === 'add'
+            ? (current.includes(pkgId) ? current : [...current, pkgId])
+            : current.filter((id) => id !== pkgId);
+          return {
+            subscribedPackages: {
+              ...state.subscribedPackages,
+              [satelliteId]: updated,
+            },
+          };
+        }),
+      setCurrentWindow: (key) => set({ currentWindow: key }),
     }),
     { name: 'TelemetryStore' },
   ),

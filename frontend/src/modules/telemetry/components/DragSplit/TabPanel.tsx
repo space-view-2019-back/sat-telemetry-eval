@@ -156,7 +156,15 @@ const TabPanel: React.FC<TabPanelProps> = ({
                 {config?.label || tabKey}
               </span>
               <CloseOutlined
-                style={{ fontSize: 10, marginLeft: 4, opacity: 0.6 }}
+                style={{
+                  fontSize: 10,
+                  marginLeft: 4,
+                  opacity: 0.6,
+                  padding: 4,
+                  borderRadius: '50%',
+                  transition: 'all 0.2s',
+                }}
+                className="tab-close-btn"
                 onClick={(e) => {
                   e.stopPropagation();
                   onTabClose(tabKey);

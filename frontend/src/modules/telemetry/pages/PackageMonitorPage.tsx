@@ -100,7 +100,7 @@ const PackageMonitorPage: React.FC = () => {
     return [pkgId];
   }, [selectedPkg, activeSatId]);
 
-  const { subpackageData } = useSubpackageWebSocket(selectedPkgCodes);
+  const { subpackageData, subscriptionState } = useSubpackageWebSocket(selectedPkgCodes);
 
   // 获取当前选中包的完整数据
   const currentPkgData = useMemo<SubpackageData | null>(() => {
@@ -261,7 +261,22 @@ const PackageMonitorPage: React.FC = () => {
                   />
                 ) : (
                   <div className={styles.emptyState}>
-                    <Empty description="暂无包数据，等待数据推送..." />
+                    <Empty
+                      image={
+                        subscriptionState === 'subscribing' ? (
+                          <Spin size="default" />
+                        ) : (
+                          Empty.PRESENTED_IMAGE_SIMPLE
+                        )
+                      }
+                      description={
+                        subscriptionState === 'subscribing'
+                          ? `正在订阅 ${selectedPkgCodes.join(', ')}，等待数据推送…`
+                          : subscriptionState === 'subscribed'
+                          ? `已订阅 ${selectedPkgCodes.join(', ')}，等待新的数据推送…`
+                          : '暂无包数据，等待数据推送…'
+                      }
+                    />
                   </div>
                 )
               ) : (

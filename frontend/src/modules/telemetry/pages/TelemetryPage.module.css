@@ -1,0 +1,460 @@
+/* AIT 多星遥测页面 - 样式（对齐 Vue 参考版本） */
+
+.aitPage {
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 56px);
+  min-height: 0;
+  min-width: 0;
+  background: #f5f5f5;
+  gap: 0;
+}
+
+/* 水平分割器（左包列表 + 右内容） */
+.mainSplitter {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* 左侧面板 */
+.leftPanel {
+  height: 100%;
+  padding-right: 8px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.leftPanelInner {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+  border-radius: 8px;
+  border: 1px solid #e8e8e8;
+  background: #fff;
+  overflow: hidden;
+}
+
+/* Spin 内部 div 需要参与 flex 布局，否则高度链断裂 */
+.leftPanelInner :global(.ant-spin-nested-loading),
+.leftPanelInner :global(.ant-spin-container) {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  height: 100%;
+}
+
+/* PackageList Tabs 高度填满剩余空间 */
+.leftPanelInner :global(.ant-tabs) {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+.leftPanelInner :global(.ant-tabs-content-holder) {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.leftPanelInner :global(.ant-tabs-content) {
+  height: 100%;
+}
+
+.leftPanelInner :global(.ant-tabs-tabpane-active) {
+  height: 100%;
+}
+
+/* 右侧面板 */
+.rightPanel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+/* 工具栏 - 对齐 Vue DragSplit.vue 顶部工具栏 */
+.toolbar {
+  display: flex;
+  align-items: center;
+  min-height: 50px;
+  justify-content: space-between;
+  border-radius: 8px;
+  border: 1px solid #e8e8e8;
+  background: #fff;
+  padding: 10px 12px;
+  flex-shrink: 0;
+  margin-bottom: 10px;
+  gap: 12px;
+}
+
+.toolbarItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.toolbarLabel {
+  font-size: 12px;
+  color: rgba(0, 0, 0, 0.65);
+  white-space: nowrap;
+  flex-shrink: 0;
+  background: rgba(0, 0, 0, 0.88);
+  color: #fff;
+  padding: 2px 8px;
+  border-radius: 4px;
+  min-width: 50px;
+  text-align: center;
+}
+
+.toolbarControl {
+  display: flex;
+  align-items: center;
+}
+
+/* 垂直分割器（DragSplit + 监视面板） */
+.verticalSplitter {
+  flex: 1;
+  min-height: 0;
+}
+
+/* DragSplit 区域 */
+.dragSplitArea {
+  height: 100%;
+  overflow: hidden;
+  border-radius: 8px;
+  border: 1px solid #f0f0f0;
+  background: #fff;
+}
+
+/* 监视面板区域 */
+.surveillanceArea {
+  height: 100%;
+  overflow: hidden;
+  background: #fafafa;
+}
+
+/* 占位符 */
+.placeholder {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  width: 100%;
+}
+
+.placeholder div {
+  font-size: 12px;
+  color: rgba(0, 0, 0, 0.45);
+}
+
+/* === WindowContent 样式 === */
+.windowContent {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+
+.windowEmpty {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  color: rgba(0, 0, 0, 0.45);
+}
+
+/* 卫星 Checkbox 栏 */
+.checkboxBar {
+  display: flex;
+  align-items: center;
+  height: 48px;
+  flex-shrink: 0;
+  padding: 10px 12px;
+  gap: 16px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  border-bottom: 1px solid #e8e8e8;
+  background: #fafafa;
+  white-space: nowrap;
+  border-radius: 8px 8px 0 0;
+}
+
+.checkboxGroup {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  overflow-x: auto;
+  flex: 1;
+}
+
+.checkboxGroup::-webkit-scrollbar {
+  height: 4px;
+}
+
+.checkboxGroup::-webkit-scrollbar-thumb {
+  background: #d9d9d9;
+  border-radius: 2px;
+}
+
+/* 表格区域 */
+.tableArea {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* 卫星列表头 */
+.satelliteHeader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 4px 0;
+}
+
+.satelliteName {
+  font-size: 14px;
+  font-weight: 500;
+  color: rgba(0, 0, 0, 0.65);
+  line-height: 1.2;
+}
+
+.satelliteTime {
+  font-size: 12px;
+  color: #52c41a;
+  line-height: 1.2;
+}
+
+/* === Surveillance Panel === */
+.surveillancePanel {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background-color: #fafafa;
+}
+
+.surveillanceCollapsed {
+  height: 0;
+  border: none;
+  overflow: visible;
+}
+
+.surveillanceInner {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+}
+
+.surveillanceTabs {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.surveillanceTabs :global(.ant-tabs) {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.surveillanceTabs :global(.ant-tabs-content-holder) {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.surveillanceTabs :global(.ant-tabs-content) {
+  height: 100%;
+}
+
+.surveillanceTabs :global(.ant-tabs-tabpane) {
+  height: 100%;
+}
+
+.surveillanceTableWrap {
+  height: 100%;
+  overflow: auto;
+}
+
+/* 展开按钮 */
+.expandHandle {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 0;
+  display: flex;
+  justify-content: center;
+  z-index: 101;
+}
+
+.expandBtn {
+  position: absolute;
+  bottom: -6px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 20px;
+  background-color: #fff;
+  border: 1px solid #e8e8e8;
+  border-bottom: none;
+  border-radius: 8px 8px 0 0;
+  cursor: pointer;
+  color: rgba(0, 0, 0, 0.65);
+  font-size: 12px;
+  box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.05);
+  transition: all 0.2s;
+}
+
+.expandBtn:hover {
+  color: #1890ff;
+}
+
+.collapseBtn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  cursor: pointer;
+  padding: 4px;
+  color: rgba(0, 0, 0, 0.45);
+  z-index: 10;
+  transition: color 0.2s;
+}
+
+.collapseBtn:hover {
+  color: #1890ff;
+}
+
+/* 简单表格 */
+.simpleTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.simpleTable th {
+  padding: 8px;
+  text-align: left;
+  background: #fafafa;
+  border-bottom: 1px solid #e8e8e8;
+  color: rgba(0, 0, 0, 0.65);
+  font-weight: 500;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.simpleTable td {
+  padding: 6px 8px;
+  border-bottom: 1px solid #f0f0f0;
+  color: rgba(0, 0, 0, 0.88);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 200px;
+}
+
+.simpleTable tr:hover td {
+  background: #f5f5f5;
+}
+
+/* === Splitter 拖拽条覆盖 === */
+
+/* 水平分割器面板 */
+.mainSplitter :global(.ant-splitter-panel) {
+  overflow: hidden;
+  margin-bottom: 6px !important;
+}
+
+/* 通用拖拽条：加宽 + 常显细线 + hover 高亮 */
+.mainSplitter :global(.ant-splitter-bar-dragger),
+.verticalSplitter :global(.ant-splitter-bar-dragger) {
+  background: transparent !important;
+}
+
+/* 拖拽条中央细线（常显） */
+.mainSplitter :global(.ant-splitter-bar-dragger::before),
+.verticalSplitter :global(.ant-splitter-bar-dragger::before) {
+  content: '' !important;
+  position: absolute !important;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: #d9d9d9 !important;
+  border-radius: 3px !important;
+  transition: all 0.2s !important;
+}
+
+/* 水平拖拽条细线 */
+.mainSplitter :global(.ant-splitter-bar-dragger::before) {
+  width: 2px !important;
+  height: 32px !important;
+}
+
+/* 垂直拖拽条细线 */
+.verticalSplitter :global(.ant-splitter-bar-dragger::before) {
+  width: 32px !important;
+  height: 2px !important;
+}
+
+/* hover / 拖拽中高亮 */
+.mainSplitter :global(.ant-splitter-bar-dragger:hover::before),
+.mainSplitter :global(.ant-splitter-bar-dragger:active::before),
+.verticalSplitter :global(.ant-splitter-bar-dragger:hover::before),
+.verticalSplitter :global(.ant-splitter-bar-dragger:active::before) {
+  background: #1890ff !important;
+}
+
+ :global(.css-dev-only-do-not-override),
+ :global(.ant-spin-container),
+ :global(.ant-tabs-content-holder) {
+  height: 100%;
+}
+
+/* === 标签关闭按钮 hover 效果 === */
+:global(.tab-close-btn) {
+  color: inherit;
+}
+
+:global(.tab-close-btn:hover) {
+  background-color: #fff !important;
+  color: #000 !important;
+  opacity: 1 !important;
+}
+
+/* PackageList 样式改进 */
+.pkgListItem {
+  display: block;
+  height: 32px;
+  line-height: 32px;
+  padding: 0 8px;
+  font-size: 14px;
+  cursor: pointer;
+  text-align: right;
+  border-right: 2px solid transparent;
+  color: rgba(0, 0, 0, 0.65);
+  transition: all 0.2s ease;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.pkgListItem:hover {
+  background-color: #f5f5f5;
+}
+
+.pkgListItemSelected {
+  border-right-color: #1890ff;
+  color: rgba(0, 0, 0, 0.88);
+}
