@@ -96,6 +96,12 @@ func startRedisSubscription(deps *Dependencies) {
 			})
 		}
 		deps.RedisSubscriber.InitFrameCache(deps.DataSourceManager, satInfos)
+
+		// 初始化参数解码器（从数据库加载 styleCode 映射和参数定义）
+		if err := deps.RedisSubscriber.InitParamDecoder(deps.DataSourceManager); err != nil {
+			log.Error("参数解码器初始化失败: %v", err)
+			// 继续运行，参数解码失败不影响其他功能
+		}
 	}
 
 	if err := deps.RedisSubscriber.SubscribeSatellites(serialNums); err != nil {

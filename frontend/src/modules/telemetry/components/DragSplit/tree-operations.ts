@@ -50,7 +50,7 @@ export function insertTab(tree: LayoutNode, tabKey: string, targetGroupId: strin
 export function removeTab(tree: LayoutNode, tabKey: string): LayoutNode {
   if (tree.type === 'tabs') {
     const newTabs = tree.tabs.filter((t) => t !== tabKey);
-    if (newTabs.length === 0) return tree; // 返回空节点，由 flattenTree 清理
+    if (newTabs.length === 0) return { ...tree, tabs: [], activeTab: '' };
     const newActiveTab = tree.activeTab === tabKey ? newTabs[0] : tree.activeTab;
     return { ...tree, tabs: newTabs, activeTab: newActiveTab };
   }

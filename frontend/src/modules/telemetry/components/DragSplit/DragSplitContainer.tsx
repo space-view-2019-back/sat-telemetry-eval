@@ -91,10 +91,14 @@ const DragSplitContainer = forwardRef<DragSplitHandle, DragSplitContainerProps>(
 
     // 同步 windows 变化到布局树
     const prevWindowKeysRef = useRef<string>('');
+    const pendingActiveKeyRef = useRef<string | null>(null);
+
     useEffect(() => {
       const currentKeys = windows.map((w) => w.key).sort().join(',');
       if (currentKeys === prevWindowKeysRef.current) return;
       prevWindowKeysRef.current = currentKeys;
+
+      pendingActiveKeyRef.current = null;
 
       if (windows.length === 0) {
         setLayout(null);
@@ -124,6 +128,9 @@ const DragSplitContainer = forwardRef<DragSplitHandle, DragSplitContainerProps>(
           newLayout = removeTab(newLayout, key);
         }
 
+        // 移除后无剩余 tab → 清空布局
+        if (collectTabKeys(newLayout).length === 0) return null;
+
         for (const key of addedKeys) {
           const tabGroups = collectTabKeys(newLayout);
           if (tabGroups.length === 0) {
@@ -136,9 +143,22 @@ const DragSplitContainer = forwardRef<DragSplitHandle, DragSplitContainerProps>(
           }
         }
 
+        // 新增的 tab 自动激活
+        if (addedKeys.length > 0) {
+          const lastAdded = addedKeys[addedKeys.length - 1];
+          newLayout = setActiveTab(newLayout, lastAdded);
+          pendingActiveKeyRef.current = lastAdded;
+        }
+
         return newLayout;
       });
-    }, [windows]);
+
+      // 在 setLayout 外部触发 activeKey 变更
+      if (pendingActiveKeyRef.current) {
+        onActiveKeyChange(pendingActiveKeyRef.current);
+        pendingActiveKeyRef.current = null;
+      }
+    }, [windows]); // eslint-disable-line react-hooks/exhaustive-deps
 
     // 持久化布局到 localStorage
     useEffect(() => {
@@ -164,7 +184,11 @@ const DragSplitContainer = forwardRef<DragSplitHandle, DragSplitContainerProps>(
         }
       },
       closeWindow: (key: string) => {
-        setLayout((prev) => (prev ? removeTab(prev, key) : null));
+        setLayout((prev) => {
+          if (!prev) return null;
+          const updated = removeTab(prev, key);
+          return collectTabKeys(updated).length === 0 ? null : updated;
+        });
         const config = windowConfigs.get(key);
         if (config) onCloseWindow(config);
       },
@@ -186,7 +210,12 @@ const DragSplitContainer = forwardRef<DragSplitHandle, DragSplitContainerProps>(
     // 标签关闭
     const handleTabClose = useCallback(
       (tabKey: string) => {
-        setLayout((prev) => (prev ? removeTab(prev, tabKey) : null));
+        setLayout((prev) => {
+          if (!prev) return null;
+          const updated = removeTab(prev, tabKey);
+          // 移除后无剩余 tab → 清空布局以显示占位符
+          return collectTabKeys(updated).length === 0 ? null : updated;
+        });
         const config = windowConfigs.get(tabKey);
         if (config) onCloseWindow(config);
       },

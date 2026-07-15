@@ -50,6 +50,18 @@ func (s *Subscriber) InitFrameCache(manager *database.DataSourceManager, satelli
 	log.Printf("[Redis] FrameCache 已初始化，卫星数量: %d", len(satellites))
 }
 
+// InitParamDecoder 初始化参数解码器
+// 必须在 SubscribeSatellites 之前调用
+func (s *Subscriber) InitParamDecoder(manager *database.DataSourceManager) error {
+	pd := NewParamDecoder(manager)
+	if err := pd.InitStyleCodeMapFromDB(); err != nil {
+		return fmt.Errorf("初始化 ParamDecoder 失败: %w", err)
+	}
+	s.handler.SetParamDecoder(pd)
+	log.Printf("[Redis] ParamDecoder 已初始化")
+	return nil
+}
+
 // SubscribeAll 订阅指定卫星的所有遥测通道
 // serialNum 是 Redis 通道名中使用的卫星序列号
 // 该方法启动一个 goroutine 来接收消息

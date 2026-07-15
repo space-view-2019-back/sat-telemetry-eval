@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"log"
+	"strconv"
 	"strings"
 	"sync"
 
@@ -227,9 +228,10 @@ func toStarCodeString(v interface{}) string {
 
 // Handler Redis 消息处理器
 type Handler struct {
-	hub        *ws.Hub
-	cache      *commandCache
-	frameCache *FrameCache
+	hub          *ws.Hub
+	cache        *commandCache
+	frameCache   *FrameCache
+	paramDecoder *ParamDecoder
 }
 
 // NewHandler 创建 Handler 实例
@@ -243,6 +245,11 @@ func NewHandler(hub *ws.Hub) *Handler {
 // SetFrameCache 设置帧数据缓存（在 Subscriber 初始化后调用）
 func (h *Handler) SetFrameCache(fc *FrameCache) {
 	h.frameCache = fc
+}
+
+// SetParamDecoder 设置参数解码器（在 Subscriber 初始化后调用）
+func (h *Handler) SetParamDecoder(pd *ParamDecoder) {
+	h.paramDecoder = pd
 }
 
 // tmParamPayload Redis TM_PARAM 消息结构
@@ -262,6 +269,7 @@ type tmParamItem struct {
 
 // pkgBroadcastData 发送给前端的包数据格式（对应 Java PushPackageDataVo）
 type pkgBroadcastData struct {
+	SatelliteID   string           `json:"satelliteId"`
 	PackageID     string           `json:"packageId"`
 	SatelliteTime string           `json:"satelliteTime"`
 	ParamDataList []pkgParamValue  `json:"paramDataList"`
@@ -338,8 +346,8 @@ func (h *Handler) handleTmParam(channel, payload string) {
 		packageID := fmt.Sprintf("%s_%s", itemStarCode, pkgCode)
 		packageIDs[pkgCode] = packageID
 
-		// paramId 格式: {starCode}_{pkgKey}_{paramCode}（对应 Java AitParamVO.paramId()）
-		paramID := fmt.Sprintf("%s_%s", packageID, item.ParamCode)
+		// paramId 格式: {paramCode}（仅参数ID，不含卫星ID和包代号）
+		paramID := item.ParamCode
 		groups[pkgCode] = append(groups[pkgCode], pkgParamValue{
 			ParamID:    paramID,
 			RawValue:   item.RawValue,
@@ -350,6 +358,7 @@ func (h *Handler) handleTmParam(channel, payload string) {
 	// 按包分组广播，每个包一个独立消息
 	for pkgCode, params := range groups {
 		pkgData := pkgBroadcastData{
+			SatelliteID:   starCode,
 			PackageID:     packageIDs[pkgCode],
 			SatelliteTime: satelliteTime,
 			ParamDataList: params,
@@ -368,6 +377,7 @@ func (h *Handler) handleTmParam(channel, payload string) {
 					"satelliteTime": satelliteTime,
 					"error":        param.Error,
 				}
+				log.Printf("[Redis] CustomParam广播: paramID=%s, rawValue=%s, paramValue=%s", param.ParamID, param.RawValue, param.ParamValue)
 				h.hub.BroadcastCustomParam(param.ParamID, customParamData)
 			}
 		}
@@ -375,9 +385,16 @@ func (h *Handler) handleTmParam(channel, payload string) {
 }
 
 func (h *Handler) handleTmFrame(channel, payload string) {
+	satID := extractSatelliteID(channel)
+
+	// 过滤无效消息：帧数据至少应包含一个 JSON 对象
+	if len(payload) < 2 {
+		log.Printf("[Redis] handleTmFrame: 忽略无效消息(channel=%s, payload长度=%d)，上游可能反序列化失败", channel, len(payload))
+		return
+	}
+
 	if h.frameCache == nil {
 		log.Printf("[Redis] handleTmFrame: FrameCache 未初始化，使用透传模式")
-		satID := extractSatelliteID(channel)
 		h.hub.BroadcastToSubscribedClients(satID, ws.MsgTypeFrame, json.RawMessage(payload))
 		return
 	}
@@ -386,16 +403,185 @@ func (h *Handler) handleTmFrame(channel, payload string) {
 
 func (h *Handler) handleFrameJumpAlert(channel, payload string) {
 	satID := extractSatelliteID(channel)
-	h.hub.BroadcastToSubscribedClients(satID, ws.MsgTypeFrameJumpAlert, json.RawMessage(payload))
+
+	// 1. 解包双重 JSON 编码（与 handleTmParam/handleTmFrame 一致）
+	jsonData, err := unwrapJSONString(payload)
+	if err != nil {
+		log.Printf("[Redis] handleFrameJumpAlert: 解包外层JSON失败: %v", err)
+		return
+	}
+
+	// 2. 解析为通用 map（兼容上游多种字段名）
+	var raw map[string]interface{}
+	if err := json.Unmarshal([]byte(jsonData), &raw); err != nil {
+		log.Printf("[Redis] handleFrameJumpAlert: 解析JSON失败: %v", err)
+		return
+	}
+
+	// 3. 灵活字段映射（支持 fallback）
+	data := ws.FrameInterruptData{
+		StarCode:     extractStringField(raw, "starCode", "satelliteId"),
+		StarName:     extractStringField(raw, "starName"),
+		AlertContent: extractStringField(raw, "alertContent", "content", "message", "alertMsg"),
+		AlertTime:    extractStringField(raw, "alertTime", "time", "gatherTime", "createTime"),
+		FrameNum:     extractIntField(raw, "frameNum", "frameNo", "frameIndex"),
+		FrameHex:     extractStringField(raw, "frameHex"),
+		LastFrame:    extractIntField(raw, "lastFrame"),
+		CurrFrame:    extractIntField(raw, "currFrame"),
+		JumpTime:     extractStringField(raw, "jumpTime"),
+	}
+
+	// 4. 后备：如果 StarCode 为空，从 channel 提取
+	if data.StarCode == "" {
+		data.StarCode = satID
+	}
+
+	// 5. 广播解析后的结构体
+	h.hub.BroadcastToSubscribedClients(satID, ws.MsgTypeFrameJumpAlert, data)
+}
+
+// extractPkgCodeFromChannel 从 TM_PACKAGE channel 中提取包编码
+// Channel 格式: MTP:TM:TM_PACKAGE:{serialNum}:{pkgKey}:{48|49}
+// 返回 packageId = {serialNum}_{pkgKey}，例如 "1245707_AS"
+func extractPkgCodeFromChannel(channel string) string {
+	parts := strings.Split(channel, ":")
+	// 至少需要 6 段: MTP:TM:TM_PACKAGE:satID:pkgKey:type
+	if len(parts) >= 6 {
+		satID := parts[3]
+		pkgKey := parts[4]
+		return satID + "_" + pkgKey
+	}
+	return ""
 }
 
 func (h *Handler) handleTmPackage(channel, payload string) {
 	satID := extractSatelliteID(channel)
-	if strings.Contains(channel, "49") {
-		h.hub.BroadcastToSubscribedClients(satID, ws.MsgTypeDelayedPkgData, json.RawMessage(payload))
-	} else {
-		h.hub.BroadcastToSubscribedClients(satID, ws.MsgTypePackageData, json.RawMessage(payload))
+	pkgCode := extractPkgCodeFromChannel(channel) // packageID 格式: "1245707_JA"
+
+	// 过滤无效消息
+	if len(payload) < 2 {
+		log.Printf("[Redis] handleTmPackage: 忽略无效消息(channel=%s, payload长度=%d)", channel, len(payload))
+		return
 	}
+
+	msgType := ws.MsgTypePackageData
+	if strings.Contains(channel, "49") {
+		msgType = ws.MsgTypeDelayedPkgData
+	}
+
+	// 1. 广播原始包数据（type=4，按 packageID 精确匹配前端订阅）
+	if pkgCode != "" {
+		h.hub.BroadcastToSubscribedClientsByPkgCode(pkgCode, msgType, json.RawMessage(payload))
+	} else {
+		h.hub.BroadcastToSubscribedClients(satID, msgType, json.RawMessage(payload))
+	}
+
+	// 2. 解析 tmPkgData 并广播参数数据（type=2，供前端 AIT 页面使用）
+	// 从 packageID 中提取原始 pkgKey（去掉 "{satID}_" 前缀）供 ParamDecoder 使用
+	if h.paramDecoder != nil && pkgCode != "" {
+		pkgKey := strings.TrimPrefix(pkgCode, satID+"_")
+		if !h.decodeAndBroadcastParams(channel, payload, satID, pkgKey) {
+			// 解码失败（styleCode未映射 / 参数定义缺失 / hex解析错误）
+			// 回退广播：仅推送 packageId + satelliteTime，paramDataList 为空
+			h.broadcastPkgMetadataFallback(payload, satID, pkgKey, msgType)
+		}
+	}
+}
+
+// decodeAndBroadcastParams 解码 TM_PACKAGE 数据并广播解析后的参数
+// 返回 true 表示解码并广播成功，false 表示任一环节失败
+func (h *Handler) decodeAndBroadcastParams(channel, payload, satID, pkgCode string) bool {
+	// 解包双重 JSON 编码（Redis payload 是 JSON 字符串字面量，与 handleTmParam 一致）
+	jsonData, err := unwrapJSONString(payload)
+	if err != nil {
+		log.Printf("[Redis] decodeAndBroadcastParams: 解包外层JSON失败: %v", err)
+		return false
+	}
+
+	// 解析 TM_PACKAGE payload
+	var pkgData struct {
+		StarCode   interface{} `json:"starCode"`
+		TmPkgData  string      `json:"tmPkgData"`
+		GatherTime string      `json:"gatherTime"`
+	}
+	if err := json.Unmarshal([]byte(jsonData), &pkgData); err != nil {
+		log.Printf("[Redis] handleTmPackage: 解析payload失败: %v", err)
+		return false
+	}
+
+	if pkgData.TmPkgData == "" {
+		return false
+	}
+
+	// 提取 starCode
+	starCode := toStarCodeString(pkgData.StarCode)
+	if starCode == "" {
+		starCode = satID
+	}
+
+	// 提取 serialNum（从 satID 或 starCode）
+	var serialNum int64
+	if v, err := strconv.ParseInt(satID, 10, 64); err == nil {
+		serialNum = v
+	} else if v, err := strconv.ParseInt(starCode, 10, 64); err == nil {
+		serialNum = v
+	}
+
+	if serialNum == 0 {
+		log.Printf("[ParamDecoder] 无法提取 serialNum: satID=%s, starCode=%s", satID, starCode)
+		return false
+	}
+
+	// 解码参数
+	params, err := h.paramDecoder.Decode(serialNum, pkgCode, pkgData.TmPkgData, starCode)
+	if err != nil {
+		// 静默失败（可能是首次加载参数定义）
+		log.Printf("[ParamDecoder] 解码失败: serialNum=%d, pkgCode=%s, err=%v", serialNum, pkgCode, err)
+		return false
+	}
+
+	// 构建 TM_PARAM 格式的数据
+	paramMsgType := ws.MsgTypeTelemetryPackage
+	if strings.Contains(channel, "49") {
+		paramMsgType = ws.MsgTypeDelayedPackage
+	}
+
+	h.BroadcastParsedParams(starCode, pkgCode, params, paramMsgType, pkgData.GatherTime)
+	return true
+}
+
+// broadcastPkgMetadataFallback 解码失败时的回退广播
+// 仅推送 packageId + satelliteTime，paramDataList 为空
+func (h *Handler) broadcastPkgMetadataFallback(payload, satID, pkgCode string, msgType int) {
+	jsonData, err := unwrapJSONString(payload)
+	if err != nil {
+		return
+	}
+	var pkgData struct {
+		StarCode   interface{} `json:"starCode"`
+		GatherTime string      `json:"gatherTime"`
+	}
+	if err := json.Unmarshal([]byte(jsonData), &pkgData); err != nil {
+		return
+	}
+	starCode := toStarCodeString(pkgData.StarCode)
+	if starCode == "" {
+		starCode = satID
+	}
+	packageID := fmt.Sprintf("%s_%s", starCode, pkgCode)
+	fallbackData := pkgBroadcastData{
+		SatelliteID:   starCode,
+		PackageID:     packageID,
+		SatelliteTime: pkgData.GatherTime,
+		ParamDataList: []pkgParamValue{},
+	}
+	data, err := json.Marshal(fallbackData)
+	if err != nil {
+		log.Printf("[Redis] broadcastPkgMetadataFallback: 序列化失败: %v", err)
+		return
+	}
+	h.hub.BroadcastToSubscribedClientsByPkgCode(packageID, msgType, json.RawMessage(data))
+	log.Printf("[Redis] 回退广播: starCode=%s, pkgCode=%s, msgType=%d", starCode, pkgCode, msgType)
 }
 
 func (h *Handler) handleCommand(channel, payload string) {
@@ -465,4 +651,35 @@ func (h *Handler) handleJudgeResult(channel, payload string) {
 	}
 	log.Printf("[Redis] handleJudgeResult: satID=%s, waterId=%s, judgeType=%v", satID, merged.WaterID, raw["judgeType"])
 	h.hub.BroadcastToSubscribedClients(satID, ws.MsgTypeInstruction, merged)
+}
+
+// extractStringField 从 map 中按优先级提取字符串字段（支持多种字段名 fallback）
+func extractStringField(m map[string]interface{}, keys ...string) string {
+	for _, key := range keys {
+		if v, ok := m[key]; ok {
+			if s, ok := v.(string); ok && s != "" {
+				return s
+			}
+		}
+	}
+	return ""
+}
+
+// extractIntField 从 map 中按优先级提取整数字段（支持多种字段名 fallback）
+func extractIntField(m map[string]interface{}, keys ...string) int {
+	for _, key := range keys {
+		if v, ok := m[key]; ok {
+			switch n := v.(type) {
+			case float64:
+				return int(n)
+			case int:
+				return n
+			case string:
+				if i, err := strconv.Atoi(n); err == nil {
+					return i
+				}
+			}
+		}
+	}
+	return 0
 }

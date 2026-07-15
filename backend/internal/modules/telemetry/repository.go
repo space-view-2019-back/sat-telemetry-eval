@@ -86,7 +86,12 @@ func (r *Repository) QueryParaClasses(styleCode string) ([]ParaClass, error) {
 // QueryParams 查询参数（动态数据源）
 func (r *Repository) QueryParams(styleCode string) ([]Param, error) {
 	result, err := r.manager.Execute(styleCode, func(db *sql.DB) (any, error) {
-		query := `SELECT PARA_GUID, PARA_CLASS_GUID, PARENT_GUID, PARA_CODE, PARA_NAME FROM B_PARAM ORDER BY PARA_CODE`
+		query := `SELECT PARA_GUID, PARA_CLASS_GUID, PARENT_GUID, PARA_CODE, PARA_NAME,
+			PARA_VALUE_TYPE, RAW_VALUE_TYPE, PARA_MODE, PARA_LEN,
+			OFFSET_1, OFFSET_2, OFFSET_3, OFFSET_4,
+			PARA_MASK, PROC_ID, PROC_DESC, VALUE_DESC,
+			PARA_UNIT, MIN_VALUE, MAX_VALUE
+			FROM B_PARAM ORDER BY PARA_CODE`
 		rows, err := db.Query(query)
 		if err != nil {
 			return nil, fmt.Errorf("查询B_PARAM失败: %w", err)
@@ -96,7 +101,13 @@ func (r *Repository) QueryParams(styleCode string) ([]Param, error) {
 		var list []Param
 		for rows.Next() {
 			var p Param
-			if err := rows.Scan(&p.ID, &p.ParaClassID, &p.ParentID, &p.Code, &p.Name); err != nil {
+			if err := rows.Scan(
+				&p.ID, &p.ParaClassID, &p.ParentID, &p.Code, &p.Name,
+				&p.ParaValueType, &p.RawValueType, &p.ParaMode, &p.ParaLen,
+				&p.Offset1, &p.Offset2, &p.Offset3, &p.Offset4,
+				&p.ParaMask, &p.ProcID, &p.ProcDesc, &p.ValueDesc,
+				&p.ParaUnit, &p.MinValue, &p.MaxValue,
+			); err != nil {
 				return nil, fmt.Errorf("扫描B_PARAM失败: %w", err)
 			}
 			list = append(list, p)

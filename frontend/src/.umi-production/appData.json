@@ -1,0 +1,2291 @@
+{
+  "cwd": "D:\\UseWorkSpace\\WorkspaceForGo\\sat-telemetry-eval\\frontend",
+  "pkg": {
+    "name": "sat-telemetry-eval-frontend",
+    "version": "1.0.0",
+    "description": "文档管理系统前端",
+    "scripts": {
+      "dev": "set PORT=8000 && umi dev",
+      "build": "umi build",
+      "start": "npm run dev"
+    },
+    "dependencies": {
+      "@ant-design/icons": "^5.2.6",
+      "@ant-design/pro-components": "^2.6.48",
+      "@umijs/max": "4.6.61",
+      "ahooks": "^3.7.8",
+      "antd": "^5.12.8",
+      "dayjs": "^1.11.10",
+      "echarts": "^6.1.0",
+      "echarts-for-react": "^3.0.6",
+      "react": "^18.2.0",
+      "react-dom": "^18.2.0",
+      "zustand": "^4.4.7"
+    },
+    "devDependencies": {
+      "@types/react": "^18.2.48",
+      "@types/react-dom": "^18.2.18",
+      "typescript": "^5.3.3"
+    }
+  },
+  "pkgPath": "D:\\UseWorkSpace\\WorkspaceForGo\\sat-telemetry-eval\\frontend\\package.json",
+  "plugins": {
+    "./node_modules/@umijs/core/dist/service/servicePlugin": {
+      "cwd": "D:\\UseWorkSpace\\WorkspaceForGo\\sat-telemetry-eval\\frontend",
+      "type": "preset",
+      "path": "D:/UseWorkSpace/WorkspaceForGo/sat-telemetry-eval/frontend/node_modules/@umijs/core/dist/service/servicePlugin.js",
+      "id": "./node_modules/@umijs/core/dist/service/servicePlugin",
+      "key": "servicePlugin",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 0
+      },
+      "enableBy": "register"
+    },
+    "@umijs/preset-umi": {
+      "cwd": "D:\\UseWorkSpace\\WorkspaceForGo\\sat-telemetry-eval\\frontend",
+      "type": "preset",
+      "path": "D:/UseWorkSpace/WorkspaceForGo/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/index.js",
+      "id": "@umijs/preset-umi",
+      "key": "umi",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 24
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/registerMethods": {
+      "cwd": "D:\\UseWorkSpace\\WorkspaceForGo\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "D:/UseWorkSpace/WorkspaceForGo/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/registerMethods.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/registerMethods",
+      "key": "registerMethods",
+      "config": {},
+      "time": {
+        "hooks": {
+          "onStart": [
+            0
+          ]
+        },
+        "register": 4
+      },
+      "enableBy": "register"
+    },
+    "@umijs/did-you-know": {
+      "cwd": "D:\\UseWorkSpace\\WorkspaceForGo\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "D:/UseWorkSpace/WorkspaceForGo/sat-telemetry-eval/frontend/node_modules/@umijs/did-you-know/dist/plugin.js",
+      "id": "@umijs/did-you-know",
+      "key": "umijsDidYouKnow",
+      "config": {},
+      "time": {
+        "hooks": {
+          "onStart": [
+            3
+          ]
+        },
+        "register": 4
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/404/404": {
+      "cwd": "D:\\UseWorkSpace\\WorkspaceForGo\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "D:/UseWorkSpace/WorkspaceForGo/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/features/404/404.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/404/404",
+      "key": "404",
+      "config": {},
+      "time": {
+        "hooks": {
+          "modifyRoutes": [
+            0
+          ]
+        },
+        "register": 0
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/aiDev/aiDev": {
+      "cwd": "D:\\UseWorkSpace\\WorkspaceForGo\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "D:/UseWorkSpace/WorkspaceForGo/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/features/aiDev/aiDev.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/aiDev/aiDev",
+      "key": "aiDev",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 2
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/appData/appData": {
+      "cwd": "D:\\UseWorkSpace\\WorkspaceForGo\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "D:/UseWorkSpace/WorkspaceForGo/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/features/appData/appData.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/appData/appData",
+      "key": "appData",
+      "config": {},
+      "time": {
+        "hooks": {
+          "modifyAppData": [
+            203
+          ]
+        },
+        "register": 27
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/appData/umiInfo": {
+      "cwd": "D:\\UseWorkSpace\\WorkspaceForGo\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "D:/UseWorkSpace/WorkspaceForGo/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/features/appData/umiInfo.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/appData/umiInfo",
+      "key": "umiInfo",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 0
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/check/check": {
+      "cwd": "D:\\UseWorkSpace\\WorkspaceForGo\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "D:/UseWorkSpace/WorkspaceForGo/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/features/check/check.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/check/check",
+      "key": "check",
+      "config": {},
+      "time": {
+        "hooks": {
+          "onCheckConfig": [
+            0
+          ],
+          "onCheck": [
+            0
+          ]
+        },
+        "register": 2
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/check/babel722": {
+      "cwd": "D:\\UseWorkSpace\\WorkspaceForGo\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "D:/UseWorkSpace/WorkspaceForGo/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/features/check/babel722.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/check/babel722",
+      "key": "babel722",
+      "config": {},
+      "time": {
+        "hooks": {
+          "onCheck": [
+            0
+          ]
+        },
+        "register": 1
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/codeSplitting/codeSplitting": {
+      "cwd": "D:\\UseWorkSpace\\WorkspaceForGo\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "D:/UseWorkSpace/WorkspaceForGo/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/features/codeSplitting/codeSplitting.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/codeSplitting/codeSplitting",
+      "key": "codeSplitting",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 1
+      },
+      "enableBy": "config"
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/configPlugins/configPlugins": {
+      "cwd": "D:\\UseWorkSpace\\WorkspaceForGo\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "D:/UseWorkSpace/WorkspaceForGo/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/features/configPlugins/configPlugins.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/configPlugins/configPlugins",
+      "key": "configPlugins",
+      "config": {},
+      "time": {
+        "hooks": {
+          "modifyConfig": [
+            0
+          ]
+        },
+        "register": 11
+      },
+      "enableBy": "register"
+    },
+    "virtual: config-title": {
+      "id": "virtual: config-title",
+      "key": "title",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-styles": {
+      "id": "virtual: config-styles",
+      "key": "styles",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-scripts": {
+      "id": "virtual: config-scripts",
+      "key": "scripts",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-routes": {
+      "id": "virtual: config-routes",
+      "key": "routes",
+      "config": {
+        "onChange": "regenerateTmpFiles"
+      },
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-routeLoader": {
+      "id": "virtual: config-routeLoader",
+      "key": "routeLoader",
+      "config": {
+        "default": {
+          "moduleType": "esm"
+        }
+      },
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-reactRouter5Compat": {
+      "id": "virtual: config-reactRouter5Compat",
+      "key": "reactRouter5Compat",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-presets": {
+      "id": "virtual: config-presets",
+      "key": "presets",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-plugins": {
+      "id": "virtual: config-plugins",
+      "key": "plugins",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-npmClient": {
+      "id": "virtual: config-npmClient",
+      "key": "npmClient",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-mountElementId": {
+      "id": "virtual: config-mountElementId",
+      "key": "mountElementId",
+      "config": {
+        "default": "root"
+      },
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-metas": {
+      "id": "virtual: config-metas",
+      "key": "metas",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-links": {
+      "id": "virtual: config-links",
+      "key": "links",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-historyWithQuery": {
+      "id": "virtual: config-historyWithQuery",
+      "key": "historyWithQuery",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-history": {
+      "id": "virtual: config-history",
+      "key": "history",
+      "config": {
+        "default": {
+          "type": "browser"
+        }
+      },
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-headScripts": {
+      "id": "virtual: config-headScripts",
+      "key": "headScripts",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-esbuildMinifyIIFE": {
+      "id": "virtual: config-esbuildMinifyIIFE",
+      "key": "esbuildMinifyIIFE",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-conventionRoutes": {
+      "id": "virtual: config-conventionRoutes",
+      "key": "conventionRoutes",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-conventionLayout": {
+      "id": "virtual: config-conventionLayout",
+      "key": "conventionLayout",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-base": {
+      "id": "virtual: config-base",
+      "key": "base",
+      "config": {
+        "default": "/"
+      },
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-analyze": {
+      "id": "virtual: config-analyze",
+      "key": "analyze",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-writeToDisk": {
+      "id": "virtual: config-writeToDisk",
+      "key": "writeToDisk",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-transformRuntime": {
+      "id": "virtual: config-transformRuntime",
+      "key": "transformRuntime",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-theme": {
+      "id": "virtual: config-theme",
+      "key": "theme",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-targets": {
+      "id": "virtual: config-targets",
+      "key": "targets",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-svgr": {
+      "id": "virtual: config-svgr",
+      "key": "svgr",
+      "config": {
+        "default": {}
+      },
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-svgo": {
+      "id": "virtual: config-svgo",
+      "key": "svgo",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-stylusLoader": {
+      "id": "virtual: config-stylusLoader",
+      "key": "stylusLoader",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-styleLoader": {
+      "id": "virtual: config-styleLoader",
+      "key": "styleLoader",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-srcTranspilerOptions": {
+      "id": "virtual: config-srcTranspilerOptions",
+      "key": "srcTranspilerOptions",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-srcTranspiler": {
+      "id": "virtual: config-srcTranspiler",
+      "key": "srcTranspiler",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-sassLoader": {
+      "id": "virtual: config-sassLoader",
+      "key": "sassLoader",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-runtimePublicPath": {
+      "id": "virtual: config-runtimePublicPath",
+      "key": "runtimePublicPath",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-purgeCSS": {
+      "id": "virtual: config-purgeCSS",
+      "key": "purgeCSS",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-publicPath": {
+      "id": "virtual: config-publicPath",
+      "key": "publicPath",
+      "config": {
+        "default": "/"
+      },
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-proxy": {
+      "id": "virtual: config-proxy",
+      "key": "proxy",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-postcssLoader": {
+      "id": "virtual: config-postcssLoader",
+      "key": "postcssLoader",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-outputPath": {
+      "id": "virtual: config-outputPath",
+      "key": "outputPath",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-normalCSSLoaderModules": {
+      "id": "virtual: config-normalCSSLoaderModules",
+      "key": "normalCSSLoaderModules",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-mfsu": {
+      "id": "virtual: config-mfsu",
+      "key": "mfsu",
+      "config": {
+        "default": {
+          "strategy": "eager"
+        }
+      },
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-mdx": {
+      "id": "virtual: config-mdx",
+      "key": "mdx",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-manifest": {
+      "id": "virtual: config-manifest",
+      "key": "manifest",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-lessLoader": {
+      "id": "virtual: config-lessLoader",
+      "key": "lessLoader",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-jsMinifierOptions": {
+      "id": "virtual: config-jsMinifierOptions",
+      "key": "jsMinifierOptions",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-jsMinifier": {
+      "id": "virtual: config-jsMinifier",
+      "key": "jsMinifier",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-inlineLimit": {
+      "id": "virtual: config-inlineLimit",
+      "key": "inlineLimit",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-ignoreMomentLocale": {
+      "id": "virtual: config-ignoreMomentLocale",
+      "key": "ignoreMomentLocale",
+      "config": {
+        "default": true
+      },
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-https": {
+      "id": "virtual: config-https",
+      "key": "https",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-hash": {
+      "id": "virtual: config-hash",
+      "key": "hash",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-forkTSChecker": {
+      "id": "virtual: config-forkTSChecker",
+      "key": "forkTSChecker",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-fastRefresh": {
+      "id": "virtual: config-fastRefresh",
+      "key": "fastRefresh",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-extraPostCSSPlugins": {
+      "id": "virtual: config-extraPostCSSPlugins",
+      "key": "extraPostCSSPlugins",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-extraBabelPresets": {
+      "id": "virtual: config-extraBabelPresets",
+      "key": "extraBabelPresets",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-extraBabelPlugins": {
+      "id": "virtual: config-extraBabelPlugins",
+      "key": "extraBabelPlugins",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-extraBabelIncludes": {
+      "id": "virtual: config-extraBabelIncludes",
+      "key": "extraBabelIncludes",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-externals": {
+      "id": "virtual: config-externals",
+      "key": "externals",
+      "config": {
+        "default": {}
+      },
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-esm": {
+      "id": "virtual: config-esm",
+      "key": "esm",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-devtool": {
+      "id": "virtual: config-devtool",
+      "key": "devtool",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-depTranspiler": {
+      "id": "virtual: config-depTranspiler",
+      "key": "depTranspiler",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-define": {
+      "id": "virtual: config-define",
+      "key": "define",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-deadCode": {
+      "id": "virtual: config-deadCode",
+      "key": "deadCode",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-cssPublicPath": {
+      "id": "virtual: config-cssPublicPath",
+      "key": "cssPublicPath",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-cssMinifierOptions": {
+      "id": "virtual: config-cssMinifierOptions",
+      "key": "cssMinifierOptions",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-cssMinifier": {
+      "id": "virtual: config-cssMinifier",
+      "key": "cssMinifier",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-cssLoaderModules": {
+      "id": "virtual: config-cssLoaderModules",
+      "key": "cssLoaderModules",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-cssLoader": {
+      "id": "virtual: config-cssLoader",
+      "key": "cssLoader",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-copy": {
+      "id": "virtual: config-copy",
+      "key": "copy",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-checkDepCssModules": {
+      "id": "virtual: config-checkDepCssModules",
+      "key": "checkDepCssModules",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-chainWebpack": {
+      "id": "virtual: config-chainWebpack",
+      "key": "chainWebpack",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-cacheDirectoryPath": {
+      "id": "virtual: config-cacheDirectoryPath",
+      "key": "cacheDirectoryPath",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-babelLoaderCustomize": {
+      "id": "virtual: config-babelLoaderCustomize",
+      "key": "babelLoaderCustomize",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-autoprefixer": {
+      "id": "virtual: config-autoprefixer",
+      "key": "autoprefixer",
+      "config": {},
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-autoCSSModules": {
+      "id": "virtual: config-autoCSSModules",
+      "key": "autoCSSModules",
+      "config": {
+        "default": true
+      },
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "virtual: config-alias": {
+      "id": "virtual: config-alias",
+      "key": "alias",
+      "config": {
+        "default": {
+          "umi": "@@/exports",
+          "react": "D:\\UseWorkSpace\\WorkspaceForGo\\sat-telemetry-eval\\frontend\\node_modules\\react",
+          "react-dom": "D:\\UseWorkSpace\\WorkspaceForGo\\sat-telemetry-eval\\frontend\\node_modules\\react-dom",
+          "react-router": "D:\\UseWorkSpace\\WorkspaceForGo\\sat-telemetry-eval\\frontend\\node_modules\\react-router",
+          "react-router-dom": "D:\\UseWorkSpace\\WorkspaceForGo\\sat-telemetry-eval\\frontend\\node_modules\\react-router-dom"
+        }
+      },
+      "type": "plugin",
+      "enableBy": "register",
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/crossorigin/crossorigin": {
+      "cwd": "D:\\UseWorkSpace\\WorkspaceForGo\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "D:/UseWorkSpace/WorkspaceForGo/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/features/crossorigin/crossorigin.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/crossorigin/crossorigin",
+      "key": "crossorigin",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 1
+      },
+      "enableBy": "config"
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/depsOnDemand/depsOnDemand": {
+      "cwd": "D:\\UseWorkSpace\\WorkspaceForGo\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "D:/UseWorkSpace/WorkspaceForGo/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/features/depsOnDemand/depsOnDemand.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/depsOnDemand/depsOnDemand",
+      "key": "depsOnDemand",
+      "config": {},
+      "time": {
+        "hooks": {
+          "onStart": [
+            0
+          ]
+        },
+        "register": 1
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/devTool/devTool": {
+      "cwd": "D:\\UseWorkSpace\\WorkspaceForGo\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "D:/UseWorkSpace/WorkspaceForGo/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/features/devTool/devTool.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/devTool/devTool",
+      "key": "devTool",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 2
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/esbuildHelperChecker/esbuildHelperChecker": {
+      "cwd": "D:\\UseWorkSpace\\WorkspaceForGo\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "D:/UseWorkSpace/WorkspaceForGo/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/features/esbuildHelperChecker/esbuildHelperChecker.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/esbuildHelperChecker/esbuildHelperChecker",
+      "key": "esbuildHelperChecker",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 75
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/esmi/esmi": {
+      "cwd": "D:\\UseWorkSpace\\WorkspaceForGo\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "D:/UseWorkSpace/WorkspaceForGo/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/features/esmi/esmi.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/esmi/esmi",
+      "key": "esmi",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 52
+      },
+      "enableBy": "config"
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/exportStatic/exportStatic": {
+      "cwd": "D:\\UseWorkSpace\\WorkspaceForGo\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "D:/UseWorkSpace/WorkspaceForGo/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/features/exportStatic/exportStatic.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/exportStatic/exportStatic",
+      "key": "exportStatic",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 471
+      },
+      "enableBy": "config"
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/favicons/favicons": {
+      "cwd": "D:\\UseWorkSpace\\WorkspaceForGo\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "D:/UseWorkSpace/WorkspaceForGo/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/features/favicons/favicons.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/favicons/favicons",
+      "key": "favicons",
+      "config": {},
+      "time": {
+        "hooks": {
+          "modifyAppData": [
+            0
+          ]
+        },
+        "register": 0
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/helmet/helmet": {
+      "cwd": "D:\\UseWorkSpace\\WorkspaceForGo\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "D:/UseWorkSpace/WorkspaceForGo/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/features/helmet/helmet.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/helmet/helmet",
+      "key": "helmet",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 1
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/icons/icons": {
+      "cwd": "D:\\UseWorkSpace\\WorkspaceForGo\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "D:/UseWorkSpace/WorkspaceForGo/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/features/icons/icons.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/icons/icons",
+      "key": "icons",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 2
+      },
+      "enableBy": "config"
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/mock/mock": {
+      "cwd": "D:\\UseWorkSpace\\WorkspaceForGo\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "D:/UseWorkSpace/WorkspaceForGo/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/features/mock/mock.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/mock/mock",
+      "key": "mock",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 33
+      }
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/mpa/mpa": {
+      "cwd": "D:\\UseWorkSpace\\WorkspaceForGo\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "D:/UseWorkSpace/WorkspaceForGo/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/features/mpa/mpa.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/mpa/mpa",
+      "key": "mpa",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 1
+      },
+      "enableBy": "config"
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/okam/okam": {
+      "cwd": "D:\\UseWorkSpace\\WorkspaceForGo\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "D:/UseWorkSpace/WorkspaceForGo/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/features/okam/okam.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/okam/okam",
+      "key": "okam",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 1
+      }
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/overrides/overrides": {
+      "cwd": "D:\\UseWorkSpace\\WorkspaceForGo\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "D:/UseWorkSpace/WorkspaceForGo/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/features/overrides/overrides.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/overrides/overrides",
+      "key": "overrides",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 0
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/phantomDependency/phantomDependency": {
+      "cwd": "D:\\UseWorkSpace\\WorkspaceForGo\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "D:/UseWorkSpace/WorkspaceForGo/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/features/phantomDependency/phantomDependency.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/phantomDependency/phantomDependency",
+      "key": "phantomDependency",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 1
+      },
+      "enableBy": "config"
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/polyfill/polyfill": {
+      "cwd": "D:\\UseWorkSpace\\WorkspaceForGo\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "D:/UseWorkSpace/WorkspaceForGo/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/features/polyfill/polyfill.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/polyfill/polyfill",
+      "key": "polyfill",
+      "config": {},
+      "time": {
+        "hooks": {
+          "modifyConfig": [
+            2
+          ]
+        },
+        "register": 3
+      }
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/polyfill/publicPathPolyfill": {
+      "cwd": "D:\\UseWorkSpace\\WorkspaceForGo\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "D:/UseWorkSpace/WorkspaceForGo/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/features/polyfill/publicPathPolyfill.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/polyfill/publicPathPolyfill",
+      "key": "publicPathPolyfill",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 0
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/prepare/prepare": {
+      "cwd": "D:\\UseWorkSpace\\WorkspaceForGo\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "D:/UseWorkSpace/WorkspaceForGo/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/features/prepare/prepare.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/prepare/prepare",
+      "key": "prepare",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 3
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/routePrefetch/routePrefetch": {
+      "cwd": "D:\\UseWorkSpace\\WorkspaceForGo\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "D:/UseWorkSpace/WorkspaceForGo/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/features/routePrefetch/routePrefetch.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/routePrefetch/routePrefetch",
+      "key": "routePrefetch",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 0
+      },
+      "enableBy": "config"
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/stagewise/stagewise": {
+      "cwd": "D:\\UseWorkSpace\\WorkspaceForGo\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "D:/UseWorkSpace/WorkspaceForGo/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/features/stagewise/stagewise.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/stagewise/stagewise",
+      "key": "stagewise",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 1
+      },
+      "enableBy": "config"
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/terminal/terminal": {
+      "cwd": "D:\\UseWorkSpace\\WorkspaceForGo\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "D:/UseWorkSpace/WorkspaceForGo/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/features/terminal/terminal.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/terminal/terminal",
+      "key": "terminal",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 1
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/tmpFiles/tmpFiles": {
+      "cwd": "D:\\UseWorkSpace\\WorkspaceForGo\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "D:/UseWorkSpace/WorkspaceForGo/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/features/tmpFiles/tmpFiles.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/tmpFiles/tmpFiles",
+      "key": "tmpFiles",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 6
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/clientLoader/clientLoader": {
+      "cwd": "D:\\UseWorkSpace\\WorkspaceForGo\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "D:/UseWorkSpace/WorkspaceForGo/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/features/clientLoader/clientLoader.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/clientLoader/clientLoader",
+      "key": "clientLoader",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 2
+      },
+      "enableBy": "config"
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/routeProps/routeProps": {
+      "cwd": "D:\\UseWorkSpace\\WorkspaceForGo\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "D:/UseWorkSpace/WorkspaceForGo/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/features/routeProps/routeProps.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/routeProps/routeProps",
+      "key": "routeProps",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 0
+      }
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/ssr/ssr": {
+      "cwd": "D:\\UseWorkSpace\\WorkspaceForGo\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "D:/UseWorkSpace/WorkspaceForGo/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/features/ssr/ssr.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/ssr/ssr",
+      "key": "ssr",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 5
+      },
+      "enableBy": "config"
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/tmpFiles/configTypes": {
+      "cwd": "D:\\UseWorkSpace\\WorkspaceForGo\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "D:/UseWorkSpace/WorkspaceForGo/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/features/tmpFiles/configTypes.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/tmpFiles/configTypes",
+      "key": "configTypes",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 4
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/transform/transform": {
+      "cwd": "D:\\UseWorkSpace\\WorkspaceForGo\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "D:/UseWorkSpace/WorkspaceForGo/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/features/transform/transform.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/transform/transform",
+      "key": "transform",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 5
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/lowImport/lowImport": {
+      "cwd": "D:\\UseWorkSpace\\WorkspaceForGo\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "D:/UseWorkSpace/WorkspaceForGo/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/features/lowImport/lowImport.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/lowImport/lowImport",
+      "key": "lowImport",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 3
+      },
+      "enableBy": "config"
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/vite/vite": {
+      "cwd": "D:\\UseWorkSpace\\WorkspaceForGo\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "D:/UseWorkSpace/WorkspaceForGo/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/features/vite/vite.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/vite/vite",
+      "key": "vite",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 1
+      },
+      "enableBy": "config"
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/apiRoute/apiRoute": {
+      "cwd": "D:\\UseWorkSpace\\WorkspaceForGo\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "D:/UseWorkSpace/WorkspaceForGo/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/features/apiRoute/apiRoute.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/apiRoute/apiRoute",
+      "key": "apiRoute",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 8
+      }
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/monorepo/redirect": {
+      "cwd": "D:\\UseWorkSpace\\WorkspaceForGo\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "D:/UseWorkSpace/WorkspaceForGo/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/features/monorepo/redirect.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/monorepo/redirect",
+      "key": "monorepoRedirect",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 21
+      },
+      "enableBy": "config"
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/test/test": {
+      "cwd": "D:\\UseWorkSpace\\WorkspaceForGo\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "D:/UseWorkSpace/WorkspaceForGo/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/features/test/test.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/test/test",
+      "key": "test",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 2
+      }
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/clickToComponent/clickToComponent": {
+      "cwd": "D:\\UseWorkSpace\\WorkspaceForGo\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "D:/UseWorkSpace/WorkspaceForGo/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/features/clickToComponent/clickToComponent.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/clickToComponent/clickToComponent",
+      "key": "clickToComponent",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 2
+      }
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/legacy/legacy": {
+      "cwd": "D:\\UseWorkSpace\\WorkspaceForGo\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "D:/UseWorkSpace/WorkspaceForGo/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/features/legacy/legacy.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/legacy/legacy",
+      "key": "legacy",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 2
+      },
+      "enableBy": "config"
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/classPropertiesLoose/classPropertiesLoose": {
+      "cwd": "D:\\UseWorkSpace\\WorkspaceForGo\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "D:/UseWorkSpace/WorkspaceForGo/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/features/classPropertiesLoose/classPropertiesLoose.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/classPropertiesLoose/classPropertiesLoose",
+      "key": "classPropertiesLoose",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 0
+      },
+      "enableBy": "config"
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/webpack/webpack": {
+      "cwd": "D:\\UseWorkSpace\\WorkspaceForGo\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "D:/UseWorkSpace/WorkspaceForGo/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/features/webpack/webpack.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/webpack/webpack",
+      "key": "preset-umi:webpack",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 1
+      }
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/swc/swc": {
+      "cwd": "D:\\UseWorkSpace\\WorkspaceForGo\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "D:/UseWorkSpace/WorkspaceForGo/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/features/swc/swc.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/swc/swc",
+      "key": "swc",
+      "config": {},
+      "time": {
+        "hooks": {
+          "addOnDemandDeps": [
+            0
+          ]
+        },
+        "register": 0
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/ui/ui": {
+      "cwd": "D:\\UseWorkSpace\\WorkspaceForGo\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "D:/UseWorkSpace/WorkspaceForGo/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/features/ui/ui.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/ui/ui",
+      "key": "ui",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 4
+      }
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/mako/mako": {
+      "cwd": "D:\\UseWorkSpace\\WorkspaceForGo\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "D:/UseWorkSpace/WorkspaceForGo/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/features/mako/mako.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/mako/mako",
+      "key": "mako",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 0
+      },
+      "enableBy": "config"
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/utoopack/utoopack": {
+      "cwd": "D:\\UseWorkSpace\\WorkspaceForGo\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "D:/UseWorkSpace/WorkspaceForGo/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/features/utoopack/utoopack.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/utoopack/utoopack",
+      "key": "utoopack",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 2
+      }
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/hmrGuardian/hmrGuardian": {
+      "cwd": "D:\\UseWorkSpace\\WorkspaceForGo\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "D:/UseWorkSpace/WorkspaceForGo/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/features/hmrGuardian/hmrGuardian.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/hmrGuardian/hmrGuardian",
+      "key": "hmrGuardian",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 4
+      }
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/routePreloadOnLoad/routePreloadOnLoad": {
+      "cwd": "D:\\UseWorkSpace\\WorkspaceForGo\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "D:/UseWorkSpace/WorkspaceForGo/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/features/routePreloadOnLoad/routePreloadOnLoad.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/routePreloadOnLoad/routePreloadOnLoad",
+      "key": "routePreloadOnLoad",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 28
+      }
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/forget/forget": {
+      "cwd": "D:\\UseWorkSpace\\WorkspaceForGo\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "D:/UseWorkSpace/WorkspaceForGo/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/features/forget/forget.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/forget/forget",
+      "key": "forget",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 2
+      },
+      "enableBy": "config"
+    },
+    "./node_modules/@umijs/preset-umi/dist/features/bundler/bundler": {
+      "cwd": "D:\\UseWorkSpace\\WorkspaceForGo\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "D:/UseWorkSpace/WorkspaceForGo/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/features/bundler/bundler.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/features/bundler/bundler",
+      "key": "preset-umi:bundler",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 2
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/commands/build": {
+      "cwd": "D:\\UseWorkSpace\\WorkspaceForGo\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "D:/UseWorkSpace/WorkspaceForGo/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/commands/build.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/commands/build",
+      "key": "build",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 5
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/commands/config/config": {
+      "cwd": "D:\\UseWorkSpace\\WorkspaceForGo\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "D:/UseWorkSpace/WorkspaceForGo/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/commands/config/config.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/commands/config/config",
+      "key": "config",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 43
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/commands/dev/dev": {
+      "cwd": "D:\\UseWorkSpace\\WorkspaceForGo\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "D:/UseWorkSpace/WorkspaceForGo/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/commands/dev/dev.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/commands/dev/dev",
+      "key": "dev",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 49
+      }
+    },
+    "./node_modules/@umijs/preset-umi/dist/commands/help": {
+      "cwd": "D:\\UseWorkSpace\\WorkspaceForGo\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "D:/UseWorkSpace/WorkspaceForGo/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/commands/help.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/commands/help",
+      "key": "help",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 1
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/commands/lint": {
+      "cwd": "D:\\UseWorkSpace\\WorkspaceForGo\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "D:/UseWorkSpace/WorkspaceForGo/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/commands/lint.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/commands/lint",
+      "key": "lint",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 0
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/commands/setup": {
+      "cwd": "D:\\UseWorkSpace\\WorkspaceForGo\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "D:/UseWorkSpace/WorkspaceForGo/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/commands/setup.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/commands/setup",
+      "key": "setup",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 1
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/commands/deadcode": {
+      "cwd": "D:\\UseWorkSpace\\WorkspaceForGo\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "D:/UseWorkSpace/WorkspaceForGo/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/commands/deadcode.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/commands/deadcode",
+      "key": "deadcode",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 0
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/commands/version": {
+      "cwd": "D:\\UseWorkSpace\\WorkspaceForGo\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "D:/UseWorkSpace/WorkspaceForGo/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/commands/version.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/commands/version",
+      "key": "version",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 1
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/commands/generators/page": {
+      "cwd": "D:\\UseWorkSpace\\WorkspaceForGo\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "D:/UseWorkSpace/WorkspaceForGo/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/commands/generators/page.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/commands/generators/page",
+      "key": "generator:page",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 3
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/commands/generators/prettier": {
+      "cwd": "D:\\UseWorkSpace\\WorkspaceForGo\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "D:/UseWorkSpace/WorkspaceForGo/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/commands/generators/prettier.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/commands/generators/prettier",
+      "key": "generator:prettier",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 0
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/commands/generators/tsconfig": {
+      "cwd": "D:\\UseWorkSpace\\WorkspaceForGo\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "D:/UseWorkSpace/WorkspaceForGo/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/commands/generators/tsconfig.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/commands/generators/tsconfig",
+      "key": "generator:tsconfig",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 1
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/commands/generators/jest": {
+      "cwd": "D:\\UseWorkSpace\\WorkspaceForGo\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "D:/UseWorkSpace/WorkspaceForGo/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/commands/generators/jest.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/commands/generators/jest",
+      "key": "generator:jest",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 0
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/commands/generators/tailwindcss": {
+      "cwd": "D:\\UseWorkSpace\\WorkspaceForGo\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "D:/UseWorkSpace/WorkspaceForGo/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/commands/generators/tailwindcss.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/commands/generators/tailwindcss",
+      "key": "generator:tailwindcss",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 1
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/commands/generators/dva": {
+      "cwd": "D:\\UseWorkSpace\\WorkspaceForGo\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "D:/UseWorkSpace/WorkspaceForGo/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/commands/generators/dva.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/commands/generators/dva",
+      "key": "generator:dva",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 0
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/commands/generators/component": {
+      "cwd": "D:\\UseWorkSpace\\WorkspaceForGo\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "D:/UseWorkSpace/WorkspaceForGo/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/commands/generators/component.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/commands/generators/component",
+      "key": "generator:component",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 1
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/commands/generators/mock": {
+      "cwd": "D:\\UseWorkSpace\\WorkspaceForGo\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "D:/UseWorkSpace/WorkspaceForGo/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/commands/generators/mock.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/commands/generators/mock",
+      "key": "generator:mock",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 1
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/commands/generators/cypress": {
+      "cwd": "D:\\UseWorkSpace\\WorkspaceForGo\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "D:/UseWorkSpace/WorkspaceForGo/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/commands/generators/cypress.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/commands/generators/cypress",
+      "key": "generator:cypress",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 0
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/commands/generators/api": {
+      "cwd": "D:\\UseWorkSpace\\WorkspaceForGo\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "D:/UseWorkSpace/WorkspaceForGo/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/commands/generators/api.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/commands/generators/api",
+      "key": "generator:api",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 1
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/commands/generators/precommit": {
+      "cwd": "D:\\UseWorkSpace\\WorkspaceForGo\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "D:/UseWorkSpace/WorkspaceForGo/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/commands/generators/precommit.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/commands/generators/precommit",
+      "key": "generator:precommit",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 0
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/commands/plugin": {
+      "cwd": "D:\\UseWorkSpace\\WorkspaceForGo\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "D:/UseWorkSpace/WorkspaceForGo/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/commands/plugin.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/commands/plugin",
+      "key": "command:plugin",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 1
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/commands/verify-commit": {
+      "cwd": "D:\\UseWorkSpace\\WorkspaceForGo\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "D:/UseWorkSpace/WorkspaceForGo/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/commands/verify-commit.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/commands/verify-commit",
+      "key": "verifyCommit",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 1
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/commands/preview": {
+      "cwd": "D:\\UseWorkSpace\\WorkspaceForGo\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "D:/UseWorkSpace/WorkspaceForGo/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/commands/preview.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/commands/preview",
+      "key": "preview",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 22
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/preset-umi/dist/commands/mfsu/mfsu": {
+      "cwd": "D:\\UseWorkSpace\\WorkspaceForGo\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "D:/UseWorkSpace/WorkspaceForGo/sat-telemetry-eval/frontend/node_modules/@umijs/preset-umi/dist/commands/mfsu/mfsu.js",
+      "id": "./node_modules/@umijs/preset-umi/dist/commands/mfsu/mfsu",
+      "key": "mfsu-cli",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 2
+      },
+      "enableBy": "register"
+    },
+    "@umijs/plugin-run": {
+      "cwd": "D:\\UseWorkSpace\\WorkspaceForGo\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "D:/UseWorkSpace/WorkspaceForGo/sat-telemetry-eval/frontend/node_modules/@umijs/plugin-run/dist/index.js",
+      "id": "@umijs/plugin-run",
+      "key": "run",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 4
+      },
+      "enableBy": "register"
+    },
+    "./node_modules/@umijs/core/dist/service/generatePlugin": {
+      "cwd": "D:\\UseWorkSpace\\WorkspaceForGo\\sat-telemetry-eval\\frontend",
+      "type": "plugin",
+      "path": "D:/UseWorkSpace/WorkspaceForGo/sat-telemetry-eval/frontend/node_modules/@umijs/core/dist/service/generatePlugin.js",
+      "id": "./node_modules/@umijs/core/dist/service/generatePlugin",
+      "key": "generatePlugin",
+      "config": {},
+      "time": {
+        "hooks": {},
+        "register": 1
+      },
+      "enableBy": "register"
+    }
+  },
+  "presets": [],
+  "name": "build",
+  "args": {
+    "_": []
+  },
+  "userConfig": {
+    "title": "文档管理系统",
+    "routes": [
+      {
+        "path": "/login",
+        "component": "@/modules/auth/pages/LoginPage"
+      },
+      {
+        "path": "/auth/dingtalk/callback",
+        "component": "@/modules/auth/pages/DingTalkCallbackPage"
+      },
+      {
+        "path": "/",
+        "component": "@/layouts/BasicLayout",
+        "routes": [
+          {
+            "path": "/",
+            "redirect": "/home"
+          },
+          {
+            "path": "/home",
+            "component": "@/modules/home/pages/HomePage",
+            "name": "工作台"
+          },
+          {
+            "path": "/ait-monitor",
+            "component": "@/modules/telemetry/pages/TelemetryPage",
+            "name": "AIT多星遥测"
+          },
+          {
+            "path": "/frame-monitor",
+            "component": "@/modules/telemetry/pages/FrameMonitorPage",
+            "name": "遥测帧监视"
+          },
+          {
+            "path": "/package-monitor",
+            "component": "@/modules/telemetry/pages/PackageMonitorPage",
+            "name": "遥测包监视"
+          },
+          {
+            "path": "/custom-param-monitor",
+            "component": "@/modules/telemetry/pages/CustomParamMonitorPage",
+            "name": "自定义参数监视"
+          },
+          {
+            "path": "/user",
+            "component": "@/modules/user/pages/UserListPage",
+            "name": "用户管理"
+          },
+          {
+            "path": "/rule-engine/list",
+            "component": "@/modules/ruleengine/pages/RuleSetListPage",
+            "name": "规则引擎"
+          },
+          {
+            "path": "/rule-engine/detail/:code",
+            "component": "@/modules/ruleengine/pages/RuleSetDetailPage",
+            "name": "规则详情",
+            "hideInMenu": true
+          }
+        ]
+      }
+    ],
+    "mfsu": false,
+    "proxy": {
+      "/api": {
+        "target": "http://localhost:8001",
+        "changeOrigin": true,
+        "ws": true
+      }
+    }
+  },
+  "mainConfigFile": "D:\\UseWorkSpace\\WorkspaceForGo\\sat-telemetry-eval\\frontend\\config\\config.ts",
+  "config": {
+    "routeLoader": {
+      "moduleType": "esm"
+    },
+    "mountElementId": "root",
+    "history": {
+      "type": "browser"
+    },
+    "base": "/",
+    "svgr": {},
+    "publicPath": "/",
+    "mfsu": false,
+    "ignoreMomentLocale": true,
+    "externals": {},
+    "autoCSSModules": true,
+    "alias": {
+      "umi": "@@/exports",
+      "react": "D:\\UseWorkSpace\\WorkspaceForGo\\sat-telemetry-eval\\frontend\\node_modules\\react",
+      "react-dom": "D:\\UseWorkSpace\\WorkspaceForGo\\sat-telemetry-eval\\frontend\\node_modules\\react-dom",
+      "react-router": "D:\\UseWorkSpace\\WorkspaceForGo\\sat-telemetry-eval\\frontend\\node_modules\\react-router",
+      "react-router-dom": "D:\\UseWorkSpace\\WorkspaceForGo\\sat-telemetry-eval\\frontend\\node_modules\\react-router-dom",
+      "@": "D:/UseWorkSpace/WorkspaceForGo/sat-telemetry-eval/frontend/src",
+      "@@": "D:/UseWorkSpace/WorkspaceForGo/sat-telemetry-eval/frontend/src/.umi-production",
+      "regenerator-runtime": "D:\\UseWorkSpace\\WorkspaceForGo\\sat-telemetry-eval\\frontend\\node_modules\\regenerator-runtime"
+    },
+    "title": "文档管理系统",
+    "routes": [
+      {
+        "path": "/login",
+        "component": "@/modules/auth/pages/LoginPage"
+      },
+      {
+        "path": "/auth/dingtalk/callback",
+        "component": "@/modules/auth/pages/DingTalkCallbackPage"
+      },
+      {
+        "path": "/",
+        "component": "@/layouts/BasicLayout",
+        "routes": [
+          {
+            "path": "/",
+            "redirect": "/home"
+          },
+          {
+            "path": "/home",
+            "component": "@/modules/home/pages/HomePage",
+            "name": "工作台"
+          },
+          {
+            "path": "/ait-monitor",
+            "component": "@/modules/telemetry/pages/TelemetryPage",
+            "name": "AIT多星遥测"
+          },
+          {
+            "path": "/frame-monitor",
+            "component": "@/modules/telemetry/pages/FrameMonitorPage",
+            "name": "遥测帧监视"
+          },
+          {
+            "path": "/package-monitor",
+            "component": "@/modules/telemetry/pages/PackageMonitorPage",
+            "name": "遥测包监视"
+          },
+          {
+            "path": "/custom-param-monitor",
+            "component": "@/modules/telemetry/pages/CustomParamMonitorPage",
+            "name": "自定义参数监视"
+          },
+          {
+            "path": "/user",
+            "component": "@/modules/user/pages/UserListPage",
+            "name": "用户管理"
+          },
+          {
+            "path": "/rule-engine/list",
+            "component": "@/modules/ruleengine/pages/RuleSetListPage",
+            "name": "规则引擎"
+          },
+          {
+            "path": "/rule-engine/detail/:code",
+            "component": "@/modules/ruleengine/pages/RuleSetDetailPage",
+            "name": "规则详情",
+            "hideInMenu": true
+          }
+        ]
+      }
+    ],
+    "proxy": {
+      "/api": {
+        "target": "http://localhost:8001",
+        "changeOrigin": true,
+        "ws": true
+      }
+    },
+    "targets": {
+      "chrome": 80
+    }
+  },
+  "routes": {
+    "1": {
+      "path": "/login",
+      "file": "@/modules/auth/pages/LoginPage.tsx",
+      "id": "1",
+      "absPath": "/login",
+      "__content": "import React, { useState, useEffect } from 'react';\r\nimport { Form, Input, Button, Card, message, Divider, Alert } from 'antd';\r\nimport { UserOutlined, LockOutlined, SafetyOutlined, DingdingOutlined, EyeOutlined } from '@ant-design/icons';\r\nimport { login, getCaptcha, getDingTalkLoginURL, getCurrentUser, guestLogin } from '../api';\r\nimport { useNavigate, useSearchParams } from 'umi';\r\nimport styles from './LoginPage.module.css';\r\n\r\nconst LoginPage: React.FC = () => {\r\n  const [form] = Form.useForm();\r\n  const [loading, setLoading] = useState(false);\r\n  const [guestLoading, setGuestLoading] = useState(false);\r\n  const [captcha, setCaptcha] = useState<{ captcha_id: string; captcha_image: string }>({\r\n    captcha_id: '',\r\n    captcha_image: '',\r\n  });\r\n  const navigate = useNavigate();\r\n  const [searchParams] = useSearchParams();\r\n\r\n  // 检查URL中是否有token参数（钉钉登录回调后重定向过来的）\r\n  useEffect(() => {\r\n    const token = searchParams.get('token');\r\n    if (token) {\r\n      // 保存token到本地存储\r\n      localStorage.setItem('token', token);\r\n      // 用 token 获取用户信息并保存\r\n      getCurrentUser()\r\n        .then((res) => {\r\n          localStorage.setItem('user', JSON.stringify(res.user));\r\n        })\r\n        .catch(() => {\r\n          // 获取用户信息失败不影响登录流程\r\n        })\r\n        .finally(() => {\r\n          message.success('登录成功！');\r\n          navigate('/', { replace: true });\r\n        });\r\n    }\r\n  }, [searchParams, navigate]);\r\n\r\n  // 加载验证码\r\n  const loadCaptcha = async () => {\r\n    try {\r\n      const result = await getCaptcha();\r\n      setCaptcha(result);\r\n      form.setFieldsValue({ captcha_id: result.captcha_id });\r\n    } catch (error) {\r\n      message.error('获取验证码失败');\r\n    }\r\n  };\r\n\r\n  // 组件挂载时加载验证码\r\n  useEffect(() => {\r\n    loadCaptcha();\r\n  }, []);\r\n\r\n  // 账号密码登录\r\n  const handleLogin = async (values: any) => {\r\n    setLoading(true);\r\n    try {\r\n      const result = await login(values);\r\n      // 保存token和用户信息到本地存储\r\n      localStorage.setItem('token', result.token);\r\n      localStorage.setItem('user', JSON.stringify(result.user));\r\n      message.success('登录成功！');\r\n      // 跳转到首页\r\n      window.location.href = '/';\r\n    } catch (error: any) {\r\n      message.error(error.message || '登录失败');\r\n      // 刷新验证码\r\n      loadCaptcha();\r\n    } finally {\r\n      setLoading(false);\r\n    }\r\n  };\r\n\r\n  // 钉钉登录\r\n  const handleDingTalkLogin = async () => {\r\n    try {\r\n      // 调用后端API获取钉钉登录URL\r\n      const result = await getDingTalkLoginURL();\r\n      // 重定向到钉钉登录页面\r\n      window.location.href = result.login_url;\r\n    } catch (error: any) {\r\n      message.error(error.message || '获取钉钉登录地址失败');\r\n    }\r\n  };\r\n\r\n  // 游客登录\r\n  const handleGuestLogin = async () => {\r\n    setGuestLoading(true);\r\n    try {\r\n      const result = await guestLogin();\r\n      // 保存token和用户信息到本地存储\r\n      localStorage.setItem('token', result.token);\r\n      localStorage.setItem('user', JSON.stringify(result.user));\r\n      message.success('游客登录成功！');\r\n      // 跳转到首页\r\n      window.location.href = '/';\r\n    } catch (error: any) {\r\n      message.error(error.message || '游客登录失败');\r\n    } finally {\r\n      setGuestLoading(false);\r\n    }\r\n  };\r\n\r\n  return (\r\n    <div className={styles.loginContainer}>\r\n      <Card className={styles.loginCard} title=\"卫星遥测数据评估系统\">\r\n        <div className={styles.loginForm}>\r\n          <Form form={form} onFinish={handleLogin} size=\"large\">\r\n            <Form.Item\r\n              name=\"username\"\r\n              rules={[{ required: true, message: '请输入用户名!' }]}\r\n            >\r\n              <Input\r\n                prefix={<UserOutlined />}\r\n                placeholder=\"用户名\"\r\n              />\r\n            </Form.Item>\r\n\r\n            <Form.Item\r\n              name=\"password\"\r\n              rules={[{ required: true, message: '请输入密码!' }]}\r\n            >\r\n              <Input.Password\r\n                prefix={<LockOutlined />}\r\n                placeholder=\"密码\"\r\n              />\r\n            </Form.Item>\r\n\r\n            <Form.Item\r\n              name=\"captcha_id\"\r\n              hidden\r\n            >\r\n              <Input />\r\n            </Form.Item>\r\n\r\n            <Form.Item>\r\n              <div className={styles.captchaContainer}>\r\n                <Form.Item\r\n                  name=\"captcha_code\"\r\n                  rules={[{ required: true, message: '请输入验证码!' }]}\r\n                  style={{ flex: 1, marginBottom: 0 }}\r\n                >\r\n                  <Input\r\n                    prefix={<SafetyOutlined />}\r\n                    placeholder=\"验证码\"\r\n                  />\r\n                </Form.Item>\r\n                <div className={styles.captchaImage}>\r\n                  {captcha.captcha_image && (\r\n                    <img\r\n                      src={captcha.captcha_image}\r\n                      alt=\"验证码\"\r\n                      onClick={loadCaptcha}\r\n                      style={{ cursor: 'pointer' }}\r\n                    />\r\n                  )}\r\n                </div>\r\n              </div>\r\n            </Form.Item>\r\n\r\n            <Form.Item style={{ marginBottom: 0 }}>\r\n              <Button\r\n                type=\"primary\"\r\n                htmlType=\"submit\"\r\n                loading={loading}\r\n                style={{ width: '100%' }}\r\n              >\r\n                登录\r\n              </Button>\r\n            </Form.Item>\r\n          </Form>\r\n\r\n          <Divider>或</Divider>\r\n\r\n          <Button\r\n            type=\"default\"\r\n            onClick={handleDingTalkLogin}\r\n            style={{ width: '100%' }}\r\n            icon={<DingdingOutlined style={{ color: '#1890ff' }} />}\r\n          >\r\n            钉钉登录\r\n          </Button>\r\n\r\n          <Button\r\n            type=\"default\"\r\n            onClick={handleGuestLogin}\r\n            loading={guestLoading}\r\n            style={{ width: '100%', marginTop: 12 }}\r\n            icon={<EyeOutlined />}\r\n          >\r\n            游客体验\r\n          </Button>\r\n\r\n          <Alert\r\n            message=\"游客模式仅可查看数据，无法进行编辑操作\"\r\n            type=\"info\"\r\n            showIcon\r\n            style={{ marginTop: 12, fontSize: 12 }}\r\n          />\r\n        </div>\r\n      </Card>\r\n    </div>\r\n  );\r\n};\r\n\r\nexport default LoginPage;\r\n",
+      "__isJSFile": true,
+      "__absFile": "D:/UseWorkSpace/WorkspaceForGo/sat-telemetry-eval/frontend/src/modules/auth/pages/LoginPage.tsx"
+    },
+    "2": {
+      "path": "/auth/dingtalk/callback",
+      "file": "@/modules/auth/pages/DingTalkCallbackPage.tsx",
+      "id": "2",
+      "absPath": "/auth/dingtalk/callback",
+      "__content": "import React, { useEffect } from 'react';\r\nimport { useSearchParams, useNavigate } from 'umi';\r\nimport { dingtalkLogin, getCurrentUser } from '../api';\r\nimport { message } from 'antd';\r\n\r\nconst DingTalkCallbackPage: React.FC = () => {\r\n  const [searchParams] = useSearchParams();\r\n  const navigate = useNavigate();\r\n\r\n  useEffect(() => {\r\n    // 检查URL中是否有token参数（后端重定向过来的）\r\n    const token = searchParams.get('token');\r\n    if (token) {\r\n      // 保存token到本地存储\r\n      localStorage.setItem('token', token);\r\n      // 用 token 获取用户信息并保存\r\n      getCurrentUser()\r\n        .then((res) => {\r\n          localStorage.setItem('user', JSON.stringify(res.user));\r\n        })\r\n        .catch(() => {\r\n          // 获取用户信息失败不影响登录流程\r\n        })\r\n        .finally(() => {\r\n          message.success('登录成功！');\r\n          navigate('/');\r\n        });\r\n      return;\r\n    }\r\n\r\n    // 如果没有token，说明是旧流程，需要用code调用后端API\r\n    const code = searchParams.get('code');\r\n    const state = searchParams.get('state');\r\n\r\n    if (!code) {\r\n      message.error('钉钉登录失败：未获取到授权码');\r\n      navigate('/login');\r\n      return;\r\n    }\r\n\r\n    // 调用钉钉登录接口\r\n    const doLogin = async () => {\r\n      try {\r\n        const result = await dingtalkLogin({ code, state: state || '' });\r\n        // 保存token和用户信息\r\n        localStorage.setItem('token', result.token);\r\n        localStorage.setItem('user', JSON.stringify(result.user));\r\n        message.success('登录成功！');\r\n        // 跳转到首页\r\n        navigate('/');\r\n      } catch (error: any) {\r\n        message.error(error.message || '钉钉登录失败');\r\n        navigate('/login');\r\n      }\r\n    };\r\n\r\n    doLogin();\r\n  }, [searchParams, navigate]);\r\n\r\n  return (\r\n    <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: '100vh' }}>\r\n      <div>正在登录中...</div>\r\n    </div>\r\n  );\r\n};\r\n\r\nexport default DingTalkCallbackPage;\r\n",
+      "__isJSFile": true,
+      "__absFile": "D:/UseWorkSpace/WorkspaceForGo/sat-telemetry-eval/frontend/src/modules/auth/pages/DingTalkCallbackPage.tsx"
+    },
+    "3": {
+      "path": "/",
+      "file": "@/layouts/BasicLayout.tsx",
+      "id": "3",
+      "absPath": "/",
+      "__content": "import React from 'react';\r\nimport { history, Outlet, useLocation } from 'umi';\r\nimport { ProLayout } from '@ant-design/pro-components';\r\nimport { Dropdown, message, Avatar, Space, Tag } from 'antd';\r\nimport { LogoutOutlined, UserOutlined, EyeOutlined } from '@ant-design/icons';\r\nimport { logout as logoutAPI } from '@/modules/auth/api';\r\n\r\nconst loginPath = '/login';\r\n\r\nconst BasicLayout: React.FC = () => {\r\n  const location = useLocation();\r\n\r\n  // 检查登录状态\r\n  if (!localStorage.getItem('token') && location.pathname !== loginPath) {\r\n    history.push(loginPath);\r\n    return null;\r\n  }\r\n\r\n  // 获取用户信息\r\n  const userInfo = (() => {\r\n    try {\r\n      const str = localStorage.getItem('user');\r\n      return str ? JSON.parse(str) : null;\r\n    } catch {\r\n      return null;\r\n    }\r\n  })();\r\n\r\n  const isGuest = userInfo?.role === 'guest';\r\n  const isAdmin = userInfo?.role === 'admin';\r\n\r\n  // 根据角色过滤菜单\r\n  const menuRoutes = {\r\n    path: '/',\r\n    routes: [\r\n      { path: '/home', name: '工作台' },\r\n      // 遥测相关菜单（非游客可见）\r\n      ...(!isGuest\r\n        ? [\r\n            { path: '/ait-monitor', name: 'AIT多星遥测' },\r\n            { path: '/frame-monitor', name: '遥测帧监视' },\r\n            { path: '/package-monitor', name: '遥测包监视' },\r\n            { path: '/custom-param-monitor', name: '自定义参数监视' },\r\n          ]\r\n        : []),\r\n      // 管理员菜单\r\n      ...(isAdmin\r\n        ? [\r\n            { path: '/user', name: '用户管理' },\r\n            { path: '/rule-engine/list', name: '规则引擎' },\r\n          ]\r\n        : []),\r\n    ],\r\n  };\r\n\r\n  const handleLogout = async () => {\r\n    try {\r\n      await logoutAPI();\r\n    } catch {\r\n      // 即使后端调用失败也继续清理前端状态\r\n    }\r\n    localStorage.removeItem('token');\r\n    localStorage.removeItem('user');\r\n    message.success('已退出登录');\r\n    history.push(loginPath);\r\n  };\r\n\r\n  // 用户名显示\r\n  const displayName = isGuest\r\n    ? `${userInfo?.real_name || userInfo?.username || '游客'}`\r\n    : (userInfo?.real_name || userInfo?.username || '用户');\r\n\r\n  return (\r\n    <ProLayout\r\n      title=\"卫星遥测数据评估系统\"\r\n      layout=\"mix\"\r\n      fixSiderbar\r\n      route={menuRoutes}\r\n      location={location}\r\n      token={{\r\n        header: { colorBgHeader: '#ffffff' },\r\n        sider: { colorMenuBackground: '#ffffff' },\r\n      }}\r\n      avatarProps={{\r\n        size: 'small',\r\n        title: (\r\n          <Space size={4}>\r\n            <span>{displayName}</span>\r\n            {isGuest && <Tag color=\"orange\" style={{ marginLeft: 4, lineHeight: '16px', fontSize: 12 }}>游客</Tag>}\r\n          </Space>\r\n        ),\r\n        icon: isGuest ? <EyeOutlined /> : undefined,\r\n        src: userInfo?.avatar,\r\n        render: (_, defaultDom) => (\r\n          <Dropdown\r\n            menu={{\r\n              items: [\r\n                {\r\n                  key: 'user-info',\r\n                  label: (\r\n                    <span style={{ color: '#999' }}>\r\n                      {userInfo?.username || ''}\r\n                      {isGuest && ' (游客模式)'}\r\n                    </span>\r\n                  ),\r\n                  disabled: true,\r\n                },\r\n                { type: 'divider' },\r\n                {\r\n                  key: 'logout',\r\n                  icon: <LogoutOutlined />,\r\n                  label: '退出登录',\r\n                  onClick: handleLogout,\r\n                },\r\n              ],\r\n            }}\r\n          >\r\n            {defaultDom}\r\n          </Dropdown>\r\n        ),\r\n      }}\r\n      menuItemRender={(item, dom) => (\r\n        <div onClick={() => history.push(item.path || '/')}>{dom}</div>\r\n      )}\r\n      actionsRender={() => []}\r\n      headerContentRender={() => []}\r\n      onMenuHeaderClick={() => history.push('/')}\r\n    >\r\n      <Outlet />\r\n    </ProLayout>\r\n  );\r\n};\r\n\r\nexport default BasicLayout;\r\n",
+      "__isJSFile": true,
+      "__absFile": "D:/UseWorkSpace/WorkspaceForGo/sat-telemetry-eval/frontend/src/layouts/BasicLayout.tsx"
+    },
+    "4": {
+      "path": "/",
+      "redirect": "/home",
+      "parentId": "3",
+      "id": "4",
+      "absPath": "/"
+    },
+    "5": {
+      "path": "/home",
+      "name": "工作台",
+      "file": "@/modules/home/pages/HomePage.tsx",
+      "parentId": "3",
+      "id": "5",
+      "absPath": "/home",
+      "__content": "import React, { useEffect, useState } from 'react';\r\nimport { PageContainer, ProCard, StatisticCard } from '@ant-design/pro-components';\r\nimport { Button, Space, Typography, Avatar, message, Row, Col } from 'antd';\r\nimport {\r\n  UserOutlined,\r\n  LogoutOutlined,\r\n} from '@ant-design/icons';\r\nimport { useNavigate } from 'umi';\r\nimport { logout as logoutAPI } from '@/modules/auth/api';\r\n\r\nconst { Text, Title } = Typography;\r\nconst { Statistic } = StatisticCard;\r\n\r\nconst HomePage: React.FC = () => {\r\n  const navigate = useNavigate();\r\n  const [userInfo, setUserInfo] = useState<any>(null);\r\n\r\n  useEffect(() => {\r\n    const token = localStorage.getItem('token');\r\n    if (!token) {\r\n      message.warning('请先登录');\r\n      navigate('/login');\r\n      return;\r\n    }\r\n    const userStr = localStorage.getItem('user');\r\n    if (userStr) {\r\n      try {\r\n        setUserInfo(JSON.parse(userStr));\r\n      } catch (e) {\r\n        console.error('解析用户信息失败:', e);\r\n      }\r\n    }\r\n  }, [navigate]);\r\n\r\n  const handleLogout = async () => {\r\n    try {\r\n      await logoutAPI();\r\n    } catch {\r\n      // 即使后端调用失败也继续清理\r\n    }\r\n    localStorage.removeItem('token');\r\n    localStorage.removeItem('user');\r\n    message.success('已退出登录');\r\n    navigate('/login');\r\n  };\r\n\r\n  // 统计数据\r\n  const statistics = [\r\n    { title: '用户数', value: 23, icon: <UserOutlined />, color: '#722ed1' },\r\n  ];\r\n\r\n  return (\r\n    <PageContainer\r\n      header={{\r\n        title: '工作台',\r\n        breadcrumb: { items: [{ title: '首页' }] },\r\n      }}\r\n    >\r\n      {/* 欢迎卡片 */}\r\n      <ProCard style={{ marginBottom: 16 }}>\r\n        <Row align=\"middle\" gutter={16}>\r\n          <Col flex=\"none\">\r\n            <Avatar size={64} icon={<UserOutlined />} src={userInfo?.avatar} />\r\n          </Col>\r\n          <Col flex=\"auto\">\r\n            <Title level={4} style={{ marginBottom: 0 }}>\r\n              欢迎回来，{userInfo?.real_name || userInfo?.username || '用户'}\r\n            </Title>\r\n            <Text type=\"secondary\">\r\n              卫星遥测数据评估系统 · 今天是 {new Date().toLocaleDateString('zh-CN', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}\r\n            </Text>\r\n            {userInfo?.email && (\r\n              <div style={{ marginTop: 4 }}>\r\n                <Text type=\"secondary\" style={{ fontSize: 13 }}>\r\n                  邮箱：{userInfo.email}\r\n                  {userInfo.phone ? ` · 手机：${userInfo.phone}` : ''}\r\n                </Text>\r\n              </div>\r\n            )}\r\n          </Col>\r\n          <Col flex=\"none\">\r\n            <Button\r\n              danger\r\n              icon={<LogoutOutlined />}\r\n              onClick={handleLogout}\r\n            >\r\n              退出登录\r\n            </Button>\r\n          </Col>\r\n        </Row>\r\n      </ProCard>\r\n\r\n      {/* 统计卡片 */}\r\n      <Row gutter={16} style={{ marginBottom: 16 }}>\r\n        {statistics.map((stat, index) => (\r\n          <Col xs={24} sm={12} lg={6} key={index}>\r\n            <ProCard hoverable>\r\n              <Statistic\r\n                title={stat.title}\r\n                value={stat.value}\r\n                icon={\r\n                  <div\r\n                    style={{\r\n                      width: 48,\r\n                      height: 48,\r\n                      borderRadius: 8,\r\n                      background: `${stat.color}15`,\r\n                      display: 'flex',\r\n                      alignItems: 'center',\r\n                      justifyContent: 'center',\r\n                      fontSize: 24,\r\n                      color: stat.color,\r\n                    }}\r\n                  >\r\n                    {stat.icon}\r\n                  </div>\r\n                }\r\n              />\r\n            </ProCard>\r\n          </Col>\r\n        ))}\r\n      </Row>\r\n\r\n      {/* 快捷操作 */}\r\n      <ProCard title=\"快捷操作\" style={{ marginBottom: 16 }}>\r\n        <Space wrap>\r\n          <Button type=\"primary\" icon={<UserOutlined />} onClick={() => navigate('/user')}>\r\n            用户管理\r\n          </Button>\r\n        </Space>\r\n      </ProCard>\r\n\r\n      {/* 最近动态 */}\r\n      <ProCard title=\"最近动态\">\r\n        <Text type=\"secondary\">暂无最近动态</Text>\r\n      </ProCard>\r\n    </PageContainer>\r\n  );\r\n};\r\n\r\nexport default HomePage;\r\n",
+      "__isJSFile": true,
+      "__absFile": "D:/UseWorkSpace/WorkspaceForGo/sat-telemetry-eval/frontend/src/modules/home/pages/HomePage.tsx"
+    },
+    "6": {
+      "path": "/ait-monitor",
+      "name": "AIT多星遥测",
+      "file": "@/modules/telemetry/pages/TelemetryPage.tsx",
+      "parentId": "3",
+      "id": "6",
+      "absPath": "/ait-monitor",
+      "__content": "import { PageContainer } from '@ant-design/pro-components';\nimport { Card, Select, Collapse, Splitter } from 'antd';\nimport { useLocation } from '@umijs/max';\nimport { useCallback, useEffect } from 'react';\nimport { useTelemetryStore } from '../store';\nimport { useWebSocket } from '../hooks/useWebSocket';\nimport { useSatelliteStore } from '@/modules/satellite/store';\nimport PackageList from '../components/PackageList';\nimport RealtimeWindow from '../components/RealtimeWindow';\nimport SurveillanceTable from '../components/SurveillanceTable';\nimport FrameInterruptAlarmTable from '../components/FrameInterruptAlarmTable';\nimport SatelliteCascader from '@/modules/satellite/components/SatelliteCascader';\nimport {\n  WSMessageType,\n  type ServerMessage,\n  type InstructionData,\n  type FrameInterruptData,\n  type PackageData,\n  type ShowType,\n} from '../types';\nimport { getWebSocketUrl, WS_AIT_INFO_PATH } from '../utils';\n\nconst TelemetryPage: React.FC = () => {\n  const location = useLocation();\n  const satelliteIds = (location.state as Record<string, string[]>)?.satelliteIds || [];\n\n  const showType = useTelemetryStore((s) => s.showType);\n  const setShowType = useTelemetryStore((s) => s.setShowType);\n  const surveillanceData = useTelemetryStore((s) => s.surveillanceData);\n  const frameInterruptAlarmData = useTelemetryStore((s) => s.frameInterruptAlarmData);\n  const selectedPackages = useTelemetryStore((s) => s.selectedPackages);\n  const setSelectedPackages = useTelemetryStore((s) => s.setSelectedPackages);\n  const addSurveillanceData = useTelemetryStore((s) => s.addSurveillanceData);\n  const addFrameInterruptAlarmData = useTelemetryStore((s) => s.addFrameInterruptAlarmData);\n  const updateRealtimeData = useTelemetryStore((s) => s.updateRealtimeData);\n  const selectedSatelliteIds = useSatelliteStore((s) => s.selectedSatelliteIds);\n  const setSelectedSatelliteIds = useSatelliteStore((s) => s.setSelectedSatelliteIds);\n\n  // 初始化卫星选择\n  useEffect(() => {\n    if (satelliteIds.length > 0 && selectedSatelliteIds.length === 0) {\n      setSelectedSatelliteIds(satelliteIds);\n    }\n  }, [satelliteIds]);\n\n  const activeSatIds = selectedSatelliteIds.length > 0 ? selectedSatelliteIds : satelliteIds;\n\n  const handleMessage = useCallback(\n    (msg: ServerMessage) => {\n      switch (msg.type) {\n        case WSMessageType.Instruction:\n          addSurveillanceData(msg.data as InstructionData);\n          break;\n        case WSMessageType.FrameJumpAlert:\n          addFrameInterruptAlarmData(msg.data as FrameInterruptData);\n          break;\n        case WSMessageType.TelemetryPackage:\n        case WSMessageType.DelayedPackage:\n        case WSMessageType.PackageData:\n        case WSMessageType.DelayedPkgData:\n          updateRealtimeData(msg.data.packageId || msg.data.pkgCode, msg.data as PackageData);\n          break;\n      }\n    },\n    [addSurveillanceData, addFrameInterruptAlarmData, updateRealtimeData],\n  );\n\n  const { send } = useWebSocket({\n    url: getWebSocketUrl(WS_AIT_INFO_PATH),\n    onMessage: handleMessage,\n    onOpen: () => {\n      if (activeSatIds.length > 0) {\n        const params = activeSatIds.join(',');\n        send({ type: WSMessageType.Instruction, params });\n        send({ type: WSMessageType.TelemetryPackage, params });\n        send({ type: WSMessageType.PackageData, params });\n        send({ type: WSMessageType.FrameJumpAlert, params });\n      }\n    },\n  });\n\n  return (\n    <PageContainer\n      title=\"AIT多星遥测\"\n      extra={\n        <div style={{ display: 'flex', gap: 16, alignItems: 'center' }}>\n          <SatelliteCascader />\n          <Select<ShowType>\n            value={showType}\n            onChange={setShowType}\n            options={[\n              { label: '工程值', value: 'paramValue' },\n              { label: '源码值', value: 'rawValue' },\n              { label: '工程值+源码值', value: 'paramValueAndRawValue' },\n            ]}\n            style={{ width: 160 }}\n            placeholder=\"显示类型\"\n          />\n        </div>\n      }\n    >\n      <Splitter style={{ height: 'calc(100vh - 220px)', background: '#fff', borderRadius: 8 }}>\n        <Splitter.Panel defaultSize={280} min={200} collapsible>\n          <Card title=\"参数包\" size=\"small\" bordered={false} style={{ height: '100%' }}>\n            <PackageList\n              satelliteIds={activeSatIds}\n              onSelectionChange={setSelectedPackages}\n            />\n          </Card>\n        </Splitter.Panel>\n        <Splitter.Panel>\n          <div style={{ display: 'flex', flexDirection: 'column', height: '100%', gap: 8, padding: '0 8px' }}>\n            <Card title=\"实时遥测\" size=\"small\" bordered={false} style={{ flex: 1, overflow: 'auto' }}>\n              {selectedPackages.length === 0 ? (\n                <div style={{ textAlign: 'center', color: '#999', padding: 40 }}>\n                  请在左侧选择参数包\n                </div>\n              ) : (\n                selectedPackages.map((group) =>\n                  group.packageGroups.map((pkg) => {\n                    const satId = activeSatIds[0] || '';\n                    const packageId = pkg.pkgId?.[satId] || `${satId}_${pkg.pkgCode}`;\n                    return (\n                      <RealtimeWindow\n                        key={packageId}\n                        packageId={packageId}\n                        satelliteId={satId}\n                      />\n                    );\n                  }),\n                )\n              )}\n            </Card>\n            <Collapse\n              defaultActiveKey={['surveillance', 'frameAlarm']}\n              size=\"small\"\n              items={[\n                {\n                  key: 'surveillance',\n                  label: '监视信息',\n                  children: <SurveillanceTable data={surveillanceData} height={200} />,\n                },\n                {\n                  key: 'frameAlarm',\n                  label: '帧中断报警',\n                  children: <FrameInterruptAlarmTable data={frameInterruptAlarmData} height={200} />,\n                },\n              ]}\n            />\n          </div>\n        </Splitter.Panel>\n      </Splitter>\n    </PageContainer>\n  );\n};\n\nexport default TelemetryPage;\n",
+      "__isJSFile": true,
+      "__absFile": "D:/UseWorkSpace/WorkspaceForGo/sat-telemetry-eval/frontend/src/modules/telemetry/pages/TelemetryPage.tsx"
+    },
+    "7": {
+      "path": "/frame-monitor",
+      "name": "遥测帧监视",
+      "file": "@/modules/telemetry/pages/FrameMonitorPage.tsx",
+      "parentId": "3",
+      "id": "7",
+      "absPath": "/frame-monitor",
+      "__content": "import { PageContainer } from '@ant-design/pro-components';\nimport { Card, Collapse, Splitter } from 'antd';\nimport { useState } from 'react';\nimport { useSatelliteStore } from '@/modules/satellite/store';\nimport FrameSearchPanel from '../components/FrameSearchPanel';\nimport FrameTable from '../components/FrameTable';\nimport FrameChart from '../components/FrameChart';\nimport { useFrameMonitorWebSocket } from '../hooks/useFrameMonitorWebSocket';\nimport type { ShowType } from '../types';\n\nconst FrameMonitorPage: React.FC = () => {\n  const [rowLength, setRowLength] = useState(16);\n  const [showType, setShowType] = useState<ShowType>('paramValue');\n  const selectedSatelliteIds = useSatelliteStore((s) => s.selectedSatelliteIds);\n\n  // 将级联选择的二维数组展平为卫星ID列表\n  const satelliteIds = selectedSatelliteIds.map((ids) => ids[ids.length - 1] || '');\n\n  const { frameData } = useFrameMonitorWebSocket(satelliteIds);\n\n  return (\n    <PageContainer title=\"遥测帧监视\">\n      <div style={{ display: 'flex', flexDirection: 'column', gap: 8, height: 'calc(100vh - 180px)' }}>\n        <Card size=\"small\" bordered={false}>\n          <FrameSearchPanel\n            rowLength={rowLength}\n            onRowLengthChange={setRowLength}\n            showType={showType}\n            onShowTypeChange={setShowType}\n          />\n        </Card>\n\n        <Card size=\"small\" bordered={false} style={{ flex: 1, overflow: 'hidden' }}>\n          <FrameTable\n            data={frameData}\n            showType={showType}\n            rowLength={rowLength}\n            height={400}\n          />\n        </Card>\n\n        <Collapse\n          defaultActiveKey={['chart']}\n          size=\"small\"\n          items={[\n            {\n              key: 'chart',\n              label: '帧数据图表',\n              children: <FrameChart data={frameData} height={200} />,\n            },\n          ]}\n        />\n      </div>\n    </PageContainer>\n  );\n};\n\nexport default FrameMonitorPage;\n",
+      "__isJSFile": true,
+      "__absFile": "D:/UseWorkSpace/WorkspaceForGo/sat-telemetry-eval/frontend/src/modules/telemetry/pages/FrameMonitorPage.tsx"
+    },
+    "8": {
+      "path": "/package-monitor",
+      "name": "遥测包监视",
+      "file": "@/modules/telemetry/pages/PackageMonitorPage.tsx",
+      "parentId": "3",
+      "id": "8",
+      "absPath": "/package-monitor",
+      "__content": "import { PageContainer } from '@ant-design/pro-components';\nimport { Card, List, Tag, Splitter, Empty, Spin } from 'antd';\nimport { useEffect, useState, useMemo } from 'react';\nimport { useSatelliteStore } from '@/modules/satellite/store';\nimport SatelliteCascader from '@/modules/satellite/components/SatelliteCascader';\nimport PackageSearch from '../components/PackageSearch';\nimport SubpackageParamTable from '../components/SubpackageParamTable';\nimport { useSubpackageWebSocket } from '../hooks/useSubpackageWebSocket';\nimport { fetchParamGroups } from '../api';\nimport type { ParamGroupRes, PackageGroup, SubpackageParam } from '../types';\nimport { useTelemetryStore } from '../store';\n\nconst PackageMonitorPage: React.FC = () => {\n  const [loading, setLoading] = useState(false);\n  const [paramGroups, setParamGroups] = useState<ParamGroupRes[]>([]);\n  const [selectedPkg, setSelectedPkg] = useState<PackageGroup | null>(null);\n  const [searchText, setSearchText] = useState('');\n  const selectedSatelliteIds = useSatelliteStore((s) => s.selectedSatelliteIds);\n\n  const satelliteIds = selectedSatelliteIds.map((ids) => ids[ids.length - 1] || '');\n  const activeSatId = satelliteIds[0] || '';\n\n  // 加载参数包\n  useEffect(() => {\n    if (satelliteIds.length === 0) return;\n    const load = async () => {\n      setLoading(true);\n      try {\n        const data = await fetchParamGroups(satelliteIds, true);\n        setParamGroups(data);\n        // 自动选中第一个包\n        if (data.length > 0 && data[0].packageGroups.length > 0) {\n          setSelectedPkg(data[0].packageGroups[0]);\n        }\n      } catch (err) {\n        console.error('[PackageMonitor] 加载参数包失败:', err);\n      } finally {\n        setLoading(false);\n      }\n    };\n    load();\n  }, [satelliteIds]);\n\n  const { subpackageData } = useSubpackageWebSocket(satelliteIds);\n\n  // 获取当前选中包的参数数据\n  const currentParams = useMemo<SubpackageParam[]>(() => {\n    if (!selectedPkg) return [];\n    const pkgId = selectedPkg.pkgId?.[activeSatId] || `${activeSatId}_${selectedPkg.pkgCode}`;\n    const pkgData = subpackageData[pkgId];\n    if (!pkgData?.params) return [];\n    return pkgData.params;\n  }, [selectedPkg, subpackageData, activeSatId]);\n\n  return (\n    <PageContainer\n      title=\"遥测包监视\"\n      extra={<SatelliteCascader />}\n    >\n      <Splitter style={{ height: 'calc(100vh - 220px)', background: '#fff', borderRadius: 8 }}>\n        <Splitter.Panel defaultSize={280} min={200} collapsible>\n          <Card title=\"参数包\" size=\"small\" bordered={false} style={{ height: '100%', overflow: 'auto' }}>\n            <Spin spinning={loading}>\n              {paramGroups.length === 0 ? (\n                <Empty description=\"请选择卫星\" image={Empty.PRESENTED_IMAGE_SIMPLE} />\n              ) : (\n                paramGroups.map((sysGroup) => (\n                  <div key={sysGroup.sysCode} style={{ marginBottom: 12 }}>\n                    <Tag color=\"blue\" style={{ marginBottom: 4 }}>{sysGroup.sysCode}</Tag>\n                    <List\n                      size=\"small\"\n                      dataSource={sysGroup.packageGroups}\n                      renderItem={(pkg) => (\n                        <List.Item\n                          onClick={() => setSelectedPkg(pkg)}\n                          style={{\n                            cursor: 'pointer',\n                            padding: '4px 8px',\n                            background: selectedPkg?.pkgCode === pkg.pkgCode ? '#e6f4ff' : 'transparent',\n                            borderRadius: 4,\n                          }}\n                        >\n                          <span style={{ fontSize: 13 }}>{pkg.pkgCode}</span>\n                        </List.Item>\n                      )}\n                    />\n                  </div>\n                ))\n              )}\n            </Spin>\n          </Card>\n        </Splitter.Panel>\n        <Splitter.Panel>\n          <div style={{ padding: '0 8px', height: '100%', display: 'flex', flexDirection: 'column' }}>\n            <PackageSearch value={searchText} onChange={setSearchText} />\n            <div style={{ flex: 1, overflow: 'auto' }}>\n              {selectedPkg ? (\n                <SubpackageParamTable\n                  data={currentParams}\n                  searchText={searchText}\n                  height={500}\n                />\n              ) : (\n                <Empty description=\"请在左侧选择参数包\" style={{ marginTop: 80 }} />\n              )}\n            </div>\n          </div>\n        </Splitter.Panel>\n      </Splitter>\n    </PageContainer>\n  );\n};\n\nexport default PackageMonitorPage;\n",
+      "__isJSFile": true,
+      "__absFile": "D:/UseWorkSpace/WorkspaceForGo/sat-telemetry-eval/frontend/src/modules/telemetry/pages/PackageMonitorPage.tsx"
+    },
+    "9": {
+      "path": "/custom-param-monitor",
+      "name": "自定义参数监视",
+      "file": "@/modules/telemetry/pages/CustomParamMonitorPage.tsx",
+      "parentId": "3",
+      "id": "9",
+      "absPath": "/custom-param-monitor",
+      "__content": "import { PageContainer } from '@ant-design/pro-components';\nimport { Splitter, message } from 'antd';\nimport { useState, useCallback } from 'react';\nimport { useSatelliteStore } from '@/modules/satellite/store';\nimport ConfigToolbarPanel from '../components/ConfigToolbarPanel';\nimport CustomParamDisplayTable from '../components/CustomParamDisplayTable';\nimport ParamSelectDialog from '../components/ParamSelectDialog';\nimport { useCustomParamWebSocket } from '../hooks/useCustomParamWebSocket';\nimport type { CustomParamRow, SavedParamGroup } from '../types';\n\nconst STORAGE_KEY = 'custom_param_groups';\n\nconst CustomParamMonitorPage: React.FC = () => {\n  const [configDialogVisible, setConfigDialogVisible] = useState(false);\n  const [displayRows, setDisplayRows] = useState<CustomParamRow[]>([]);\n  const [activeGroupId, setActiveGroupId] = useState<string>();\n  const selectedSatelliteIds = useSatelliteStore((s) => s.selectedSatelliteIds);\n  const satelliteGroups = useSatelliteStore((s) => s.satelliteGroups);\n\n  const satelliteIds = selectedSatelliteIds.map((ids) => ids[ids.length - 1] || '');\n\n  // 构建卫星ID到名称的映射\n  const satelliteIdNameMap: Record<string, { cnName?: string }> = {};\n  const buildNameMap = (nodes: any[]) => {\n    for (const node of nodes) {\n      if (node.value) {\n        satelliteIdNameMap[String(node.value)] = { cnName: node.label };\n      }\n      if (node.children) buildNameMap(node.children);\n    }\n  };\n  buildNameMap(satelliteGroups);\n\n  const { subscribeParams } = useCustomParamWebSocket();\n\n  const handleApply = useCallback(\n    (payload: { rows: CustomParamRow[]; satelliteCount: number; paramCount: number }) => {\n      setDisplayRows(payload.rows);\n      // 订阅选中的参数\n      const paramIds = [...new Set(payload.rows.map((r) => r.paramId))];\n      subscribeParams(paramIds);\n      message.success(`已订阅 ${payload.paramCount} 个参数`);\n    },\n    [subscribeParams],\n  );\n\n  const handleSelectGroup = useCallback(\n    (group: SavedParamGroup) => {\n      setActiveGroupId(group.id);\n      // 从保存的分组恢复行数据\n      const rows: CustomParamRow[] = [];\n      for (const satId of group.satelliteIds) {\n        const satName = satelliteIdNameMap[satId]?.cnName || satId;\n        for (const [paramName, paramId] of Object.entries(group.paramIdMap?.[satId] || {})) {\n          rows.push({\n            satelliteName: satName,\n            satelliteId: satId,\n            modelName: '',\n            sourceLabel: group.packageValue || '',\n            paramName,\n            paramCode: '',\n            paramId: String(paramId),\n            currentValue: '',\n            rawValue: '',\n            unit: '',\n            updateTime: '',\n          });\n        }\n      }\n      handleApply({\n        rows,\n        satelliteCount: group.satelliteIds.length,\n        paramCount: rows.length,\n      });\n    },\n    [satelliteIdNameMap, handleApply],\n  );\n\n  const handleDeleteGroup = useCallback((groupId: string) => {\n    try {\n      const stored = localStorage.getItem(STORAGE_KEY);\n      if (stored) {\n        const groups = JSON.parse(stored) as SavedParamGroup[];\n        const updated = groups.filter((g) => g.id !== groupId);\n        localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));\n        message.success('分组已删除');\n      }\n    } catch {\n      // ignore\n    }\n  }, []);\n\n  return (\n    <PageContainer title=\"自定义参数监视\">\n      <Splitter style={{ height: 'calc(100vh - 220px)', background: '#fff', borderRadius: 8 }}>\n        <Splitter.Panel defaultSize={240} min={200} collapsible>\n          <ConfigToolbarPanel\n            savedGroups={(() => {\n              try {\n                const stored = localStorage.getItem(STORAGE_KEY);\n                return stored ? JSON.parse(stored) : [];\n              } catch {\n                return [];\n              }\n            })()}\n            activeGroupId={activeGroupId}\n            onOpenConfig={() => setConfigDialogVisible(true)}\n            onSelectGroup={handleSelectGroup}\n            onDeleteGroup={handleDeleteGroup}\n          />\n        </Splitter.Panel>\n        <Splitter.Panel>\n          <div style={{ padding: '0 8px', height: '100%', overflow: 'auto' }}>\n            <CustomParamDisplayTable rows={displayRows} height={500} />\n          </div>\n        </Splitter.Panel>\n      </Splitter>\n\n      <ParamSelectDialog\n        open={configDialogVisible}\n        onClose={() => setConfigDialogVisible(false)}\n        onApply={handleApply}\n        satelliteIds={satelliteIds}\n        satelliteIdNameMap={satelliteIdNameMap}\n      />\n    </PageContainer>\n  );\n};\n\nexport default CustomParamMonitorPage;\n",
+      "__isJSFile": true,
+      "__absFile": "D:/UseWorkSpace/WorkspaceForGo/sat-telemetry-eval/frontend/src/modules/telemetry/pages/CustomParamMonitorPage.tsx"
+    },
+    "10": {
+      "path": "/user",
+      "name": "用户管理",
+      "file": "@/modules/user/pages/UserListPage.tsx",
+      "parentId": "3",
+      "id": "10",
+      "absPath": "/user",
+      "__content": "import React, { useEffect, useState, useRef } from 'react';\r\nimport { ProTable, ProColumns, ActionType } from '@ant-design/pro-table';\r\nimport { Button, Space, Tag, Popconfirm, Switch, message } from 'antd';\r\nimport { PlusOutlined } from '@ant-design/icons';\r\nimport { queryUsers, deleteUser, toggleUserStatus, UserResponse, UserListRequest } from '../api';\r\nimport { UserStatus } from '../types';\r\nimport CreateUserModal from '../components/CreateUserModal';\r\nimport ResetPasswordModal from '../components/ResetPasswordModal';\r\n\r\nconst UserListPage: React.FC = () => {\r\n  const actionRef = useRef<ActionType>();\r\n  const [loading, setLoading] = useState(false);\r\n  const [dataSource, setDataSource] = useState<UserResponse[]>([]);\r\n  const [total, setTotal] = useState(0);\r\n  const [params, setParams] = useState<UserListRequest>({ page: 1, page_size: 20 });\r\n  const [createModalVisible, setCreateModalVisible] = useState(false);\r\n  const [resetPasswordModalVisible, setResetPasswordModalVisible] = useState(false);\r\n  const [currentUserId, setCurrentUserId] = useState<number | undefined>();\r\n\r\n  const fetchUsers = async () => {\r\n    setLoading(true);\r\n    try {\r\n      const result = await queryUsers(params);\r\n      setDataSource(result.list);\r\n      setTotal(result.total);\r\n    } catch (error) {\r\n      message.error('获取用户列表失败');\r\n    } finally {\r\n      setLoading(false);\r\n    }\r\n  };\r\n\r\n  useEffect(() => {\r\n    fetchUsers();\r\n  }, [params]);\r\n\r\n  const handleDelete = async (id: number) => {\r\n    try {\r\n      await deleteUser(id);\r\n      message.success('删除成功');\r\n      fetchUsers();\r\n    } catch (error) {\r\n      message.error('删除失败');\r\n    }\r\n  };\r\n\r\n  const handleToggleStatus = async (record: UserResponse) => {\r\n    const newStatus = record.status === UserStatus.Active ? UserStatus.Inactive : UserStatus.Active;\r\n    const actionText = newStatus === UserStatus.Active ? '启用' : '禁用';\r\n    try {\r\n      await toggleUserStatus(record.id, newStatus);\r\n      message.success(`已${actionText}用户 ${record.username}`);\r\n      if (newStatus === UserStatus.Inactive) {\r\n        message.info(`用户 ${record.username} 的所有会话已被注销`);\r\n      }\r\n      fetchUsers();\r\n    } catch (error) {\r\n      message.error(`${actionText}失败`);\r\n    }\r\n  };\r\n\r\n  const columns: ProColumns<UserResponse>[] = [\r\n    {\r\n      title: 'ID',\r\n      dataIndex: 'id',\r\n      width: 80,\r\n      search: false,\r\n    },\r\n    {\r\n      title: '用户名',\r\n      dataIndex: 'username',\r\n      width: 120,\r\n    },\r\n    {\r\n      title: '姓名',\r\n      dataIndex: 'real_name',\r\n      width: 120,\r\n    },\r\n    {\r\n      title: '邮箱',\r\n      dataIndex: 'email',\r\n      width: 200,\r\n      search: false,\r\n    },\r\n    {\r\n      title: '手机号',\r\n      dataIndex: 'phone',\r\n      width: 120,\r\n      search: false,\r\n    },\r\n    {\r\n      title: '状态',\r\n      dataIndex: 'status',\r\n      width: 120,\r\n      valueType: 'select',\r\n      valueEnum: {\r\n        1: { text: '正常', status: 'Success' },\r\n        0: { text: '禁用', status: 'Error' },\r\n      },\r\n      render: (_, record) => (\r\n        <Switch\r\n          checked={record.status === UserStatus.Active}\r\n          checkedChildren=\"正常\"\r\n          unCheckedChildren=\"禁用\"\r\n          onChange={() => handleToggleStatus(record)}\r\n        />\r\n      ),\r\n    },\r\n    {\r\n      title: '最后登录',\r\n      dataIndex: 'last_login_at',\r\n      width: 180,\r\n      search: false,\r\n      render: (lastLoginAt: number) => (\r\n        lastLoginAt ? new Date(lastLoginAt * 1000).toLocaleString() : '-'\r\n      ),\r\n    },\r\n    {\r\n      title: '创建时间',\r\n      dataIndex: 'created_at',\r\n      width: 180,\r\n      search: false,\r\n      render: (createdAt: number) => new Date(createdAt * 1000).toLocaleString(),\r\n    },\r\n    {\r\n      title: '操作',\r\n      width: 200,\r\n      search: false,\r\n      render: (_, record) => (\r\n        <Space>\r\n          <a onClick={() => { setCurrentUserId(record.id); setResetPasswordModalVisible(true); }}>重置密码</a>\r\n          <Popconfirm title=\"确定删除？\" onConfirm={() => handleDelete(record.id)}>\r\n            <a style={{ color: '#ff4d4f' }}>删除</a>\r\n          </Popconfirm>\r\n        </Space>\r\n      ),\r\n    },\r\n  ];\r\n\r\n  return (\r\n    <>\r\n      <ProTable<UserResponse>\r\n        headerTitle=\"用户列表\"\r\n        rowKey=\"id\"\r\n        columns={columns}\r\n        dataSource={dataSource}\r\n        loading={loading}\r\n        actionRef={actionRef}\r\n        search={{\r\n          labelWidth: 'auto',\r\n          defaultCollapsed: false,\r\n        }}\r\n        pagination={{\r\n          total,\r\n          current: params.page,\r\n          pageSize: params.page_size,\r\n          showSizeChanger: true,\r\n          showTotal: (total) => `共 ${total} 条`,\r\n          onChange: (page, pageSize) => setParams({ ...params, page, page_size: pageSize }),\r\n        }}\r\n        request={async (searchParams) => {\r\n          // ProTable 的 request 回调用于搜索\r\n          const { username, real_name, status, current, pageSize } = searchParams;\r\n          setParams({\r\n            page: current || 1,\r\n            page_size: pageSize || 20,\r\n            username: username as string,\r\n            real_name: real_name as string,\r\n            status: status !== undefined ? Number(status) : undefined,\r\n          });\r\n          return { success: true };\r\n        }}\r\n        toolBarRender={() => [\r\n          <Button type=\"primary\" key=\"create\" onClick={() => setCreateModalVisible(true)}>\r\n            <PlusOutlined /> 新建\r\n          </Button>,\r\n        ]}\r\n      />\r\n      <CreateUserModal\r\n        visible={createModalVisible}\r\n        onCancel={() => setCreateModalVisible(false)}\r\n        onSuccess={() => { setCreateModalVisible(false); fetchUsers(); }}\r\n      />\r\n      <ResetPasswordModal\r\n        visible={resetPasswordModalVisible}\r\n        userId={currentUserId}\r\n        onCancel={() => setResetPasswordModalVisible(false)}\r\n        onSuccess={() => { setResetPasswordModalVisible(false); }}\r\n      />\r\n    </>\r\n  );\r\n};\r\n\r\nexport default UserListPage;\r\n",
+      "__isJSFile": true,
+      "__absFile": "D:/UseWorkSpace/WorkspaceForGo/sat-telemetry-eval/frontend/src/modules/user/pages/UserListPage.tsx"
+    },
+    "11": {
+      "path": "/rule-engine/list",
+      "name": "规则引擎",
+      "file": "@/modules/ruleengine/pages/RuleSetListPage.tsx",
+      "parentId": "3",
+      "id": "11",
+      "absPath": "/rule-engine/list",
+      "__content": "import React, { useEffect, useState } from 'react';\r\nimport { ProTable, ProColumns } from '@ant-design/pro-table';\r\nimport { Button, Space, Tag, Popconfirm, message } from 'antd';\r\nimport { PlusOutlined, SettingOutlined, DeleteOutlined, StopOutlined, PlayCircleOutlined } from '@ant-design/icons';\r\nimport { useNavigate } from '@umijs/max';\r\nimport { listRuleSets, publishRule, getDefinitions, deleteRuleSet, toggleRuleSetStatus } from '../api';\r\nimport type { RuleSetResponse, RuleSetListRequest, AlgorithmDefinition } from '../types';\r\nimport { RuleSetStatus } from '../types';\r\n\r\nconst RuleSetListPage: React.FC = () => {\r\n  const navigate = useNavigate();\r\n  const [loading, setLoading] = useState(false);\r\n  const [dataSource, setDataSource] = useState<RuleSetResponse[]>([]);\r\n  const [total, setTotal] = useState(0);\r\n  const [params, setParams] = useState<RuleSetListRequest>({ page: 1, page_size: 20 });\r\n  const [algorithms, setAlgorithms] = useState<AlgorithmDefinition[]>([]);\r\n\r\n  useEffect(() => {\r\n    getDefinitions().then((res) => {\r\n      setAlgorithms(res.data || []);\r\n    }).catch(() => {});\r\n  }, []);\r\n\r\n  const fetchData = async () => {\r\n    setLoading(true);\r\n    try {\r\n      const result = await listRuleSets(params);\r\n      setDataSource(result.list || []);\r\n      setTotal(result.total || 0);\r\n    } catch (error) {\r\n      message.error('获取规则集列表失败');\r\n    } finally {\r\n      setLoading(false);\r\n    }\r\n  };\r\n\r\n  useEffect(() => {\r\n    fetchData();\r\n  }, [params]);\r\n\r\n  const handlePublish = async (record: RuleSetResponse) => {\r\n    try {\r\n      await publishRule(record.code);\r\n      message.success(`规则发布成功`);\r\n      fetchData();\r\n    } catch (error) {\r\n      message.error('发布失败');\r\n    }\r\n  };\r\n\r\n  const handleToggleStatus = async (record: RuleSetResponse) => {\r\n    try {\r\n      await toggleRuleSetStatus(record.code);\r\n      message.success(`状态切换成功`);\r\n      fetchData();\r\n    } catch (error) {\r\n      message.error('状态切换失败');\r\n    }\r\n  };\r\n\r\n  const handleDelete = async (record: RuleSetResponse) => {\r\n    try {\r\n      await deleteRuleSet(record.code);\r\n      message.success('删除成功');\r\n      fetchData();\r\n    } catch (error) {\r\n      message.error('删除失败');\r\n    }\r\n  };\r\n\r\n  const algorithmNameMap = algorithms.reduce((acc, algo) => {\r\n    acc[algo.code] = algo.name;\r\n    return acc;\r\n  }, {} as Record<string, string>);\r\n\r\n  const ruleTypeMap: Record<string, { label: string; color: string }> = {\r\n    STY: { label: '型号通用', color: 'blue' },\r\n    SAT: { label: '卫星专属', color: 'purple' },\r\n  };\r\n\r\n  const columns: ProColumns<RuleSetResponse>[] = [\r\n    {\r\n      title: '规则代码',\r\n      dataIndex: 'code',\r\n      width: 280,\r\n      render: (text, record) => (\r\n        <a onClick={() => navigate(`/rule-engine/detail/${record.code}`)}>\r\n          {text as string}\r\n        </a>\r\n      ),\r\n    },\r\n    {\r\n      title: '规则名称',\r\n      dataIndex: 'name',\r\n      width: 160,\r\n    },\r\n    {\r\n      title: '规则类型',\r\n      dataIndex: 'rule_type',\r\n      width: 100,\r\n      valueType: 'select',\r\n      valueEnum: {\r\n        STY: { text: '型号通用' },\r\n        SAT: { text: '卫星专属' },\r\n      },\r\n      render: (_, record) => {\r\n        const rt = ruleTypeMap[record.rule_type];\r\n        return rt ? <Tag color={rt.color}>{rt.label}</Tag> : (record.rule_type || '-');\r\n      },\r\n    },\r\n    {\r\n      title: '目标对象',\r\n      dataIndex: 'target_object',\r\n      width: 120,\r\n      search: false,\r\n      render: (text) => (text as string) || '-',\r\n    },\r\n    {\r\n      title: '算法',\r\n      dataIndex: 'algorithm_code',\r\n      width: 180,\r\n      valueType: 'select',\r\n      fieldProps: {\r\n        options: algorithms.map((a) => ({ label: a.name, value: a.code })),\r\n      },\r\n      render: (_, record) => algorithmNameMap[record.algorithm_code] || record.algorithm_code || '-',\r\n    },\r\n    {\r\n      title: '当前版本',\r\n      dataIndex: 'current_version',\r\n      width: 100,\r\n      search: false,\r\n      render: (text) => (text as number) > 0 ? `v${text}` : '-',\r\n    },\r\n    {\r\n      title: '状态',\r\n      dataIndex: 'status',\r\n      width: 100,\r\n      valueType: 'select',\r\n      valueEnum: {\r\n        ENABLED: { text: '已启用', status: 'Success' },\r\n        DISABLED: { text: '已禁用', status: 'Default' },\r\n      },\r\n      render: (_, record) => (\r\n        <Tag color={record.status === RuleSetStatus.Enabled ? 'green' : 'default'}>\r\n          {record.status === RuleSetStatus.Enabled ? '已启用' : '已禁用'}\r\n        </Tag>\r\n      ),\r\n    },\r\n    {\r\n      title: '更新时间',\r\n      dataIndex: 'updated_at',\r\n      width: 170,\r\n      search: false,\r\n      render: (text) => text ? new Date((text as number) * 1000).toLocaleString() : '-',\r\n    },\r\n    {\r\n      title: '操作',\r\n      width: 260,\r\n      search: false,\r\n      render: (_, record) => (\r\n        <Space>\r\n          <a onClick={() => navigate(`/rule-engine/detail/${record.code}`)}>\r\n            <SettingOutlined /> 编辑\r\n          </a>\r\n          {record.current_version > 0 && record.status === RuleSetStatus.Disabled && (\r\n            <Popconfirm title=\"确定发布此规则？\" onConfirm={() => handlePublish(record)}>\r\n              <a style={{ color: '#52c41a' }}>发布</a>\r\n            </Popconfirm>\r\n          )}\r\n          <Popconfirm\r\n            title={record.status === RuleSetStatus.Enabled ? '确定禁用此规则？' : '确定启用此规则？'}\r\n            onConfirm={() => handleToggleStatus(record)}\r\n          >\r\n            <a style={{ color: record.status === RuleSetStatus.Enabled ? '#faad14' : '#52c41a' }}>\r\n              {record.status === RuleSetStatus.Enabled ? <><StopOutlined /> 禁用</> : <><PlayCircleOutlined /> 启用</>}\r\n            </a>\r\n          </Popconfirm>\r\n          <Popconfirm title=\"确定删除此规则？删除后不可恢复。\" onConfirm={() => handleDelete(record)}>\r\n            <a style={{ color: '#ff4d4f' }}><DeleteOutlined /> 删除</a>\r\n          </Popconfirm>\r\n        </Space>\r\n      ),\r\n    },\r\n  ];\r\n\r\n  return (\r\n    <ProTable<RuleSetResponse>\r\n      headerTitle=\"规则集管理\"\r\n      rowKey=\"id\"\r\n      columns={columns}\r\n      dataSource={dataSource}\r\n      loading={loading}\r\n      search={{ labelWidth: 'auto', defaultCollapsed: false }}\r\n      pagination={{\r\n        total,\r\n        current: params.page,\r\n        pageSize: params.page_size,\r\n        showSizeChanger: true,\r\n        showTotal: (t) => `共 ${t} 条`,\r\n        onChange: (page, pageSize) => setParams({ ...params, page, page_size: pageSize }),\r\n      }}\r\n      request={async (searchParams) => {\r\n        const { current, pageSize, algorithm_code, status } = searchParams;\r\n        setParams({\r\n          page: current || 1,\r\n          page_size: pageSize || 20,\r\n          algorithm_code: algorithm_code as string,\r\n          status: status as string,\r\n        });\r\n        return { success: true };\r\n      }}\r\n      toolBarRender={() => [\r\n        <Button type=\"primary\" key=\"create\" onClick={() => navigate('/rule-engine/detail/_new')}>\r\n          <PlusOutlined /> 新建规则\r\n        </Button>,\r\n      ]}\r\n    />\r\n  );\r\n};\r\n\r\nexport default RuleSetListPage;\r\n",
+      "__isJSFile": true,
+      "__absFile": "D:/UseWorkSpace/WorkspaceForGo/sat-telemetry-eval/frontend/src/modules/ruleengine/pages/RuleSetListPage.tsx"
+    },
+    "12": {
+      "path": "/rule-engine/detail/:code",
+      "name": "规则详情",
+      "hideInMenu": true,
+      "file": "@/modules/ruleengine/pages/RuleSetDetailPage.tsx",
+      "parentId": "3",
+      "id": "12",
+      "absPath": "/rule-engine/detail/:code",
+      "__content": "import React, { useEffect, useState, useMemo, useCallback, useRef } from 'react';\r\nimport { useParams, useNavigate } from '@umijs/max';\r\nimport {\r\n  Card, Form, Input, Select, Button, Space, Tag, Tabs, Table, message,\r\n  Descriptions, Modal, Typography, Divider, Spin, Popconfirm, InputNumber, Alert,\r\n} from 'antd';\r\nimport {\r\n  SaveOutlined, SendOutlined, ArrowLeftOutlined,\r\n  PlayCircleOutlined, CheckCircleOutlined, RollbackOutlined, EyeOutlined, CopyOutlined, DeleteOutlined,\r\n} from '@ant-design/icons';\r\nimport {\r\n  getRuleSetDetail, saveDraft, validateRule, testRule, publishRule,\r\n  rollbackRule, listRuleVersions, getDefinitions, applyVersion, deleteRuleVersion,\r\n} from '../api';\r\nimport type {\r\n  RuleSetDetailResponse, AlgorithmDefinition, RuleVersionResponse,\r\n  TestRuleResponse, KVParamMapping,\r\n} from '../types';\r\nimport { RuleSetStatus } from '../types';\r\n\r\nconst { TextArea } = Input;\r\nconst { Text } = Typography;\r\n\r\n// ==================== 规则类型配置 ====================\r\n\r\nenum RuleType {\r\n  STY = 'STY',\r\n  SAT = 'SAT',\r\n}\r\n\r\nconst RULE_TYPE_OPTIONS = [\r\n  { label: '型号通用 (STY)', value: RuleType.STY },\r\n  { label: '卫星专属 (SAT)', value: RuleType.SAT },\r\n];\r\n\r\nconst MODEL_TYPE_OPTIONS = [\r\n  { label: '东方红五号', value: 'DFH5' },\r\n  { label: '东方红四号', value: 'DFH4' },\r\n  { label: '东方红三号', value: 'DFH3' },\r\n  { label: '实践二十号', value: 'SJ20' },\r\n  { label: '实践二十一号', value: 'SJ21' },\r\n];\r\n\r\nconst SATELLITE_OPTIONS = [\r\n  { label: '中星16号 (ZX-16)', value: 'ZX16' },\r\n  { label: '中星26号 (ZX-26)', value: 'ZX26' },\r\n  { label: '中星6D (ZX-6D)', value: 'ZX6D' },\r\n  { label: '亚太6D (AP-6D)', value: 'AP6D' },\r\n  { label: '亚太7号 (AP-7)', value: 'AP7' },\r\n];\r\n\r\n// ==================== 雪花ID生成器 ====================\r\n\r\nclass SnowflakeIdGenerator {\r\n  private sequence = 0;\r\n  private lastTimestamp = 0;\r\n  private readonly epoch = 1700000000000;\r\n\r\n  next(): string {\r\n    let timestamp = Date.now();\r\n    if (timestamp === this.lastTimestamp) {\r\n      this.sequence = (this.sequence + 1) & 0xfff;\r\n      if (this.sequence === 0) {\r\n        while (timestamp <= this.lastTimestamp) {\r\n          timestamp = Date.now();\r\n        }\r\n      }\r\n    } else {\r\n      this.sequence = 0;\r\n    }\r\n    this.lastTimestamp = timestamp;\r\n    const id = (BigInt(timestamp - this.epoch) << 22n) | BigInt(this.sequence);\r\n    return id.toString();\r\n  }\r\n}\r\n\r\nconst snowflake = new SnowflakeIdGenerator();\r\n\r\n// ==================== 工具函数 ====================\r\n\r\nconst isKCode = (code: string) => code.startsWith('K');\r\nconst isVCode = (code: string) => code.startsWith('V');\r\nconst isRangeCode = (code: string) => code.includes('~');\r\n\r\nconst getVInputType = (label: string): 'number' | 'string' | 'textarea' => {\r\n  if (/数值|值|下限|上限|阈值|步长|个数|数量|时间|偏移|长度|容差|间隔|增量/i.test(label)) return 'number';\r\n  if (/配置|状态配置|格式/i.test(label)) return 'textarea';\r\n  return 'string';\r\n};\r\n\r\nconst generateRuleCode = (ruleType: string, algorithmCode: string): string => {\r\n  const id = snowflake.next();\r\n  return `${ruleType}_${algorithmCode}_${id}`.toUpperCase();\r\n};\r\n\r\nconst buildParameters = (\r\n  kvParams: KVParamMapping[],\r\n  formValues: Record<string, any>,\r\n): Record<string, any> => {\r\n  const params: Record<string, any> = {};\r\n  for (const kv of kvParams) {\r\n    const key = kv.param_code;\r\n    const val = formValues[`kv_${key}`];\r\n    if (val !== undefined && val !== null && val !== '') {\r\n      params[key] = val;\r\n    }\r\n  }\r\n  return params;\r\n};\r\n\r\n/** 根据 K 参数生成默认测试数据模板 */\r\nconst generateTestTemplate = (kParams: KVParamMapping[], targetObject: string): string => {\r\n  const now = new Date().toISOString().replace('T', ' ').substring(0, 19);\r\n  const starCode = targetObject || 'SAT001';\r\n  if (kParams.length === 0) {\r\n    // 没有 K 参数时，生成一条默认记录\r\n    return JSON.stringify([{ starCode, paramCode: 'XS001', paramValue: '1', gatherTime: now }], null, 2);\r\n  }\r\n  const records = kParams.map((kv, idx) => ({\r\n    starCode,\r\n    paramCode: kv.label || kv.param_code,\r\n    paramValue: String(idx + 1),\r\n    gatherTime: now,\r\n  }));\r\n  return JSON.stringify(records, null, 2);\r\n};\r\n\r\n/** 从测试数据数组构建 Facts（后端要求 {type, value} 包装格式） */\r\nconst buildFactsFromTestData = (testDataArr: any[]): any => {\r\n  const inputs: Record<string, any> = {};\r\n  const series: Record<string, any[]> = {};\r\n  let timestamp = 0;\r\n\r\n  for (const item of testDataArr) {\r\n    const { paramCode, paramValue, gatherTime } = item;\r\n    if (!paramCode) continue;\r\n    const val = isNaN(Number(paramValue)) ? paramValue : Number(paramValue);\r\n    const valType = typeof val === 'number' ? 'number' : 'string';\r\n    // 包装为后端 Value 格式 {type, value}\r\n    inputs[paramCode] = { type: valType, value: val };\r\n    if (!series[paramCode]) series[paramCode] = [];\r\n    series[paramCode].push({ type: valType, value: val });\r\n    if (gatherTime) {\r\n      const ts = new Date(gatherTime).getTime();\r\n      if (ts > timestamp) timestamp = ts;\r\n    }\r\n  }\r\n\r\n  return { inputs, series, timestamp };\r\n};\r\n\r\n// ==================== 页面组件 ====================\r\n\r\nconst RuleSetDetailPage: React.FC = () => {\r\n  const { code } = useParams<{ code: string }>();\r\n  const navigate = useNavigate();\r\n  const isNew = code === '_new';\r\n\r\n  const [loading, setLoading] = useState(false);\r\n  const [saving, setSaving] = useState(false);\r\n  const [detail, setDetail] = useState<RuleSetDetailResponse | null>(null);\r\n  const [algorithms, setAlgorithms] = useState<AlgorithmDefinition[]>([]);\r\n  const [algorithmsLoaded, setAlgorithmsLoaded] = useState(false);\r\n  const [versions, setVersions] = useState<RuleVersionResponse[]>([]);\r\n  const [versionsTotal, setVersionsTotal] = useState(0);\r\n  const [testModalVisible, setTestModalVisible] = useState(false);\r\n  const [testResult, setTestResult] = useState<TestRuleResponse | null>(null);\r\n  const [testDataJson, setTestDataJson] = useState('[]');\r\n  const [selectedAlgorithm, setSelectedAlgorithm] = useState<AlgorithmDefinition | null>(null);\r\n  const [useRawJson, setUseRawJson] = useState(false);\r\n  const [ruleType, setRuleType] = useState<RuleType | null>(null);\r\n  const [versionDetailVisible, setVersionDetailVisible] = useState(false);\r\n  const [selectedVersion, setSelectedVersion] = useState<RuleVersionResponse | null>(null);\r\n  const nameManuallyChanged = useRef(false);\r\n\r\n  const [form] = Form.useForm();\r\n\r\n  // 加载算法定义\r\n  useEffect(() => {\r\n    getDefinitions().then((res) => {\r\n      setAlgorithms(res.data || []);\r\n      setAlgorithmsLoaded(true);\r\n    }).catch(() => setAlgorithmsLoaded(true));\r\n  }, []);\r\n\r\n  // 加载规则集详情（编辑模式）- 等算法加载完成后再加载\r\n  useEffect(() => {\r\n    if (!isNew && code && algorithmsLoaded) {\r\n      setLoading(true);\r\n      getRuleSetDetail(code)\r\n        .then((res) => {\r\n          setDetail(res);\r\n          const algo = algorithms.find((a) => a.code === res.algorithm_code);\r\n          setSelectedAlgorithm(algo || null);\r\n\r\n          const codePrefix = res.rule_type || res.code?.split('_')[0];\r\n          if (codePrefix === RuleType.STY || codePrefix === RuleType.SAT) {\r\n            setRuleType(codePrefix as RuleType);\r\n          }\r\n\r\n          if (algo?.kv_params && algo.kv_params.length > 0 && res.definition) {\r\n            const def = res.definition.parameters || res.definition;\r\n            const kvValues: Record<string, any> = {};\r\n            for (const kv of algo.kv_params) {\r\n              if (def[kv.param_code] !== undefined) {\r\n                kvValues[`kv_${kv.param_code}`] = def[kv.param_code];\r\n              }\r\n            }\r\n            form.setFieldsValue({\r\n              code: res.code,\r\n              name: res.name,\r\n              algorithm_code: res.algorithm_code,\r\n              rule_type: codePrefix,\r\n              target_object: res.target_object,\r\n              ...kvValues,\r\n            });\r\n          } else {\r\n            form.setFieldsValue({\r\n              code: res.code,\r\n              name: res.name,\r\n              algorithm_code: res.algorithm_code,\r\n              rule_type: codePrefix,\r\n              target_object: res.target_object,\r\n              definition: res.definition ? JSON.stringify(res.definition, null, 2) : '{}',\r\n            });\r\n            if (algo && (!algo.kv_params || algo.kv_params.length === 0)) {\r\n              setUseRawJson(true);\r\n            }\r\n          }\r\n        })\r\n        .catch(() => message.error('加载规则集详情失败'))\r\n        .finally(() => setLoading(false));\r\n    }\r\n  }, [code, isNew, algorithmsLoaded, algorithms]);\r\n\r\n  // 加载版本历史\r\n  const loadVersions = async () => {\r\n    if (!code || isNew) return;\r\n    try {\r\n      const res = await listRuleVersions(code, { page: 1, page_size: 50 });\r\n      setVersions(res.list || []);\r\n      setVersionsTotal(res.total || 0);\r\n    } catch (error) {\r\n      // ignore\r\n    }\r\n  };\r\n\r\n  useEffect(() => {\r\n    loadVersions();\r\n  }, [code, isNew]);\r\n\r\n  const formValues = Form.useWatch([], form);\r\n\r\n  const handleRuleTypeChange = useCallback((val: RuleType) => {\r\n    setRuleType(val);\r\n    form.setFieldsValue({ target_object: undefined });\r\n    const algoCode = form.getFieldValue('algorithm_code');\r\n    if (algoCode) {\r\n      form.setFieldsValue({ code: generateRuleCode(val, algoCode) });\r\n    }\r\n  }, [form]);\r\n\r\n  const handleAlgorithmChange = useCallback((algoCode: string) => {\r\n    const algo = algorithms.find((a) => a.code === algoCode);\r\n    setSelectedAlgorithm(algo || null);\r\n    setUseRawJson(!algo?.kv_params || algo.kv_params.length === 0);\r\n    nameManuallyChanged.current = false;\r\n\r\n    const fieldsToReset: Record<string, any> = {};\r\n    if (selectedAlgorithm?.kv_params) {\r\n      for (const kv of selectedAlgorithm.kv_params) {\r\n        fieldsToReset[`kv_${kv.param_code}`] = undefined;\r\n      }\r\n    }\r\n    const currentRuleType = form.getFieldValue('rule_type') || ruleType;\r\n    if (currentRuleType && algoCode) {\r\n      fieldsToReset.code = generateRuleCode(currentRuleType, algoCode);\r\n    }\r\n    if (algo) {\r\n      fieldsToReset.name = algo.name;\r\n    }\r\n    form.setFieldsValue(fieldsToReset);\r\n  }, [algorithms, selectedAlgorithm, form, ruleType]);\r\n\r\n  const generatedJson = useMemo(() => {\r\n    if (!selectedAlgorithm?.kv_params || selectedAlgorithm.kv_params.length === 0) return null;\r\n    try {\r\n      const params = buildParameters(selectedAlgorithm.kv_params, formValues || {});\r\n      return { algorithm_code: selectedAlgorithm.code, parameters: params };\r\n    } catch { return null; }\r\n  }, [selectedAlgorithm, formValues]);\r\n\r\n  const handleSave = async () => {\r\n    try {\r\n      const values = await form.validateFields();\r\n      setSaving(true);\r\n      let definitionObj: any;\r\n      if (useRawJson) {\r\n        definitionObj = JSON.parse(values.definition);\r\n      } else {\r\n        definitionObj = generatedJson || {};\r\n      }\r\n      await saveDraft(values.code, {\r\n        definition: {\r\n          code: values.code,\r\n          name: values.name,\r\n          algorithm_code: values.algorithm_code,\r\n          parameters: definitionObj.parameters || definitionObj,\r\n        },\r\n        rule_type: values.rule_type,\r\n        target_object: values.target_object,\r\n        name: values.name,\r\n      });\r\n      message.success('草稿保存成功');\r\n      if (isNew) {\r\n        navigate(`/rule-engine/detail/${values.code}`, { replace: true });\r\n      }\r\n    } catch (error: any) {\r\n      if (error.errorFields) message.error('请检查表单');\r\n      else message.error('保存失败: ' + (error.message || '未知错误'));\r\n    } finally {\r\n      setSaving(false);\r\n    }\r\n  };\r\n\r\n  const handleValidate = async () => {\r\n    try {\r\n      const values = await form.validateFields();\r\n      let definitionObj: any;\r\n      if (useRawJson) definitionObj = JSON.parse(values.definition);\r\n      else definitionObj = generatedJson || {};\r\n      const result = await validateRule(values.code, {\r\n        code: values.code,\r\n        name: values.name,\r\n        algorithm_code: values.algorithm_code,\r\n        parameters: definitionObj.parameters || definitionObj,\r\n      });\r\n      if (result.valid) message.success('规则校验通过');\r\n      else Modal.error({ title: '规则校验失败', content: result.errors?.join('\\n') || '未知错误' });\r\n    } catch (error: any) {\r\n      message.error('校验失败: ' + (error.message || '未知错误'));\r\n    }\r\n  };\r\n\r\n  const handlePublish = async () => {\r\n    if (!code || isNew) return;\r\n    try {\r\n      await publishRule(code);\r\n      message.success('规则发布成功');\r\n      const res = await getRuleSetDetail(code);\r\n      setDetail(res);\r\n      loadVersions();\r\n    } catch (error) {\r\n      message.error('发布失败');\r\n    }\r\n  };\r\n\r\n  const handleRollback = async (targetVersion: number) => {\r\n    if (!code || isNew) return;\r\n    try {\r\n      await rollbackRule(code, targetVersion);\r\n      message.success(`已回滚到版本 v${targetVersion}`);\r\n      const res = await getRuleSetDetail(code);\r\n      setDetail(res);\r\n      loadVersions();\r\n    } catch (error) {\r\n      message.error('回滚失败');\r\n    }\r\n  };\r\n\r\n  // 测试规则 - 支持数组格式\r\n  const handleTest = async () => {\r\n    try {\r\n      const values = await form.validateFields();\r\n      let definitionObj: any;\r\n      if (useRawJson) definitionObj = JSON.parse(values.definition);\r\n      else definitionObj = generatedJson || {};\r\n\r\n      const testDataArr = JSON.parse(testDataJson);\r\n      if (!Array.isArray(testDataArr)) {\r\n        message.error('测试数据必须是数组格式');\r\n        return;\r\n      }\r\n      const facts = buildFactsFromTestData(testDataArr);\r\n      const result = await testRule(values.code, {\r\n        definition: {\r\n          code: values.code,\r\n          name: values.name,\r\n          algorithm_code: values.algorithm_code,\r\n          parameters: definitionObj.parameters || definitionObj,\r\n        },\r\n        test_data: facts,\r\n      });\r\n      setTestResult(result);\r\n    } catch (error: any) {\r\n      message.error('测试失败: ' + (error.message || '未知错误'));\r\n    }\r\n  };\r\n\r\n  // 查看版本详情\r\n  const handleViewVersion = (record: RuleVersionResponse) => {\r\n    setSelectedVersion(record);\r\n    setVersionDetailVisible(true);\r\n  };\r\n\r\n  // 应用版本：切换当前版本并启用规则\r\n  const handleApplyVersion = async (record: RuleVersionResponse) => {\r\n    if (!code || isNew) return;\r\n    try {\r\n      await applyVersion(code, record.version);\r\n      message.success(`已应用版本 v${record.version}`);\r\n      const res = await getRuleSetDetail(code);\r\n      setDetail(res);\r\n      loadVersions();\r\n    } catch (error: any) {\r\n      message.error('应用版本失败: ' + (error.message || '未知错误'));\r\n    }\r\n  };\r\n\r\n  // 删除版本（仅草稿状态）\r\n  const handleDeleteVersion = async (record: RuleVersionResponse) => {\r\n    if (!code || isNew) return;\r\n    try {\r\n      await deleteRuleVersion(code, record.version);\r\n      message.success(`版本 v${record.version} 已删除`);\r\n      loadVersions();\r\n    } catch (error: any) {\r\n      message.error('删除版本失败: ' + (error.message || '未知错误'));\r\n    }\r\n  };\r\n\r\n  // 算法选项（按分类分组）\r\n  const algorithmOptions = useMemo(() => {\r\n    const groups: Record<string, AlgorithmDefinition[]> = {};\r\n    for (const a of algorithms) {\r\n      if (!groups[a.category]) groups[a.category] = [];\r\n      groups[a.category].push(a);\r\n    }\r\n    return Object.entries(groups).map(([category, items]) => ({\r\n      label: category,\r\n      options: items.map((a) => ({ label: `${a.name} (${a.code})`, value: a.code })),\r\n    }));\r\n  }, [algorithms]);\r\n\r\n  const targetObjectOptions = useMemo(() => {\r\n    if (ruleType === RuleType.STY) return MODEL_TYPE_OPTIONS;\r\n    if (ruleType === RuleType.SAT) return SATELLITE_OPTIONS;\r\n    return [];\r\n  }, [ruleType]);\r\n\r\n  // K 参数列表（用于测试数据生成）\r\n  const kParams = useMemo(() => {\r\n    return selectedAlgorithm?.kv_params?.filter((kv) => isKCode(kv.param_code)) || [];\r\n  }, [selectedAlgorithm]);\r\n\r\n  // 版本历史表格列\r\n  const versionColumns = [\r\n    { title: '版本', dataIndex: 'version', width: 80, render: (v: number) => `v${v}` },\r\n    {\r\n      title: '状态', dataIndex: 'status', width: 100,\r\n      render: (status: string) => {\r\n        const colorMap: Record<string, string> = { DRAFT: 'default', VALIDATED: 'processing', PUBLISHED: 'success', ARCHIVED: 'warning' };\r\n        const textMap: Record<string, string> = { DRAFT: '草稿', VALIDATED: '已校验', PUBLISHED: '已发布', ARCHIVED: '已归档' };\r\n        return <Tag color={colorMap[status] || 'default'}>{textMap[status] || status}</Tag>;\r\n      },\r\n    },\r\n    { title: '创建者', dataIndex: 'created_by', width: 100 },\r\n    { title: '创建时间', dataIndex: 'created_at', width: 180, render: (v: number) => v ? new Date(v * 1000).toLocaleString() : '-' },\r\n    {\r\n      title: '操作', width: 250,\r\n      render: (_: any, record: RuleVersionResponse) => (\r\n        <Space>\r\n          <a onClick={() => handleViewVersion(record)}><EyeOutlined /> 详情</a>\r\n          <Popconfirm title={`确定应用版本 v${record.version}？应用后将启用该版本。`} onConfirm={() => handleApplyVersion(record)}>\r\n            <a style={{ color: '#1677ff' }}><CopyOutlined /> 应用</a>\r\n          </Popconfirm>\r\n          {record.status === 'DRAFT' && (\r\n            <Popconfirm title={`确定删除草稿版本 v${record.version}？`} onConfirm={() => handleDeleteVersion(record)}>\r\n              <a style={{ color: '#ff4d4f' }}><DeleteOutlined /> 删除</a>\r\n            </Popconfirm>\r\n          )}\r\n          {record.status === 'PUBLISHED' && (\r\n            <Popconfirm title={`确定回滚到版本 v${record.version}？`} onConfirm={() => handleRollback(record.version)}>\r\n              <a style={{ color: '#faad14' }}><RollbackOutlined /> 回滚</a>\r\n            </Popconfirm>\r\n          )}\r\n        </Space>\r\n      ),\r\n    },\r\n  ];\r\n\r\n  // 渲染 KV 参数表单\r\n  const renderKVParamForm = () => {\r\n    if (!selectedAlgorithm?.kv_params || selectedAlgorithm.kv_params.length === 0) return null;\r\n    const kItems = selectedAlgorithm.kv_params.filter((kv) => isKCode(kv.param_code));\r\n    const vItems = selectedAlgorithm.kv_params.filter((kv) => isVCode(kv.param_code));\r\n    return (\r\n      <div>\r\n        {kItems.length > 0 && (\r\n          <>\r\n            <Divider orientation=\"left\" plain><Text type=\"secondary\">参数代号配置（K 字段 - 运行时读取参数值）</Text></Divider>\r\n            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: 12 }}>\r\n              {kItems.map((kv) => (\r\n                <Form.Item key={kv.param_code} name={`kv_${kv.param_code}`}\r\n                  label={<><Tag color=\"blue\">{kv.param_code}</Tag> {kv.label}</>}\r\n                  rules={kv.required ? [{ required: true, message: `请输入 ${kv.label}` }] : []}\r\n                  tooltip=\"输入参数代号，如 XS0003、ZB0011 等\">\r\n                  <Input placeholder=\"例如: XS0003\" />\r\n                </Form.Item>\r\n              ))}\r\n            </div>\r\n          </>\r\n        )}\r\n        {vItems.length > 0 && (\r\n          <>\r\n            <Divider orientation=\"left\" plain><Text type=\"secondary\">固定配置属性（V 字段 - 编译时确定的常量）</Text></Divider>\r\n            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: 12 }}>\r\n              {vItems.map((kv) => {\r\n                if (isRangeCode(kv.param_code)) {\r\n                  return (\r\n                    <Form.Item key={kv.param_code} name={`kv_${kv.param_code}`}\r\n                      label={<><Tag color=\"green\">{kv.param_code}</Tag> {kv.label}</>}\r\n                      rules={kv.required ? [{ required: true, message: `请输入 ${kv.label}` }] : []}>\r\n                      <TextArea rows={2} placeholder=\"例如: 0,1.2/状态1,1.2,2.4/状态2\" />\r\n                    </Form.Item>\r\n                  );\r\n                }\r\n                const inputType = getVInputType(kv.label);\r\n                return (\r\n                  <Form.Item key={kv.param_code} name={`kv_${kv.param_code}`}\r\n                    label={<><Tag color=\"green\">{kv.param_code}</Tag> {kv.label}</>}\r\n                    rules={kv.required ? [{ required: true, message: `请输入 ${kv.label}` }] : []}>\r\n                    {inputType === 'number' ? <InputNumber style={{ width: '100%' }} placeholder={`输入${kv.label}`} /> : <Input placeholder={`输入${kv.label}`} />}\r\n                  </Form.Item>\r\n                );\r\n              })}\r\n            </div>\r\n          </>\r\n        )}\r\n        {selectedAlgorithm.outputFormat && (\r\n          <>\r\n            <Divider orientation=\"left\" plain><Text type=\"secondary\">输出信息格式</Text></Divider>\r\n            <Descriptions column={1} size=\"small\" bordered style={{ marginBottom: 16 }}>\r\n              <Descriptions.Item label=\"成功输出\"><Text code>{selectedAlgorithm.outputFormat.success || '无信息'}</Text></Descriptions.Item>\r\n              <Descriptions.Item label=\"失败输出\"><Text code>{selectedAlgorithm.outputFormat.failure}</Text></Descriptions.Item>\r\n            </Descriptions>\r\n          </>\r\n        )}\r\n        <Divider orientation=\"left\" plain><Text type=\"secondary\">自动生成的规则 JSON（预览）</Text></Divider>\r\n        <pre style={{ background: '#f6f8fa', padding: 16, borderRadius: 8, border: '1px solid #d0d7de', fontSize: 13, fontFamily: 'monospace', maxHeight: 300, overflow: 'auto' }}>\r\n          {generatedJson ? JSON.stringify(generatedJson, null, 2) : '{}'}\r\n        </pre>\r\n      </div>\r\n    );\r\n  };\r\n\r\n  if (loading) {\r\n    return <Spin size=\"large\" style={{ display: 'block', margin: '100px auto' }} />;\r\n  }\r\n\r\n  return (\r\n    <div style={{ padding: 24 }}>\r\n      <Card\r\n        title={\r\n          <Space>\r\n            <Button icon={<ArrowLeftOutlined />} onClick={() => navigate('/rule-engine/list')}>返回</Button>\r\n            <span>{isNew ? '新建规则' : `编辑规则: ${detail?.code}`}</span>\r\n          </Space>\r\n        }\r\n        extra={\r\n          <Space>\r\n            <Button icon={<SaveOutlined />} loading={saving} onClick={handleSave}>保存草稿</Button>\r\n            <Button icon={<CheckCircleOutlined />} onClick={handleValidate}>校验</Button>\r\n            {!isNew && detail?.status === RuleSetStatus.Disabled && detail?.current_version > 0 && (\r\n              <Button type=\"primary\" icon={<SendOutlined />} onClick={handlePublish}>发布</Button>\r\n            )}\r\n            {!isNew && (\r\n              <Button icon={<PlayCircleOutlined />} onClick={() => {\r\n                const targetObj = form.getFieldValue('target_object') || '';\r\n                setTestDataJson(generateTestTemplate(kParams, targetObj));\r\n                setTestResult(null);\r\n                setTestModalVisible(true);\r\n              }}>测试</Button>\r\n            )}\r\n          </Space>\r\n        }\r\n      >\r\n        <Tabs defaultActiveKey=\"basic\" items={[\r\n          {\r\n            key: 'basic', label: '基本信息',\r\n            children: (\r\n              <Form form={form} layout=\"vertical\">\r\n                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>\r\n                  <Form.Item name=\"rule_type\" label=\"规则类型\" rules={[{ required: true, message: '请选择规则类型' }]}>\r\n                    <Select options={RULE_TYPE_OPTIONS} placeholder=\"选择规则类型\" onChange={handleRuleTypeChange} />\r\n                  </Form.Item>\r\n                  <Form.Item name=\"target_object\"\r\n                    label={ruleType === RuleType.STY ? '型号选择' : ruleType === RuleType.SAT ? '卫星选择' : '目标对象'}\r\n                    rules={ruleType ? [{ required: true, message: '请选择目标对象' }] : []}>\r\n                    <Select options={targetObjectOptions}\r\n                      placeholder={ruleType === RuleType.STY ? '选择型号' : ruleType === RuleType.SAT ? '选择卫星' : '请先选择规则类型'}\r\n                      showSearch optionFilterProp=\"label\" disabled={!ruleType} />\r\n                  </Form.Item>\r\n                </div>\r\n                <Form.Item name=\"algorithm_code\" label=\"算法类型\" rules={[{ required: true, message: '请选择算法类型' }]}>\r\n                  <Select options={algorithmOptions} placeholder=\"选择算法\" showSearch optionFilterProp=\"label\" onChange={handleAlgorithmChange} />\r\n                </Form.Item>\r\n                <Form.Item name=\"code\" label=\"规则代码\" tooltip=\"自动生成：规则类型_算法编码_雪花ID\">\r\n                  <Input disabled placeholder=\"选择算法类型和规则类型后自动生成\"\r\n                    style={{ fontFamily: 'monospace', color: '#333', backgroundColor: '#f5f5f5' }} />\r\n                </Form.Item>\r\n                <Form.Item name=\"name\" label=\"规则名称\" rules={[{ required: true, message: '请输入规则名称' }]}>\r\n                  <Input placeholder=\"默认为算法名称，可自定义修改\" onChange={() => { nameManuallyChanged.current = true; }} />\r\n                </Form.Item>\r\n                {selectedAlgorithm && !useRawJson ? renderKVParamForm() : (\r\n                  <>\r\n                    {selectedAlgorithm && <Alert type=\"info\" message=\"该算法参数结构不统一，请手动输入 JSON\" style={{ marginBottom: 16 }} showIcon />}\r\n                    <Form.Item name=\"definition\" label=\"规则定义 (JSON)\"\r\n                      rules={[{ required: true, message: '请输入规则定义' }, { validator: (_, v) => { try { JSON.parse(v); return Promise.resolve(); } catch { return Promise.reject('JSON格式无效'); } } }]}>\r\n                      <TextArea rows={12} placeholder='{\"parameters\": {...}}' style={{ fontFamily: 'monospace' }} />\r\n                    </Form.Item>\r\n                  </>\r\n                )}\r\n              </Form>\r\n            ),\r\n          },\r\n          ...(!isNew ? [\r\n            {\r\n              key: 'versions', label: `版本历史 (${versionsTotal})`,\r\n              children: <Table dataSource={versions} columns={versionColumns} rowKey=\"id\" size=\"small\" pagination={false} />,\r\n            },\r\n            {\r\n              key: 'js', label: '生成的JavaScript',\r\n              children: <pre style={{ background: '#f5f5f5', padding: 16, borderRadius: 8, overflow: 'auto' }}>{detail?.generated_js || '// 未生成'}</pre>,\r\n            },\r\n          ] : []),\r\n        ]} />\r\n      </Card>\r\n\r\n      {/* 版本详情弹窗 */}\r\n      <Modal\r\n        title={`版本 v${selectedVersion?.version || ''} 配置详情`}\r\n        open={versionDetailVisible}\r\n        onCancel={() => { setVersionDetailVisible(false); setSelectedVersion(null); }}\r\n        footer={[\r\n          <Button key=\"apply\" type=\"primary\" onClick={() => { if (selectedVersion) { handleApplyVersion(selectedVersion); setVersionDetailVisible(false); } }}>\r\n            应用此版本\r\n          </Button>,\r\n          <Button key=\"close\" onClick={() => { setVersionDetailVisible(false); setSelectedVersion(null); }}>关闭</Button>,\r\n        ]}\r\n        width={700}\r\n      >\r\n        {selectedVersion && (\r\n          <div>\r\n            <Descriptions column={2} size=\"small\" bordered style={{ marginBottom: 16 }}>\r\n              <Descriptions.Item label=\"版本号\">v{selectedVersion.version}</Descriptions.Item>\r\n              <Descriptions.Item label=\"状态\">\r\n                <Tag color={selectedVersion.status === 'PUBLISHED' ? 'success' : selectedVersion.status === 'DRAFT' ? 'default' : 'processing'}>\r\n                  {selectedVersion.status}\r\n                </Tag>\r\n              </Descriptions.Item>\r\n              <Descriptions.Item label=\"创建者\">{selectedVersion.created_by}</Descriptions.Item>\r\n              <Descriptions.Item label=\"创建时间\">{selectedVersion.created_at ? new Date(selectedVersion.created_at * 1000).toLocaleString() : '-'}</Descriptions.Item>\r\n              <Descriptions.Item label=\"校验和\" span={2}><Text code>{selectedVersion.checksum}</Text></Descriptions.Item>\r\n            </Descriptions>\r\n            <Divider orientation=\"left\" plain>规则定义</Divider>\r\n            <pre style={{ background: '#f6f8fa', padding: 16, borderRadius: 8, border: '1px solid #d0d7de', fontSize: 13, fontFamily: 'monospace', maxHeight: 400, overflow: 'auto' }}>\r\n              {typeof selectedVersion.definition === 'string' ? selectedVersion.definition : JSON.stringify(selectedVersion.definition, null, 2)}\r\n            </pre>\r\n            {selectedVersion.generated_js && (\r\n              <>\r\n                <Divider orientation=\"left\" plain>生成的 JavaScript</Divider>\r\n                <pre style={{ background: '#f5f5f5', padding: 16, borderRadius: 8, fontSize: 12, fontFamily: 'monospace', maxHeight: 200, overflow: 'auto' }}>\r\n                  {selectedVersion.generated_js}\r\n                </pre>\r\n              </>\r\n            )}\r\n          </div>\r\n        )}\r\n      </Modal>\r\n\r\n      {/* 测试弹窗 */}\r\n      <Modal\r\n        title=\"测试规则\"\r\n        open={testModalVisible}\r\n        onCancel={() => { setTestModalVisible(false); setTestResult(null); }}\r\n        onOk={handleTest}\r\n        okText=\"执行测试\"\r\n        width={800}\r\n      >\r\n        <div style={{ marginBottom: 16 }}>\r\n          <Alert\r\n            type=\"info\"\r\n            showIcon\r\n            style={{ marginBottom: 12 }}\r\n            message=\"测试数据格式说明\"\r\n            description={\r\n              <div>\r\n                <p>输入数组格式，每条记录包含：</p>\r\n                <ul>\r\n                  <li><Text code>starCode</Text> - 卫星代号</li>\r\n                  <li><Text code>paramCode</Text> - 参数代号（对应算法的 K01、K02 等字段）</li>\r\n                  <li><Text code>paramValue</Text> - 参数值</li>\r\n                  <li><Text code>gatherTime</Text> - 参数采集时间（格式: YYYY-MM-DD HH:mm:ss）</li>\r\n                </ul>\r\n                {kParams.length > 0 && (\r\n                  <p style={{ marginTop: 8 }}>\r\n                    当前算法的 K 参数：<Space>{kParams.map((kv) => <Tag key={kv.param_code} color=\"blue\">{kv.param_code}: {kv.label}</Tag>)}</Space>\r\n                  </p>\r\n                )}\r\n              </div>\r\n            }\r\n          />\r\n          <div style={{ marginBottom: 8 }}>\r\n            <Space>\r\n              <Text strong>测试数据 (JSON 数组):</Text>\r\n              <Button size=\"small\" onClick={() => {\r\n                const targetObj = form.getFieldValue('target_object') || '';\r\n                setTestDataJson(generateTestTemplate(kParams, targetObj));\r\n              }}>重新生成模板</Button>\r\n            </Space>\r\n          </div>\r\n          <TextArea\r\n            value={testDataJson}\r\n            onChange={(e) => setTestDataJson(e.target.value)}\r\n            rows={8}\r\n            style={{ fontFamily: 'monospace', fontSize: 12 }}\r\n          />\r\n        </div>\r\n        {testResult && (\r\n          <Card size=\"small\" title=\"测试结果\">\r\n            <Descriptions column={1} size=\"small\">\r\n              <Descriptions.Item label=\"匹配\">\r\n                <Tag color={testResult.result.matched ? 'green' : 'default'}>{testResult.result.matched ? '是' : '否'}</Tag>\r\n              </Descriptions.Item>\r\n              <Descriptions.Item label=\"代码\">{testResult.result.code}</Descriptions.Item>\r\n              <Descriptions.Item label=\"消息\">{testResult.result.message}</Descriptions.Item>\r\n            </Descriptions>\r\n            {testResult.result.details && (\r\n              <>\r\n                <Divider style={{ margin: '12px 0' }} />\r\n                <Text strong>详情:</Text>\r\n                <pre style={{ background: '#f5f5f5', padding: 8, marginTop: 8, fontSize: 12 }}>\r\n                  {JSON.stringify(testResult.result.details, null, 2)}\r\n                </pre>\r\n              </>\r\n            )}\r\n          </Card>\r\n        )}\r\n      </Modal>\r\n    </div>\r\n  );\r\n};\r\n\r\nexport default RuleSetDetailPage;\r\n",
+      "__isJSFile": true,
+      "__absFile": "D:/UseWorkSpace/WorkspaceForGo/sat-telemetry-eval/frontend/src/modules/ruleengine/pages/RuleSetDetailPage.tsx"
+    }
+  },
+  "apiRoutes": {},
+  "hasSrcDir": true,
+  "npmClient": "cnpm",
+  "umi": {
+    "version": "4.6.61",
+    "name": "Umi",
+    "importSource": "umi",
+    "cliName": "umi"
+  },
+  "bundleStatus": {
+    "done": false
+  },
+  "react": {
+    "version": "18.3.1",
+    "path": "D:\\UseWorkSpace\\WorkspaceForGo\\sat-telemetry-eval\\frontend\\node_modules\\react"
+  },
+  "react-dom": {
+    "version": "18.3.1",
+    "path": "D:\\UseWorkSpace\\WorkspaceForGo\\sat-telemetry-eval\\frontend\\node_modules\\react-dom"
+  },
+  "appJS": {
+    "path": "D:\\UseWorkSpace\\WorkspaceForGo\\sat-telemetry-eval\\frontend\\src\\app.tsx",
+    "exports": [
+      "onRouteChange",
+      "rootContainer"
+    ]
+  },
+  "locale": "zh-CN",
+  "globalCSS": [],
+  "globalJS": [
+    "D:\\UseWorkSpace\\WorkspaceForGo\\sat-telemetry-eval\\frontend\\src\\global.tsx"
+  ],
+  "overridesCSS": [],
+  "bundler": "webpack",
+  "git": {
+    "originUrl": "https://github.com/SpaceView2019/sat-telemetry-eval.git"
+  },
+  "framework": "react",
+  "typescript": {
+    "tsVersion": "5.9.3",
+    "tslibVersion": "2.8.1"
+  },
+  "faviconFiles": []
+}
