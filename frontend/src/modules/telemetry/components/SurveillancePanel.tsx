@@ -1,6 +1,7 @@
 import { useState, useMemo, useCallback, useEffect } from 'react';
 import { Tabs, Checkbox, Tag } from 'antd';
 import { useTelemetryStore } from '../store';
+import type { SatelliteOption } from '../store';
 import type { InstructionData, FrameInterruptData } from '../types';
 import styles from '../pages/TelemetryPage.module.css';
 
@@ -8,20 +9,33 @@ import styles from '../pages/TelemetryPage.module.css';
  * 监视面板 - 对齐 Vue Surveillance.vue
  * 可折叠面板 + 卫星 Checkbox 栏 + Tabs（监视信息 + 帧中断报警）
  */
-const SurveillancePanel: React.FC = () => {
+interface SurveillancePanelProps {
+  selectedSatelliteList: SatelliteOption[];
+}
+
+const SurveillancePanel: React.FC<SurveillancePanelProps> = ({ selectedSatelliteList }) => {
   const [currentTab, setCurrentTab] = useState('1');
 
   const surveillanceData = useTelemetryStore((s) => s.surveillanceData);
   const frameInterruptData = useTelemetryStore((s) => s.frameInterruptAlarmData);
-  const selectedSatelliteList = useTelemetryStore((s) => s.selectedSatelliteList);
 
   // 卫星 Checkbox 状态
   const [checkedSatIds, setCheckedSatIds] = useState<string[]>([]);
 
-  // 当卫星列表变化时默认全选
+  // 当卫星列表变化时，自动勾上新增的卫星
   useEffect(() => {
-    if (checkedSatIds.length === 0 && selectedSatelliteList.length > 0) {
+    if (selectedSatelliteList.length === 0) return;
+    if (checkedSatIds.length === 0) {
+      // 首次加载：全选
       setCheckedSatIds(selectedSatelliteList.map((s) => s.value));
+    } else {
+      // 后续变化：将新增的卫星 ID 追加到已选列表
+      const newIds = selectedSatelliteList
+        .map((s) => s.value)
+        .filter((id) => !checkedSatIds.includes(id));
+      if (newIds.length > 0) {
+        setCheckedSatIds((prev) => [...prev, ...newIds]);
+      }
     }
   }, [selectedSatelliteList]); // eslint-disable-line react-hooks/exhaustive-deps
 

@@ -1,10 +1,10 @@
 import { useMemo, useRef, useState, useEffect, useCallback } from "react";
 import { Table, Checkbox } from "antd";
 import type { ColumnsType } from "antd/es/table";
-import { useTelemetryStore, type SatelliteOption } from "../store";
-import type { AITParamDataItem } from "../types";
+import { useTelemetryStore } from "../store";
+import { useShallow } from "zustand/react/shallow";
+import type { AITParamDataItem, AITMessageData } from "../types";
 import type { WindowConfig } from "./DragSplit/types";
-import type { PackageParamGroup } from "../types";
 import styles from "../pages/TelemetryPage.module.css";
 
 interface WindowContentProps {
@@ -29,13 +29,58 @@ interface ParamRow {
  */
 const WindowContent: React.FC<WindowContentProps> = ({ win }) => {
   const selectedPackages = useTelemetryStore((s) => s.selectedPackages);
-  const dataMap = useTelemetryStore((s) => s.dataMap);
-  const MSGMap = useTelemetryStore((s) => s.MSGMap);
   const showType = useTelemetryStore((s) => s.showType);
   const selectedSatelliteList = useTelemetryStore(
     (s) => s.selectedSatelliteList,
   );
   const updateDataMap = useTelemetryStore((s) => s.updateDataMap);
+
+  // 当前窗口的包数据
+  const currentPack = useMemo(() => {
+    for (const group of selectedPackages) {
+      const pkg = group.packageGroups.find((p) => p.pkgCode === win.value);
+      if (pkg) return pkg;
+    }
+    return null;
+  }, [selectedPackages, win.value]);
+
+  // 当前包的卫星 ID 列表（有 pkgId 映射的卫星）
+  const availableSatellites = useMemo(() => {
+    if (!currentPack?.pkgId) return [];
+    const ids = Object.keys(currentPack.pkgId);
+    return selectedSatelliteList.filter((sat) => ids.includes(sat.value));
+  }, [currentPack, selectedSatelliteList]);
+
+  // === 选择性订阅：仅订阅当前窗口相关的 MSGMap 条目 ===
+  const pkgIdValues = useMemo(
+    () => (currentPack?.pkgId ? Object.values(currentPack.pkgId) : []),
+    [currentPack],
+  );
+
+  // === 选择性订阅：从 dataMapByPkg 收集当前窗口所有 pkgId 对应的数据 ===
+  // dataMapByPkg 的 key 是 pkgId（如 "1245707_AD"），与 currentPack.pkgId[satId] 一致
+  const scopedDataMap = useTelemetryStore(
+    useShallow((s) => {
+      const result: Record<string, AITParamDataItem> = {};
+      for (const pkgId of pkgIdValues) {
+        const pkgData = s.dataMapByPkg[pkgId];
+        if (pkgData) {
+          Object.assign(result, pkgData);
+        }
+      }
+      return result;
+    }),
+  );
+
+  const scopedMSGMap = useTelemetryStore(
+    useShallow((s) => {
+      const result: Record<string, AITMessageData> = {};
+      for (const pkgId of pkgIdValues) {
+        if (s.MSGMap[pkgId]) result[pkgId] = s.MSGMap[pkgId];
+      }
+      return result;
+    }),
+  );
 
   // 容器尺寸
   const containerRef = useRef<HTMLDivElement>(null);
@@ -55,22 +100,6 @@ const WindowContent: React.FC<WindowContentProps> = ({ win }) => {
     observer.observe(el);
     return () => observer.disconnect();
   }, []);
-
-  // 当前窗口的包数据
-  const currentPack = useMemo(() => {
-    for (const group of selectedPackages) {
-      const pkg = group.packageGroups.find((p) => p.pkgCode === win.value);
-      if (pkg) return pkg;
-    }
-    return null;
-  }, [selectedPackages, win.value]);
-
-  // 当前包的卫星 ID 列表（有 pkgId 映射的卫星）
-  const availableSatellites = useMemo(() => {
-    if (!currentPack?.pkgId) return [];
-    const ids = Object.keys(currentPack.pkgId);
-    return selectedSatelliteList.filter((sat) => ids.includes(sat.value));
-  }, [currentPack, selectedSatelliteList]);
 
   // 卫星 Checkbox 状态
   const [checkedSatIds, setCheckedSatIds] = useState<string[]>([]);
@@ -106,29 +135,16 @@ const WindowContent: React.FC<WindowContentProps> = ({ win }) => {
     if (!currentPack?.paramList) return [];
 
     return currentPack.paramList.map((item, idx) => {
-      // 后端 paramId 映射: { satID: "satID_paramCode" }
+      // 后端 paramIdMap 值已经是 dataMap key 格式: "satID_pkgCode_paramId"
+      // 直接使用，无需转换（pkgCode 已包含在值中）
       const rawMap: Record<string, string> =
         item.paramIdMap || (item as any).paramId || {};
-
-      // 转换为 dataMap key 格式: { satID: "satID_pkgCode_paramCode" }
-      // pkgCode = paramCode 前 2 字符（与后端 GetPKGCode / WS packageID 一致）
-      const transformedMap: Record<string, string> = {};
-      for (const [satId, value] of Object.entries(rawMap)) {
-        const parts = value.split("_"); // ["satID", "paramCode"]
-        if (parts.length >= 2) {
-          const paramCode = parts.slice(1).join("_");
-          const pkgCode = paramCode.substring(0, 2);
-          transformedMap[satId] = `${satId}_${pkgCode}_${paramCode}`;
-        } else {
-          transformedMap[satId] = value;
-        }
-      }
 
       return {
         _key: `${win.value}_${idx}`,
         pc: item.pc,
         pn: item.pn,
-        paramIdMap: transformedMap,
+        paramIdMap: rawMap,
       };
     });
   }, [currentPack, win.value]);
@@ -139,7 +155,7 @@ const WindowContent: React.FC<WindowContentProps> = ({ win }) => {
     for (const row of tableData) {
       if (!row.paramIdMap) continue;
       for (const pid of Object.values(row.paramIdMap)) {
-        if (!dataMap[pid]) {
+        if (!scopedDataMap[pid]) {
           defaults[pid] = { paramValue: "-", rawValue: "" };
         }
       }
@@ -191,7 +207,7 @@ const WindowContent: React.FC<WindowContentProps> = ({ win }) => {
     // 动态卫星列
     for (const sat of checkedSatellites) {
       const pkgId = currentPack?.pkgId?.[sat.value] || "";
-      const satelliteTime = MSGMap[pkgId]?.satelliteTime || "-";
+      const satelliteTime = scopedMSGMap[pkgId]?.satelliteTime || "-";
 
       cols.push({
         title: (
@@ -204,14 +220,11 @@ const WindowContent: React.FC<WindowContentProps> = ({ win }) => {
         width: 160,
         align: "center",
         render: (_: unknown, row: ParamRow) => {
-          // paramIdMap value 格式: "pkgCode_paramCode"，与 dataMap key 完全一致
+          // paramIdMap value 格式: "satelliteId_pkgCode_paramId"，与 dataMap key 完全一致
           const dataMapKey = row.paramIdMap?.[sat.value];
           if (!dataMapKey) return "-";
 
-          console.log(dataMapKey, "dataMapKey");
-          console.log(dataMap, "dataMap");
-
-          const data = dataMap[dataMapKey];
+          const data = scopedDataMap[dataMapKey];
           if (!data) return "-";
 
           let value = "-";
@@ -228,7 +241,7 @@ const WindowContent: React.FC<WindowContentProps> = ({ win }) => {
     }
 
     return cols;
-  }, [checkedSatellites, currentPack, MSGMap, dataMap, showType]);
+  }, [checkedSatellites, currentPack, scopedMSGMap, scopedDataMap, showType]);
 
   if (!currentPack) {
     return (
@@ -249,7 +262,7 @@ const WindowContent: React.FC<WindowContentProps> = ({ win }) => {
               indeterminate={isIndeterminate}
               onChange={handleCheckAll}
             >
-              全选
+              全选 
             </Checkbox>
             <div className={styles.checkboxGroup}>
               {availableSatellites.map((sat) => (

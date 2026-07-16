@@ -337,7 +337,7 @@ const DragSplitContainer = forwardRef<DragSplitHandle, DragSplitContainerProps>(
     }
 
     return (
-      <div style={{ height: '100%', width: '100%' }}>
+      <div style={{ height: '100%', width: '100%', minWidth: 0, overflow: 'hidden' }}>
         <SplitPane
           node={layout}
           windowConfigs={windowConfigs}

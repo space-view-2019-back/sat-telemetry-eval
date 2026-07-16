@@ -1,0 +1,198 @@
+/* AIT 多星遥测 FlexLayout 页面 - 样式 */
+
+.flexPage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 56px);
+  min-height: 0;
+  min-width: 0;
+  width: 100%;
+  background: #f5f5f5;
+  gap: 0;
+}
+
+/* 工具栏 */
+.toolbar {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  min-height: 50px;
+  min-width: 0;
+  justify-content: space-between;
+  border-radius: 8px;
+  border: 1px solid #e8e8e8;
+  background: #fff;
+  padding: 10px 12px;
+  flex-shrink: 0;
+  margin-bottom: 10px;
+  gap: 12px;
+}
+
+.toolbarItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.toolbarLabel {
+  font-size: 12px;
+  color: rgba(0, 0, 0, 0.65);
+  white-space: nowrap;
+  flex-shrink: 0;
+  background: rgba(0, 0, 0, 0.88);
+  color: #fff;
+  padding: 2px 8px;
+  border-radius: 4px;
+  min-width: 50px;
+  text-align: center;
+}
+
+.toolbarControl {
+  display: flex;
+  align-items: center;
+}
+
+/* 主内容区：左侧参数包 + 右侧区域 */
+.contentArea {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  gap: 10px;
+}
+
+/* 左侧参数包面板 */
+.leftPanel {
+  width: 280px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  border: 1px solid #f0f0f0;
+  background: #fff;
+  overflow: hidden;
+}
+
+/* 右侧区域：flexlayout + 底部监视面板 */
+.rightArea {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  gap: 2px;
+}
+
+/* flexlayout 布局区域 */
+.layoutArea {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 8px;
+  border: 1px solid #f0f0f0;
+  background: #fff;
+}
+
+/* 底部监视面板 */
+.bottomPanel {
+  flex-shrink: 0;
+  border-radius: 8px;
+  border: 1px solid #f0f0f0;
+  background: #fff;
+  overflow: hidden;
+}
+
+/* 拖拽手柄 */
+.dragHandle {
+  height: 6px;
+  flex-shrink: 0;
+  cursor: ns-resize;
+  background: transparent;
+  position: relative;
+  transition: background 0.2s;
+}
+
+.dragHandle:hover {
+  background: #1890ff;
+  opacity: 0.3;
+}
+
+/* PackageList 容器 */
+.packageListWrap {
+  height: 100%;
+  overflow: hidden;
+}
+
+/* 占位符 */
+.placeholder {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  width: 100%;
+}
+
+.placeholder div {
+  font-size: 12px;
+  color: rgba(0, 0, 0, 0.45);
+}
+
+/* === flexlayout 样式覆盖 === */
+
+/* 整体背景 */
+.layoutArea :global(.flexlayout__layout) {
+  background: #fff;
+}
+
+/* TabSet 标题栏 */
+.layoutArea :global(.flexlayout__tabset) {
+  background: #fafafa;
+}
+
+.layoutArea :global(.flexlayout__tabset_header) {
+  background: #fafafa;
+  border-bottom: 1px solid #e8e8e8;
+}
+
+/* Tab 按钮 */
+.layoutArea :global(.flexlayout__tab_button) {
+  font-size: 12px;
+  padding: 4px 8px;
+}
+
+.layoutArea :global(.flexlayout__tab_button--selected) {
+  background: #fff;
+  color: rgba(0, 0, 0, 0.88);
+}
+
+/* Splitter 拖拽条 */
+.layoutArea :global(.flexlayout__splitter) {
+  background: transparent;
+}
+
+.layoutArea :global(.flexlayout__splitter:hover) {
+  background: #1890ff;
+}
+
+/* 中央 Tab 关闭按钮 */
+.layoutArea :global(.flexlayout__tabset) :global(.flexlayout__tab_button_trailing) {
+  opacity: 0.45;
+  transition: opacity 0.2s;
+}
+
+.layoutArea :global(.flexlayout__tabset) :global(.flexlayout__tab_button_trailing:hover) {
+  opacity: 1;
+}
+
+/* flexlayout 内部元素宽度约束：防止表格内容撑开容器 */
+.layoutArea :global(.flexlayout__layout),
+.layoutArea :global(.flexlayout__layout) > div,
+.layoutArea :global(.flexlayout__tabset),
+.layoutArea :global(.flexlayout__tabset_content),
+.layoutArea :global(.flexlayout__tab),
+.layoutArea :global(.flexlayout__tab > div) {
+  min-width: 0;
+  overflow: hidden;
+}

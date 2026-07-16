@@ -37,6 +37,8 @@ interface TelemetryState {
   telemetryType: boolean;
   /** 参数实时数据映射：paramId → { paramValue, rawValue } */
   dataMap: Record<string, AITParamDataItem>;
+  /** 按 pkgCode 索引的 dataMap 分区（用于窗口选择性订阅） */
+  dataMapByPkg: Record<string, Record<string, AITParamDataItem>>;
   /** 包消息映射：packageId → 完整 WS 消息 */
   MSGMap: Record<string, AITMessageData>;
   /** 卫星 ID → 卫星选项信息映射 */
@@ -63,10 +65,15 @@ interface TelemetryState {
   setSatelliteIds: (ids: string[][]) => void;
   setTelemetryType: (isRealtime: boolean) => void;
   /** 批量更新 dataMap（WS 数据到达时调用） */
-  updateDataMap: (updates: Record<string, AITParamDataItem>) => void;
+  updateDataMap: (updates: Record<string, AITParamDataItem>, pkgCode?: string) => void;
   /** 更新 MSGMap（WS 消息到达时调用） */
   updateMSGMap: (packageId: string, data: AITMessageData) => void;
-  /** 清空 dataMap 和 MSGMap（遥测类型切换时调用） */
+  /** 合并更新 dataMap + MSGMap + dataMapByPkg（单次 store 变更，高性能版） */
+  updateAITData: (
+    dataMapUpdates: Record<string, AITParamDataItem>,
+    msgUpdates: Record<string, AITMessageData>,
+  ) => void;
+  /** 清空 dataMap、MSGMap 和 dataMapByPkg（遥测类型切换时调用） */
   clearRealtimeMaps: () => void;
   setSatelliteIdMap: (map: Record<string, SatelliteOption>) => void;
   setSelectedSatelliteList: (list: SatelliteOption[]) => void;
@@ -92,6 +99,7 @@ export const useTelemetryStore = create<TelemetryState>()(
       satelliteIds: [],
       telemetryType: true,
       dataMap: {},
+      dataMapByPkg: {},
       MSGMap: {},
       satelliteIdMap: {},
       selectedSatelliteList: [],
@@ -129,15 +137,55 @@ export const useTelemetryStore = create<TelemetryState>()(
       // === AIT 新增 Actions ===
       setSatelliteIds: (ids) => set({ satelliteIds: ids }),
       setTelemetryType: (isRealtime) => set({ telemetryType: isRealtime }),
-      updateDataMap: (updates) =>
-        set((state) => ({
-          dataMap: { ...state.dataMap, ...updates },
-        })),
+      updateDataMap: (updates, pkgCode?) =>
+        set((state) => {
+          const newDataMap = { ...state.dataMap, ...updates };
+          const newByPkg = { ...state.dataMapByPkg };
+          if (pkgCode && Object.keys(updates).length > 0) {
+            newByPkg[pkgCode] = { ...(newByPkg[pkgCode] || {}), ...updates };
+          }
+          return { dataMap: newDataMap, dataMapByPkg: newByPkg };
+        }),
       updateMSGMap: (packageId, data) =>
         set((state) => ({
           MSGMap: { ...state.MSGMap, [packageId]: data },
         })),
-      clearRealtimeMaps: () => set({ dataMap: {}, MSGMap: {} }),
+      updateAITData: (dataMapUpdates, msgUpdates) =>
+        set((state) => {
+          const newDataMap = { ...state.dataMap, ...dataMapUpdates };
+          const newMSGMap = { ...state.MSGMap, ...msgUpdates };
+          // 按 packageId (pkgId) 分组更新 dataMapByPkg 索引
+          // 使用 packageId 作为 key（如 "1245707_AD"），与 currentPack.pkgId[satId] 保持一致
+          const newByPkg = { ...state.dataMapByPkg };
+          const groupedByPkgId: Record<string, Record<string, AITParamDataItem>> = {};
+          for (const [key, value] of Object.entries(dataMapUpdates)) {
+            // key 格式: "satelliteId_pkgCode_paramId"
+            // 通过匹配 msgUpdates 中的 packageId 来确定归属
+            let matchedPkgId: string | undefined;
+            for (const [packageId, msgData] of Object.entries(msgUpdates)) {
+              const satId = msgData.satelliteId;
+              // 情况1: packageId 包含 satelliteId 前缀（如 "1245707_AD"）
+              if (satId && packageId.startsWith(`${satId}_`) && key.startsWith(`${packageId}_`)) {
+                matchedPkgId = packageId;
+                break;
+              }
+              // 情况2: packageId 不含 satelliteId 前缀（如 "AD"），用 "satId_pkgId_" 匹配
+              if (satId && key.startsWith(`${satId}_${packageId}_`)) {
+                matchedPkgId = `${satId}_${packageId}`;
+                break;
+              }
+            }
+            if (matchedPkgId) {
+              if (!groupedByPkgId[matchedPkgId]) groupedByPkgId[matchedPkgId] = {};
+              groupedByPkgId[matchedPkgId][key] = value;
+            }
+          }
+          for (const [pkgId, pkgUpdates] of Object.entries(groupedByPkgId)) {
+            newByPkg[pkgId] = { ...(newByPkg[pkgId] || {}), ...pkgUpdates };
+          }
+          return { dataMap: newDataMap, MSGMap: newMSGMap, dataMapByPkg: newByPkg };
+        }),
+      clearRealtimeMaps: () => set({ dataMap: {}, MSGMap: {}, dataMapByPkg: {} }),
       setSatelliteIdMap: (map) => set({ satelliteIdMap: map }),
       setSelectedSatelliteList: (list) => set({ selectedSatelliteList: list }),
       setSubscribedPackages: (packages) => set({ subscribedPackages: packages }),

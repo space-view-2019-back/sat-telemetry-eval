@@ -40,6 +40,32 @@ const PackageList: React.FC<PackageListProps> = ({
       try {
         const data = await fetchParamGroups(satelliteIds, true);
         setParamGroups(data);
+
+        // 同步刷新 selectedPackages：用 API 返回的新鲜 pkgId/paramList 替换旧数据
+        // （新增卫星后，旧 selectedPackages 中的 pkgId 不含新卫星映射，
+        //   导致 WindowContent.availableSatellites 过滤掉新卫星）
+        const currentSelected = useTelemetryStore.getState().selectedPackages;
+        if (currentSelected.length > 0) {
+          const freshSelected: ParamGroupRes[] = [];
+          for (const group of currentSelected) {
+            const freshPkgs: PackageGroup[] = [];
+            for (const pkg of group.packageGroups) {
+              for (const freshGroup of data) {
+                const freshPkg = freshGroup.packageGroups.find(
+                  (fp) => fp.pkgCode === pkg.pkgCode,
+                );
+                if (freshPkg) {
+                  freshPkgs.push(freshPkg);
+                  break;
+                }
+              }
+            }
+            if (freshPkgs.length > 0) {
+              freshSelected.push({ ...group, packageGroups: freshPkgs });
+            }
+          }
+          onSelectionChange(freshSelected);
+        }
       } catch (err) {
         const msg = err instanceof Error ? err.message : "加载参数包失败";
         console.error("[PackageList]", msg);
