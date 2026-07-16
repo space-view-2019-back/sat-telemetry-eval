@@ -66,7 +66,11 @@ const TelemetryFlexPage: React.FC = () => {
   const setSelectedSatelliteList = useTelemetryStore((s) => s.setSelectedSatelliteList);
 
   // === flexlayout Model ===
-  const [model] = useState(() => Model.fromJson(FLEX_LAYOUT_JSON));
+  const [model, setModel] = useState(() => Model.fromJson(FLEX_LAYOUT_JSON));
+
+  // 用 ref 追踪当前 model，避免 Tab 同步 effect 对 model 的直接依赖导致无限循环
+  const modelRef = useRef(model);
+  modelRef.current = model;
 
   // pkgCode → flexlayout tabId 映射
   const tabMapRef = useRef<Map<string, string>>(new Map());
@@ -174,7 +178,11 @@ const TelemetryFlexPage: React.FC = () => {
   useFrameInterruptWebSocket(activeSatIds);
 
   // === 动态 Tab 同步：selectedPackages → flexlayout Tabs ===
+  // 注意：通过 modelRef 读取 model，避免将 model 放入依赖数组
+  // （setModel 重置模型后若 effect 因 model 变化再次触发，会产生无限循环）
   useEffect(() => {
+    const m = modelRef.current;
+
     // 计算当前应有的 pkgCode 集合
     const currentPkgCodes = new Set<string>();
     for (const group of selectedPackages) {
@@ -183,13 +191,20 @@ const TelemetryFlexPage: React.FC = () => {
       }
     }
 
+    // 当所有包被清空时，重置布局模型以清除所有空 tabset 容器
+    if (currentPkgCodes.size === 0) {
+      tabMapRef.current.clear();
+      setModel(Model.fromJson(JSON.parse(JSON.stringify(FLEX_LAYOUT_JSON))));
+      return;
+    }
+
     // 已存在的 tab pkgCode 集合
     const existingPkgCodes = new Set(tabMapRef.current.keys());
 
     // 新增：在 selectedPackages 中但不在 flexlayout 中
     for (const pkgCode of currentPkgCodes) {
       if (!existingPkgCodes.has(pkgCode)) {
-        const tabNode = model.doAction(
+        const tabNode = m.doAction(
           Actions.addTab(
             {
               name: pkgCode,
@@ -213,11 +228,12 @@ const TelemetryFlexPage: React.FC = () => {
     // 移除：在 flexlayout 中但不在 selectedPackages 中
     for (const [pkgCode, tabId] of tabMapRef.current) {
       if (!currentPkgCodes.has(pkgCode)) {
-        model.doAction(Actions.deleteTab(tabId));
+        m.doAction(Actions.deleteTab(tabId));
         tabMapRef.current.delete(pkgCode);
       }
     }
-  }, [selectedPackages, model]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selectedPackages]);
 
   // === 清理空的 tabset（保留 main_tabset） ===
   const cleanupEmptyTabsets = useCallback(() => {
