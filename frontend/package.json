@@ -11,6 +11,7 @@
     "@ant-design/icons": "^5.2.6",
     "@ant-design/pro-components": "^2.6.48",
     "@umijs/max": "4.6.61",
+    "@xyflow/react": "^12.11.2",
     "ahooks": "^3.7.8",
     "antd": "^5.12.8",
     "dayjs": "^1.11.10",

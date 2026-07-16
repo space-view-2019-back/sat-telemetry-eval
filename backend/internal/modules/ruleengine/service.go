@@ -156,6 +156,9 @@ func (s *Service) SaveDraft(ctx context.Context, code string, req *SaveDraftRequ
 			TargetObject:  req.TargetObject,
 			Status:        string(RuleSetStatusDisabled),
 		}
+		if req.ConsecutiveCount != nil {
+			rs.ConsecutiveCount = *req.ConsecutiveCount
+		}
 		if rs.Name == "" {
 			rs.Name = code
 		}
@@ -178,6 +181,9 @@ func (s *Service) SaveDraft(ctx context.Context, code string, req *SaveDraftRequ
 		}
 		if req.TargetObject != "" {
 			rs.TargetObject = req.TargetObject
+		}
+		if req.ConsecutiveCount != nil {
+			rs.ConsecutiveCount = *req.ConsecutiveCount
 		}
 		if err := s.repo.UpdateRuleSet(ctx, rs); err != nil {
 			return err
@@ -615,16 +621,17 @@ func (s *Service) EvaluateBatch(ctx context.Context, req *EvaluateBatchRequest) 
 
 func toRuleSetResponse(rs *RuleSet) *RuleSetResponse {
 	return &RuleSetResponse{
-		ID:             rs.ID,
-		Code:           rs.Code,
-		Name:           rs.Name,
-		AlgorithmCode:  rs.AlgorithmCode,
-		RuleType:       rs.RuleType,
-		TargetObject:   rs.TargetObject,
-		CurrentVersion: rs.CurrentVersion,
-		Status:         rs.Status,
-		CreatedAt:      rs.CreatedAt.Unix(),
-		UpdatedAt:      rs.UpdatedAt.Unix(),
+		ID:               rs.ID,
+		Code:             rs.Code,
+		Name:             rs.Name,
+		AlgorithmCode:    rs.AlgorithmCode,
+		RuleType:         rs.RuleType,
+		TargetObject:     rs.TargetObject,
+		ConsecutiveCount: rs.ConsecutiveCount,
+		CurrentVersion:   rs.CurrentVersion,
+		Status:           rs.Status,
+		CreatedAt:        rs.CreatedAt.Unix(),
+		UpdatedAt:        rs.UpdatedAt.Unix(),
 	}
 }
 
@@ -723,4 +730,384 @@ func extractParamCodes(algoCode algorithm.AlgorithmCode, defJSON string, registr
 		return ""
 	}
 	return strings.Join(parts, ", ")
+}
+
+// ==================== 条件组合 ====================
+
+// ListConditionGroups 获取条件组合列表
+func (s *Service) ListConditionGroups(ctx context.Context, req *ConditionGroupListRequest) (*ConditionGroupListResponse, error) {
+	list, total, err := s.repo.ListConditionGroups(ctx, req.Status, req.Page, req.PageSize)
+	if err != nil {
+		return nil, err
+	}
+
+	resp := &ConditionGroupListResponse{
+		List:  make([]*ConditionGroupResponse, 0, len(list)),
+		Total: total,
+		Page:  req.Page,
+		Limit: req.PageSize,
+	}
+	for _, cg := range list {
+		var expr interface{}
+		json.Unmarshal([]byte(cg.Expression), &expr)
+		resp.List = append(resp.List, &ConditionGroupResponse{
+			ID:           cg.ID,
+			Code:         cg.Code,
+			Name:         cg.Name,
+			RuleType:     cg.RuleType,
+			TargetObject: cg.TargetObject,
+			Expression:   expr,
+			Status:       cg.Status,
+			CreatedAt:    cg.CreatedAt.Unix(),
+			UpdatedAt:    cg.UpdatedAt.Unix(),
+		})
+	}
+	return resp, nil
+}
+
+// SaveConditionGroup 保存条件组合（创建或更新）
+func (s *Service) SaveConditionGroup(ctx context.Context, code string, req *SaveConditionGroupRequest) error {
+	exprBytes, _ := json.Marshal(req.Expression)
+
+	cg, err := s.repo.GetConditionGroupByCode(ctx, code)
+	if err != nil {
+		// 不存在，创建
+		cg = &ConditionGroup{
+			Code:       code,
+			Name:       req.Name,
+			RuleType:   req.RuleType,
+			TargetObject: req.TargetObject,
+			Expression: string(exprBytes),
+			Status:     string(RuleSetStatusDisabled),
+		}
+		if cg.Name == "" {
+			cg.Name = code
+		}
+		_, err = s.repo.CreateConditionGroup(ctx, cg)
+		return err
+	}
+
+	// 更新已有
+	if req.Name != "" {
+		cg.Name = req.Name
+	}
+	if req.RuleType != "" {
+		cg.RuleType = req.RuleType
+	}
+	if req.TargetObject != "" {
+		cg.TargetObject = req.TargetObject
+	}
+	cg.Expression = string(exprBytes)
+	return s.repo.UpdateConditionGroup(ctx, cg)
+}
+
+// GetConditionGroup 获取条件组合详情
+func (s *Service) GetConditionGroup(ctx context.Context, code string) (*ConditionGroupResponse, error) {
+	cg, err := s.repo.GetConditionGroupByCode(ctx, code)
+	if err != nil {
+		return nil, err
+	}
+	var expr interface{}
+	json.Unmarshal([]byte(cg.Expression), &expr)
+	return &ConditionGroupResponse{
+		ID:           cg.ID,
+		Code:         cg.Code,
+		Name:         cg.Name,
+		RuleType:     cg.RuleType,
+		TargetObject: cg.TargetObject,
+		Expression:   expr,
+		Status:       cg.Status,
+		CreatedAt:    cg.CreatedAt.Unix(),
+		UpdatedAt:    cg.UpdatedAt.Unix(),
+	}, nil
+}
+
+// DeleteConditionGroup 删除条件组合
+func (s *Service) DeleteConditionGroup(ctx context.Context, code string) error {
+	return s.repo.DeleteConditionGroup(ctx, code)
+}
+
+// ToggleConditionGroupStatus 切换条件组合启用/禁用
+func (s *Service) ToggleConditionGroupStatus(ctx context.Context, code string) error {
+	cg, err := s.repo.GetConditionGroupByCode(ctx, code)
+	if err != nil {
+		return err
+	}
+	newStatus := string(RuleSetStatusEnabled)
+	if cg.Status == string(RuleSetStatusEnabled) {
+		newStatus = string(RuleSetStatusDisabled)
+	}
+	return s.repo.UpdateConditionGroupStatus(ctx, code, newStatus)
+}
+
+// EvaluateConditionGroup 评估条件组合：支持树格式和流程图格式
+func (s *Service) EvaluateConditionGroup(ctx context.Context, req *EvaluateConditionGroupRequest) (*EvaluateConditionGroupResponse, error) {
+	cg, err := s.repo.GetConditionGroupByCode(ctx, req.ConditionGroupCode)
+	if err != nil {
+		return nil, err
+	}
+
+	snapshot := s.snapshot.Get()
+
+	var expr map[string]interface{}
+	if err := json.Unmarshal([]byte(cg.Expression), &expr); err != nil {
+		return nil, fmt.Errorf("解析条件组合表达式失败: %w", err)
+	}
+
+	var result *algorithm.EvalResult
+
+	// 判断是流程图格式(nodes+edges)还是树格式(children)
+	if _, hasNodes := expr["nodes"]; hasNodes {
+		result = s.evaluateFlowGraph(expr, snapshot, req.Facts)
+	} else {
+		result = s.evaluateConditionNode(expr, snapshot, req.Facts)
+	}
+
+	return &EvaluateConditionGroupResponse{Result: result}, nil
+}
+
+// evaluateFlowGraph 评估流程图格式的条件组合
+func (s *Service) evaluateFlowGraph(flow map[string]interface{}, snapshot *algorithm.EngineSnapshot, facts *algorithm.Facts) *algorithm.EvalResult {
+	nodes, _ := flow["nodes"].([]interface{})
+	edges, _ := flow["edges"].([]interface{})
+
+	// 构建节点索引
+	nodeMap := make(map[string]map[string]interface{})
+	for _, n := range nodes {
+		node, ok := n.(map[string]interface{})
+		if !ok {
+			continue
+		}
+		id, _ := node["id"].(string)
+		if id != "" {
+			nodeMap[id] = node
+		}
+	}
+
+	// 找到 END 节点，从 END 反向评估
+	var endID string
+	for id, node := range nodeMap {
+		if t, _ := node["type"].(string); t == "end" {
+			endID = id
+			break
+		}
+	}
+
+	if endID == "" {
+		return &algorithm.EvalResult{Matched: false, Code: "NO_END", Message: "流程缺少 END 节点"}
+	}
+
+	// 收集从 START 可达的节点（防止循环）
+	visited := make(map[string]*algorithm.EvalResult)
+
+	// 找到 START 节点
+	var startID string
+	for id, node := range nodeMap {
+		if t, _ := node["type"].(string); t == "start" {
+			startID = id
+			break
+		}
+	}
+
+	if startID == "" {
+		return &algorithm.EvalResult{Matched: false, Code: "NO_START", Message: "流程缺少 START 节点"}
+	}
+
+	return s.evaluateFlowNode(startID, nodeMap, edges, snapshot, facts, visited)
+}
+
+// evaluateFlowNode 评估单个流程节点
+func (s *Service) evaluateFlowNode(
+	nodeID string,
+	nodeMap map[string]map[string]interface{},
+	edges []interface{},
+	snapshot *algorithm.EngineSnapshot,
+	facts *algorithm.Facts,
+	cache map[string]*algorithm.EvalResult,
+) *algorithm.EvalResult {
+	if cached, ok := cache[nodeID]; ok {
+		return cached
+	}
+
+	node, ok := nodeMap[nodeID]
+	if !ok {
+		return &algorithm.EvalResult{Matched: false, Code: "NODE_NOT_FOUND", Message: fmt.Sprintf("节点不存在: %s", nodeID)}
+	}
+
+	nodeType, _ := node["type"].(string)
+
+	switch nodeType {
+	case "start":
+		for _, e := range edges {
+			edge, ok := e.(map[string]interface{})
+			if !ok {
+				continue
+			}
+			src, _ := edge["source"].(string)
+			if src == nodeID {
+				tgt, _ := edge["target"].(string)
+				return s.evaluateFlowNode(tgt, nodeMap, edges, snapshot, facts, cache)
+			}
+		}
+		return &algorithm.EvalResult{Matched: false, Code: "NO_OUTPUT", Message: "START 节点无输出连接"}
+
+	case "rule":
+		data, _ := node["data"].(map[string]interface{})
+		ruleCode, _ := data["rule_code"].(string)
+		if ruleCode == "" {
+			result := &algorithm.EvalResult{Matched: false, Code: "EMPTY_RULE", Message: "规则节点未配置"}
+			cache[nodeID] = result
+			return result
+		}
+		compiled, ok := snapshot.Rules[ruleCode]
+		if !ok {
+			result := &algorithm.EvalResult{Matched: false, Code: "RULE_NOT_FOUND", Message: fmt.Sprintf("规则不存在: %s", ruleCode)}
+			cache[nodeID] = result
+			return result
+		}
+		evalResult := compiled.Algorithm.Execute(facts)
+		cache[nodeID] = &evalResult
+		return &evalResult
+
+	case "logic":
+		data, _ := node["data"].(map[string]interface{})
+		operator, _ := data["operator"].(string)
+		if operator == "" {
+			operator = "AND"
+		}
+
+		// 收集所有输入节点的结果
+		var inputResults []*algorithm.EvalResult
+		for _, e := range edges {
+			edge, ok := e.(map[string]interface{})
+			if !ok {
+				continue
+			}
+			tgt, _ := edge["target"].(string)
+			if tgt == nodeID {
+				src, _ := edge["source"].(string)
+				r := s.evaluateFlowNode(src, nodeMap, edges, snapshot, facts, cache)
+				inputResults = append(inputResults, r)
+			}
+		}
+
+		if len(inputResults) == 0 {
+			return &algorithm.EvalResult{Matched: false, Code: "NO_INPUTS", Message: "逻辑节点无输入"}
+		}
+
+		matched := operator == "AND"
+		var messages []string
+		for _, r := range inputResults {
+			if operator == "AND" {
+				matched = matched && r.Matched
+			} else {
+				matched = matched || r.Matched
+			}
+			if r.Message != "" {
+				messages = append(messages, r.Message)
+			}
+		}
+
+		code := "CONDITION_MATCHED"
+		if !matched {
+			code = "CONDITION_NOT_MATCHED"
+		}
+
+		result := &algorithm.EvalResult{
+			Matched: matched,
+			Code:    code,
+			Message: strings.Join(messages, "; "),
+		}
+		cache[nodeID] = result
+		return result
+
+	case "end":
+		for _, e := range edges {
+			edge, ok := e.(map[string]interface{})
+			if !ok {
+				continue
+			}
+			tgt, _ := edge["target"].(string)
+			if tgt == nodeID {
+				src, _ := edge["source"].(string)
+				return s.evaluateFlowNode(src, nodeMap, edges, snapshot, facts, cache)
+			}
+		}
+		return &algorithm.EvalResult{Matched: false, Code: "NO_INPUT", Message: "END 节点无输入连接"}
+
+	default:
+		return &algorithm.EvalResult{Matched: false, Code: "UNKNOWN_TYPE", Message: fmt.Sprintf("未知节点类型: %s", nodeType)}
+	}
+}
+
+// evaluateConditionNode 递归评估条件节点
+func (s *Service) evaluateConditionNode(node map[string]interface{}, snapshot *algorithm.EngineSnapshot, facts *algorithm.Facts) *algorithm.EvalResult {
+	operator, _ := node["operator"].(string)
+	children, _ := node["children"].([]interface{})
+	nodeType, _ := node["type"].(string)
+
+	// 叶子节点：评估单个规则
+	if nodeType == "rule" {
+		ruleCode, _ := node["rule_code"].(string)
+		if ruleCode == "" {
+			return &algorithm.EvalResult{Matched: false, Code: "INVALID_NODE", Message: "条件节点缺少 rule_code"}
+		}
+		compiled, ok := snapshot.Rules[ruleCode]
+		if !ok {
+			return &algorithm.EvalResult{Matched: false, Code: "RULE_NOT_FOUND", Message: fmt.Sprintf("规则不存在: %s", ruleCode)}
+		}
+		result := compiled.Algorithm.Execute(facts)
+		return &result
+	}
+
+	// 非叶子节点：评估子节点并组合
+	if operator == "" && len(children) == 0 {
+		return &algorithm.EvalResult{Matched: false, Code: "INVALID_NODE", Message: "条件节点缺少 operator 或 children"}
+	}
+
+	var allMessages []string
+	matched := operator == "AND" // AND 默认为 true，OR 默认为 false
+
+	for _, child := range children {
+		childNode, ok := child.(map[string]interface{})
+		if !ok {
+			continue
+		}
+		result := s.evaluateConditionNode(childNode, snapshot, facts)
+
+		if operator == "AND" {
+			if !result.Matched {
+				matched = false
+			}
+		} else if operator == "OR" {
+			if result.Matched {
+				matched = true
+			}
+		}
+
+		if result.Message != "" {
+			allMessages = append(allMessages, result.Message)
+		}
+	}
+
+	code := "CONDITION_MATCHED"
+	if !matched {
+		code = "CONDITION_NOT_MATCHED"
+	}
+
+	return &algorithm.EvalResult{
+		Matched: matched,
+		Code:    code,
+		Message: strings.Join(allMessages, "; "),
+	}
+}
+
+// InitConditionGroups 加载已启用的条件组合到快照（可用于单独的快照管理）
+func (s *Service) InitConditionGroups(ctx context.Context) error {
+	cgs, err := s.repo.ListPublishedConditionGroups(ctx)
+	if err != nil {
+		return err
+	}
+	log.Printf("已加载 %d 个条件组合", len(cgs))
+	return nil
 }

@@ -10,16 +10,17 @@ import (
 
 // RuleSet 规则集
 type RuleSet struct {
-	ID             int64               `json:"id" db:"id"`
-	Code           string              `json:"code" db:"code"`
-	Name           string              `json:"name" db:"name"`
-	AlgorithmCode  algorithm.AlgorithmCode `json:"algorithm_code" db:"algorithm_code"`
-	RuleType       string              `json:"rule_type" db:"rule_type"`
-	TargetObject   string              `json:"target_object" db:"target_object"`
-	CurrentVersion int64               `json:"current_version" db:"current_version"`
-	Status         string              `json:"status" db:"status"`
-	CreatedAt      time.Time           `json:"created_at" db:"created_at"`
-	UpdatedAt      time.Time           `json:"updated_at" db:"updated_at"`
+	ID               int64                  `json:"id" db:"id"`
+	Code             string                 `json:"code" db:"code"`
+	Name             string                 `json:"name" db:"name"`
+	AlgorithmCode    algorithm.AlgorithmCode `json:"algorithm_code" db:"algorithm_code"`
+	RuleType         string                 `json:"rule_type" db:"rule_type"`
+	TargetObject     string                 `json:"target_object" db:"target_object"`
+	ConsecutiveCount int                    `json:"consecutive_count" db:"consecutive_count"`
+	CurrentVersion   int64                  `json:"current_version" db:"current_version"`
+	Status           string                 `json:"status" db:"status"`
+	CreatedAt        time.Time              `json:"created_at" db:"created_at"`
+	UpdatedAt        time.Time              `json:"updated_at" db:"updated_at"`
 }
 
 // RuleVersion 规则版本
@@ -52,3 +53,16 @@ const (
 	RuleVersionStatusPublished RuleVersionStatus = "PUBLISHED"
 	RuleVersionStatusArchived  RuleVersionStatus = "ARCHIVED"
 )
+
+// ConditionGroup 条件组合
+type ConditionGroup struct {
+	ID           int64     `json:"id" db:"id"`
+	Code         string    `json:"code" db:"code"`
+	Name         string    `json:"name" db:"name"`
+	RuleType     string    `json:"rule_type" db:"rule_type"`
+	TargetObject string    `json:"target_object" db:"target_object"`
+	Expression   string    `json:"expression" db:"expression"` // JSONB
+	Status       string    `json:"status" db:"status"`
+	CreatedAt    time.Time `json:"created_at" db:"created_at"`
+	UpdatedAt    time.Time `json:"updated_at" db:"updated_at"`
+}

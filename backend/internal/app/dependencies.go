@@ -6,6 +6,7 @@ import (
 
 	"sat-telemetry-eval/backend/internal/modules/auth"
 	"sat-telemetry-eval/backend/internal/modules/dingtalk_sync"
+	"sat-telemetry-eval/backend/internal/modules/messagecenter"
 	"sat-telemetry-eval/backend/internal/modules/judge"
 	"sat-telemetry-eval/backend/internal/modules/ruleengine"
 	"sat-telemetry-eval/backend/internal/modules/satellite"
@@ -20,17 +21,19 @@ import (
 
 // Dependencies 应用依赖
 type Dependencies struct {
-	AuthHandler         *auth.Handler
-	UserHandler         *user.Handler
-	RuleEngineHandler   *ruleengine.Handler
-	DingTalkSyncHandler *dingtalk_sync.Handler
-	Scheduler           *dingtalk_sync.Scheduler
-	SatelliteHandler    *satellite.Handler
-	SatelliteService    *satellite.Service
-	TelemetryHandler    *telemetry.Handler
+	AuthHandler            *auth.Handler
+	UserHandler            *user.Handler
+	RuleEngineHandler      *ruleengine.Handler
+	DingTalkSyncHandler    *dingtalk_sync.Handler
+	Scheduler              *dingtalk_sync.Scheduler
+	SatelliteHandler       *satellite.Handler
+	SatelliteService       *satellite.Service
+	TelemetryHandler       *telemetry.Handler
+	MessageCenterHandler   *messagecenter.Handler
+	MessageCenterQueue     *messagecenter.QueueManager
+	WSHub                  *websocket.Hub
 	JudgeHandler        *judge.Handler
-	WSHub               *websocket.Hub
-	RedisSubscriber     *redissubscriber.Subscriber
+	RedisSubscriber        *redissubscriber.Subscriber
 	// SQL Server 数据源管理器（供需要访问 SQL Server 的业务模块使用）
 	DataSourceManager *database.DataSourceManager
 }
@@ -108,18 +111,30 @@ func InitDependencies() *Dependencies {
 	// 初始化 Redis 订阅器
 	redisSub := redissubscriber.NewSubscriber(redis.RedisClient, wsHub)
 
+	// 初始化消息中心模块
+	messageCenterRepo := messagecenter.NewRepository(database.DB)
+	var messageCenterQueue *messagecenter.QueueManager
+	var messageCenterHandler *messagecenter.Handler
+	if redis.RedisClient != nil {
+		messageCenterQueue = messagecenter.NewQueueManager(redis.RedisClient, messageCenterRepo)
+		messageCenterService := messagecenter.NewService(messageCenterRepo, messageCenterQueue)
+		messageCenterHandler = messagecenter.NewHandler(messageCenterService)
+	}
+
 	return &Dependencies{
-		AuthHandler:         authHandler,
-		UserHandler:         userHandler,
-		RuleEngineHandler:   ruleEngineHandler,
-		DingTalkSyncHandler: dingTalkSyncHandler,
-		Scheduler:           dingTalkSyncScheduler,
-		SatelliteHandler:    satHandler,
-		SatelliteService:    satService,
-		TelemetryHandler:    telHandler,
+		AuthHandler:          authHandler,
+		UserHandler:          userHandler,
+		RuleEngineHandler:    ruleEngineHandler,
+		DingTalkSyncHandler:  dingTalkSyncHandler,
+		Scheduler:            dingTalkSyncScheduler,
+		SatelliteHandler:     satHandler,
+		SatelliteService:     satService,
+		TelemetryHandler:     telHandler,
+		MessageCenterHandler: messageCenterHandler,
+		MessageCenterQueue:   messageCenterQueue,
+		WSHub:                wsHub,
+		RedisSubscriber:      redisSub,
 		JudgeHandler:        judgeHandler,
-		WSHub:               wsHub,
-		RedisSubscriber:     redisSub,
-		DataSourceManager: database.GetManager(),
+		DataSourceManager:    database.GetManager(),
 	}
 }

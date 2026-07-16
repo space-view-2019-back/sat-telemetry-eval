@@ -2,6 +2,7 @@ package ruleengine
 
 import (
 	"database/sql"
+	"log"
 
 	"sat-telemetry-eval/backend/internal/modules/ruleengine/algorithm"
 	"sat-telemetry-eval/backend/internal/modules/ruleengine/algorithm/change"
@@ -18,10 +19,10 @@ func NewWithDB(db *sql.DB) (*Service, *Handler, error) {
 	// 1. 创建算法注册表
 	registry := algorithm.NewRegistry()
 
-	// 2. 注册所有算法执行器
+	// 2. 注册所有算法执行器（Go 原生 + JS 脚本）
 	registerAlgorithms(registry)
 
-	// 3. 验证所有算法已注册
+	// 3. 验证所有 24 个标准 Go 算法已注册（JS 算法不在此约束内）
 	if err := registry.ValidateAll(); err != nil {
 		return nil, nil, err
 	}
@@ -38,8 +39,10 @@ func NewWithDB(db *sql.DB) (*Service, *Handler, error) {
 	return service, handler, nil
 }
 
-// registerAlgorithms 注册所有24个标准算法执行器
+// registerAlgorithms 注册所有算法执行器（Go 原生 24 种 + 内置 JS 脚本）
 func registerAlgorithms(registry *algorithm.Registry) {
+	// ========== Go 原生算法（24 种，高性能执行）==========
+
 	// 计数类
 	registry.Register(count.NewModAddExecutor())
 	registry.Register(count.NewFrameInterruptExecutor())
@@ -77,4 +80,15 @@ func registerAlgorithms(registry *algorithm.Registry) {
 	registry.Register(multiparam.NewArithmeticEvalExecutor())
 	registry.Register(multiparam.NewConditionEvalExecutor())
 	registry.Register(multiparam.NewCompareEvalExecutor())
+
+	// ========== 内置 JS 算法（可扩展，脚本定义）==========
+	jsExecutors, err := algorithm.LoadBuiltinJS()
+	if err != nil {
+		log.Printf("[规则引擎] 加载内置 JS 算法失败: %v", err)
+		return
+	}
+	for _, executor := range jsExecutors {
+		registry.Register(executor)
+	}
+	log.Printf("[规则引擎] 已加载 %d 个内置 JS 算法", len(jsExecutors))
 }

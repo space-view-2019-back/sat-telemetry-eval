@@ -7,7 +7,7 @@ import (
 	"sat-telemetry-eval/backend/internal/modules/ruleengine/algorithm"
 )
 
-// ==================== STAT_SLOPE_CHANGE - 斜率变化判定 ====================
+// ==================== STAT_SLOPE_CHANGE - 斜率变化 ====================
 
 type slopeChangeExecutor struct {
 	algorithm.BaseExecutor
@@ -17,7 +17,7 @@ func NewSlopeChangeExecutor() algorithm.AlgorithmExecutor {
 	return &slopeChangeExecutor{
 		BaseExecutor: algorithm.NewBaseExecutorWithKV(
 			algorithm.AlgorithmStatSlopeChange,
-			"斜率变化判定",
+			"斜率变化",
 			"根据两个参数或序列计算斜率，并判断斜率是否在设定范围内",
 			"统计类",
 			map[string]interface{}{
@@ -136,7 +136,7 @@ func (e *slopeChangeExecutor) EmitJavaScript(compiled algorithm.CompiledAlgorith
 }`, c.inputKey, c.windowSize*2, c.windowSize*2, c.windowSize, c.windowSize, c.slopeThreshold), nil
 }
 
-// ==================== STAT_PARAMETER_AGGREGATION - 参数统计判定 ====================
+// ==================== STAT_PARAMETER_AGGREGATION - 参数统计 ====================
 
 type parameterAggregationExecutor struct {
 	algorithm.BaseExecutor
@@ -146,7 +146,7 @@ func NewParameterAggregationExecutor() algorithm.AlgorithmExecutor {
 	return &parameterAggregationExecutor{
 		BaseExecutor: algorithm.NewBaseExecutorWithKV(
 			algorithm.AlgorithmStatParameterAggregation,
-			"参数统计判定",
+			"参数统计",
 			"对指定参数进行统计计算，并判断统计结果是否在设定范围内",
 			"统计类",
 			map[string]interface{}{

@@ -6,7 +6,7 @@ import (
 	"sat-telemetry-eval/backend/internal/modules/ruleengine/algorithm"
 )
 
-// ==================== COUNT_MOD_ADD - 计数模加判定 ====================
+// ==================== COUNT_MOD_ADD - 计数模加 ====================
 
 type modAddExecutor struct {
 	algorithm.BaseExecutor
@@ -16,7 +16,7 @@ func NewModAddExecutor() algorithm.AlgorithmExecutor {
 	return &modAddExecutor{
 		BaseExecutor: algorithm.NewBaseExecutorWithKV(
 			algorithm.AlgorithmCountModAdd,
-			"计数模加判定",
+			"计数模加",
 			"判断参数值是否按指定步长在指定范围内循环累加",
 			"计数类",
 			map[string]interface{}{
@@ -100,7 +100,7 @@ func (e *modAddExecutor) EmitJavaScript(compiled algorithm.CompiledAlgorithm) (s
 }`, c.inputKey, c.modulus, c.threshold), nil
 }
 
-// ==================== COUNT_FRAME_INTERRUPT - 帧中断判定 ====================
+// ==================== COUNT_FRAME_INTERRUPT - 帧中断 ====================
 
 type frameInterruptExecutor struct {
 	algorithm.BaseExecutor
@@ -110,7 +110,7 @@ func NewFrameInterruptExecutor() algorithm.AlgorithmExecutor {
 	return &frameInterruptExecutor{
 		BaseExecutor: algorithm.NewBaseExecutorWithKV(
 			algorithm.AlgorithmCountFrameInterrupt,
-			"帧中断判定",
+			"帧中断",
 			"根据帧计数判断是否发生帧计数中断",
 			"计数类",
 			map[string]interface{}{
@@ -201,7 +201,7 @@ func (e *frameInterruptExecutor) EmitJavaScript(compiled algorithm.CompiledAlgor
 }`, c.inputKey, c.maxGap, c.interruptCount), nil
 }
 
-// ==================== COUNT_PACKET_INTERRUPT - 包中断判定 ====================
+// ==================== COUNT_PACKET_INTERRUPT - 包中断 ====================
 
 type packetInterruptExecutor struct {
 	algorithm.BaseExecutor
@@ -211,7 +211,7 @@ func NewPacketInterruptExecutor() algorithm.AlgorithmExecutor {
 	return &packetInterruptExecutor{
 		BaseExecutor: algorithm.NewBaseExecutorWithKV(
 			algorithm.AlgorithmCountPacketInterrupt,
-			"包中断判定",
+			"包中断",
 			"根据包识别ID对应的包计数或包序号判断是否发生包中断",
 			"计数类",
 			map[string]interface{}{
@@ -298,7 +298,7 @@ func (e *packetInterruptExecutor) EmitJavaScript(compiled algorithm.CompiledAlgo
 }`, c.inputKey, c.maxGap), nil
 }
 
-// ==================== COUNT_ACCUMULATED_INTERRUPT - 累加值中断判定 ====================
+// ==================== COUNT_ACCUMULATED_INTERRUPT - 累加值中断 ====================
 
 type accumulatedInterruptExecutor struct {
 	algorithm.BaseExecutor
@@ -308,7 +308,7 @@ func NewAccumulatedInterruptExecutor() algorithm.AlgorithmExecutor {
 	return &accumulatedInterruptExecutor{
 		BaseExecutor: algorithm.NewBaseExecutorWithKV(
 			algorithm.AlgorithmCountAccumulatedInterrupt,
-			"累加值中断判定",
+			"累加值中断",
 			"判断累加值是否按指定步长变化，若不符合则认为累加值中断",
 			"计数类",
 			map[string]interface{}{
@@ -395,7 +395,7 @@ func (e *accumulatedInterruptExecutor) EmitJavaScript(compiled algorithm.Compile
 }`, c.inputKey, c.maxIncrement), nil
 }
 
-// ==================== COUNT_SECOND_PULSE - 秒脉冲判定 ====================
+// ==================== COUNT_SECOND_PULSE - 秒脉冲 ====================
 
 type secondPulseExecutor struct {
 	algorithm.BaseExecutor
@@ -405,7 +405,7 @@ func NewSecondPulseExecutor() algorithm.AlgorithmExecutor {
 	return &secondPulseExecutor{
 		BaseExecutor: algorithm.NewBaseExecutorWithKV(
 			algorithm.AlgorithmCountSecondPulse,
-			"秒脉冲判定",
+			"秒脉冲",
 			"判断指定参数是否按秒脉冲要求变化，并统计脉冲个数或错误索引",
 			"计数类",
 			map[string]interface{}{

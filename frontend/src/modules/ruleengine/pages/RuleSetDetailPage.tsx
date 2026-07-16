@@ -1,16 +1,16 @@
 import React, { useEffect, useState, useMemo, useCallback, useRef } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
+import { useParams, useNavigate, useLocation } from 'react-router-dom';
 import {
   Card, Form, Input, Select, Button, Space, Tag, Tabs, Table, message,
   Descriptions, Modal, Typography, Divider, Spin, Popconfirm, InputNumber, Alert,
 } from 'antd';
 import {
   SaveOutlined, SendOutlined, ArrowLeftOutlined,
-  PlayCircleOutlined, CheckCircleOutlined, RollbackOutlined, EyeOutlined, CopyOutlined, DeleteOutlined,
+  PlayCircleOutlined, CheckCircleOutlined, EyeOutlined, CopyOutlined, DeleteOutlined,
 } from '@ant-design/icons';
 import {
   getRuleSetDetail, saveDraft, validateRule, testRule, publishRule,
-  rollbackRule, listRuleVersions, getDefinitions, applyVersion, deleteRuleVersion,
+  listRuleVersions, getDefinitions, applyVersion, deleteRuleVersion,
 } from '../api';
 import type {
   RuleSetDetailResponse, AlgorithmDefinition, RuleVersionResponse,
@@ -21,7 +21,7 @@ import { RuleSetStatus } from '../types';
 const { TextArea } = Input;
 const { Text } = Typography;
 
-// ==================== 规则类型配置 ====================
+// ==================== 监视类型配置 ====================
 
 enum RuleType {
   STY = 'STY',
@@ -108,20 +108,42 @@ const buildParameters = (
   return params;
 };
 
-/** 根据 K 参数生成默认测试数据模板 */
-const generateTestTemplate = (kParams: KVParamMapping[], targetObject: string): string => {
-  const now = new Date().toISOString().replace('T', ' ').substring(0, 19);
-  const starCode = targetObject || 'SAT001';
+
+
+/** 生成测试记录数组 */
+const generateTestRecords = (
+  kParams: KVParamMapping[],
+  params: Record<string, any>,
+  starCode: string,
+  baseTime: number,
+): string => {
+  const recordCount = 20; // 默认生成 20 条测试数据
+
   if (kParams.length === 0) {
-    // 没有 K 参数时，生成一条默认记录
-    return JSON.stringify([{ starCode, paramCode: 'XS001', paramValue: '1', gatherTime: now }], null, 2);
+    const records = [];
+    for (let i = 0; i < recordCount; i++) {
+      records.push({
+        starCode,
+        paramCode: 'XS001',
+        paramValue: String(i + 1),
+        gatherTime: new Date((baseTime + i) * 1000).toISOString().replace('T', ' ').substring(0, 19),
+      });
+    }
+    return JSON.stringify(records, null, 2);
   }
-  const records = kParams.map((kv, idx) => ({
-    starCode,
-    paramCode: kv.label || kv.param_code,
-    paramValue: String(idx + 1),
-    gatherTime: now,
-  }));
+
+  const records: any[] = [];
+  for (const kv of kParams) {
+    const paramCode = params[kv.param_code] || kv.label || kv.param_code;
+    for (let i = 0; i < recordCount; i++) {
+      records.push({
+        starCode,
+        paramCode,
+        paramValue: String(i + 1),
+        gatherTime: new Date((baseTime + i) * 1000).toISOString().replace('T', ' ').substring(0, 19),
+      });
+    }
+  }
   return JSON.stringify(records, null, 2);
 };
 
@@ -154,7 +176,9 @@ const buildFactsFromTestData = (testDataArr: any[]): any => {
 const RuleSetDetailPage: React.FC = () => {
   const { code } = useParams<{ code: string }>();
   const navigate = useNavigate();
+  const location = useLocation();
   const isNew = code === '_new';
+  const initialTab = location.hash === '#versions' ? 'versions' : 'basic';
 
   const [loading, setLoading] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -166,12 +190,15 @@ const RuleSetDetailPage: React.FC = () => {
   const [testModalVisible, setTestModalVisible] = useState(false);
   const [testResult, setTestResult] = useState<TestRuleResponse | null>(null);
   const [testDataJson, setTestDataJson] = useState('[]');
+  const [testVersionDef, setTestVersionDef] = useState<any>(null); // 当前测试的版本定义
   const [selectedAlgorithm, setSelectedAlgorithm] = useState<AlgorithmDefinition | null>(null);
+  const [activeTab, setActiveTab] = useState(initialTab);
   const [useRawJson, setUseRawJson] = useState(false);
   const [ruleType, setRuleType] = useState<RuleType | null>(null);
   const [versionDetailVisible, setVersionDetailVisible] = useState(false);
   const [selectedVersion, setSelectedVersion] = useState<RuleVersionResponse | null>(null);
   const nameManuallyChanged = useRef(false);
+  const isAutoUpdatingName = useRef(false);
 
   const [form] = Form.useForm();
 
@@ -212,6 +239,7 @@ const RuleSetDetailPage: React.FC = () => {
               algorithm_code: res.algorithm_code,
               rule_type: codePrefix,
               target_object: res.target_object,
+              consecutive_count: res.consecutive_count || 1,
               ...kvValues,
             });
           } else {
@@ -221,6 +249,7 @@ const RuleSetDetailPage: React.FC = () => {
               algorithm_code: res.algorithm_code,
               rule_type: codePrefix,
               target_object: res.target_object,
+              consecutive_count: res.consecutive_count || 1,
               definition: res.definition ? JSON.stringify(res.definition, null, 2) : '{}',
             });
             if (algo && (!algo.kv_params || algo.kv_params.length === 0)) {
@@ -228,7 +257,7 @@ const RuleSetDetailPage: React.FC = () => {
             }
           }
         })
-        .catch(() => message.error('加载规则集详情失败'))
+        .catch(() => message.error('加载监视详情失败'))
         .finally(() => setLoading(false));
     }
   }, [code, isNew, algorithmsLoaded, algorithms]);
@@ -250,6 +279,40 @@ const RuleSetDetailPage: React.FC = () => {
   }, [code, isNew]);
 
   const formValues = Form.useWatch([], form);
+
+  // 监听K/V参数变化，自动更新监视名称 = K参数_算法名称(V设定值)
+  useEffect(() => {
+    if (!selectedAlgorithm || nameManuallyChanged.current || isAutoUpdatingName.current) return;
+
+    const kParams = selectedAlgorithm.kv_params?.filter(kv => isKCode(kv.param_code)) || [];
+    const vParams = selectedAlgorithm.kv_params?.filter(kv => isVCode(kv.param_code)) || [];
+    if (kParams.length === 0 && vParams.length === 0) return;
+
+    const kValues = kParams.map(kv => {
+      const val = formValues?.[`kv_${kv.param_code}`];
+      return (val !== undefined && val !== null && String(val).trim() !== '')
+        ? String(val).trim()
+        : kv.param_code;
+    });
+
+    const vValues = vParams.map(kv => {
+      const val = formValues?.[`kv_${kv.param_code}`];
+      return (val !== undefined && val !== null && String(val).trim() !== '')
+        ? String(val).trim()
+        : kv.param_code;
+    });
+
+    const kPart = kValues.length > 0 ? `${kValues.join('_')}_` : '';
+    const vPart = vValues.length > 0 ? `(${vValues.join('-')})` : '';
+    const generatedName = `${kPart}${selectedAlgorithm.name}${vPart}`;
+    const currentName = form.getFieldValue('name');
+
+    if (currentName !== generatedName) {
+      isAutoUpdatingName.current = true;
+      form.setFieldsValue({ name: generatedName });
+      Promise.resolve().then(() => { isAutoUpdatingName.current = false; });
+    }
+  }, [formValues, selectedAlgorithm]);
 
   const handleRuleTypeChange = useCallback((val: RuleType) => {
     setRuleType(val);
@@ -277,7 +340,11 @@ const RuleSetDetailPage: React.FC = () => {
       fieldsToReset.code = generateRuleCode(currentRuleType, algoCode);
     }
     if (algo) {
-      fieldsToReset.name = algo.name;
+      const kCodes = algo.kv_params?.filter(kv => isKCode(kv.param_code)).map(kv => kv.param_code) || [];
+      const vCodes = algo.kv_params?.filter(kv => isVCode(kv.param_code)).map(kv => kv.param_code) || [];
+      const kPart = kCodes.length > 0 ? `${kCodes.join('_')}_` : '';
+      const vPart = vCodes.length > 0 ? `(${vCodes.join('-')})` : '';
+      fieldsToReset.name = `${kPart}${algo.name}${vPart}`;
     }
     form.setFieldsValue(fieldsToReset);
   }, [algorithms, selectedAlgorithm, form, ruleType]);
@@ -310,10 +377,13 @@ const RuleSetDetailPage: React.FC = () => {
         rule_type: values.rule_type,
         target_object: values.target_object,
         name: values.name,
+        consecutive_count: values.consecutive_count || 1,
       });
       message.success('草稿保存成功');
       if (isNew) {
         navigate(`/rule-engine/detail/${values.code}`, { replace: true });
+      } else {
+        loadVersions();
       }
     } catch (error: any) {
       if (error.errorFields) message.error('请检查表单');
@@ -335,8 +405,8 @@ const RuleSetDetailPage: React.FC = () => {
         algorithm_code: values.algorithm_code,
         parameters: definitionObj.parameters || definitionObj,
       });
-      if (result.valid) message.success('规则校验通过');
-      else Modal.error({ title: '规则校验失败', content: result.errors?.join('\n') || '未知错误' });
+      if (result.valid) message.success('监视校验通过');
+      else Modal.error({ title: '监视校验失败', content: result.errors?.join('\n') || '未知错误' });
     } catch (error: any) {
       message.error('校验失败: ' + (error.message || '未知错误'));
     }
@@ -346,7 +416,7 @@ const RuleSetDetailPage: React.FC = () => {
     if (!code || isNew) return;
     try {
       await publishRule(code);
-      message.success('规则发布成功');
+      message.success('监视发布成功');
       const res = await getRuleSetDetail(code);
       setDetail(res);
       loadVersions();
@@ -355,46 +425,50 @@ const RuleSetDetailPage: React.FC = () => {
     }
   };
 
-  const handleRollback = async (targetVersion: number) => {
-    if (!code || isNew) return;
-    try {
-      await rollbackRule(code, targetVersion);
-      message.success(`已回滚到版本 v${targetVersion}`);
-      const res = await getRuleSetDetail(code);
-      setDetail(res);
-      loadVersions();
-    } catch (error) {
-      message.error('回滚失败');
-    }
-  };
-
-  // 测试规则 - 支持数组格式
+  // 测试规则 - 使用指定版本的定义
   const handleTest = async () => {
     try {
-      const values = await form.validateFields();
-      let definitionObj: any;
-      if (useRawJson) definitionObj = JSON.parse(values.definition);
-      else definitionObj = generatedJson || {};
-
+      if (!testVersionDef) {
+        message.error('未找到测试版本的定义');
+        return;
+      }
       const testDataArr = JSON.parse(testDataJson);
       if (!Array.isArray(testDataArr)) {
         message.error('测试数据必须是数组格式');
         return;
       }
       const facts = buildFactsFromTestData(testDataArr);
-      const result = await testRule(values.code, {
-        definition: {
-          code: values.code,
-          name: values.name,
-          algorithm_code: values.algorithm_code,
-          parameters: definitionObj.parameters || definitionObj,
-        },
+      const result = await testRule(code!, {
+        definition: testVersionDef,
         test_data: facts,
       });
       setTestResult(result);
     } catch (error: any) {
       message.error('测试失败: ' + (error.message || '未知错误'));
     }
+  };
+
+  // 打开版本测试弹窗
+  const handleVersionTest = (record: RuleVersionResponse) => {
+    const def = typeof record.definition === 'string' ? JSON.parse(record.definition) : record.definition;
+    setTestVersionDef(def);
+    // 根据版本定义中的参数生成测试模板
+    const targetObj = form.getFieldValue('target_object') || '';
+    const params = def?.parameters || {};
+    const now = Math.floor(Date.now() / 1000);
+    const starCode = targetObj || 'SAT001';
+    // 提取 K 参数的实际值
+    const kParamCodes: KVParamMapping[] = [];
+    if (selectedAlgorithm?.kv_params) {
+      for (const kv of selectedAlgorithm.kv_params) {
+        if (isKCode(kv.param_code)) {
+          kParamCodes.push(kv);
+        }
+      }
+    }
+    setTestDataJson(generateTestRecords(kParamCodes, params, starCode, now));
+    setTestResult(null);
+    setTestModalVisible(true);
   };
 
   // 查看版本详情
@@ -467,21 +541,19 @@ const RuleSetDetailPage: React.FC = () => {
     { title: '创建者', dataIndex: 'created_by', width: 100 },
     { title: '创建时间', dataIndex: 'created_at', width: 180, render: (v: number) => v ? new Date(v * 1000).toLocaleString() : '-' },
     {
-      title: '操作', width: 250,
+      title: '操作', width: 320,
       render: (_: any, record: RuleVersionResponse) => (
         <Space>
+          <a onClick={() => handleVersionTest(record)}><PlayCircleOutlined /> 测试</a>
           <a onClick={() => handleViewVersion(record)}><EyeOutlined /> 详情</a>
-          <Popconfirm title={`确定应用版本 v${record.version}？应用后将启用该版本。`} onConfirm={() => handleApplyVersion(record)}>
-            <a style={{ color: '#1677ff' }}><CopyOutlined /> 应用</a>
-          </Popconfirm>
+          {record.status !== 'PUBLISHED' && (
+            <Popconfirm title={`确定应用版本 v${record.version}？应用后将启用该版本。`} onConfirm={() => handleApplyVersion(record)}>
+              <a style={{ color: '#1677ff' }}><CopyOutlined /> 应用</a>
+            </Popconfirm>
+          )}
           {record.status === 'DRAFT' && (
             <Popconfirm title={`确定删除草稿版本 v${record.version}？`} onConfirm={() => handleDeleteVersion(record)}>
               <a style={{ color: '#ff4d4f' }}><DeleteOutlined /> 删除</a>
-            </Popconfirm>
-          )}
-          {record.status === 'PUBLISHED' && (
-            <Popconfirm title={`确定回滚到版本 v${record.version}？`} onConfirm={() => handleRollback(record.version)}>
-              <a style={{ color: '#faad14' }}><RollbackOutlined /> 回滚</a>
             </Popconfirm>
           )}
         </Space>
@@ -546,7 +618,7 @@ const RuleSetDetailPage: React.FC = () => {
             </Descriptions>
           </>
         )}
-        <Divider orientation="left" plain><Text type="secondary">自动生成的规则 JSON（预览）</Text></Divider>
+        <Divider orientation="left" plain><Text type="secondary">自动生成的监视 JSON（预览）</Text></Divider>
         <pre style={{ background: '#f6f8fa', padding: 16, borderRadius: 8, border: '1px solid #d0d7de', fontSize: 13, fontFamily: 'monospace', maxHeight: 300, overflow: 'auto' }}>
           {generatedJson ? JSON.stringify(generatedJson, null, 2) : '{}'}
         </pre>
@@ -564,59 +636,60 @@ const RuleSetDetailPage: React.FC = () => {
         title={
           <Space>
             <Button icon={<ArrowLeftOutlined />} onClick={() => navigate('/rule-engine/list')}>返回</Button>
-            <span>{isNew ? '新建规则' : `编辑规则: ${detail?.code}`}</span>
+            <span>{isNew ? '新建监视' : `编辑监视: ${detail?.code}`}</span>
           </Space>
         }
         extra={
           <Space>
-            <Button icon={<SaveOutlined />} loading={saving} onClick={handleSave}>保存草稿</Button>
-            <Button icon={<CheckCircleOutlined />} onClick={handleValidate}>校验</Button>
-            {!isNew && detail?.status === RuleSetStatus.Disabled && detail?.current_version > 0 && (
-              <Button type="primary" icon={<SendOutlined />} onClick={handlePublish}>发布</Button>
-            )}
-            {!isNew && (
-              <Button icon={<PlayCircleOutlined />} onClick={() => {
-                const targetObj = form.getFieldValue('target_object') || '';
-                setTestDataJson(generateTestTemplate(kParams, targetObj));
-                setTestResult(null);
-                setTestModalVisible(true);
-              }}>测试</Button>
+            {activeTab === 'basic' && (
+              <>
+                <Button icon={<SaveOutlined />} loading={saving} onClick={handleSave}>保存草稿</Button>
+                <Button icon={<CheckCircleOutlined />} onClick={handleValidate}>校验</Button>
+                {!isNew && detail?.status === RuleSetStatus.Disabled && detail?.current_version > 0 && (
+                  <Button type="primary" icon={<SendOutlined />} onClick={handlePublish}>发布</Button>
+                )}
+              </>
             )}
           </Space>
         }
       >
-        <Tabs defaultActiveKey="basic" items={[
+        <Tabs activeKey={activeTab} onChange={(key) => setActiveTab(key)} items={[
           {
             key: 'basic', label: '基本信息',
             children: (
               <Form form={form} layout="vertical">
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
-                  <Form.Item name="rule_type" label="规则类型" rules={[{ required: true, message: '请选择规则类型' }]}>
-                    <Select options={RULE_TYPE_OPTIONS} placeholder="选择规则类型" onChange={handleRuleTypeChange} />
+                  <Form.Item name="rule_type" label="监视类型" rules={[{ required: true, message: '请选择监视类型' }]}>
+                    <Select options={RULE_TYPE_OPTIONS} placeholder="选择监视类型" onChange={handleRuleTypeChange} />
                   </Form.Item>
                   <Form.Item name="target_object"
                     label={ruleType === RuleType.STY ? '型号选择' : ruleType === RuleType.SAT ? '卫星选择' : '目标对象'}
                     rules={ruleType ? [{ required: true, message: '请选择目标对象' }] : []}>
                     <Select options={targetObjectOptions}
-                      placeholder={ruleType === RuleType.STY ? '选择型号' : ruleType === RuleType.SAT ? '选择卫星' : '请先选择规则类型'}
+                      placeholder={ruleType === RuleType.STY ? '选择型号' : ruleType === RuleType.SAT ? '选择卫星' : '请先选择监视类型'}
                       showSearch optionFilterProp="label" disabled={!ruleType} />
                   </Form.Item>
                 </div>
                 <Form.Item name="algorithm_code" label="算法类型" rules={[{ required: true, message: '请选择算法类型' }]}>
                   <Select options={algorithmOptions} placeholder="选择算法" showSearch optionFilterProp="label" onChange={handleAlgorithmChange} />
                 </Form.Item>
-                <Form.Item name="code" label="规则代码" tooltip="自动生成：规则类型_算法编码_雪花ID">
-                  <Input disabled placeholder="选择算法类型和规则类型后自动生成"
+                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
+                  <Form.Item name="consecutive_count" label="连续判读次数" tooltip="连续满足条件的次数，默认为1次" initialValue={1}>
+                    <InputNumber min={1} max={100} style={{ width: '100%' }} placeholder="1" />
+                  </Form.Item>
+                </div>
+                <Form.Item name="code" label="监视代码" tooltip="自动生成：监视类型_算法编码_雪花ID">
+                  <Input disabled placeholder="选择算法类型和监视类型后自动生成"
                     style={{ fontFamily: 'monospace', color: '#333', backgroundColor: '#f5f5f5' }} />
                 </Form.Item>
-                <Form.Item name="name" label="规则名称" rules={[{ required: true, message: '请输入规则名称' }]}>
-                  <Input placeholder="默认为算法名称，可自定义修改" onChange={() => { nameManuallyChanged.current = true; }} />
+                <Form.Item name="name" label="监视名称" rules={[{ required: true, message: '请输入监视名称' }]}>
+                  <Input placeholder="默认为关联参数+算法名称，可自定义修改" onChange={() => { nameManuallyChanged.current = true; }} />
                 </Form.Item>
                 {selectedAlgorithm && !useRawJson ? renderKVParamForm() : (
                   <>
                     {selectedAlgorithm && <Alert type="info" message="该算法参数结构不统一，请手动输入 JSON" style={{ marginBottom: 16 }} showIcon />}
-                    <Form.Item name="definition" label="规则定义 (JSON)"
-                      rules={[{ required: true, message: '请输入规则定义' }, { validator: (_, v) => { try { JSON.parse(v); return Promise.resolve(); } catch { return Promise.reject('JSON格式无效'); } } }]}>
+                    <Form.Item name="definition" label="监视定义 (JSON)"
+                      rules={[{ required: true, message: '请输入监视定义' }, { validator: (_, v) => { try { JSON.parse(v); return Promise.resolve(); } catch { return Promise.reject('JSON格式无效'); } } }]}>
                       <TextArea rows={12} placeholder='{"parameters": {...}}' style={{ fontFamily: 'monospace' }} />
                     </Form.Item>
                   </>
@@ -643,9 +716,11 @@ const RuleSetDetailPage: React.FC = () => {
         open={versionDetailVisible}
         onCancel={() => { setVersionDetailVisible(false); setSelectedVersion(null); }}
         footer={[
-          <Button key="apply" type="primary" onClick={() => { if (selectedVersion) { handleApplyVersion(selectedVersion); setVersionDetailVisible(false); } }}>
-            应用此版本
-          </Button>,
+          selectedVersion?.status !== 'PUBLISHED' && (
+            <Button key="apply" type="primary" onClick={() => { if (selectedVersion) { handleApplyVersion(selectedVersion); setVersionDetailVisible(false); } }}>
+              应用此版本
+            </Button>
+          ),
           <Button key="close" onClick={() => { setVersionDetailVisible(false); setSelectedVersion(null); }}>关闭</Button>,
         ]}
         width={700}
@@ -663,7 +738,7 @@ const RuleSetDetailPage: React.FC = () => {
               <Descriptions.Item label="创建时间">{selectedVersion.created_at ? new Date(selectedVersion.created_at * 1000).toLocaleString() : '-'}</Descriptions.Item>
               <Descriptions.Item label="校验和" span={2}><Text code>{selectedVersion.checksum}</Text></Descriptions.Item>
             </Descriptions>
-            <Divider orientation="left" plain>规则定义</Divider>
+            <Divider orientation="left" plain>监视定义</Divider>
             <pre style={{ background: '#f6f8fa', padding: 16, borderRadius: 8, border: '1px solid #d0d7de', fontSize: 13, fontFamily: 'monospace', maxHeight: 400, overflow: 'auto' }}>
               {typeof selectedVersion.definition === 'string' ? selectedVersion.definition : JSON.stringify(selectedVersion.definition, null, 2)}
             </pre>
@@ -681,7 +756,7 @@ const RuleSetDetailPage: React.FC = () => {
 
       {/* 测试弹窗 */}
       <Modal
-        title="测试规则"
+        title="测试监视"
         open={testModalVisible}
         onCancel={() => { setTestModalVisible(false); setTestResult(null); }}
         onOk={handleTest}
@@ -716,14 +791,16 @@ const RuleSetDetailPage: React.FC = () => {
               <Text strong>测试数据 (JSON 数组):</Text>
               <Button size="small" onClick={() => {
                 const targetObj = form.getFieldValue('target_object') || '';
-                setTestDataJson(generateTestTemplate(kParams, targetObj));
+                const params = testVersionDef?.parameters || {};
+                const baseTime = Math.floor(Date.now() / 1000);
+                setTestDataJson(generateTestRecords(kParams, params, targetObj, baseTime));
               }}>重新生成模板</Button>
             </Space>
           </div>
           <TextArea
             value={testDataJson}
             onChange={(e) => setTestDataJson(e.target.value)}
-            rows={8}
+            rows={12}
             style={{ fontFamily: 'monospace', fontSize: 12 }}
           />
         </div>
@@ -736,15 +813,7 @@ const RuleSetDetailPage: React.FC = () => {
               <Descriptions.Item label="代码">{testResult.result.code}</Descriptions.Item>
               <Descriptions.Item label="消息">{testResult.result.message}</Descriptions.Item>
             </Descriptions>
-            {testResult.result.details && (
-              <>
-                <Divider style={{ margin: '12px 0' }} />
-                <Text strong>详情:</Text>
-                <pre style={{ background: '#f5f5f5', padding: 8, marginTop: 8, fontSize: 12 }}>
-                  {JSON.stringify(testResult.result.details, null, 2)}
-                </pre>
-              </>
-            )}
+            
           </Card>
         )}
       </Modal>

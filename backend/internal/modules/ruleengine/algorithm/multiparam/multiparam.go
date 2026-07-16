@@ -7,7 +7,7 @@ import (
 	"sat-telemetry-eval/backend/internal/modules/ruleengine/algorithm"
 )
 
-// ==================== MULTI_PARAM_RANGE_CHECK - 多参数范围检测判定 ====================
+// ==================== MULTI_PARAM_RANGE_CHECK - 多参数范围检测 ====================
 
 type rangeCheckExecutor struct {
 	algorithm.BaseExecutor
@@ -17,7 +17,7 @@ func NewRangeCheckExecutor() algorithm.AlgorithmExecutor {
 	return &rangeCheckExecutor{
 		BaseExecutor: algorithm.NewBaseExecutorWithKV(
 			algorithm.AlgorithmMultiParamRangeCheck,
-			"多参数范围检测判定",
+			"多参数范围检测",
 			"对多个参数进行范围检测。该算法实现方式不一样，不进行接口统一",
 			"多参数计算类",
 			map[string]interface{}{
@@ -124,7 +124,7 @@ func (e *rangeCheckExecutor) EmitJavaScript(compiled algorithm.CompiledAlgorithm
 	return `function evaluate(facts) { return { matched: false, code: "NOT_IMPLEMENTED", message: "多参数范围检测JS暂未实现" }; }`, nil
 }
 
-// ==================== MULTI_PARAM_ARITHMETIC_EVAL - 双参数算术计算判定 ====================
+// ==================== MULTI_PARAM_ARITHMETIC_EVAL - 双参数算术计算 ====================
 
 type arithmeticEvalExecutor struct {
 	algorithm.BaseExecutor
@@ -134,7 +134,7 @@ func NewArithmeticEvalExecutor() algorithm.AlgorithmExecutor {
 	return &arithmeticEvalExecutor{
 		BaseExecutor: algorithm.NewBaseExecutorWithKV(
 			algorithm.AlgorithmMultiParamArithmeticEval,
-			"双参数算术计算判定",
+			"双参数算术计算",
 			"读取两个参数值，执行指定算术运算，并判断运算结果是否在配置范围内",
 			"多参数计算类",
 			map[string]interface{}{
@@ -267,7 +267,7 @@ func (e *arithmeticEvalExecutor) EmitJavaScript(compiled algorithm.CompiledAlgor
 }`, c.paramA, c.paramB, c.operator, c.compare, c.threshold, c.threshold, c.threshold, c.threshold), nil
 }
 
-// ==================== MULTI_PARAM_CONDITION_EVAL - 多参数条件判定 ====================
+// ==================== MULTI_PARAM_CONDITION_EVAL - 多参数条件 ====================
 
 type conditionEvalExecutor struct {
 	algorithm.BaseExecutor
@@ -277,8 +277,8 @@ func NewConditionEvalExecutor() algorithm.AlgorithmExecutor {
 	return &conditionEvalExecutor{
 		BaseExecutor: algorithm.NewBaseExecutorWithKV(
 			algorithm.AlgorithmMultiParamConditionEval,
-			"多参数条件判定",
-			"根据多个参数组成的业务条件进行判定。该算法实现方式不一样，不进行接口统一",
+			"多参数条件",
+			"根据多个参数组成的业务条件进行检测。该算法实现方式不一样，不进行接口统一",
 			"多参数计算类",
 			map[string]interface{}{
 				"type": "object",
@@ -369,9 +369,9 @@ func (c *conditionEvalCompiled) Execute(facts *algorithm.Facts) algorithm.EvalRe
 	}
 
 	if matched {
-		return algorithm.EvalResult{Matched: true, Code: "CONDITION_EVAL_TRIGGERED", Message: "多参数条件判定触发"}
+		return algorithm.EvalResult{Matched: true, Code: "CONDITION_EVAL_TRIGGERED", Message: "多参数条件触发"}
 	}
-	return algorithm.EvalResult{Matched: false, Code: "CONDITION_EVAL_NORMAL", Message: "条件判定正常"}
+	return algorithm.EvalResult{Matched: false, Code: "CONDITION_EVAL_NORMAL", Message: "条件正常"}
 }
 
 func (e *conditionEvalExecutor) Compile(def algorithm.RuleDefinition, slots *algorithm.SlotTable) (algorithm.CompiledAlgorithm, error) {
@@ -399,10 +399,10 @@ func (e *conditionEvalExecutor) Evaluate(compiled algorithm.CompiledAlgorithm, f
 }
 
 func (e *conditionEvalExecutor) EmitJavaScript(compiled algorithm.CompiledAlgorithm) (string, error) {
-	return `function evaluate(facts) { return { matched: false, code: "NOT_IMPLEMENTED", message: "多参数条件判定JS暂未实现" }; }`, nil
+	return `function evaluate(facts) { return { matched: false, code: "NOT_IMPLEMENTED", message: "多参数条件JS暂未实现" }; }`, nil
 }
 
-// ==================== MULTI_PARAM_COMPARE_EVAL - 双参数比较判定 ====================
+// ==================== MULTI_PARAM_COMPARE_EVAL - 双参数比较 ====================
 
 type compareEvalExecutor struct {
 	algorithm.BaseExecutor
@@ -412,7 +412,7 @@ func NewCompareEvalExecutor() algorithm.AlgorithmExecutor {
 	return &compareEvalExecutor{
 		BaseExecutor: algorithm.NewBaseExecutorWithKV(
 			algorithm.AlgorithmMultiParamCompareEval,
-			"双参数比较判定",
+			"双参数比较",
 			"读取两个参数值，并按指定比较符号进行比较",
 			"多参数计算类",
 			map[string]interface{}{

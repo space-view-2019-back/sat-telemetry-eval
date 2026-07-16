@@ -1,4 +1,4 @@
-// routes.tsx - 规则引擎路由
+// routes.tsx - 遥测参数监视路由
 
 import { Route } from '@/types';
 

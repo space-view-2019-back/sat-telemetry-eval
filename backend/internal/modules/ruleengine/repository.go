@@ -36,6 +36,15 @@ type Repository interface {
 	GetLatestDefinitions(ctx context.Context, ruleSetIDs []int64) (map[int64]string, error)
 	// 批量获取版本数量
 	GetVersionCounts(ctx context.Context, ruleSetIDs []int64) (map[int64]int64, error)
+
+	// 条件组合
+	CreateConditionGroup(ctx context.Context, cg *ConditionGroup) (int64, error)
+	GetConditionGroupByCode(ctx context.Context, code string) (*ConditionGroup, error)
+	ListConditionGroups(ctx context.Context, status string, page, pageSize int) ([]*ConditionGroup, int64, error)
+	UpdateConditionGroup(ctx context.Context, cg *ConditionGroup) error
+	UpdateConditionGroupStatus(ctx context.Context, code string, status string) error
+	DeleteConditionGroup(ctx context.Context, code string) error
+	ListPublishedConditionGroups(ctx context.Context) ([]*ConditionGroup, error)
 }
 
 type repository struct {
@@ -51,12 +60,12 @@ func NewRepository(db *sql.DB) Repository {
 
 func (r *repository) CreateRuleSet(ctx context.Context, rs *RuleSet) (int64, error) {
 	query := `
-		INSERT INTO rule_set (code, name, algorithm_code, rule_type, target_object, current_version, status, created_at, updated_at)
-		VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
+		INSERT INTO rule_set (code, name, algorithm_code, rule_type, target_object, consecutive_count, current_version, status, created_at, updated_at)
+		VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)
 		RETURNING id`
 	now := time.Now()
 	err := r.db.QueryRowContext(ctx, query,
-		rs.Code, rs.Name, rs.AlgorithmCode, rs.RuleType, rs.TargetObject, rs.CurrentVersion, rs.Status, now, now,
+		rs.Code, rs.Name, rs.AlgorithmCode, rs.RuleType, rs.TargetObject, rs.ConsecutiveCount, rs.CurrentVersion, rs.Status, now, now,
 	).Scan(&rs.ID)
 	if err != nil {
 		return 0, fmt.Errorf("创建规则集失败: %w", err)
@@ -66,11 +75,11 @@ func (r *repository) CreateRuleSet(ctx context.Context, rs *RuleSet) (int64, err
 
 func (r *repository) GetRuleSetByCode(ctx context.Context, code string) (*RuleSet, error) {
 	query := `
-		SELECT id, code, name, algorithm_code, rule_type, target_object, current_version, status, created_at, updated_at
+		SELECT id, code, name, algorithm_code, rule_type, target_object, consecutive_count, current_version, status, created_at, updated_at
 		FROM rule_set WHERE code = $1`
 	rs := &RuleSet{}
 	err := r.db.QueryRowContext(ctx, query, code).Scan(
-		&rs.ID, &rs.Code, &rs.Name, &rs.AlgorithmCode, &rs.RuleType, &rs.TargetObject, &rs.CurrentVersion,
+		&rs.ID, &rs.Code, &rs.Name, &rs.AlgorithmCode, &rs.RuleType, &rs.TargetObject, &rs.ConsecutiveCount, &rs.CurrentVersion,
 		&rs.Status, &rs.CreatedAt, &rs.UpdatedAt,
 	)
 	if err != nil {
@@ -84,11 +93,11 @@ func (r *repository) GetRuleSetByCode(ctx context.Context, code string) (*RuleSe
 
 func (r *repository) GetRuleSetByID(ctx context.Context, id int64) (*RuleSet, error) {
 	query := `
-		SELECT id, code, name, algorithm_code, rule_type, target_object, current_version, status, created_at, updated_at
+		SELECT id, code, name, algorithm_code, rule_type, target_object, consecutive_count, current_version, status, created_at, updated_at
 		FROM rule_set WHERE id = $1`
 	rs := &RuleSet{}
 	err := r.db.QueryRowContext(ctx, query, id).Scan(
-		&rs.ID, &rs.Code, &rs.Name, &rs.AlgorithmCode, &rs.RuleType, &rs.TargetObject, &rs.CurrentVersion,
+		&rs.ID, &rs.Code, &rs.Name, &rs.AlgorithmCode, &rs.RuleType, &rs.TargetObject, &rs.ConsecutiveCount, &rs.CurrentVersion,
 		&rs.Status, &rs.CreatedAt, &rs.UpdatedAt,
 	)
 	if err != nil {
@@ -126,7 +135,7 @@ func (r *repository) ListRuleSets(ctx context.Context, algorithmCode, status str
 	// 查询列表
 	offset := (page - 1) * pageSize
 	listQuery := fmt.Sprintf(`
-		SELECT id, code, name, algorithm_code, rule_type, target_object, current_version, status, created_at, updated_at
+		SELECT id, code, name, algorithm_code, rule_type, target_object, consecutive_count, current_version, status, created_at, updated_at
 		FROM rule_set %s ORDER BY updated_at DESC LIMIT $%d OFFSET $%d`,
 		baseWhere, argIdx, argIdx+1)
 	args = append(args, pageSize, offset)
@@ -140,7 +149,7 @@ func (r *repository) ListRuleSets(ctx context.Context, algorithmCode, status str
 	var list []*RuleSet
 	for rows.Next() {
 		rs := &RuleSet{}
-		if err := rows.Scan(&rs.ID, &rs.Code, &rs.Name, &rs.AlgorithmCode, &rs.RuleType, &rs.TargetObject, &rs.CurrentVersion,
+		if err := rows.Scan(&rs.ID, &rs.Code, &rs.Name, &rs.AlgorithmCode, &rs.RuleType, &rs.TargetObject, &rs.ConsecutiveCount, &rs.CurrentVersion,
 			&rs.Status, &rs.CreatedAt, &rs.UpdatedAt); err != nil {
 			return nil, 0, fmt.Errorf("扫描规则集失败: %w", err)
 		}
@@ -150,8 +159,8 @@ func (r *repository) ListRuleSets(ctx context.Context, algorithmCode, status str
 }
 
 func (r *repository) UpdateRuleSet(ctx context.Context, rs *RuleSet) error {
-	query := `UPDATE rule_set SET name=$1, algorithm_code=$2, rule_type=$3, target_object=$4, status=$5, updated_at=$6 WHERE id=$7`
-	_, err := r.db.ExecContext(ctx, query, rs.Name, rs.AlgorithmCode, rs.RuleType, rs.TargetObject, rs.Status, time.Now(), rs.ID)
+	query := `UPDATE rule_set SET name=$1, algorithm_code=$2, rule_type=$3, target_object=$4, consecutive_count=$5, status=$6, updated_at=$7 WHERE id=$8`
+	_, err := r.db.ExecContext(ctx, query, rs.Name, rs.AlgorithmCode, rs.RuleType, rs.TargetObject, rs.ConsecutiveCount, rs.Status, time.Now(), rs.ID)
 	if err != nil {
 		return fmt.Errorf("更新规则集失败: %w", err)
 	}
@@ -324,7 +333,7 @@ func (r *repository) GetMaxVersion(ctx context.Context, ruleSetID int64) (int64,
 
 func (r *repository) ListPublishedRuleSets(ctx context.Context) ([]*RuleSet, error) {
 	query := `
-		SELECT id, code, name, algorithm_code, rule_type, target_object, current_version, status, created_at, updated_at
+		SELECT id, code, name, algorithm_code, rule_type, target_object, consecutive_count, current_version, status, created_at, updated_at
 		FROM rule_set WHERE status='ENABLED' AND current_version > 0`
 	rows, err := r.db.QueryContext(ctx, query)
 	if err != nil {
@@ -335,7 +344,7 @@ func (r *repository) ListPublishedRuleSets(ctx context.Context) ([]*RuleSet, err
 	var list []*RuleSet
 	for rows.Next() {
 		rs := &RuleSet{}
-		if err := rows.Scan(&rs.ID, &rs.Code, &rs.Name, &rs.AlgorithmCode, &rs.RuleType, &rs.TargetObject, &rs.CurrentVersion,
+		if err := rows.Scan(&rs.ID, &rs.Code, &rs.Name, &rs.AlgorithmCode, &rs.RuleType, &rs.TargetObject, &rs.ConsecutiveCount, &rs.CurrentVersion,
 			&rs.Status, &rs.CreatedAt, &rs.UpdatedAt); err != nil {
 			return nil, fmt.Errorf("扫描规则集失败: %w", err)
 		}
@@ -415,4 +424,129 @@ func (r *repository) GetVersionCounts(ctx context.Context, ruleSetIDs []int64) (
 		result[ruleSetID] = count
 	}
 	return result, nil
+}
+
+// ==================== 条件组合 ====================
+
+func (r *repository) CreateConditionGroup(ctx context.Context, cg *ConditionGroup) (int64, error) {
+	query := `
+		INSERT INTO condition_group (code, name, rule_type, target_object, expression, status, created_at, updated_at)
+		VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
+		RETURNING id`
+	now := time.Now()
+	err := r.db.QueryRowContext(ctx, query,
+		cg.Code, cg.Name, cg.RuleType, cg.TargetObject, cg.Expression, cg.Status, now, now,
+	).Scan(&cg.ID)
+	if err != nil {
+		return 0, fmt.Errorf("创建条件组合失败: %w", err)
+	}
+	return cg.ID, nil
+}
+
+func (r *repository) GetConditionGroupByCode(ctx context.Context, code string) (*ConditionGroup, error) {
+	query := `
+		SELECT id, code, name, rule_type, target_object, expression, status, created_at, updated_at
+		FROM condition_group WHERE code = $1`
+	cg := &ConditionGroup{}
+	err := r.db.QueryRowContext(ctx, query, code).Scan(
+		&cg.ID, &cg.Code, &cg.Name, &cg.RuleType, &cg.TargetObject, &cg.Expression,
+		&cg.Status, &cg.CreatedAt, &cg.UpdatedAt,
+	)
+	if err != nil {
+		if err == sql.ErrNoRows {
+			return nil, fmt.Errorf("条件组合不存在: %s", code)
+		}
+		return nil, fmt.Errorf("查询条件组合失败: %w", err)
+	}
+	return cg, nil
+}
+
+func (r *repository) ListConditionGroups(ctx context.Context, status string, page, pageSize int) ([]*ConditionGroup, int64, error) {
+	baseWhere := "WHERE 1=1"
+	args := []interface{}{}
+	argIdx := 1
+
+	if status != "" {
+		baseWhere += fmt.Sprintf(" AND status = $%d", argIdx)
+		args = append(args, status)
+		argIdx++
+	}
+
+	var total int64
+	countQuery := fmt.Sprintf("SELECT COUNT(*) FROM condition_group %s", baseWhere)
+	if err := r.db.QueryRowContext(ctx, countQuery, args...).Scan(&total); err != nil {
+		return nil, 0, fmt.Errorf("查询条件组合总数失败: %w", err)
+	}
+
+	offset := (page - 1) * pageSize
+	listQuery := fmt.Sprintf(`
+		SELECT id, code, name, rule_type, target_object, expression, status, created_at, updated_at
+		FROM condition_group %s ORDER BY updated_at DESC LIMIT $%d OFFSET $%d`,
+		baseWhere, argIdx, argIdx+1)
+	args = append(args, pageSize, offset)
+
+	rows, err := r.db.QueryContext(ctx, listQuery, args...)
+	if err != nil {
+		return nil, 0, fmt.Errorf("查询条件组合列表失败: %w", err)
+	}
+	defer rows.Close()
+
+	var list []*ConditionGroup
+	for rows.Next() {
+		cg := &ConditionGroup{}
+		if err := rows.Scan(&cg.ID, &cg.Code, &cg.Name, &cg.RuleType, &cg.TargetObject, &cg.Expression,
+			&cg.Status, &cg.CreatedAt, &cg.UpdatedAt); err != nil {
+			return nil, 0, fmt.Errorf("扫描条件组合失败: %w", err)
+		}
+		list = append(list, cg)
+	}
+	return list, total, nil
+}
+
+func (r *repository) UpdateConditionGroup(ctx context.Context, cg *ConditionGroup) error {
+	query := `UPDATE condition_group SET name=$1, rule_type=$2, target_object=$3, expression=$4, status=$5, updated_at=$6 WHERE id=$7`
+	_, err := r.db.ExecContext(ctx, query, cg.Name, cg.RuleType, cg.TargetObject, cg.Expression, cg.Status, time.Now(), cg.ID)
+	if err != nil {
+		return fmt.Errorf("更新条件组合失败: %w", err)
+	}
+	return nil
+}
+
+func (r *repository) UpdateConditionGroupStatus(ctx context.Context, code string, status string) error {
+	query := `UPDATE condition_group SET status=$1, updated_at=$2 WHERE code=$3`
+	_, err := r.db.ExecContext(ctx, query, status, time.Now(), code)
+	if err != nil {
+		return fmt.Errorf("更新条件组合状态失败: %w", err)
+	}
+	return nil
+}
+
+func (r *repository) DeleteConditionGroup(ctx context.Context, code string) error {
+	_, err := r.db.ExecContext(ctx, `DELETE FROM condition_group WHERE code=$1`, code)
+	if err != nil {
+		return fmt.Errorf("删除条件组合失败: %w", err)
+	}
+	return nil
+}
+
+func (r *repository) ListPublishedConditionGroups(ctx context.Context) ([]*ConditionGroup, error) {
+	query := `
+		SELECT id, code, name, rule_type, target_object, expression, status, created_at, updated_at
+		FROM condition_group WHERE status='ENABLED'`
+	rows, err := r.db.QueryContext(ctx, query)
+	if err != nil {
+		return nil, fmt.Errorf("查询已启用条件组合失败: %w", err)
+	}
+	defer rows.Close()
+
+	var list []*ConditionGroup
+	for rows.Next() {
+		cg := &ConditionGroup{}
+		if err := rows.Scan(&cg.ID, &cg.Code, &cg.Name, &cg.RuleType, &cg.TargetObject, &cg.Expression,
+			&cg.Status, &cg.CreatedAt, &cg.UpdatedAt); err != nil {
+			return nil, fmt.Errorf("扫描条件组合失败: %w", err)
+		}
+		list = append(list, cg)
+	}
+	return list, nil
 }
