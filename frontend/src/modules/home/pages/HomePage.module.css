@@ -1,245 +1,421 @@
 /* ============================================
- * HomePage — Frontend Super 反AI味风格
- * 编辑式排版 + 极简数据卡 + 8pt 网格
+ * HomePage — Futuristic Design System
+ * 深空主题 · 电光蓝 + 紫色 · 网格纹理 · 发光效果
  * ============================================ */
 
+@import url('https://fonts.googleapis.com/css2?family=Audiowide&display=swap');
+
+/* ──────── Design Tokens (scoped) ──────── */
 .page {
-  padding: var(--space-4) var(--space-5);
-  max-width: 1280px;
-  margin: 0 auto;
+  /* 背景 */
+  --f-bg-deep: oklch(0.13 0.03 260);
+  --f-bg: oklch(0.17 0.03 260);
+  --f-surface: oklch(0.22 0.025 260);
+  --f-surface-hover: oklch(0.27 0.025 260);
+
+  /* 文字 */
+  --f-text: oklch(0.93 0.01 260);
+  --f-text-2: oklch(0.72 0.015 260);
+  --f-text-3: oklch(0.52 0.02 260);
+
+  /* 强调色 */
+  --f-accent: oklch(0.65 0.20 245);
+  --f-accent-2: oklch(0.60 0.22 290);
+  --f-accent-glow: oklch(0.65 0.20 245 / 0.25);
+
+  /* 边界 */
+  --f-border: oklch(0.32 0.025 260 / 0.5);
+  --f-border-hover: oklch(0.45 0.04 260 / 0.7);
+
+  /* 字体 */
+  --f-display: 'Audiowide', -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --f-mono: 'Anonymous Pro', 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace;
+
+  /* 间距 */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+
+  /* 圆角 */
+  --r-sm: 6px;
+  --r-md: 8px;
+  --r-lg: 12px;
+
+  /* 阴影/发光 */
+  --glow: 0 0 24px oklch(0.65 0.20 245 / 0.10);
+  --glow-sm: 0 0 10px oklch(0.65 0.20 245 / 0.06);
+  --glow-hover: 0 0 32px oklch(0.65 0.20 245 / 0.22);
+
+  /* ── 基础布局 ── */
+  margin: -24px;
+  min-height: calc(100vh - 48px);
+  background: linear-gradient(180deg, var(--f-bg-deep), var(--f-bg) 40%);
+  color: var(--f-text);
+  position: relative;
+  overflow-x: hidden;
+  padding: 0;
 }
 
-/* ---- 时间轴头部 ---- */
+/* ── 网格纹理叠加 ── */
+.page::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    linear-gradient(oklch(0.30 0.02 260 / 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, oklch(0.30 0.02 260 / 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* ── 扫描线叠加 ── */
+.page::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    oklch(0 0 0 / 0.012) 2px,
+    oklch(0 0 0 / 0.012) 4px
+  );
+}
+
+.page > * {
+  position: relative;
+  z-index: 1;
+}
+
+.pageInner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: var(--sp-6) var(--sp-6) var(--sp-6);
+}
+
+/* ──────── Animations ──────── */
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 6px oklch(0.65 0.20 155 / 0.35); }
+  50%      { box-shadow: 0 0 14px oklch(0.65 0.20 155 / 0.65); }
+}
+
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes gradient-shift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ──────── Hero Header ──────── */
 .hero {
-  padding: var(--space-4) 0 var(--space-5);
-  border-bottom: 1px solid var(--border-thin);
-  margin-bottom: var(--space-4);
+  padding: var(--sp-6) 0 var(--sp-5);
+  border-bottom: 1px solid var(--f-border);
+  margin-bottom: var(--sp-6);
+  position: relative;
+  animation: fade-in-up 0.5s ease both;
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 180px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--f-accent), transparent);
+}
+
+.heroTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--sp-4);
 }
 
 .heroDate {
-  font-family: var(--font-display);
-  font-size: 13px;
-  font-weight: 400;
-  letter-spacing: 0.08em;
+  font-family: var(--f-display);
+  font-size: 11px;
+  letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: var(--text-tertiary);
-  margin-bottom: var(--space-1);
+  color: var(--f-text-3);
+}
+
+.heroStatus {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-size: 11px;
+  font-family: var(--f-display);
+  letter-spacing: 0.08em;
+  color: oklch(0.72 0.12 155);
+  text-transform: uppercase;
+}
+
+.statusDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: oklch(0.65 0.18 155);
+  animation: pulse-glow 2.5s ease-in-out infinite;
 }
 
 .heroGreeting {
-  font-family: var(--font-display);
-  font-size: 40px;
-  font-weight: 300;
-  line-height: 1.15;
-  color: var(--text-primary);
-  margin: 0;
-  letter-spacing: -0.02em;
+  font-family: var(--f-display);
+  font-size: 34px;
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--f-text);
+  margin: 0 0 var(--sp-2);
+  letter-spacing: 0.01em;
 }
 
 .heroName {
-  font-weight: 700;
-  color: var(--accent);
+  font-weight: 400;
+  background: linear-gradient(135deg, var(--f-accent), var(--f-accent-2));
+  background-size: 200% 200%;
+  animation: gradient-shift 5s ease infinite;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
 .heroSub {
-  font-size: 14px;
-  color: var(--text-secondary);
-  margin-top: var(--space-1);
+  font-size: 13px;
+  color: var(--f-text-2);
+  letter-spacing: 0.04em;
 }
 
 .heroMeta {
   display: flex;
   align-items: center;
-  gap: var(--space-2);
-  margin-top: var(--space-2);
+  gap: var(--sp-3);
+  margin-top: var(--sp-4);
 }
 
 .heroMetaItem {
-  font-size: 13px;
-  color: var(--text-tertiary);
+  font-size: 12px;
+  color: var(--f-text-3);
   display: flex;
   align-items: center;
   gap: 6px;
+  font-family: var(--f-mono);
+  letter-spacing: 0.02em;
 }
 
 .heroMetaDot {
-  width: 4px;
-  height: 4px;
+  width: 3px;
+  height: 3px;
   border-radius: 50%;
-  background: var(--text-tertiary);
+  background: var(--f-text-3);
   opacity: 0.5;
 }
 
-/* ---- 区域标题 ---- */
+/* ──────── Section Headers ──────── */
 .sectionHeader {
   display: flex;
-  align-items: baseline;
-  gap: var(--space-1);
-  margin-bottom: var(--space-2);
-  margin-top: var(--space-5);
+  align-items: center;
+  gap: var(--sp-3);
+  margin-bottom: var(--sp-4);
+  margin-top: var(--sp-6);
+  animation: fade-in-up 0.5s ease both;
 }
 
 .sectionTitle {
-  font-family: var(--font-display);
+  font-family: var(--f-display);
   font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--text-tertiary);
+  color: var(--f-accent);
+  white-space: nowrap;
 }
 
 .sectionLine {
   flex: 1;
   height: 1px;
-  background: var(--border-hairline);
+  background: linear-gradient(90deg, var(--f-border), transparent);
 }
 
 .sectionCount {
-  font-family: var(--font-display);
+  font-family: var(--f-mono);
   font-size: 11px;
-  font-weight: 400;
-  color: var(--text-tertiary);
+  color: var(--f-text-3);
+  white-space: nowrap;
 }
 
-/* ---- 指标卡片网格 ---- */
+/* ──────── Stats Grid ──────── */
 .statsGrid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: var(--space-2);
+  gap: var(--sp-4);
 }
 
-@media (max-width: 900px) {
-  .statsGrid {
-    grid-template-columns: repeat(2, 1fr);
-  }
+@media (max-width: 1000px) {
+  .statsGrid { grid-template-columns: repeat(2, 1fr); }
 }
-
-@media (max-width: 520px) {
-  .statsGrid {
-    grid-template-columns: 1fr;
-  }
+@media (max-width: 560px) {
+  .statsGrid { grid-template-columns: 1fr; }
 }
 
 .statCard {
-  background: var(--bg-surface);
-  border: 1px solid var(--border-thin);
-  border-radius: var(--radius-md);
-  padding: var(--space-3);
+  background: var(--f-surface);
+  border: 1px solid var(--f-border);
+  border-radius: var(--r-md);
+  padding: var(--sp-5);
   position: relative;
   overflow: hidden;
-  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  transition: all 0.3s ease;
   cursor: default;
+  animation: fade-in-up 0.5s ease both;
 }
 
-.statCard:hover {
-  border-color: oklch(0.80 0.01 260 / 0.5);
-  box-shadow: var(--shadow-sm);
-}
+.statCard:nth-child(1) { animation-delay: 0.05s; }
+.statCard:nth-child(2) { animation-delay: 0.10s; }
+.statCard:nth-child(3) { animation-delay: 0.15s; }
+.statCard:nth-child(4) { animation-delay: 0.20s; }
 
+/* 顶部渐变发光条 */
 .statCard::before {
   content: '';
   position: absolute;
   top: 0;
   left: 0;
-  width: 3px;
-  height: 100%;
-  background: var(--stat-color, var(--accent));
-  opacity: 0;
-  transition: opacity 0.25s ease;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    var(--stat-accent, var(--f-accent)),
+    oklch(0.60 0.20 290)
+  );
+  opacity: 0.45;
+  transition: opacity 0.3s ease, height 0.3s ease;
+}
+
+.statCard:hover {
+  border-color: var(--f-border-hover);
+  background: var(--f-surface-hover);
+  box-shadow: var(--glow-hover);
+  transform: translateY(-2px);
 }
 
 .statCard:hover::before {
   opacity: 1;
+  height: 4px;
 }
 
 .statLabel {
-  font-size: 12px;
-  font-weight: 500;
-  color: var(--text-tertiary);
-  letter-spacing: 0.04em;
-  margin-bottom: var(--space-1);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--f-text-3);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: var(--sp-3);
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--sp-2);
 }
 
 .statIcon {
-  font-size: 14px;
-  opacity: 0.6;
+  font-size: 16px;
+  color: var(--stat-accent, var(--f-accent));
+  opacity: 0.75;
 }
 
 .statValue {
-  font-family: var(--font-display);
-  font-size: 36px;
-  font-weight: 300;
-  color: var(--text-primary);
+  font-family: var(--f-display);
+  font-size: 38px;
+  font-weight: 400;
+  color: var(--f-text);
   line-height: 1;
-  letter-spacing: -0.02em;
+  letter-spacing: 0.02em;
 }
 
 .statUnit {
   font-size: 14px;
   font-weight: 400;
-  color: var(--text-secondary);
+  color: var(--f-text-2);
   margin-left: 4px;
+  font-family: var(--f-mono);
 }
 
 .statFootnote {
   font-size: 11px;
-  color: var(--text-tertiary);
-  margin-top: var(--space-1);
+  color: var(--f-text-3);
+  margin-top: var(--sp-2);
+  letter-spacing: 0.03em;
 }
 
-/* ---- 导航卡片网格 ---- */
+/* ──────── Nav Grid ──────── */
 .navGrid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: var(--space-2);
+  gap: var(--sp-4);
 }
 
-@media (max-width: 900px) {
-  .navGrid {
-    grid-template-columns: repeat(2, 1fr);
-  }
+@media (max-width: 1000px) {
+  .navGrid { grid-template-columns: repeat(2, 1fr); }
 }
-
-@media (max-width: 520px) {
-  .navGrid {
-    grid-template-columns: 1fr;
-  }
+@media (max-width: 560px) {
+  .navGrid { grid-template-columns: 1fr; }
 }
 
 .navCard {
-  background: var(--bg-surface);
-  border: 1px solid var(--border-thin);
-  border-radius: var(--radius-md);
-  padding: var(--space-3);
+  background: var(--f-surface);
+  border: 1px solid var(--f-border);
+  border-radius: var(--r-md);
+  padding: var(--sp-5);
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all 0.3s ease;
   display: flex;
   align-items: flex-start;
-  gap: var(--space-2);
+  gap: var(--sp-4);
   text-decoration: none;
   color: inherit;
+  position: relative;
+  overflow: hidden;
+  animation: fade-in-up 0.5s ease both;
 }
 
+.navCard:nth-child(1) { animation-delay: 0.06s; }
+.navCard:nth-child(2) { animation-delay: 0.12s; }
+.navCard:nth-child(3) { animation-delay: 0.18s; }
+.navCard:nth-child(4) { animation-delay: 0.24s; }
+.navCard:nth-child(5) { animation-delay: 0.30s; }
+.navCard:nth-child(6) { animation-delay: 0.36s; }
+
 .navCard:hover {
-  border-color: oklch(0.80 0.01 260 / 0.5);
-  box-shadow: var(--shadow-sm);
-  transform: translateY(-1px);
+  border-color: var(--f-border-hover);
+  background: var(--f-surface-hover);
+  box-shadow: var(--glow);
+  transform: translateY(-2px);
 }
 
 .navCardIcon {
-  width: 40px;
-  height: 40px;
-  border-radius: var(--radius-sm);
+  width: 44px;
+  height: 44px;
+  border-radius: var(--r-md);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 18px;
+  font-size: 20px;
   flex-shrink: 0;
-  background: var(--nav-bg, oklch(0.95 0.02 260));
-  color: var(--nav-color, var(--text-secondary));
+  background: var(--nav-bg, oklch(0.28 0.04 260 / 0.45));
+  color: var(--nav-color, var(--f-accent));
+  border: 1px solid var(--f-border);
+  transition: box-shadow 0.3s ease;
+}
+
+.navCard:hover .navCardIcon {
+  box-shadow: var(--glow-sm);
 }
 
 .navCardBody {
@@ -250,22 +426,23 @@
 .navCardTitle {
   font-size: 14px;
   font-weight: 600;
-  color: var(--text-primary);
-  margin-bottom: 2px;
+  color: var(--f-text);
+  margin-bottom: 4px;
+  letter-spacing: 0.02em;
 }
 
 .navCardDesc {
   font-size: 12px;
-  color: var(--text-tertiary);
+  color: var(--f-text-3);
   line-height: 1.5;
 }
 
 .navCardArrow {
-  color: var(--text-tertiary);
+  color: var(--f-text-3);
   font-size: 12px;
   opacity: 0;
-  transform: translateX(-4px);
-  transition: all 0.2s ease;
+  transform: translateX(-6px);
+  transition: all 0.3s ease;
   flex-shrink: 0;
   align-self: center;
 }
@@ -273,23 +450,26 @@
 .navCard:hover .navCardArrow {
   opacity: 1;
   transform: translateX(0);
+  color: var(--f-accent);
 }
 
-/* ---- 活动日志 ---- */
+/* ──────── Activity List ──────── */
 .activityList {
-  background: var(--bg-surface);
-  border: 1px solid var(--border-thin);
-  border-radius: var(--radius-md);
+  background: var(--f-surface);
+  border: 1px solid var(--f-border);
+  border-radius: var(--r-md);
   overflow: hidden;
+  animation: fade-in-up 0.5s ease both;
+  animation-delay: 0.1s;
 }
 
 .activityItem {
   display: flex;
   align-items: center;
-  gap: var(--space-2);
-  padding: 12px var(--space-3);
-  border-bottom: 1px solid var(--border-hairline);
-  transition: background 0.15s ease;
+  gap: var(--sp-3);
+  padding: 14px var(--sp-5);
+  border-bottom: 1px solid oklch(0.28 0.02 260 / 0.35);
+  transition: background 0.2s ease;
 }
 
 .activityItem:last-child {
@@ -297,15 +477,16 @@
 }
 
 .activityItem:hover {
-  background: oklch(0.99 0.002 80);
+  background: oklch(0.25 0.02 260 / 0.25);
 }
 
 .activityDot {
-  width: 6px;
-  height: 6px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
   flex-shrink: 0;
-  background: var(--dot-color, var(--text-tertiary));
+  background: var(--dot-color, var(--f-text-3));
+  box-shadow: 0 0 8px var(--dot-color, oklch(0.50 0.02 260 / 0.25));
 }
 
 .activityContent {
@@ -315,7 +496,7 @@
 
 .activityText {
   font-size: 13px;
-  color: var(--text-primary);
+  color: var(--f-text);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -323,36 +504,80 @@
 
 .activityTime {
   font-size: 11px;
-  color: var(--text-tertiary);
+  color: var(--f-text-3);
   flex-shrink: 0;
-  font-family: var(--font-display);
+  font-family: var(--f-mono);
+  letter-spacing: 0.02em;
 }
 
 .activityEmpty {
-  padding: var(--space-5);
+  padding: var(--sp-6);
   text-align: center;
-  color: var(--text-tertiary);
+  color: var(--f-text-3);
   font-size: 13px;
 }
 
-/* ---- 底部签名 ---- */
+/* ──────── Footer ──────── */
 .footer {
-  margin-top: var(--space-6);
-  padding: var(--space-3) 0;
-  border-top: 1px solid var(--border-hairline);
+  margin-top: var(--sp-6);
+  padding: var(--sp-5) 0;
+  border-top: 1px solid var(--f-border);
   display: flex;
   justify-content: space-between;
   align-items: center;
+  animation: fade-in-up 0.5s ease both;
+  animation-delay: 0.15s;
 }
 
 .footerText {
   font-size: 11px;
-  color: var(--text-tertiary);
-  font-family: var(--font-display);
-  letter-spacing: 0.04em;
+  color: var(--f-text-3);
+  font-family: var(--f-display);
+  letter-spacing: 0.1em;
 }
 
 .footerActions {
   display: flex;
-  gap: var(--space-1);
+  gap: var(--sp-2);
+}
+
+.logoutBtn {
+  background: transparent;
+  border: 1px solid var(--f-border);
+  border-radius: var(--r-sm);
+  padding: 6px 14px;
+  font-size: 12px;
+  color: var(--f-text-3);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.25s ease;
+  font-family: inherit;
+}
+
+.logoutBtn:hover {
+  border-color: oklch(0.55 0.18 25);
+  color: oklch(0.72 0.16 25);
+  box-shadow: 0 0 14px oklch(0.55 0.18 25 / 0.18);
+}
+
+/* ──────── Reduced Motion ──────── */
+@media (prefers-reduced-motion: reduce) {
+  .statCard,
+  .navCard,
+  .activityList,
+  .sectionHeader,
+  .hero,
+  .footer {
+    animation: none;
+  }
+  .statusDot {
+    animation: none;
+  }
+  .heroName {
+    animation: none;
+    background: none;
+    -webkit-text-fill-color: var(--f-accent);
+  }
 }
