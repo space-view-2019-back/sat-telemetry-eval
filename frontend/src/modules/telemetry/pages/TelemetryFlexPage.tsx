@@ -97,7 +97,7 @@ const TelemetryFlexPage: React.FC = () => {
       const delta = startY - moveEvent.clientY;
       const containerHeight = rightAreaRef.current?.clientHeight ?? 800;
       const maxH = Math.floor(containerHeight * 0.7);
-      setBottomPanelHeight(Math.min(maxH, Math.max(80, startHeight + delta)));
+      setBottomPanelHeight(Math.min(maxH, Math.max(0, startHeight + delta)));
     };
     const onMouseUp = () => {
       document.removeEventListener('mousemove', onMouseMove);
