@@ -131,14 +131,14 @@ const HomePage: React.FC = () => {
     [],
   );
 
-  // 指标卡片配置 — Futuristic 配色
+  // 指标卡片配置 — 浅色主题配色
   const metrics = [
     {
       label: '授权卫星',
       value: stats.satellites,
       unit: '颗',
       icon: <RocketOutlined />,
-      accent: 'oklch(0.65 0.18 155)',
+      accent: 'oklch(0.45 0.18 155)',
       footnote: '当前可访问',
     },
     {
@@ -146,7 +146,7 @@ const HomePage: React.FC = () => {
       value: stats.ruleSets,
       unit: '条',
       icon: <ThunderboltOutlined />,
-      accent: 'oklch(0.65 0.20 50)',
+      accent: 'oklch(0.45 0.20 50)',
       footnote: '判读引擎',
     },
     {
@@ -154,7 +154,7 @@ const HomePage: React.FC = () => {
       value: stats.messages,
       unit: '条',
       icon: <BellOutlined />,
-      accent: 'oklch(0.65 0.15 80)',
+      accent: 'oklch(0.45 0.15 80)',
       footnote: '累计推送',
     },
     {
@@ -162,12 +162,12 @@ const HomePage: React.FC = () => {
       value: stats.users,
       unit: '人',
       icon: <TeamOutlined />,
-      accent: 'oklch(0.60 0.22 290)',
+      accent: 'oklch(0.45 0.22 290)',
       footnote: '已注册',
     },
   ];
 
-  // 快捷导航 — Futuristic 暗色主题配色
+  // 快捷导航 — 浅色主题配色
   const navItems = [
     ...(isGuest
       ? []
@@ -177,32 +177,32 @@ const HomePage: React.FC = () => {
             desc: '实时多星遥测数据流监视',
             path: '/ait-monitor',
             icon: <RocketOutlined />,
-            bg: 'oklch(0.28 0.04 155 / 0.4)',
-            fg: 'oklch(0.72 0.15 155)',
+            bg: 'oklch(0.93 0.03 155 / 0.5)',
+            fg: 'oklch(0.40 0.15 155)',
           },
           {
             title: '遥测帧监视',
             desc: '帧级遥测参数解析与展示',
             path: '/frame-monitor',
             icon: <EyeOutlined />,
-            bg: 'oklch(0.28 0.04 50 / 0.4)',
-            fg: 'oklch(0.72 0.15 50)',
+            bg: 'oklch(0.93 0.03 50 / 0.5)',
+            fg: 'oklch(0.40 0.15 50)',
           },
           {
             title: '判读规则管理',
             desc: '配置和管理自动判读规则',
             path: '/rule-engine/list',
             icon: <ThunderboltOutlined />,
-            bg: 'oklch(0.28 0.04 80 / 0.4)',
-            fg: 'oklch(0.72 0.12 80)',
+            bg: 'oklch(0.93 0.03 80 / 0.5)',
+            fg: 'oklch(0.40 0.12 80)',
           },
           {
             title: '自定义参数',
             desc: '自定义关注参数组合监视',
             path: '/custom-param-monitor',
             icon: <ApiOutlined />,
-            bg: 'oklch(0.28 0.04 245 / 0.4)',
-            fg: 'oklch(0.72 0.15 245)',
+            bg: 'oklch(0.93 0.03 245 / 0.5)',
+            fg: 'oklch(0.40 0.15 245)',
           },
         ]),
     ...(isAdmin
@@ -212,28 +212,28 @@ const HomePage: React.FC = () => {
             desc: '系统用户账号与权限管理',
             path: '/user',
             icon: <UserOutlined />,
-            bg: 'oklch(0.28 0.04 290 / 0.4)',
-            fg: 'oklch(0.72 0.15 290)',
+            bg: 'oklch(0.93 0.03 290 / 0.5)',
+            fg: 'oklch(0.40 0.15 290)',
           },
           {
             title: '消息中心',
             desc: '钉钉机器人与推送消息管理',
             path: '/message-center/robots',
             icon: <CloudServerOutlined />,
-            bg: 'oklch(0.28 0.04 330 / 0.4)',
-            fg: 'oklch(0.72 0.12 330)',
+            bg: 'oklch(0.93 0.03 330 / 0.5)',
+            fg: 'oklch(0.40 0.12 330)',
           },
         ]
       : []),
   ];
 
-  // 审计日志动作颜色映射 — Futuristic 色调
+  // 审计日志动作颜色映射 — 浅色主题色调
   const actionColors: Record<string, string> = {
-    login: 'oklch(0.65 0.18 155)',
-    logout: 'oklch(0.60 0.10 260)',
-    create: 'oklch(0.65 0.18 140)',
-    update: 'oklch(0.65 0.15 50)',
-    delete: 'oklch(0.60 0.20 25)',
+    login: 'oklch(0.45 0.18 155)',
+    logout: 'oklch(0.45 0.10 260)',
+    create: 'oklch(0.45 0.18 140)',
+    update: 'oklch(0.45 0.15 50)',
+    delete: 'oklch(0.45 0.20 25)',
   };
 
   // 审计日志动作标签
