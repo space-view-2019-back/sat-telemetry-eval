@@ -34,6 +34,10 @@ export function useFrameMonitorWebSocket(
   const rowLengthRef = useRef(rowLength);
   rowLengthRef.current = rowLength;
 
+  // 当前订阅的卫星 ID 集合（ref 保证回调闭包中始终读到最新值）
+  const subscribedIdsRef = useRef<Set<string>>(new Set(satelliteIds));
+  subscribedIdsRef.current = new Set(satelliteIds);
+
   // ── 表格更新节流：缓冲最新消息，定时只取每颗卫星最新一帧切分行 ──
   const pendingFramesRef = useRef<FrameMessage[]>([]);
   const throttleTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -75,6 +79,9 @@ export function useFrameMonitorWebSocket(
     const satelliteId = message.satelliteId ?? "";
     if (!satelliteId) return;
 
+    // 过滤非当前订阅卫星的帧（切换/清空卫星时，服务端可能仍在推送旧卫星数据）
+    if (!subscribedIdsRef.current.has(satelliteId)) return;
+
     // 图表数据：直接更新（轻量对象，无需节流）
     setFrames((prev) => {
       const result = new Array(Math.min(prev.length + 1, MAX_FRAME_HISTORY));
@@ -108,11 +115,18 @@ export function useFrameMonitorWebSocket(
     },
   });
 
-  // 卫星选择变化时重新订阅
+  // 卫星选择变化时重新订阅，并清空待处理帧缓冲
   const sendRef = useRef(send);
   sendRef.current = send;
   const satKey = JSON.stringify(satelliteIds);
   useEffect(() => {
+    // 清空节流缓冲中旧卫星的待处理帧，避免 flushTableRows 写入过期数据
+    pendingFramesRef.current = [];
+    if (throttleTimerRef.current !== null) {
+      clearTimeout(throttleTimerRef.current);
+      throttleTimerRef.current = null;
+    }
+
     if (satelliteIds.length > 0) {
       sendRef.current({
         type: WSMessageType.Frame,

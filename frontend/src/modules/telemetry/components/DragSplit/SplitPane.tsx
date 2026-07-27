@@ -72,9 +72,11 @@ const SplitPane: React.FC<SplitPaneProps> = ({
         flexDirection: isHorizontal ? 'row' : 'column',
         height: '100%',
         width: '100%',
+        minWidth: 0,
+        overflow: 'hidden',
       }}
     >
-      <div style={{ flex: `0 0 ${ratio * 100}%`, overflow: 'hidden' }}>
+      <div style={{ flex: `0 0 ${ratio * 100}%`, overflow: 'hidden', minWidth: 0 }}>
         <SplitPane
           node={splitNode.first}
           windowConfigs={windowConfigs}
@@ -92,7 +94,7 @@ const SplitPane: React.FC<SplitPaneProps> = ({
         />
       </div>
       <Resizer direction={splitNode.direction} onResize={handleResize} />
-      <div style={{ flex: 1, overflow: 'hidden' }}>
+      <div style={{ flex: 1, overflow: 'hidden', minWidth: 0 }}>
         <SplitPane
           node={splitNode.second}
           windowConfigs={windowConfigs}

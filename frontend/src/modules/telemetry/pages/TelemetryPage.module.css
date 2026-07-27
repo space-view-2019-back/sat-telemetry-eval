@@ -73,6 +73,8 @@
   display: flex;
   flex-direction: column;
   height: 100%;
+  width: 100%;
+  min-width: 0;
   box-sizing: border-box;
   overflow: hidden;
 }
@@ -120,11 +122,14 @@
 .verticalSplitter {
   flex: 1;
   min-height: 0;
+  min-width: 0;
 }
 
 /* DragSplit 区域 */
 .dragSplitArea {
   height: 100%;
+  width: 100%;
+  min-width: 0;
   overflow: hidden;
   border-radius: 8px;
   border: 1px solid #f0f0f0;
@@ -158,6 +163,7 @@
   flex-direction: column;
   height: 100%;
   width: 100%;
+  min-width: 0;
   overflow: hidden;
 }
 
@@ -206,6 +212,8 @@
 .tableArea {
   flex: 1;
   min-height: 0;
+  min-width: 0;
+  width: 100%;
   overflow: hidden;
 }
 
@@ -373,7 +381,14 @@
 /* 水平分割器面板 */
 .mainSplitter :global(.ant-splitter-panel) {
   overflow: hidden;
+  min-width: 0;
   margin-bottom: 6px !important;
+}
+
+/* 垂直分割器面板 */
+.verticalSplitter :global(.ant-splitter-panel) {
+  overflow: hidden;
+  min-width: 0;
 }
 
 /* 通用拖拽条：加宽 + 常显细线 + hover 高亮 */

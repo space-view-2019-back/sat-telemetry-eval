@@ -26,7 +26,7 @@ const routes: Route[] = [
       },
       {
         path: '/ait-monitor',
-        component: '@/modules/telemetry/pages/TelemetryPage',
+        component: '@/modules/telemetry/pages/TelemetryFlexPage',
         name: 'AIT多星遥测',
       },
       {

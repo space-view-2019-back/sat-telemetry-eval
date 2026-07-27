@@ -1,13 +1,26 @@
 import { history } from 'umi';
-import { message } from 'antd';
+import { ConfigProvider } from 'antd';
+import zhCN from 'antd/locale/zh_CN';
+import React from 'react';
 
 const loginPath = '/login';
 
 /**
- * 运行时根容器修改 - 处理登录重定向
+ * 运行时根容器 — 注入中文 locale + 主题
  */
-export const rootContainer = (container: any) => {
-  return container;
+export const rootContainer = (container: React.ReactNode) => {
+  return (
+    <ConfigProvider
+      locale={zhCN}
+      theme={{
+        token: {
+          colorPrimary: '#1890ff',
+        },
+      }}
+    >
+      {container}
+    </ConfigProvider>
+  );
 };
 
 /**

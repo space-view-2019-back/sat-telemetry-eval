@@ -104,6 +104,8 @@ const TabPanel: React.FC<TabPanelProps> = ({
         display: 'flex',
         flexDirection: 'column',
         height: '100%',
+        width: '100%',
+        minWidth: 0,
         position: 'relative',
         borderRadius: 8,
         overflow: 'hidden',
@@ -180,6 +182,7 @@ const TabPanel: React.FC<TabPanelProps> = ({
         style={{
           flex: 1,
           overflow: 'hidden',
+          minWidth: 0,
           borderRadius: '0 0 8px 8px',
           background: 'var(--ant-color-bg-container, #fff)',
         }}
