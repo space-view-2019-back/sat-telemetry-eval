@@ -56,7 +56,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 30
+        "register": 33
       },
       "enableBy": "register"
     },
@@ -87,10 +87,10 @@
       "time": {
         "hooks": {
           "onStart": [
-            600
+            3
           ]
         },
-        "register": 4
+        "register": 3
       },
       "enableBy": "register"
     },
@@ -107,7 +107,7 @@
             0
           ]
         },
-        "register": 1
+        "register": 0
       },
       "enableBy": "register"
     },
@@ -120,7 +120,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 2
+        "register": 4
       },
       "enableBy": "register"
     },
@@ -134,10 +134,10 @@
       "time": {
         "hooks": {
           "modifyAppData": [
-            201
+            256
           ]
         },
-        "register": 31
+        "register": 25
       },
       "enableBy": "register"
     },
@@ -167,10 +167,10 @@
             0
           ],
           "onCheck": [
-            1
+            0
           ]
         },
-        "register": 2
+        "register": 1
       },
       "enableBy": "register"
     },
@@ -217,7 +217,7 @@
             0
           ]
         },
-        "register": 14
+        "register": 12
       },
       "enableBy": "register"
     },
@@ -1099,7 +1099,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 2
+        "register": 1
       },
       "enableBy": "register"
     },
@@ -1112,7 +1112,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 79
+        "register": 74
       },
       "enableBy": "register"
     },
@@ -1125,7 +1125,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 69
+        "register": 60
       },
       "enableBy": "config"
     },
@@ -1138,7 +1138,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 20
+        "register": 18
       },
       "enableBy": "config"
     },
@@ -1155,7 +1155,7 @@
             0
           ]
         },
-        "register": 1
+        "register": 0
       },
       "enableBy": "register"
     },
@@ -1168,7 +1168,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 1
+        "register": 2
       },
       "enableBy": "register"
     },
@@ -1181,7 +1181,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 4
+        "register": 2
       },
       "enableBy": "config"
     },
@@ -1194,7 +1194,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 36
+        "register": 34
       }
     },
     "./node_modules/@umijs/preset-umi/dist/features/mpa/mpa": {
@@ -1258,7 +1258,7 @@
       "time": {
         "hooks": {
           "modifyConfig": [
-            2
+            1
           ]
         },
         "register": 3
@@ -1273,7 +1273,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 0
+        "register": 1
       },
       "enableBy": "register"
     },
@@ -1286,7 +1286,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 5
+        "register": 3
       },
       "enableBy": "register"
     },
@@ -1338,7 +1338,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 7
+        "register": 6
       },
       "enableBy": "register"
     },
@@ -1351,7 +1351,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 2
+        "register": 3
       },
       "enableBy": "config"
     },
@@ -1364,7 +1364,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 1
+        "register": 0
       }
     },
     "./node_modules/@umijs/preset-umi/dist/features/ssr/ssr": {
@@ -1376,7 +1376,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 6
+        "register": 5
       },
       "enableBy": "config"
     },
@@ -1402,7 +1402,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 6
+        "register": 4
       },
       "enableBy": "register"
     },
@@ -1441,7 +1441,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 11
+        "register": 10
       }
     },
     "./node_modules/@umijs/preset-umi/dist/features/monorepo/redirect": {
@@ -1490,7 +1490,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 3
+        "register": 2
       },
       "enableBy": "config"
     },
@@ -1532,7 +1532,7 @@
             0
           ]
         },
-        "register": 1
+        "register": 0
       },
       "enableBy": "register"
     },
@@ -1545,7 +1545,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 4
+        "register": 6
       }
     },
     "./node_modules/@umijs/preset-umi/dist/features/mako/mako": {
@@ -1594,7 +1594,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 33
+        "register": 29
       }
     },
     "./node_modules/@umijs/preset-umi/dist/features/forget/forget": {
@@ -1606,7 +1606,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 3
+        "register": 2
       },
       "enableBy": "config"
     },
@@ -1632,7 +1632,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 11
+        "register": 5
       },
       "enableBy": "register"
     },
@@ -1645,7 +1645,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 41
+        "register": 38
       },
       "enableBy": "register"
     },
@@ -1658,7 +1658,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 71
+        "register": 72
       }
     },
     "./node_modules/@umijs/preset-umi/dist/commands/help": {
@@ -1683,7 +1683,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 0
+        "register": 1
       },
       "enableBy": "register"
     },
@@ -1722,7 +1722,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 1
+        "register": 0
       },
       "enableBy": "register"
     },
@@ -1800,7 +1800,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 0
+        "register": 1
       },
       "enableBy": "register"
     },
@@ -1813,7 +1813,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 1
+        "register": 0
       },
       "enableBy": "register"
     },
@@ -1865,7 +1865,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 0
+        "register": 1
       },
       "enableBy": "register"
     },
@@ -1878,7 +1878,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 1
+        "register": 0
       },
       "enableBy": "register"
     },
@@ -1904,7 +1904,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 25
+        "register": 23
       },
       "enableBy": "register"
     },
@@ -1943,7 +1943,7 @@
       "config": {},
       "time": {
         "hooks": {},
-        "register": 1
+        "register": 0
       },
       "enableBy": "register"
     }
@@ -2059,6 +2059,7 @@
       }
     ],
     "mfsu": false,
+    "esbuildMinifyIIFE": true,
     "proxy": {
       "/api": {
         "target": "http://localhost:8001",
@@ -2197,6 +2198,7 @@
         ]
       }
     ],
+    "esbuildMinifyIIFE": true,
     "proxy": {
       "/api": {
         "target": "http://localhost:8001",
@@ -2350,7 +2352,7 @@
       "parentId": "3",
       "id": "14",
       "absPath": "/rule-engine/detail/:code",
-      "__content": "import React, { useEffect, useState, useMemo, useCallback, useRef } from 'react';\r\nimport { useParams, useNavigate, useLocation } from 'react-router-dom';\r\nimport {\r\n  Card, Form, Input, Select, Button, Space, Tag, Tabs, Table, message,\r\n  Descriptions, Modal, Typography, Divider, Spin, Popconfirm, InputNumber, Alert,\r\n} from 'antd';\r\nimport {\r\n  SaveOutlined, SendOutlined, ArrowLeftOutlined,\r\n  PlayCircleOutlined, CheckCircleOutlined, EyeOutlined, CopyOutlined, DeleteOutlined,\r\n} from '@ant-design/icons';\r\nimport {\r\n  getRuleSetDetail, saveDraft, validateRule, testRule, publishRule,\r\n  listRuleVersions, getDefinitions, applyVersion, deleteRuleVersion,\r\n} from '../api';\r\nimport type {\r\n  RuleSetDetailResponse, AlgorithmDefinition, RuleVersionResponse,\r\n  TestRuleResponse, KVParamMapping,\r\n} from '../types';\r\nimport { RuleSetStatus } from '../types';\r\n\r\nconst { TextArea } = Input;\r\nconst { Text } = Typography;\r\n\r\n// ==================== 监视类型配置 ====================\r\n\r\nenum RuleType {\r\n  STY = 'STY',\r\n  SAT = 'SAT',\r\n}\r\n\r\nconst RULE_TYPE_OPTIONS = [\r\n  { label: '型号通用 (STY)', value: RuleType.STY },\r\n  { label: '卫星专属 (SAT)', value: RuleType.SAT },\r\n];\r\n\r\nconst MODEL_TYPE_OPTIONS = [\r\n  { label: '东方红五号', value: 'DFH5' },\r\n  { label: '东方红四号', value: 'DFH4' },\r\n  { label: '东方红三号', value: 'DFH3' },\r\n  { label: '实践二十号', value: 'SJ20' },\r\n  { label: '实践二十一号', value: 'SJ21' },\r\n];\r\n\r\nconst SATELLITE_OPTIONS = [\r\n  { label: '中星16号 (ZX-16)', value: 'ZX16' },\r\n  { label: '中星26号 (ZX-26)', value: 'ZX26' },\r\n  { label: '中星6D (ZX-6D)', value: 'ZX6D' },\r\n  { label: '亚太6D (AP-6D)', value: 'AP6D' },\r\n  { label: '亚太7号 (AP-7)', value: 'AP7' },\r\n];\r\n\r\n// ==================== 雪花ID生成器 ====================\r\n\r\nclass SnowflakeIdGenerator {\r\n  private sequence = 0;\r\n  private lastTimestamp = 0;\r\n  private readonly epoch = 1700000000000;\r\n\r\n  next(): string {\r\n    let timestamp = Date.now();\r\n    if (timestamp === this.lastTimestamp) {\r\n      this.sequence = (this.sequence + 1) & 0xfff;\r\n      if (this.sequence === 0) {\r\n        while (timestamp <= this.lastTimestamp) {\r\n          timestamp = Date.now();\r\n        }\r\n      }\r\n    } else {\r\n      this.sequence = 0;\r\n    }\r\n    this.lastTimestamp = timestamp;\r\n    const id = (BigInt(timestamp - this.epoch) << 22n) | BigInt(this.sequence);\r\n    return id.toString();\r\n  }\r\n}\r\n\r\nconst snowflake = new SnowflakeIdGenerator();\r\n\r\n// ==================== 工具函数 ====================\r\n\r\nconst isKCode = (code: string) => code.startsWith('K');\r\nconst isVCode = (code: string) => code.startsWith('V');\r\nconst isRangeCode = (code: string) => code.includes('~');\r\n\r\nconst getVInputType = (label: string): 'number' | 'string' | 'textarea' => {\r\n  if (/数值|值|下限|上限|阈值|步长|个数|数量|时间|偏移|长度|容差|间隔|增量/i.test(label)) return 'number';\r\n  if (/配置|状态配置|格式/i.test(label)) return 'textarea';\r\n  return 'string';\r\n};\r\n\r\nconst generateRuleCode = (ruleType: string, algorithmCode: string): string => {\r\n  const id = snowflake.next();\r\n  return `${ruleType}_${algorithmCode}_${id}`.toUpperCase();\r\n};\r\n\r\nconst buildParameters = (\r\n  kvParams: KVParamMapping[],\r\n  formValues: Record<string, any>,\r\n): Record<string, any> => {\r\n  const params: Record<string, any> = {};\r\n  for (const kv of kvParams) {\r\n    const key = kv.param_code;\r\n    const val = formValues[`kv_${key}`];\r\n    if (val !== undefined && val !== null && val !== '') {\r\n      params[key] = val;\r\n    }\r\n  }\r\n  return params;\r\n};\r\n\r\n\r\n\r\n/** 生成测试记录数组 */\r\nconst generateTestRecords = (\r\n  kParams: KVParamMapping[],\r\n  params: Record<string, any>,\r\n  starCode: string,\r\n  baseTime: number,\r\n): string => {\r\n  const recordCount = 20; // 默认生成 20 条测试数据\r\n\r\n  if (kParams.length === 0) {\r\n    const records = [];\r\n    for (let i = 0; i < recordCount; i++) {\r\n      records.push({\r\n        starCode,\r\n        paramCode: 'XS001',\r\n        paramValue: String(i + 1),\r\n        gatherTime: new Date((baseTime + i) * 1000).toISOString().replace('T', ' ').substring(0, 19),\r\n      });\r\n    }\r\n    return JSON.stringify(records, null, 2);\r\n  }\r\n\r\n  const records: any[] = [];\r\n  for (const kv of kParams) {\r\n    const paramCode = params[kv.param_code] || kv.label || kv.param_code;\r\n    for (let i = 0; i < recordCount; i++) {\r\n      records.push({\r\n        starCode,\r\n        paramCode,\r\n        paramValue: String(i + 1),\r\n        gatherTime: new Date((baseTime + i) * 1000).toISOString().replace('T', ' ').substring(0, 19),\r\n      });\r\n    }\r\n  }\r\n  return JSON.stringify(records, null, 2);\r\n};\r\n\r\n/** 从测试数据数组构建 Facts（后端要求 {type, value} 包装格式） */\r\nconst buildFactsFromTestData = (testDataArr: any[]): any => {\r\n  const inputs: Record<string, any> = {};\r\n  const series: Record<string, any[]> = {};\r\n  let timestamp = 0;\r\n\r\n  for (const item of testDataArr) {\r\n    const { paramCode, paramValue, gatherTime } = item;\r\n    if (!paramCode) continue;\r\n    const val = isNaN(Number(paramValue)) ? paramValue : Number(paramValue);\r\n    const valType = typeof val === 'number' ? 'number' : 'string';\r\n    // 包装为后端 Value 格式 {type, value}\r\n    inputs[paramCode] = { type: valType, value: val };\r\n    if (!series[paramCode]) series[paramCode] = [];\r\n    series[paramCode].push({ type: valType, value: val });\r\n    if (gatherTime) {\r\n      const ts = new Date(gatherTime).getTime();\r\n      if (ts > timestamp) timestamp = ts;\r\n    }\r\n  }\r\n\r\n  return { inputs, series, timestamp };\r\n};\r\n\r\n// ==================== 页面组件 ====================\r\n\r\nconst RuleSetDetailPage: React.FC = () => {\r\n  const { code } = useParams<{ code: string }>();\r\n  const navigate = useNavigate();\r\n  const location = useLocation();\r\n  const isNew = code === '_new';\r\n  const initialTab = location.hash === '#versions' ? 'versions' : 'basic';\r\n\r\n  const [loading, setLoading] = useState(false);\r\n  const [saving, setSaving] = useState(false);\r\n  const [detail, setDetail] = useState<RuleSetDetailResponse | null>(null);\r\n  const [algorithms, setAlgorithms] = useState<AlgorithmDefinition[]>([]);\r\n  const [algorithmsLoaded, setAlgorithmsLoaded] = useState(false);\r\n  const [versions, setVersions] = useState<RuleVersionResponse[]>([]);\r\n  const [versionsTotal, setVersionsTotal] = useState(0);\r\n  const [testModalVisible, setTestModalVisible] = useState(false);\r\n  const [testResult, setTestResult] = useState<TestRuleResponse | null>(null);\r\n  const [testDataJson, setTestDataJson] = useState('[]');\r\n  const [testVersionDef, setTestVersionDef] = useState<any>(null); // 当前测试的版本定义\r\n  const [selectedAlgorithm, setSelectedAlgorithm] = useState<AlgorithmDefinition | null>(null);\r\n  const [activeTab, setActiveTab] = useState(initialTab);\r\n  const [useRawJson, setUseRawJson] = useState(false);\r\n  const [ruleType, setRuleType] = useState<RuleType | null>(null);\r\n  const [versionDetailVisible, setVersionDetailVisible] = useState(false);\r\n  const [selectedVersion, setSelectedVersion] = useState<RuleVersionResponse | null>(null);\r\n  const nameManuallyChanged = useRef(false);\r\n  const isAutoUpdatingName = useRef(false);\r\n\r\n  const [form] = Form.useForm();\r\n\r\n  // 加载算法定义\r\n  useEffect(() => {\r\n    getDefinitions().then((res) => {\r\n      setAlgorithms(res.data || []);\r\n      setAlgorithmsLoaded(true);\r\n    }).catch(() => setAlgorithmsLoaded(true));\r\n  }, []);\r\n\r\n  // 加载规则集详情（编辑模式）- 等算法加载完成后再加载\r\n  useEffect(() => {\r\n    if (!isNew && code && algorithmsLoaded) {\r\n      setLoading(true);\r\n      getRuleSetDetail(code)\r\n        .then((res) => {\r\n          setDetail(res);\r\n          const algo = algorithms.find((a) => a.code === res.algorithm_code);\r\n          setSelectedAlgorithm(algo || null);\r\n\r\n          const codePrefix = res.rule_type || res.code?.split('_')[0];\r\n          if (codePrefix === RuleType.STY || codePrefix === RuleType.SAT) {\r\n            setRuleType(codePrefix as RuleType);\r\n          }\r\n\r\n          if (algo?.kv_params && algo.kv_params.length > 0 && res.definition) {\r\n            const def = res.definition.parameters || res.definition;\r\n            const kvValues: Record<string, any> = {};\r\n            for (const kv of algo.kv_params) {\r\n              if (def[kv.param_code] !== undefined) {\r\n                kvValues[`kv_${kv.param_code}`] = def[kv.param_code];\r\n              }\r\n            }\r\n            form.setFieldsValue({\r\n              code: res.code,\r\n              name: res.name,\r\n              algorithm_code: res.algorithm_code,\r\n              rule_type: codePrefix,\r\n              target_object: res.target_object,\r\n              consecutive_count: res.consecutive_count || 1,\r\n              ...kvValues,\r\n            });\r\n          } else {\r\n            form.setFieldsValue({\r\n              code: res.code,\r\n              name: res.name,\r\n              algorithm_code: res.algorithm_code,\r\n              rule_type: codePrefix,\r\n              target_object: res.target_object,\r\n              consecutive_count: res.consecutive_count || 1,\r\n              definition: res.definition ? JSON.stringify(res.definition, null, 2) : '{}',\r\n            });\r\n            if (algo && (!algo.kv_params || algo.kv_params.length === 0)) {\r\n              setUseRawJson(true);\r\n            }\r\n          }\r\n        })\r\n        .catch(() => message.error('加载监视详情失败'))\r\n        .finally(() => setLoading(false));\r\n    }\r\n  }, [code, isNew, algorithmsLoaded, algorithms]);\r\n\r\n  // 加载版本历史\r\n  const loadVersions = async () => {\r\n    if (!code || isNew) return;\r\n    try {\r\n      const res = await listRuleVersions(code, { page: 1, page_size: 50 });\r\n      setVersions(res.list || []);\r\n      setVersionsTotal(res.total || 0);\r\n    } catch (error) {\r\n      // ignore\r\n    }\r\n  };\r\n\r\n  useEffect(() => {\r\n    loadVersions();\r\n  }, [code, isNew]);\r\n\r\n  const formValues = Form.useWatch([], form);\r\n\r\n  // 监听K/V参数变化，自动更新监视名称 = K参数_算法名称(V设定值)\r\n  useEffect(() => {\r\n    if (!selectedAlgorithm || nameManuallyChanged.current || isAutoUpdatingName.current) return;\r\n\r\n    const kParams = selectedAlgorithm.kv_params?.filter(kv => isKCode(kv.param_code)) || [];\r\n    const vParams = selectedAlgorithm.kv_params?.filter(kv => isVCode(kv.param_code)) || [];\r\n    if (kParams.length === 0 && vParams.length === 0) return;\r\n\r\n    const kValues = kParams.map(kv => {\r\n      const val = formValues?.[`kv_${kv.param_code}`];\r\n      return (val !== undefined && val !== null && String(val).trim() !== '')\r\n        ? String(val).trim()\r\n        : kv.param_code;\r\n    });\r\n\r\n    const vValues = vParams.map(kv => {\r\n      const val = formValues?.[`kv_${kv.param_code}`];\r\n      return (val !== undefined && val !== null && String(val).trim() !== '')\r\n        ? String(val).trim()\r\n        : kv.param_code;\r\n    });\r\n\r\n    const kPart = kValues.length > 0 ? `${kValues.join('_')}_` : '';\r\n    const vPart = vValues.length > 0 ? `(${vValues.join('-')})` : '';\r\n    const generatedName = `${kPart}${selectedAlgorithm.name}${vPart}`;\r\n    const currentName = form.getFieldValue('name');\r\n\r\n    if (currentName !== generatedName) {\r\n      isAutoUpdatingName.current = true;\r\n      form.setFieldsValue({ name: generatedName });\r\n      Promise.resolve().then(() => { isAutoUpdatingName.current = false; });\r\n    }\r\n  }, [formValues, selectedAlgorithm]);\r\n\r\n  const handleRuleTypeChange = useCallback((val: RuleType) => {\r\n    setRuleType(val);\r\n    form.setFieldsValue({ target_object: undefined });\r\n    const algoCode = form.getFieldValue('algorithm_code');\r\n    if (algoCode) {\r\n      form.setFieldsValue({ code: generateRuleCode(val, algoCode) });\r\n    }\r\n  }, [form]);\r\n\r\n  const handleAlgorithmChange = useCallback((algoCode: string) => {\r\n    const algo = algorithms.find((a) => a.code === algoCode);\r\n    setSelectedAlgorithm(algo || null);\r\n    setUseRawJson(!algo?.kv_params || algo.kv_params.length === 0);\r\n    nameManuallyChanged.current = false;\r\n\r\n    const fieldsToReset: Record<string, any> = {};\r\n    if (selectedAlgorithm?.kv_params) {\r\n      for (const kv of selectedAlgorithm.kv_params) {\r\n        fieldsToReset[`kv_${kv.param_code}`] = undefined;\r\n      }\r\n    }\r\n    const currentRuleType = form.getFieldValue('rule_type') || ruleType;\r\n    if (currentRuleType && algoCode) {\r\n      fieldsToReset.code = generateRuleCode(currentRuleType, algoCode);\r\n    }\r\n    if (algo) {\r\n      const kCodes = algo.kv_params?.filter(kv => isKCode(kv.param_code)).map(kv => kv.param_code) || [];\r\n      const vCodes = algo.kv_params?.filter(kv => isVCode(kv.param_code)).map(kv => kv.param_code) || [];\r\n      const kPart = kCodes.length > 0 ? `${kCodes.join('_')}_` : '';\r\n      const vPart = vCodes.length > 0 ? `(${vCodes.join('-')})` : '';\r\n      fieldsToReset.name = `${kPart}${algo.name}${vPart}`;\r\n    }\r\n    form.setFieldsValue(fieldsToReset);\r\n  }, [algorithms, selectedAlgorithm, form, ruleType]);\r\n\r\n  const generatedJson = useMemo(() => {\r\n    if (!selectedAlgorithm?.kv_params || selectedAlgorithm.kv_params.length === 0) return null;\r\n    try {\r\n      const params = buildParameters(selectedAlgorithm.kv_params, formValues || {});\r\n      return { algorithm_code: selectedAlgorithm.code, parameters: params };\r\n    } catch { return null; }\r\n  }, [selectedAlgorithm, formValues]);\r\n\r\n  const handleSave = async () => {\r\n    try {\r\n      const values = await form.validateFields();\r\n      setSaving(true);\r\n      let definitionObj: any;\r\n      if (useRawJson) {\r\n        definitionObj = JSON.parse(values.definition);\r\n      } else {\r\n        definitionObj = generatedJson || {};\r\n      }\r\n      await saveDraft(values.code, {\r\n        definition: {\r\n          code: values.code,\r\n          name: values.name,\r\n          algorithm_code: values.algorithm_code,\r\n          parameters: definitionObj.parameters || definitionObj,\r\n        },\r\n        rule_type: values.rule_type,\r\n        target_object: values.target_object,\r\n        name: values.name,\r\n        consecutive_count: values.consecutive_count || 1,\r\n      });\r\n      message.success('草稿保存成功');\r\n      if (isNew) {\r\n        navigate(`/rule-engine/detail/${values.code}`, { replace: true });\r\n      } else {\r\n        loadVersions();\r\n      }\r\n    } catch (error: any) {\r\n      if (error.errorFields) message.error('请检查表单');\r\n      else message.error('保存失败: ' + (error.message || '未知错误'));\r\n    } finally {\r\n      setSaving(false);\r\n    }\r\n  };\r\n\r\n  const handleValidate = async () => {\r\n    try {\r\n      const values = await form.validateFields();\r\n      let definitionObj: any;\r\n      if (useRawJson) definitionObj = JSON.parse(values.definition);\r\n      else definitionObj = generatedJson || {};\r\n      const result = await validateRule(values.code, {\r\n        code: values.code,\r\n        name: values.name,\r\n        algorithm_code: values.algorithm_code,\r\n        parameters: definitionObj.parameters || definitionObj,\r\n      });\r\n      if (result.valid) message.success('监视校验通过');\r\n      else Modal.error({ title: '监视校验失败', content: result.errors?.join('\\n') || '未知错误' });\r\n    } catch (error: any) {\r\n      message.error('校验失败: ' + (error.message || '未知错误'));\r\n    }\r\n  };\r\n\r\n  const handlePublish = async () => {\r\n    if (!code || isNew) return;\r\n    try {\r\n      await publishRule(code);\r\n      message.success('监视发布成功');\r\n      const res = await getRuleSetDetail(code);\r\n      setDetail(res);\r\n      loadVersions();\r\n    } catch (error) {\r\n      message.error('发布失败');\r\n    }\r\n  };\r\n\r\n  // 测试规则 - 使用指定版本的定义\r\n  const handleTest = async () => {\r\n    try {\r\n      if (!testVersionDef) {\r\n        message.error('未找到测试版本的定义');\r\n        return;\r\n      }\r\n      const testDataArr = JSON.parse(testDataJson);\r\n      if (!Array.isArray(testDataArr)) {\r\n        message.error('测试数据必须是数组格式');\r\n        return;\r\n      }\r\n      const facts = buildFactsFromTestData(testDataArr);\r\n      const result = await testRule(code!, {\r\n        definition: testVersionDef,\r\n        test_data: facts,\r\n      });\r\n      setTestResult(result);\r\n    } catch (error: any) {\r\n      message.error('测试失败: ' + (error.message || '未知错误'));\r\n    }\r\n  };\r\n\r\n  // 打开版本测试弹窗\r\n  const handleVersionTest = (record: RuleVersionResponse) => {\r\n    const def = typeof record.definition === 'string' ? JSON.parse(record.definition) : record.definition;\r\n    setTestVersionDef(def);\r\n    // 根据版本定义中的参数生成测试模板\r\n    const targetObj = form.getFieldValue('target_object') || '';\r\n    const params = def?.parameters || {};\r\n    const now = Math.floor(Date.now() / 1000);\r\n    const starCode = targetObj || 'SAT001';\r\n    // 提取 K 参数的实际值\r\n    const kParamCodes: KVParamMapping[] = [];\r\n    if (selectedAlgorithm?.kv_params) {\r\n      for (const kv of selectedAlgorithm.kv_params) {\r\n        if (isKCode(kv.param_code)) {\r\n          kParamCodes.push(kv);\r\n        }\r\n      }\r\n    }\r\n    setTestDataJson(generateTestRecords(kParamCodes, params, starCode, now));\r\n    setTestResult(null);\r\n    setTestModalVisible(true);\r\n  };\r\n\r\n  // 查看版本详情\r\n  const handleViewVersion = (record: RuleVersionResponse) => {\r\n    setSelectedVersion(record);\r\n    setVersionDetailVisible(true);\r\n  };\r\n\r\n  // 应用版本：切换当前版本并启用规则\r\n  const handleApplyVersion = async (record: RuleVersionResponse) => {\r\n    if (!code || isNew) return;\r\n    try {\r\n      await applyVersion(code, record.version);\r\n      message.success(`已应用版本 v${record.version}`);\r\n      const res = await getRuleSetDetail(code);\r\n      setDetail(res);\r\n      loadVersions();\r\n    } catch (error: any) {\r\n      message.error('应用版本失败: ' + (error.message || '未知错误'));\r\n    }\r\n  };\r\n\r\n  // 删除版本（仅草稿状态）\r\n  const handleDeleteVersion = async (record: RuleVersionResponse) => {\r\n    if (!code || isNew) return;\r\n    try {\r\n      await deleteRuleVersion(code, record.version);\r\n      message.success(`版本 v${record.version} 已删除`);\r\n      loadVersions();\r\n    } catch (error: any) {\r\n      message.error('删除版本失败: ' + (error.message || '未知错误'));\r\n    }\r\n  };\r\n\r\n  // 算法选项（按分类分组）\r\n  const algorithmOptions = useMemo(() => {\r\n    const groups: Record<string, AlgorithmDefinition[]> = {};\r\n    for (const a of algorithms) {\r\n      if (!groups[a.category]) groups[a.category] = [];\r\n      groups[a.category].push(a);\r\n    }\r\n    return Object.entries(groups).map(([category, items]) => ({\r\n      label: category,\r\n      options: items.map((a) => ({ label: `${a.name} (${a.code})`, value: a.code })),\r\n    }));\r\n  }, [algorithms]);\r\n\r\n  const targetObjectOptions = useMemo(() => {\r\n    if (ruleType === RuleType.STY) return MODEL_TYPE_OPTIONS;\r\n    if (ruleType === RuleType.SAT) return SATELLITE_OPTIONS;\r\n    return [];\r\n  }, [ruleType]);\r\n\r\n  // K 参数列表（用于测试数据生成）\r\n  const kParams = useMemo(() => {\r\n    return selectedAlgorithm?.kv_params?.filter((kv) => isKCode(kv.param_code)) || [];\r\n  }, [selectedAlgorithm]);\r\n\r\n  // 版本历史表格列\r\n  const versionColumns = [\r\n    { title: '版本', dataIndex: 'version', width: 80, render: (v: number) => `v${v}` },\r\n    {\r\n      title: '状态', dataIndex: 'status', width: 100,\r\n      render: (status: string) => {\r\n        const colorMap: Record<string, string> = { DRAFT: 'default', VALIDATED: 'processing', PUBLISHED: 'success', ARCHIVED: 'warning' };\r\n        const textMap: Record<string, string> = { DRAFT: '草稿', VALIDATED: '已校验', PUBLISHED: '已发布', ARCHIVED: '已归档' };\r\n        return <Tag color={colorMap[status] || 'default'}>{textMap[status] || status}</Tag>;\r\n      },\r\n    },\r\n    { title: '创建者', dataIndex: 'created_by', width: 100 },\r\n    { title: '创建时间', dataIndex: 'created_at', width: 180, render: (v: number) => v ? new Date(v * 1000).toLocaleString() : '-' },\r\n    {\r\n      title: '操作', width: 320,\r\n      render: (_: any, record: RuleVersionResponse) => (\r\n        <Space>\r\n          <a onClick={() => handleVersionTest(record)}><PlayCircleOutlined /> 测试</a>\r\n          <a onClick={() => handleViewVersion(record)}><EyeOutlined /> 详情</a>\r\n          {record.status !== 'PUBLISHED' && (\r\n            <Popconfirm title={`确定应用版本 v${record.version}？应用后将启用该版本。`} onConfirm={() => handleApplyVersion(record)}>\r\n              <a style={{ color: '#1677ff' }}><CopyOutlined /> 应用</a>\r\n            </Popconfirm>\r\n          )}\r\n          {record.status === 'DRAFT' && (\r\n            <Popconfirm title={`确定删除草稿版本 v${record.version}？`} onConfirm={() => handleDeleteVersion(record)}>\r\n              <a style={{ color: '#ff4d4f' }}><DeleteOutlined /> 删除</a>\r\n            </Popconfirm>\r\n          )}\r\n        </Space>\r\n      ),\r\n    },\r\n  ];\r\n\r\n  // 渲染 KV 参数表单\r\n  const renderKVParamForm = () => {\r\n    if (!selectedAlgorithm?.kv_params || selectedAlgorithm.kv_params.length === 0) return null;\r\n    const kItems = selectedAlgorithm.kv_params.filter((kv) => isKCode(kv.param_code));\r\n    const vItems = selectedAlgorithm.kv_params.filter((kv) => isVCode(kv.param_code));\r\n    return (\r\n      <div>\r\n        {kItems.length > 0 && (\r\n          <>\r\n            <Divider orientation=\"left\" plain><Text type=\"secondary\">参数代号配置（K 字段 - 运行时读取参数值）</Text></Divider>\r\n            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: 12 }}>\r\n              {kItems.map((kv) => (\r\n                <Form.Item key={kv.param_code} name={`kv_${kv.param_code}`}\r\n                  label={<><Tag color=\"blue\">{kv.param_code}</Tag> {kv.label}</>}\r\n                  rules={kv.required ? [{ required: true, message: `请输入 ${kv.label}` }] : []}\r\n                  tooltip=\"输入参数代号，如 XS0003、ZB0011 等\">\r\n                  <Input placeholder=\"例如: XS0003\" />\r\n                </Form.Item>\r\n              ))}\r\n            </div>\r\n          </>\r\n        )}\r\n        {vItems.length > 0 && (\r\n          <>\r\n            <Divider orientation=\"left\" plain><Text type=\"secondary\">固定配置属性（V 字段 - 编译时确定的常量）</Text></Divider>\r\n            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: 12 }}>\r\n              {vItems.map((kv) => {\r\n                if (isRangeCode(kv.param_code)) {\r\n                  return (\r\n                    <Form.Item key={kv.param_code} name={`kv_${kv.param_code}`}\r\n                      label={<><Tag color=\"green\">{kv.param_code}</Tag> {kv.label}</>}\r\n                      rules={kv.required ? [{ required: true, message: `请输入 ${kv.label}` }] : []}>\r\n                      <TextArea rows={2} placeholder=\"例如: 0,1.2/状态1,1.2,2.4/状态2\" />\r\n                    </Form.Item>\r\n                  );\r\n                }\r\n                const inputType = getVInputType(kv.label);\r\n                return (\r\n                  <Form.Item key={kv.param_code} name={`kv_${kv.param_code}`}\r\n                    label={<><Tag color=\"green\">{kv.param_code}</Tag> {kv.label}</>}\r\n                    rules={kv.required ? [{ required: true, message: `请输入 ${kv.label}` }] : []}>\r\n                    {inputType === 'number' ? <InputNumber style={{ width: '100%' }} placeholder={`输入${kv.label}`} /> : <Input placeholder={`输入${kv.label}`} />}\r\n                  </Form.Item>\r\n                );\r\n              })}\r\n            </div>\r\n          </>\r\n        )}\r\n        {selectedAlgorithm.outputFormat && (\r\n          <>\r\n            <Divider orientation=\"left\" plain><Text type=\"secondary\">输出信息格式</Text></Divider>\r\n            <Descriptions column={1} size=\"small\" bordered style={{ marginBottom: 16 }}>\r\n              <Descriptions.Item label=\"成功输出\"><Text code>{selectedAlgorithm.outputFormat.success || '无信息'}</Text></Descriptions.Item>\r\n              <Descriptions.Item label=\"失败输出\"><Text code>{selectedAlgorithm.outputFormat.failure}</Text></Descriptions.Item>\r\n            </Descriptions>\r\n          </>\r\n        )}\r\n        <Divider orientation=\"left\" plain><Text type=\"secondary\">自动生成的监视 JSON（预览）</Text></Divider>\r\n        <pre style={{ background: '#f6f8fa', padding: 16, borderRadius: 8, border: '1px solid #d0d7de', fontSize: 13, fontFamily: 'monospace', maxHeight: 300, overflow: 'auto' }}>\r\n          {generatedJson ? JSON.stringify(generatedJson, null, 2) : '{}'}\r\n        </pre>\r\n      </div>\r\n    );\r\n  };\r\n\r\n  if (loading) {\r\n    return <Spin size=\"large\" style={{ display: 'block', margin: '100px auto' }} />;\r\n  }\r\n\r\n  return (\r\n    <div style={{ padding: 24 }}>\r\n      <Card\r\n        title={\r\n          <Space>\r\n            <Button icon={<ArrowLeftOutlined />} onClick={() => navigate('/rule-engine/list')}>返回</Button>\r\n            <span>{isNew ? '新建监视' : `编辑监视: ${detail?.code}`}</span>\r\n          </Space>\r\n        }\r\n        extra={\r\n          <Space>\r\n            {activeTab === 'basic' && (\r\n              <>\r\n                <Button icon={<SaveOutlined />} loading={saving} onClick={handleSave}>保存草稿</Button>\r\n                <Button icon={<CheckCircleOutlined />} onClick={handleValidate}>校验</Button>\r\n                {!isNew && detail?.status === RuleSetStatus.Disabled && detail?.current_version > 0 && (\r\n                  <Button type=\"primary\" icon={<SendOutlined />} onClick={handlePublish}>发布</Button>\r\n                )}\r\n              </>\r\n            )}\r\n          </Space>\r\n        }\r\n      >\r\n        <Tabs activeKey={activeTab} onChange={(key) => setActiveTab(key)} items={[\r\n          {\r\n            key: 'basic', label: '基本信息',\r\n            children: (\r\n              <Form form={form} layout=\"vertical\">\r\n                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>\r\n                  <Form.Item name=\"rule_type\" label=\"监视类型\" rules={[{ required: true, message: '请选择监视类型' }]}>\r\n                    <Select options={RULE_TYPE_OPTIONS} placeholder=\"选择监视类型\" onChange={handleRuleTypeChange} />\r\n                  </Form.Item>\r\n                  <Form.Item name=\"target_object\"\r\n                    label={ruleType === RuleType.STY ? '型号选择' : ruleType === RuleType.SAT ? '卫星选择' : '目标对象'}\r\n                    rules={ruleType ? [{ required: true, message: '请选择目标对象' }] : []}>\r\n                    <Select options={targetObjectOptions}\r\n                      placeholder={ruleType === RuleType.STY ? '选择型号' : ruleType === RuleType.SAT ? '选择卫星' : '请先选择监视类型'}\r\n                      showSearch optionFilterProp=\"label\" disabled={!ruleType} />\r\n                  </Form.Item>\r\n                </div>\r\n                <Form.Item name=\"algorithm_code\" label=\"算法类型\" rules={[{ required: true, message: '请选择算法类型' }]}>\r\n                  <Select options={algorithmOptions} placeholder=\"选择算法\" showSearch optionFilterProp=\"label\" onChange={handleAlgorithmChange} />\r\n                </Form.Item>\r\n                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>\r\n                  <Form.Item name=\"consecutive_count\" label=\"连续判读次数\" tooltip=\"连续满足条件的次数，默认为1次\" initialValue={1}>\r\n                    <InputNumber min={1} max={100} style={{ width: '100%' }} placeholder=\"1\" />\r\n                  </Form.Item>\r\n                </div>\r\n                <Form.Item name=\"code\" label=\"监视代码\" tooltip=\"自动生成：监视类型_算法编码_雪花ID\">\r\n                  <Input disabled placeholder=\"选择算法类型和监视类型后自动生成\"\r\n                    style={{ fontFamily: 'monospace', color: '#333', backgroundColor: '#f5f5f5' }} />\r\n                </Form.Item>\r\n                <Form.Item name=\"name\" label=\"监视名称\" rules={[{ required: true, message: '请输入监视名称' }]}>\r\n                  <Input placeholder=\"默认为关联参数+算法名称，可自定义修改\" onChange={() => { nameManuallyChanged.current = true; }} />\r\n                </Form.Item>\r\n                {selectedAlgorithm && !useRawJson ? renderKVParamForm() : (\r\n                  <>\r\n                    {selectedAlgorithm && <Alert type=\"info\" message=\"该算法参数结构不统一，请手动输入 JSON\" style={{ marginBottom: 16 }} showIcon />}\r\n                    <Form.Item name=\"definition\" label=\"监视定义 (JSON)\"\r\n                      rules={[{ required: true, message: '请输入监视定义' }, { validator: (_, v) => { try { JSON.parse(v); return Promise.resolve(); } catch { return Promise.reject('JSON格式无效'); } } }]}>\r\n                      <TextArea rows={12} placeholder='{\"parameters\": {...}}' style={{ fontFamily: 'monospace' }} />\r\n                    </Form.Item>\r\n                  </>\r\n                )}\r\n              </Form>\r\n            ),\r\n          },\r\n          ...(!isNew ? [\r\n            {\r\n              key: 'versions', label: `版本历史 (${versionsTotal})`,\r\n              children: <Table dataSource={versions} columns={versionColumns} rowKey=\"id\" size=\"small\" pagination={false} />,\r\n            },\r\n            {\r\n              key: 'js', label: '生成的JavaScript',\r\n              children: <pre style={{ background: '#f5f5f5', padding: 16, borderRadius: 8, overflow: 'auto' }}>{detail?.generated_js || '// 未生成'}</pre>,\r\n            },\r\n          ] : []),\r\n        ]} />\r\n      </Card>\r\n\r\n      {/* 版本详情弹窗 */}\r\n      <Modal\r\n        title={`版本 v${selectedVersion?.version || ''} 配置详情`}\r\n        open={versionDetailVisible}\r\n        onCancel={() => { setVersionDetailVisible(false); setSelectedVersion(null); }}\r\n        footer={[\r\n          selectedVersion?.status !== 'PUBLISHED' && (\r\n            <Button key=\"apply\" type=\"primary\" onClick={() => { if (selectedVersion) { handleApplyVersion(selectedVersion); setVersionDetailVisible(false); } }}>\r\n              应用此版本\r\n            </Button>\r\n          ),\r\n          <Button key=\"close\" onClick={() => { setVersionDetailVisible(false); setSelectedVersion(null); }}>关闭</Button>,\r\n        ]}\r\n        width={700}\r\n      >\r\n        {selectedVersion && (\r\n          <div>\r\n            <Descriptions column={2} size=\"small\" bordered style={{ marginBottom: 16 }}>\r\n              <Descriptions.Item label=\"版本号\">v{selectedVersion.version}</Descriptions.Item>\r\n              <Descriptions.Item label=\"状态\">\r\n                <Tag color={selectedVersion.status === 'PUBLISHED' ? 'success' : selectedVersion.status === 'DRAFT' ? 'default' : 'processing'}>\r\n                  {selectedVersion.status}\r\n                </Tag>\r\n              </Descriptions.Item>\r\n              <Descriptions.Item label=\"创建者\">{selectedVersion.created_by}</Descriptions.Item>\r\n              <Descriptions.Item label=\"创建时间\">{selectedVersion.created_at ? new Date(selectedVersion.created_at * 1000).toLocaleString() : '-'}</Descriptions.Item>\r\n              <Descriptions.Item label=\"校验和\" span={2}><Text code>{selectedVersion.checksum}</Text></Descriptions.Item>\r\n            </Descriptions>\r\n            <Divider orientation=\"left\" plain>监视定义</Divider>\r\n            <pre style={{ background: '#f6f8fa', padding: 16, borderRadius: 8, border: '1px solid #d0d7de', fontSize: 13, fontFamily: 'monospace', maxHeight: 400, overflow: 'auto' }}>\r\n              {typeof selectedVersion.definition === 'string' ? selectedVersion.definition : JSON.stringify(selectedVersion.definition, null, 2)}\r\n            </pre>\r\n            {selectedVersion.generated_js && (\r\n              <>\r\n                <Divider orientation=\"left\" plain>生成的 JavaScript</Divider>\r\n                <pre style={{ background: '#f5f5f5', padding: 16, borderRadius: 8, fontSize: 12, fontFamily: 'monospace', maxHeight: 200, overflow: 'auto' }}>\r\n                  {selectedVersion.generated_js}\r\n                </pre>\r\n              </>\r\n            )}\r\n          </div>\r\n        )}\r\n      </Modal>\r\n\r\n      {/* 测试弹窗 */}\r\n      <Modal\r\n        title=\"测试监视\"\r\n        open={testModalVisible}\r\n        onCancel={() => { setTestModalVisible(false); setTestResult(null); }}\r\n        onOk={handleTest}\r\n        okText=\"执行测试\"\r\n        width={800}\r\n      >\r\n        <div style={{ marginBottom: 16 }}>\r\n          <Alert\r\n            type=\"info\"\r\n            showIcon\r\n            style={{ marginBottom: 12 }}\r\n            message=\"测试数据格式说明\"\r\n            description={\r\n              <div>\r\n                <p>输入数组格式，每条记录包含：</p>\r\n                <ul>\r\n                  <li><Text code>starCode</Text> - 卫星代号</li>\r\n                  <li><Text code>paramCode</Text> - 参数代号（对应算法的 K01、K02 等字段）</li>\r\n                  <li><Text code>paramValue</Text> - 参数值</li>\r\n                  <li><Text code>gatherTime</Text> - 参数采集时间（格式: YYYY-MM-DD HH:mm:ss）</li>\r\n                </ul>\r\n                {kParams.length > 0 && (\r\n                  <p style={{ marginTop: 8 }}>\r\n                    当前算法的 K 参数：<Space>{kParams.map((kv) => <Tag key={kv.param_code} color=\"blue\">{kv.param_code}: {kv.label}</Tag>)}</Space>\r\n                  </p>\r\n                )}\r\n              </div>\r\n            }\r\n          />\r\n          <div style={{ marginBottom: 8 }}>\r\n            <Space>\r\n              <Text strong>测试数据 (JSON 数组):</Text>\r\n              <Button size=\"small\" onClick={() => {\r\n                const targetObj = form.getFieldValue('target_object') || '';\r\n                const params = testVersionDef?.parameters || {};\r\n                const baseTime = Math.floor(Date.now() / 1000);\r\n                setTestDataJson(generateTestRecords(kParams, params, targetObj, baseTime));\r\n              }}>重新生成模板</Button>\r\n            </Space>\r\n          </div>\r\n          <TextArea\r\n            value={testDataJson}\r\n            onChange={(e) => setTestDataJson(e.target.value)}\r\n            rows={12}\r\n            style={{ fontFamily: 'monospace', fontSize: 12 }}\r\n          />\r\n        </div>\r\n        {testResult && (\r\n          <Card size=\"small\" title=\"测试结果\">\r\n            <Descriptions column={1} size=\"small\">\r\n              <Descriptions.Item label=\"匹配\">\r\n                <Tag color={testResult.result.matched ? 'green' : 'default'}>{testResult.result.matched ? '是' : '否'}</Tag>\r\n              </Descriptions.Item>\r\n              <Descriptions.Item label=\"代码\">{testResult.result.code}</Descriptions.Item>\r\n              <Descriptions.Item label=\"消息\">{testResult.result.message}</Descriptions.Item>\r\n            </Descriptions>\r\n            \r\n          </Card>\r\n        )}\r\n      </Modal>\r\n    </div>\r\n  );\r\n};\r\n\r\nexport default RuleSetDetailPage;\r\n",
+      "__content": "import React, { useEffect, useState, useMemo, useCallback, useRef } from 'react';\r\nimport { useParams, useNavigate, useLocation } from 'react-router-dom';\r\nimport {\r\n  Card, Form, Input, Select, Button, Space, Tag, Tabs, Table, message,\r\n  Descriptions, Modal, Typography, Divider, Spin, Popconfirm, InputNumber, Alert,\r\n} from 'antd';\r\nimport {\r\n  SaveOutlined, SendOutlined, ArrowLeftOutlined,\r\n  PlayCircleOutlined, CheckCircleOutlined, EyeOutlined, CopyOutlined, DeleteOutlined,\r\n} from '@ant-design/icons';\r\nimport {\r\n  getRuleSetDetail, saveDraft, validateRule, testRule, publishRule,\r\n  listRuleVersions, getDefinitions, applyVersion, deleteRuleVersion,\r\n} from '../api';\r\nimport type {\r\n  RuleSetDetailResponse, AlgorithmDefinition, RuleVersionResponse,\r\n  TestRuleResponse, KVParamMapping,\r\n} from '../types';\r\nimport { RuleSetStatus } from '../types';\r\n\r\nconst { TextArea } = Input;\r\nconst { Text } = Typography;\r\n\r\n// ==================== 监视类型配置 ====================\r\n\r\nenum RuleType {\r\n  STY = 'STY',\r\n  SAT = 'SAT',\r\n}\r\n\r\nconst RULE_TYPE_OPTIONS = [\r\n  { label: '型号通用 (STY)', value: RuleType.STY },\r\n  { label: '卫星专属 (SAT)', value: RuleType.SAT },\r\n];\r\n\r\nconst MODEL_TYPE_OPTIONS = [\r\n  { label: '东方红五号', value: 'DFH5' },\r\n  { label: '东方红四号', value: 'DFH4' },\r\n  { label: '东方红三号', value: 'DFH3' },\r\n  { label: '实践二十号', value: 'SJ20' },\r\n  { label: '实践二十一号', value: 'SJ21' },\r\n];\r\n\r\nconst SATELLITE_OPTIONS = [\r\n  { label: '中星16号 (ZX-16)', value: 'ZX16' },\r\n  { label: '中星26号 (ZX-26)', value: 'ZX26' },\r\n  { label: '中星6D (ZX-6D)', value: 'ZX6D' },\r\n  { label: '亚太6D (AP-6D)', value: 'AP6D' },\r\n  { label: '亚太7号 (AP-7)', value: 'AP7' },\r\n];\r\n\r\n// ==================== 雪花ID生成器 ====================\r\n\r\nclass SnowflakeIdGenerator {\r\n  private sequence = 0;\r\n  private lastTimestamp = 0;\r\n  private readonly epoch = 1700000000000;\r\n\r\n  next(): string {\r\n    let timestamp = Date.now();\r\n    if (timestamp === this.lastTimestamp) {\r\n      this.sequence = (this.sequence + 1) & 0xfff;\r\n      if (this.sequence === 0) {\r\n        while (timestamp <= this.lastTimestamp) {\r\n          timestamp = Date.now();\r\n        }\r\n      }\r\n    } else {\r\n      this.sequence = 0;\r\n    }\r\n    this.lastTimestamp = timestamp;\r\n    const id = (BigInt(timestamp - this.epoch) << BigInt(22)) | BigInt(this.sequence);\r\n    return id.toString();\r\n  }\r\n}\r\n\r\nconst snowflake = new SnowflakeIdGenerator();\r\n\r\n// ==================== 工具函数 ====================\r\n\r\nconst isKCode = (code: string) => code.startsWith('K');\r\nconst isVCode = (code: string) => code.startsWith('V');\r\nconst isRangeCode = (code: string) => code.includes('~');\r\n\r\nconst getVInputType = (label: string): 'number' | 'string' | 'textarea' => {\r\n  if (/数值|值|下限|上限|阈值|步长|个数|数量|时间|偏移|长度|容差|间隔|增量/i.test(label)) return 'number';\r\n  if (/配置|状态配置|格式/i.test(label)) return 'textarea';\r\n  return 'string';\r\n};\r\n\r\nconst generateRuleCode = (ruleType: string, algorithmCode: string): string => {\r\n  const id = snowflake.next();\r\n  return `${ruleType}_${algorithmCode}_${id}`.toUpperCase();\r\n};\r\n\r\nconst buildParameters = (\r\n  kvParams: KVParamMapping[],\r\n  formValues: Record<string, any>,\r\n): Record<string, any> => {\r\n  const params: Record<string, any> = {};\r\n  for (const kv of kvParams) {\r\n    const key = kv.param_code;\r\n    const val = formValues[`kv_${key}`];\r\n    if (val !== undefined && val !== null && val !== '') {\r\n      params[key] = val;\r\n    }\r\n  }\r\n  return params;\r\n};\r\n\r\n\r\n\r\n/** 生成测试记录数组 */\r\nconst generateTestRecords = (\r\n  kParams: KVParamMapping[],\r\n  params: Record<string, any>,\r\n  starCode: string,\r\n  baseTime: number,\r\n): string => {\r\n  const recordCount = 20; // 默认生成 20 条测试数据\r\n\r\n  if (kParams.length === 0) {\r\n    const records = [];\r\n    for (let i = 0; i < recordCount; i++) {\r\n      records.push({\r\n        starCode,\r\n        paramCode: 'XS001',\r\n        paramValue: String(i + 1),\r\n        gatherTime: new Date((baseTime + i) * 1000).toISOString().replace('T', ' ').substring(0, 19),\r\n      });\r\n    }\r\n    return JSON.stringify(records, null, 2);\r\n  }\r\n\r\n  const records: any[] = [];\r\n  for (const kv of kParams) {\r\n    const paramCode = params[kv.param_code] || kv.label || kv.param_code;\r\n    for (let i = 0; i < recordCount; i++) {\r\n      records.push({\r\n        starCode,\r\n        paramCode,\r\n        paramValue: String(i + 1),\r\n        gatherTime: new Date((baseTime + i) * 1000).toISOString().replace('T', ' ').substring(0, 19),\r\n      });\r\n    }\r\n  }\r\n  return JSON.stringify(records, null, 2);\r\n};\r\n\r\n/** 从测试数据数组构建 Facts（后端要求 {type, value} 包装格式） */\r\nconst buildFactsFromTestData = (testDataArr: any[]): any => {\r\n  const inputs: Record<string, any> = {};\r\n  const series: Record<string, any[]> = {};\r\n  let timestamp = 0;\r\n\r\n  for (const item of testDataArr) {\r\n    const { paramCode, paramValue, gatherTime } = item;\r\n    if (!paramCode) continue;\r\n    const val = isNaN(Number(paramValue)) ? paramValue : Number(paramValue);\r\n    const valType = typeof val === 'number' ? 'number' : 'string';\r\n    // 包装为后端 Value 格式 {type, value}\r\n    inputs[paramCode] = { type: valType, value: val };\r\n    if (!series[paramCode]) series[paramCode] = [];\r\n    series[paramCode].push({ type: valType, value: val });\r\n    if (gatherTime) {\r\n      const ts = new Date(gatherTime).getTime();\r\n      if (ts > timestamp) timestamp = ts;\r\n    }\r\n  }\r\n\r\n  return { inputs, series, timestamp };\r\n};\r\n\r\n// ==================== 页面组件 ====================\r\n\r\nconst RuleSetDetailPage: React.FC = () => {\r\n  const { code } = useParams<{ code: string }>();\r\n  const navigate = useNavigate();\r\n  const location = useLocation();\r\n  const isNew = code === '_new';\r\n  const initialTab = location.hash === '#versions' ? 'versions' : 'basic';\r\n\r\n  const [loading, setLoading] = useState(false);\r\n  const [saving, setSaving] = useState(false);\r\n  const [detail, setDetail] = useState<RuleSetDetailResponse | null>(null);\r\n  const [algorithms, setAlgorithms] = useState<AlgorithmDefinition[]>([]);\r\n  const [algorithmsLoaded, setAlgorithmsLoaded] = useState(false);\r\n  const [versions, setVersions] = useState<RuleVersionResponse[]>([]);\r\n  const [versionsTotal, setVersionsTotal] = useState(0);\r\n  const [testModalVisible, setTestModalVisible] = useState(false);\r\n  const [testResult, setTestResult] = useState<TestRuleResponse | null>(null);\r\n  const [testDataJson, setTestDataJson] = useState('[]');\r\n  const [testVersionDef, setTestVersionDef] = useState<any>(null); // 当前测试的版本定义\r\n  const [selectedAlgorithm, setSelectedAlgorithm] = useState<AlgorithmDefinition | null>(null);\r\n  const [activeTab, setActiveTab] = useState(initialTab);\r\n  const [useRawJson, setUseRawJson] = useState(false);\r\n  const [ruleType, setRuleType] = useState<RuleType | null>(null);\r\n  const [versionDetailVisible, setVersionDetailVisible] = useState(false);\r\n  const [selectedVersion, setSelectedVersion] = useState<RuleVersionResponse | null>(null);\r\n  const nameManuallyChanged = useRef(false);\r\n  const isAutoUpdatingName = useRef(false);\r\n\r\n  const [form] = Form.useForm();\r\n\r\n  // 加载算法定义\r\n  useEffect(() => {\r\n    getDefinitions().then((res) => {\r\n      setAlgorithms(res.data || []);\r\n      setAlgorithmsLoaded(true);\r\n    }).catch(() => setAlgorithmsLoaded(true));\r\n  }, []);\r\n\r\n  // 加载规则集详情（编辑模式）- 等算法加载完成后再加载\r\n  useEffect(() => {\r\n    if (!isNew && code && algorithmsLoaded) {\r\n      setLoading(true);\r\n      getRuleSetDetail(code)\r\n        .then((res) => {\r\n          setDetail(res);\r\n          const algo = algorithms.find((a) => a.code === res.algorithm_code);\r\n          setSelectedAlgorithm(algo || null);\r\n\r\n          const codePrefix = res.rule_type || res.code?.split('_')[0];\r\n          if (codePrefix === RuleType.STY || codePrefix === RuleType.SAT) {\r\n            setRuleType(codePrefix as RuleType);\r\n          }\r\n\r\n          if (algo?.kv_params && algo.kv_params.length > 0 && res.definition) {\r\n            const def = res.definition.parameters || res.definition;\r\n            const kvValues: Record<string, any> = {};\r\n            for (const kv of algo.kv_params) {\r\n              if (def[kv.param_code] !== undefined) {\r\n                kvValues[`kv_${kv.param_code}`] = def[kv.param_code];\r\n              }\r\n            }\r\n            form.setFieldsValue({\r\n              code: res.code,\r\n              name: res.name,\r\n              algorithm_code: res.algorithm_code,\r\n              rule_type: codePrefix,\r\n              target_object: res.target_object,\r\n              consecutive_count: res.consecutive_count || 1,\r\n              ...kvValues,\r\n            });\r\n          } else {\r\n            form.setFieldsValue({\r\n              code: res.code,\r\n              name: res.name,\r\n              algorithm_code: res.algorithm_code,\r\n              rule_type: codePrefix,\r\n              target_object: res.target_object,\r\n              consecutive_count: res.consecutive_count || 1,\r\n              definition: res.definition ? JSON.stringify(res.definition, null, 2) : '{}',\r\n            });\r\n            if (algo && (!algo.kv_params || algo.kv_params.length === 0)) {\r\n              setUseRawJson(true);\r\n            }\r\n          }\r\n        })\r\n        .catch(() => message.error('加载监视详情失败'))\r\n        .finally(() => setLoading(false));\r\n    }\r\n  }, [code, isNew, algorithmsLoaded, algorithms]);\r\n\r\n  // 加载版本历史\r\n  const loadVersions = async () => {\r\n    if (!code || isNew) return;\r\n    try {\r\n      const res = await listRuleVersions(code, { page: 1, page_size: 50 });\r\n      setVersions(res.list || []);\r\n      setVersionsTotal(res.total || 0);\r\n    } catch (error) {\r\n      // ignore\r\n    }\r\n  };\r\n\r\n  useEffect(() => {\r\n    loadVersions();\r\n  }, [code, isNew]);\r\n\r\n  const formValues = Form.useWatch([], form);\r\n\r\n  // 监听K/V参数变化，自动更新监视名称 = K参数_算法名称(V设定值)\r\n  useEffect(() => {\r\n    if (!selectedAlgorithm || nameManuallyChanged.current || isAutoUpdatingName.current) return;\r\n\r\n    const kParams = selectedAlgorithm.kv_params?.filter(kv => isKCode(kv.param_code)) || [];\r\n    const vParams = selectedAlgorithm.kv_params?.filter(kv => isVCode(kv.param_code)) || [];\r\n    if (kParams.length === 0 && vParams.length === 0) return;\r\n\r\n    const kValues = kParams.map(kv => {\r\n      const val = formValues?.[`kv_${kv.param_code}`];\r\n      return (val !== undefined && val !== null && String(val).trim() !== '')\r\n        ? String(val).trim()\r\n        : kv.param_code;\r\n    });\r\n\r\n    const vValues = vParams.map(kv => {\r\n      const val = formValues?.[`kv_${kv.param_code}`];\r\n      return (val !== undefined && val !== null && String(val).trim() !== '')\r\n        ? String(val).trim()\r\n        : kv.param_code;\r\n    });\r\n\r\n    const kPart = kValues.length > 0 ? `${kValues.join('_')}_` : '';\r\n    const vPart = vValues.length > 0 ? `(${vValues.join('-')})` : '';\r\n    const generatedName = `${kPart}${selectedAlgorithm.name}${vPart}`;\r\n    const currentName = form.getFieldValue('name');\r\n\r\n    if (currentName !== generatedName) {\r\n      isAutoUpdatingName.current = true;\r\n      form.setFieldsValue({ name: generatedName });\r\n      Promise.resolve().then(() => { isAutoUpdatingName.current = false; });\r\n    }\r\n  }, [formValues, selectedAlgorithm]);\r\n\r\n  const handleRuleTypeChange = useCallback((val: RuleType) => {\r\n    setRuleType(val);\r\n    form.setFieldsValue({ target_object: undefined });\r\n    const algoCode = form.getFieldValue('algorithm_code');\r\n    if (algoCode) {\r\n      form.setFieldsValue({ code: generateRuleCode(val, algoCode) });\r\n    }\r\n  }, [form]);\r\n\r\n  const handleAlgorithmChange = useCallback((algoCode: string) => {\r\n    const algo = algorithms.find((a) => a.code === algoCode);\r\n    setSelectedAlgorithm(algo || null);\r\n    setUseRawJson(!algo?.kv_params || algo.kv_params.length === 0);\r\n    nameManuallyChanged.current = false;\r\n\r\n    const fieldsToReset: Record<string, any> = {};\r\n    if (selectedAlgorithm?.kv_params) {\r\n      for (const kv of selectedAlgorithm.kv_params) {\r\n        fieldsToReset[`kv_${kv.param_code}`] = undefined;\r\n      }\r\n    }\r\n    const currentRuleType = form.getFieldValue('rule_type') || ruleType;\r\n    if (currentRuleType && algoCode) {\r\n      fieldsToReset.code = generateRuleCode(currentRuleType, algoCode);\r\n    }\r\n    if (algo) {\r\n      const kCodes = algo.kv_params?.filter(kv => isKCode(kv.param_code)).map(kv => kv.param_code) || [];\r\n      const vCodes = algo.kv_params?.filter(kv => isVCode(kv.param_code)).map(kv => kv.param_code) || [];\r\n      const kPart = kCodes.length > 0 ? `${kCodes.join('_')}_` : '';\r\n      const vPart = vCodes.length > 0 ? `(${vCodes.join('-')})` : '';\r\n      fieldsToReset.name = `${kPart}${algo.name}${vPart}`;\r\n    }\r\n    form.setFieldsValue(fieldsToReset);\r\n  }, [algorithms, selectedAlgorithm, form, ruleType]);\r\n\r\n  const generatedJson = useMemo(() => {\r\n    if (!selectedAlgorithm?.kv_params || selectedAlgorithm.kv_params.length === 0) return null;\r\n    try {\r\n      const params = buildParameters(selectedAlgorithm.kv_params, formValues || {});\r\n      return { algorithm_code: selectedAlgorithm.code, parameters: params };\r\n    } catch { return null; }\r\n  }, [selectedAlgorithm, formValues]);\r\n\r\n  const handleSave = async () => {\r\n    try {\r\n      const values = await form.validateFields();\r\n      setSaving(true);\r\n      let definitionObj: any;\r\n      if (useRawJson) {\r\n        definitionObj = JSON.parse(values.definition);\r\n      } else {\r\n        definitionObj = generatedJson || {};\r\n      }\r\n      await saveDraft(values.code, {\r\n        definition: {\r\n          code: values.code,\r\n          name: values.name,\r\n          algorithm_code: values.algorithm_code,\r\n          parameters: definitionObj.parameters || definitionObj,\r\n        },\r\n        rule_type: values.rule_type,\r\n        target_object: values.target_object,\r\n        name: values.name,\r\n        consecutive_count: values.consecutive_count || 1,\r\n      });\r\n      message.success('草稿保存成功');\r\n      if (isNew) {\r\n        navigate(`/rule-engine/detail/${values.code}`, { replace: true });\r\n      } else {\r\n        loadVersions();\r\n      }\r\n    } catch (error: any) {\r\n      if (error.errorFields) message.error('请检查表单');\r\n      else message.error('保存失败: ' + (error.message || '未知错误'));\r\n    } finally {\r\n      setSaving(false);\r\n    }\r\n  };\r\n\r\n  const handleValidate = async () => {\r\n    try {\r\n      const values = await form.validateFields();\r\n      let definitionObj: any;\r\n      if (useRawJson) definitionObj = JSON.parse(values.definition);\r\n      else definitionObj = generatedJson || {};\r\n      const result = await validateRule(values.code, {\r\n        code: values.code,\r\n        name: values.name,\r\n        algorithm_code: values.algorithm_code,\r\n        parameters: definitionObj.parameters || definitionObj,\r\n      });\r\n      if (result.valid) message.success('监视校验通过');\r\n      else Modal.error({ title: '监视校验失败', content: result.errors?.join('\\n') || '未知错误' });\r\n    } catch (error: any) {\r\n      message.error('校验失败: ' + (error.message || '未知错误'));\r\n    }\r\n  };\r\n\r\n  const handlePublish = async () => {\r\n    if (!code || isNew) return;\r\n    try {\r\n      await publishRule(code);\r\n      message.success('监视发布成功');\r\n      const res = await getRuleSetDetail(code);\r\n      setDetail(res);\r\n      loadVersions();\r\n    } catch (error) {\r\n      message.error('发布失败');\r\n    }\r\n  };\r\n\r\n  // 测试规则 - 使用指定版本的定义\r\n  const handleTest = async () => {\r\n    try {\r\n      if (!testVersionDef) {\r\n        message.error('未找到测试版本的定义');\r\n        return;\r\n      }\r\n      const testDataArr = JSON.parse(testDataJson);\r\n      if (!Array.isArray(testDataArr)) {\r\n        message.error('测试数据必须是数组格式');\r\n        return;\r\n      }\r\n      const facts = buildFactsFromTestData(testDataArr);\r\n      const result = await testRule(code!, {\r\n        definition: testVersionDef,\r\n        test_data: facts,\r\n      });\r\n      setTestResult(result);\r\n    } catch (error: any) {\r\n      message.error('测试失败: ' + (error.message || '未知错误'));\r\n    }\r\n  };\r\n\r\n  // 打开版本测试弹窗\r\n  const handleVersionTest = (record: RuleVersionResponse) => {\r\n    const def = typeof record.definition === 'string' ? JSON.parse(record.definition) : record.definition;\r\n    setTestVersionDef(def);\r\n    // 根据版本定义中的参数生成测试模板\r\n    const targetObj = form.getFieldValue('target_object') || '';\r\n    const params = def?.parameters || {};\r\n    const now = Math.floor(Date.now() / 1000);\r\n    const starCode = targetObj || 'SAT001';\r\n    // 提取 K 参数的实际值\r\n    const kParamCodes: KVParamMapping[] = [];\r\n    if (selectedAlgorithm?.kv_params) {\r\n      for (const kv of selectedAlgorithm.kv_params) {\r\n        if (isKCode(kv.param_code)) {\r\n          kParamCodes.push(kv);\r\n        }\r\n      }\r\n    }\r\n    setTestDataJson(generateTestRecords(kParamCodes, params, starCode, now));\r\n    setTestResult(null);\r\n    setTestModalVisible(true);\r\n  };\r\n\r\n  // 查看版本详情\r\n  const handleViewVersion = (record: RuleVersionResponse) => {\r\n    setSelectedVersion(record);\r\n    setVersionDetailVisible(true);\r\n  };\r\n\r\n  // 应用版本：切换当前版本并启用规则\r\n  const handleApplyVersion = async (record: RuleVersionResponse) => {\r\n    if (!code || isNew) return;\r\n    try {\r\n      await applyVersion(code, record.version);\r\n      message.success(`已应用版本 v${record.version}`);\r\n      const res = await getRuleSetDetail(code);\r\n      setDetail(res);\r\n      loadVersions();\r\n    } catch (error: any) {\r\n      message.error('应用版本失败: ' + (error.message || '未知错误'));\r\n    }\r\n  };\r\n\r\n  // 删除版本（仅草稿状态）\r\n  const handleDeleteVersion = async (record: RuleVersionResponse) => {\r\n    if (!code || isNew) return;\r\n    try {\r\n      await deleteRuleVersion(code, record.version);\r\n      message.success(`版本 v${record.version} 已删除`);\r\n      loadVersions();\r\n    } catch (error: any) {\r\n      message.error('删除版本失败: ' + (error.message || '未知错误'));\r\n    }\r\n  };\r\n\r\n  // 算法选项（按分类分组）\r\n  const algorithmOptions = useMemo(() => {\r\n    const groups: Record<string, AlgorithmDefinition[]> = {};\r\n    for (const a of algorithms) {\r\n      if (!groups[a.category]) groups[a.category] = [];\r\n      groups[a.category].push(a);\r\n    }\r\n    return Object.entries(groups).map(([category, items]) => ({\r\n      label: category,\r\n      options: items.map((a) => ({ label: `${a.name} (${a.code})`, value: a.code })),\r\n    }));\r\n  }, [algorithms]);\r\n\r\n  const targetObjectOptions = useMemo(() => {\r\n    if (ruleType === RuleType.STY) return MODEL_TYPE_OPTIONS;\r\n    if (ruleType === RuleType.SAT) return SATELLITE_OPTIONS;\r\n    return [];\r\n  }, [ruleType]);\r\n\r\n  // K 参数列表（用于测试数据生成）\r\n  const kParams = useMemo(() => {\r\n    return selectedAlgorithm?.kv_params?.filter((kv) => isKCode(kv.param_code)) || [];\r\n  }, [selectedAlgorithm]);\r\n\r\n  // 版本历史表格列\r\n  const versionColumns = [\r\n    { title: '版本', dataIndex: 'version', width: 80, render: (v: number) => `v${v}` },\r\n    {\r\n      title: '状态', dataIndex: 'status', width: 100,\r\n      render: (status: string) => {\r\n        const colorMap: Record<string, string> = { DRAFT: 'default', VALIDATED: 'processing', PUBLISHED: 'success', ARCHIVED: 'warning' };\r\n        const textMap: Record<string, string> = { DRAFT: '草稿', VALIDATED: '已校验', PUBLISHED: '已发布', ARCHIVED: '已归档' };\r\n        return <Tag color={colorMap[status] || 'default'}>{textMap[status] || status}</Tag>;\r\n      },\r\n    },\r\n    { title: '创建者', dataIndex: 'created_by', width: 100 },\r\n    { title: '创建时间', dataIndex: 'created_at', width: 180, render: (v: number) => v ? new Date(v * 1000).toLocaleString() : '-' },\r\n    {\r\n      title: '操作', width: 320,\r\n      render: (_: any, record: RuleVersionResponse) => (\r\n        <Space>\r\n          <a onClick={() => handleVersionTest(record)}><PlayCircleOutlined /> 测试</a>\r\n          <a onClick={() => handleViewVersion(record)}><EyeOutlined /> 详情</a>\r\n          {record.status !== 'PUBLISHED' && (\r\n            <Popconfirm title={`确定应用版本 v${record.version}？应用后将启用该版本。`} onConfirm={() => handleApplyVersion(record)}>\r\n              <a style={{ color: '#1677ff' }}><CopyOutlined /> 应用</a>\r\n            </Popconfirm>\r\n          )}\r\n          {record.status === 'DRAFT' && (\r\n            <Popconfirm title={`确定删除草稿版本 v${record.version}？`} onConfirm={() => handleDeleteVersion(record)}>\r\n              <a style={{ color: '#ff4d4f' }}><DeleteOutlined /> 删除</a>\r\n            </Popconfirm>\r\n          )}\r\n        </Space>\r\n      ),\r\n    },\r\n  ];\r\n\r\n  // 渲染 KV 参数表单\r\n  const renderKVParamForm = () => {\r\n    if (!selectedAlgorithm?.kv_params || selectedAlgorithm.kv_params.length === 0) return null;\r\n    const kItems = selectedAlgorithm.kv_params.filter((kv) => isKCode(kv.param_code));\r\n    const vItems = selectedAlgorithm.kv_params.filter((kv) => isVCode(kv.param_code));\r\n    return (\r\n      <div>\r\n        {kItems.length > 0 && (\r\n          <>\r\n            <Divider orientation=\"left\" plain><Text type=\"secondary\">参数代号配置（K 字段 - 运行时读取参数值）</Text></Divider>\r\n            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: 12 }}>\r\n              {kItems.map((kv) => (\r\n                <Form.Item key={kv.param_code} name={`kv_${kv.param_code}`}\r\n                  label={<><Tag color=\"blue\">{kv.param_code}</Tag> {kv.label}</>}\r\n                  rules={kv.required ? [{ required: true, message: `请输入 ${kv.label}` }] : []}\r\n                  tooltip=\"输入参数代号，如 XS0003、ZB0011 等\">\r\n                  <Input placeholder=\"例如: XS0003\" />\r\n                </Form.Item>\r\n              ))}\r\n            </div>\r\n          </>\r\n        )}\r\n        {vItems.length > 0 && (\r\n          <>\r\n            <Divider orientation=\"left\" plain><Text type=\"secondary\">固定配置属性（V 字段 - 编译时确定的常量）</Text></Divider>\r\n            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: 12 }}>\r\n              {vItems.map((kv) => {\r\n                if (isRangeCode(kv.param_code)) {\r\n                  return (\r\n                    <Form.Item key={kv.param_code} name={`kv_${kv.param_code}`}\r\n                      label={<><Tag color=\"green\">{kv.param_code}</Tag> {kv.label}</>}\r\n                      rules={kv.required ? [{ required: true, message: `请输入 ${kv.label}` }] : []}>\r\n                      <TextArea rows={2} placeholder=\"例如: 0,1.2/状态1,1.2,2.4/状态2\" />\r\n                    </Form.Item>\r\n                  );\r\n                }\r\n                const inputType = getVInputType(kv.label);\r\n                return (\r\n                  <Form.Item key={kv.param_code} name={`kv_${kv.param_code}`}\r\n                    label={<><Tag color=\"green\">{kv.param_code}</Tag> {kv.label}</>}\r\n                    rules={kv.required ? [{ required: true, message: `请输入 ${kv.label}` }] : []}>\r\n                    {inputType === 'number' ? <InputNumber style={{ width: '100%' }} placeholder={`输入${kv.label}`} /> : <Input placeholder={`输入${kv.label}`} />}\r\n                  </Form.Item>\r\n                );\r\n              })}\r\n            </div>\r\n          </>\r\n        )}\r\n        {selectedAlgorithm.outputFormat && (\r\n          <>\r\n            <Divider orientation=\"left\" plain><Text type=\"secondary\">输出信息格式</Text></Divider>\r\n            <Descriptions column={1} size=\"small\" bordered style={{ marginBottom: 16 }}>\r\n              <Descriptions.Item label=\"成功输出\"><Text code>{selectedAlgorithm.outputFormat.success || '无信息'}</Text></Descriptions.Item>\r\n              <Descriptions.Item label=\"失败输出\"><Text code>{selectedAlgorithm.outputFormat.failure}</Text></Descriptions.Item>\r\n            </Descriptions>\r\n          </>\r\n        )}\r\n        <Divider orientation=\"left\" plain><Text type=\"secondary\">自动生成的监视 JSON（预览）</Text></Divider>\r\n        <pre style={{ background: '#f6f8fa', padding: 16, borderRadius: 8, border: '1px solid #d0d7de', fontSize: 13, fontFamily: 'monospace', maxHeight: 300, overflow: 'auto' }}>\r\n          {generatedJson ? JSON.stringify(generatedJson, null, 2) : '{}'}\r\n        </pre>\r\n      </div>\r\n    );\r\n  };\r\n\r\n  if (loading) {\r\n    return <Spin size=\"large\" style={{ display: 'block', margin: '100px auto' }} />;\r\n  }\r\n\r\n  return (\r\n    <div style={{ padding: 24 }}>\r\n      <Card\r\n        title={\r\n          <Space>\r\n            <Button icon={<ArrowLeftOutlined />} onClick={() => navigate('/rule-engine/list')}>返回</Button>\r\n            <span>{isNew ? '新建监视' : `编辑监视: ${detail?.code}`}</span>\r\n          </Space>\r\n        }\r\n        extra={\r\n          <Space>\r\n            {activeTab === 'basic' && (\r\n              <>\r\n                <Button icon={<SaveOutlined />} loading={saving} onClick={handleSave}>保存草稿</Button>\r\n                <Button icon={<CheckCircleOutlined />} onClick={handleValidate}>校验</Button>\r\n                {!isNew && detail?.status === RuleSetStatus.Disabled && detail?.current_version > 0 && (\r\n                  <Button type=\"primary\" icon={<SendOutlined />} onClick={handlePublish}>发布</Button>\r\n                )}\r\n              </>\r\n            )}\r\n          </Space>\r\n        }\r\n      >\r\n        <Tabs activeKey={activeTab} onChange={(key) => setActiveTab(key)} items={[\r\n          {\r\n            key: 'basic', label: '基本信息',\r\n            children: (\r\n              <Form form={form} layout=\"vertical\">\r\n                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>\r\n                  <Form.Item name=\"rule_type\" label=\"监视类型\" rules={[{ required: true, message: '请选择监视类型' }]}>\r\n                    <Select options={RULE_TYPE_OPTIONS} placeholder=\"选择监视类型\" onChange={handleRuleTypeChange} />\r\n                  </Form.Item>\r\n                  <Form.Item name=\"target_object\"\r\n                    label={ruleType === RuleType.STY ? '型号选择' : ruleType === RuleType.SAT ? '卫星选择' : '目标对象'}\r\n                    rules={ruleType ? [{ required: true, message: '请选择目标对象' }] : []}>\r\n                    <Select options={targetObjectOptions}\r\n                      placeholder={ruleType === RuleType.STY ? '选择型号' : ruleType === RuleType.SAT ? '选择卫星' : '请先选择监视类型'}\r\n                      showSearch optionFilterProp=\"label\" disabled={!ruleType} />\r\n                  </Form.Item>\r\n                </div>\r\n                <Form.Item name=\"algorithm_code\" label=\"算法类型\" rules={[{ required: true, message: '请选择算法类型' }]}>\r\n                  <Select options={algorithmOptions} placeholder=\"选择算法\" showSearch optionFilterProp=\"label\" onChange={handleAlgorithmChange} />\r\n                </Form.Item>\r\n                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>\r\n                  <Form.Item name=\"consecutive_count\" label=\"连续判读次数\" tooltip=\"连续满足条件的次数，默认为1次\" initialValue={1}>\r\n                    <InputNumber min={1} max={100} style={{ width: '100%' }} placeholder=\"1\" />\r\n                  </Form.Item>\r\n                </div>\r\n                <Form.Item name=\"code\" label=\"监视代码\" tooltip=\"自动生成：监视类型_算法编码_雪花ID\">\r\n                  <Input disabled placeholder=\"选择算法类型和监视类型后自动生成\"\r\n                    style={{ fontFamily: 'monospace', color: '#333', backgroundColor: '#f5f5f5' }} />\r\n                </Form.Item>\r\n                <Form.Item name=\"name\" label=\"监视名称\" rules={[{ required: true, message: '请输入监视名称' }]}>\r\n                  <Input placeholder=\"默认为关联参数+算法名称，可自定义修改\" onChange={() => { nameManuallyChanged.current = true; }} />\r\n                </Form.Item>\r\n                {selectedAlgorithm && !useRawJson ? renderKVParamForm() : (\r\n                  <>\r\n                    {selectedAlgorithm && <Alert type=\"info\" message=\"该算法参数结构不统一，请手动输入 JSON\" style={{ marginBottom: 16 }} showIcon />}\r\n                    <Form.Item name=\"definition\" label=\"监视定义 (JSON)\"\r\n                      rules={[{ required: true, message: '请输入监视定义' }, { validator: (_, v) => { try { JSON.parse(v); return Promise.resolve(); } catch { return Promise.reject('JSON格式无效'); } } }]}>\r\n                      <TextArea rows={12} placeholder='{\"parameters\": {...}}' style={{ fontFamily: 'monospace' }} />\r\n                    </Form.Item>\r\n                  </>\r\n                )}\r\n              </Form>\r\n            ),\r\n          },\r\n          ...(!isNew ? [\r\n            {\r\n              key: 'versions', label: `版本历史 (${versionsTotal})`,\r\n              children: <Table dataSource={versions} columns={versionColumns} rowKey=\"id\" size=\"small\" pagination={false} />,\r\n            },\r\n            {\r\n              key: 'js', label: '生成的JavaScript',\r\n              children: <pre style={{ background: '#f5f5f5', padding: 16, borderRadius: 8, overflow: 'auto' }}>{detail?.generated_js || '// 未生成'}</pre>,\r\n            },\r\n          ] : []),\r\n        ]} />\r\n      </Card>\r\n\r\n      {/* 版本详情弹窗 */}\r\n      <Modal\r\n        title={`版本 v${selectedVersion?.version || ''} 配置详情`}\r\n        open={versionDetailVisible}\r\n        onCancel={() => { setVersionDetailVisible(false); setSelectedVersion(null); }}\r\n        footer={[\r\n          selectedVersion?.status !== 'PUBLISHED' && (\r\n            <Button key=\"apply\" type=\"primary\" onClick={() => { if (selectedVersion) { handleApplyVersion(selectedVersion); setVersionDetailVisible(false); } }}>\r\n              应用此版本\r\n            </Button>\r\n          ),\r\n          <Button key=\"close\" onClick={() => { setVersionDetailVisible(false); setSelectedVersion(null); }}>关闭</Button>,\r\n        ]}\r\n        width={700}\r\n      >\r\n        {selectedVersion && (\r\n          <div>\r\n            <Descriptions column={2} size=\"small\" bordered style={{ marginBottom: 16 }}>\r\n              <Descriptions.Item label=\"版本号\">v{selectedVersion.version}</Descriptions.Item>\r\n              <Descriptions.Item label=\"状态\">\r\n                <Tag color={selectedVersion.status === 'PUBLISHED' ? 'success' : selectedVersion.status === 'DRAFT' ? 'default' : 'processing'}>\r\n                  {selectedVersion.status}\r\n                </Tag>\r\n              </Descriptions.Item>\r\n              <Descriptions.Item label=\"创建者\">{selectedVersion.created_by}</Descriptions.Item>\r\n              <Descriptions.Item label=\"创建时间\">{selectedVersion.created_at ? new Date(selectedVersion.created_at * 1000).toLocaleString() : '-'}</Descriptions.Item>\r\n              <Descriptions.Item label=\"校验和\" span={2}><Text code>{selectedVersion.checksum}</Text></Descriptions.Item>\r\n            </Descriptions>\r\n            <Divider orientation=\"left\" plain>监视定义</Divider>\r\n            <pre style={{ background: '#f6f8fa', padding: 16, borderRadius: 8, border: '1px solid #d0d7de', fontSize: 13, fontFamily: 'monospace', maxHeight: 400, overflow: 'auto' }}>\r\n              {typeof selectedVersion.definition === 'string' ? selectedVersion.definition : JSON.stringify(selectedVersion.definition, null, 2)}\r\n            </pre>\r\n            {selectedVersion.generated_js && (\r\n              <>\r\n                <Divider orientation=\"left\" plain>生成的 JavaScript</Divider>\r\n                <pre style={{ background: '#f5f5f5', padding: 16, borderRadius: 8, fontSize: 12, fontFamily: 'monospace', maxHeight: 200, overflow: 'auto' }}>\r\n                  {selectedVersion.generated_js}\r\n                </pre>\r\n              </>\r\n            )}\r\n          </div>\r\n        )}\r\n      </Modal>\r\n\r\n      {/* 测试弹窗 */}\r\n      <Modal\r\n        title=\"测试监视\"\r\n        open={testModalVisible}\r\n        onCancel={() => { setTestModalVisible(false); setTestResult(null); }}\r\n        onOk={handleTest}\r\n        okText=\"执行测试\"\r\n        width={800}\r\n      >\r\n        <div style={{ marginBottom: 16 }}>\r\n          <Alert\r\n            type=\"info\"\r\n            showIcon\r\n            style={{ marginBottom: 12 }}\r\n            message=\"测试数据格式说明\"\r\n            description={\r\n              <div>\r\n                <p>输入数组格式，每条记录包含：</p>\r\n                <ul>\r\n                  <li><Text code>starCode</Text> - 卫星代号</li>\r\n                  <li><Text code>paramCode</Text> - 参数代号（对应算法的 K01、K02 等字段）</li>\r\n                  <li><Text code>paramValue</Text> - 参数值</li>\r\n                  <li><Text code>gatherTime</Text> - 参数采集时间（格式: YYYY-MM-DD HH:mm:ss）</li>\r\n                </ul>\r\n                {kParams.length > 0 && (\r\n                  <p style={{ marginTop: 8 }}>\r\n                    当前算法的 K 参数：<Space>{kParams.map((kv) => <Tag key={kv.param_code} color=\"blue\">{kv.param_code}: {kv.label}</Tag>)}</Space>\r\n                  </p>\r\n                )}\r\n              </div>\r\n            }\r\n          />\r\n          <div style={{ marginBottom: 8 }}>\r\n            <Space>\r\n              <Text strong>测试数据 (JSON 数组):</Text>\r\n              <Button size=\"small\" onClick={() => {\r\n                const targetObj = form.getFieldValue('target_object') || '';\r\n                const params = testVersionDef?.parameters || {};\r\n                const baseTime = Math.floor(Date.now() / 1000);\r\n                setTestDataJson(generateTestRecords(kParams, params, targetObj, baseTime));\r\n              }}>重新生成模板</Button>\r\n            </Space>\r\n          </div>\r\n          <TextArea\r\n            value={testDataJson}\r\n            onChange={(e) => setTestDataJson(e.target.value)}\r\n            rows={12}\r\n            style={{ fontFamily: 'monospace', fontSize: 12 }}\r\n          />\r\n        </div>\r\n        {testResult && (\r\n          <Card size=\"small\" title=\"测试结果\">\r\n            <Descriptions column={1} size=\"small\">\r\n              <Descriptions.Item label=\"匹配\">\r\n                <Tag color={testResult.result.matched ? 'green' : 'default'}>{testResult.result.matched ? '是' : '否'}</Tag>\r\n              </Descriptions.Item>\r\n              <Descriptions.Item label=\"代码\">{testResult.result.code}</Descriptions.Item>\r\n              <Descriptions.Item label=\"消息\">{testResult.result.message}</Descriptions.Item>\r\n            </Descriptions>\r\n            \r\n          </Card>\r\n        )}\r\n      </Modal>\r\n    </div>\r\n  );\r\n};\r\n\r\nexport default RuleSetDetailPage;\r\n",
       "__isJSFile": true,
       "__absFile": "D:/UseWorkSpace/WorkspaceForGo/sat-telemetry-eval/frontend/src/modules/ruleengine/pages/RuleSetDetailPage.tsx"
     },

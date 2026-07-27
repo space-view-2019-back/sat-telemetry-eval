@@ -69,7 +69,7 @@ class SnowflakeIdGenerator {
       this.sequence = 0;
     }
     this.lastTimestamp = timestamp;
-    const id = (BigInt(timestamp - this.epoch) << 22n) | BigInt(this.sequence);
+    const id = (BigInt(timestamp - this.epoch) << BigInt(22)) | BigInt(this.sequence);
     return id.toString();
   }
 }
