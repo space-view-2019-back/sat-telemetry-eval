@@ -7,6 +7,7 @@ export default defineConfig({
   title: '文档管理系统',
   routes: routes,
   mfsu: false,
+  esbuildMinifyIIFE: true,
 
   // 代理配置 - 解决跨域问题
   proxy: {
