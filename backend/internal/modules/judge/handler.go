@@ -105,6 +105,23 @@ func (h *Handler) GetMonitorJudgeList(c *gin.Context) {
 	c.JSON(http.StatusOK, shared.Success(data))
 }
 
+// GetParamRules 获取参数视角判读规则列表
+// GET /api/judge/param-rules?styleCode=xxx&parentGUID=xxx&page=1&pageSize=20&keyword=xxx
+func (h *Handler) GetParamRules(c *gin.Context) {
+	var req ParamRuleListRequest
+	if err := c.ShouldBindQuery(&req); err != nil {
+		c.JSON(http.StatusBadRequest, shared.Error(400, err.Error()))
+		return
+	}
+
+	data, err := h.service.GetParamRuleList(req)
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, shared.Error(500, err.Error()))
+		return
+	}
+	c.JSON(http.StatusOK, shared.Success(data))
+}
+
 // GetAlgorithms 获取算法列表
 // GET /api/judge/algorithms
 func (h *Handler) GetAlgorithms(c *gin.Context) {

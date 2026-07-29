@@ -4,7 +4,7 @@
  * ============================================ */
 
 /* ---- Google Fonts: Space Grotesk (展示字体) ---- */
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap");
 
 /* ---- 设计 Token (OKLCH 色彩空间) ---- */
 :root {
@@ -14,16 +14,16 @@
   --bg-elevated: oklch(1 0 0);
 
   /* 文字层级 */
-  --text-primary: oklch(0.20 0.03 260);
+  --text-primary: oklch(0.2 0.03 260);
   --text-secondary: oklch(0.48 0.02 260);
   --text-tertiary: oklch(0.65 0.01 260);
 
   /* 品牌色 — 与 Ant Design primary #1890ff 一致 */
-  --accent: oklch(0.60 0.15 245);
+  --accent: oklch(0.6 0.15 245);
   --accent-subtle: oklch(0.93 0.03 245);
 
   /* 边界 */
-  --border-thin: oklch(0.90 0.005 260 / 0.6);
+  --border-thin: oklch(0.9 0.005 260 / 0.6);
   --border-hairline: oklch(0.92 0.005 260 / 0.4);
 
   /* 间距 (8pt 网格) */
@@ -36,14 +36,18 @@
   --space-8: 64px;
 
   /* 字体 */
-  --font-display: 'Space Grotesk', -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
-  --font-body: -apple-system, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif;
-  --font-mono: 'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+  --font-display:
+    "Space Grotesk", -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-body:
+    -apple-system, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+  --font-mono:
+    "JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo,
+    monospace;
 
   /* 阴影 (克制、柔和) */
-  --shadow-sm: 0 1px 2px oklch(0.20 0.03 260 / 0.04);
-  --shadow-md: 0 4px 12px oklch(0.20 0.03 260 / 0.06);
-  --shadow-lg: 0 8px 24px oklch(0.20 0.03 260 / 0.08);
+  --shadow-sm: 0 1px 2px oklch(0.2 0.03 260 / 0.04);
+  --shadow-md: 0 4px 12px oklch(0.2 0.03 260 / 0.06);
+  --shadow-lg: 0 8px 24px oklch(0.2 0.03 260 / 0.08);
 
   /* 圆角 (偏锐利，符合技术系统调性) */
   --radius-sm: 4px;
@@ -96,7 +100,7 @@ body {
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: oklch(0.60 0.01 260 / 0.4);
+  background: oklch(0.6 0.01 260 / 0.4);
 }
 
 ::-webkit-scrollbar-track {
@@ -150,6 +154,16 @@ pre {
   padding: 8px;
 }
 
+/* 隐藏 Ant Design Table 滚动条轨道背景 */
+.ant-table {
+  scrollbar-color: transparent transparent !important;
+}
+
+.ant-table-body::-webkit-scrollbar,
+.ant-table-content::-webkit-scrollbar {
+  display: none !important;
+}
+
 #root,
 .ant-layout,
 .ant-design-pro,
@@ -171,6 +185,6 @@ a:hover {
 
 /* ---- 选中文字颜色 ---- */
 ::selection {
-  background: oklch(0.80 0.08 25 / 0.3);
+  background: oklch(0.8 0.08 25 / 0.3);
   color: var(--text-primary);
 }

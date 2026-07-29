@@ -43,6 +43,7 @@ const BasicLayout: React.FC = () => {
             { path: '/custom-param-monitor', name: '自定义参数监视' },
             { path: '/judge/command-params', name: '指令关联判读参数' },
             { path: '/judge/monitor-rules', name: '常监视判读规则' },
+            { path: '/daily-report', name: '每日数据判读总结报告' },
           ]
         : []),
       // 管理员菜单

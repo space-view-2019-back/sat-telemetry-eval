@@ -912,3 +912,165 @@ func (r *Repository) QueryVersionChildren(parentGUID int64, parentType string) (
 	return nodes, nil
 }
 
+// paramRuleRow 参数判读规则查询行（repository 内部使用，Service 层转换为 ParamRuleItem）
+type paramRuleRow struct {
+	ItemGUID      int64
+	AlgorithmGUID int64
+	ItemDesc      string
+	Values        [20]sql.NullString // VALUE01~VALUE20，其中 Values[0] = 参数代号
+	OrderBy       int64
+	JudgeGUID     int64
+	JudgeCode     string
+	TimeOut       string
+	IsEftSeq      int64
+	PrenexFlag    int64
+	CmdCode       string
+	CmdName       string
+	ParaName      string
+	ParaUnit      string
+}
+
+// paramRuleFromClause 参数判读规则查询的 FROM 子句
+// OUTER APPLY TOP 1 关联 B_PARAM，保证不产生重复行；
+// 关联键：VALUE01 = PARA_CODE 且 PARENT_GUID 与判读数据同级（避免型号级/卫星级交叉）
+const paramRuleFromClause = `
+	FROM B_JUDGE_ITEM ji
+	INNER JOIN B_JUDGE j ON ji.JUDGE_GUID = j.JUDGE_GUID
+	INNER JOIN B_COMMAND c ON j.CMD_GUID = c.CMD_GUID
+	OUTER APPLY (
+		SELECT TOP 1 PARA_NAME, PARA_UNIT
+		FROM B_PARAM
+		WHERE PARA_CODE = ji.VALUE01 AND PARENT_GUID = j.PARENT_GUID
+	) p`
+
+// buildParamRuleWhere 构建参数判读规则查询的 WHERE 子句与参数
+func buildParamRuleWhere(parentGUID int64, keyword string) (string, []any) {
+	argIdx := 1
+	var args []any
+	var conditions []string
+
+	if parentGUID > 0 {
+		conditions = append(conditions, fmt.Sprintf("j.PARENT_GUID = @p%d", argIdx))
+		args = append(args, parentGUID)
+		argIdx++
+	}
+	if keyword != "" {
+		conditions = append(conditions, fmt.Sprintf(
+			"(ji.VALUE01 LIKE @p%d OR p.PARA_NAME LIKE @p%d OR c.CMD_CODE LIKE @p%d OR c.CMD_NAME LIKE @p%d OR j.JUDGE_CODE LIKE @p%d)",
+			argIdx, argIdx, argIdx, argIdx, argIdx))
+		args = append(args, "%"+keyword+"%")
+		argIdx++
+	}
+
+	whereClause := ""
+	if len(conditions) > 0 {
+		whereClause = "WHERE " + conditions[0]
+		for i := 1; i < len(conditions); i++ {
+			whereClause += " AND " + conditions[i]
+		}
+	}
+	return whereClause, args
+}
+
+// scanParamRuleRow 扫描参数判读规则行（33 列）
+func scanParamRuleRow(rows *sql.Rows) (paramRuleRow, error) {
+	var row paramRuleRow
+	err := rows.Scan(
+		&row.ItemGUID, &row.AlgorithmGUID, &row.ItemDesc,
+		&row.Values[0], &row.Values[1], &row.Values[2], &row.Values[3], &row.Values[4],
+		&row.Values[5], &row.Values[6], &row.Values[7], &row.Values[8], &row.Values[9],
+		&row.Values[10], &row.Values[11], &row.Values[12], &row.Values[13], &row.Values[14],
+		&row.Values[15], &row.Values[16], &row.Values[17], &row.Values[18], &row.Values[19],
+		&row.OrderBy,
+		&row.JudgeGUID, &row.JudgeCode, &row.TimeOut, &row.IsEftSeq, &row.PrenexFlag,
+		&row.CmdCode, &row.CmdName,
+		&row.ParaName, &row.ParaUnit,
+	)
+	return row, err
+}
+
+// QueryParamRules 查询参数视角判读规则列表（B_JUDGE_ITEM ⋈ B_JUDGE ⋈ B_COMMAND ⋈ B_PARAM，分页）
+func (r *Repository) QueryParamRules(styleCode string, parentGUID int64, page, pageSize int, keyword string) ([]paramRuleRow, error) {
+	if page < 1 {
+		page = 1
+	}
+	if pageSize < 1 {
+		pageSize = 20
+	}
+	if pageSize > 100 {
+		pageSize = 100
+	}
+	offset := (page - 1) * pageSize
+
+	result, err := r.manager.Execute(styleCode, func(db *sql.DB) (any, error) {
+		whereClause, args := buildParamRuleWhere(parentGUID, keyword)
+
+		query := fmt.Sprintf(`
+			SELECT ji.GUID, ji.ALGORITHM_GUID, ISNULL(NULLIF(ji.ITEM_DESC, ''), ''),
+			       ji.VALUE01, ji.VALUE02, ji.VALUE03, ji.VALUE04, ji.VALUE05,
+			       ji.VALUE06, ji.VALUE07, ji.VALUE08, ji.VALUE09, ji.VALUE10,
+			       ji.VALUE11, ji.VALUE12, ji.VALUE13, ji.VALUE14, ji.VALUE15,
+			       ji.VALUE16, ji.VALUE17, ji.VALUE18, ji.VALUE19, ji.VALUE20,
+			       ISNULL(ji.ORDER_BY, 0),
+			       j.JUDGE_GUID, ISNULL(NULLIF(j.JUDGE_CODE, ''), ''),
+			       ISNULL(NULLIF(j.TIME_OUT, ''), ''), ISNULL(j.IS_EFT_SEQ, 0), ISNULL(j.PRENEXFLAG, 0),
+			       ISNULL(NULLIF(c.CMD_CODE, ''), ''), ISNULL(NULLIF(c.CMD_NAME, ''), ''),
+			       ISNULL(p.PARA_NAME, ''), ISNULL(p.PARA_UNIT, '')
+			%s
+			%s
+			ORDER BY ji.VALUE01, c.CMD_CODE, j.JUDGE_CODE
+			OFFSET %d ROWS FETCH NEXT %d ROWS ONLY
+		`, paramRuleFromClause, whereClause, offset, pageSize)
+
+		rows, err := db.Query(query, args...)
+		if err != nil {
+			return nil, fmt.Errorf("查询参数判读规则失败: %w", err)
+		}
+		defer rows.Close()
+
+		var list []paramRuleRow
+		for rows.Next() {
+			row, err := scanParamRuleRow(rows)
+			if err != nil {
+				return nil, fmt.Errorf("扫描参数判读规则失败: %w", err)
+			}
+			list = append(list, row)
+		}
+		if err := rows.Err(); err != nil {
+			return nil, fmt.Errorf("遍历参数判读规则失败: %w", err)
+		}
+		return list, nil
+	})
+	if err != nil {
+		return nil, err
+	}
+	list, ok := result.([]paramRuleRow)
+	if !ok {
+		return nil, fmt.Errorf("QueryParamRules: unexpected result type")
+	}
+	return list, nil
+}
+
+// CountParamRules 统计参数判读规则总数（与 QueryParamRules 同条件）
+func (r *Repository) CountParamRules(styleCode string, parentGUID int64, keyword string) (int64, error) {
+	result, err := r.manager.Execute(styleCode, func(db *sql.DB) (any, error) {
+		whereClause, args := buildParamRuleWhere(parentGUID, keyword)
+
+		query := fmt.Sprintf(`SELECT COUNT(*) %s %s`, paramRuleFromClause, whereClause)
+
+		var count int64
+		if err := db.QueryRow(query, args...).Scan(&count); err != nil {
+			return nil, fmt.Errorf("统计参数判读规则失败: %w", err)
+		}
+		return count, nil
+	})
+	if err != nil {
+		return 0, err
+	}
+	count, ok := result.(int64)
+	if !ok {
+		return 0, fmt.Errorf("CountParamRules: unexpected result type")
+	}
+	return count, nil
+}
+

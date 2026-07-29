@@ -138,3 +138,34 @@ type VersionTreeNode struct {
 	NodeType string `json:"nodeType"` // "bath" or "satellite"
 	IsLeaf   bool   `json:"isLeaf"`
 }
+
+// ===== 参数判读规则（daily-report 规则页，参数视角聚合） =====
+
+// ParamRuleListRequest 参数判读规则列表请求
+type ParamRuleListRequest struct {
+	StyleCode  string `form:"styleCode" binding:"required"`
+	ParentGUID int64  `form:"parentGUID"` // 数据版本（卫星/型号级 GUID），强烈建议传，否则型号级+卫星级双份数据会翻倍
+	Page       int    `form:"page"`
+	PageSize   int    `form:"pageSize"`
+	Keyword    string `form:"keyword"` // 匹配参数代号/参数名/指令代号/指令名/判据号
+}
+
+// ParamRuleItem 参数判读规则项（B_JUDGE_ITEM 参数视角聚合）
+type ParamRuleItem struct {
+	ItemGUID      int64             `json:"itemGUID,string"`
+	ParaCode      string            `json:"paraCode"`            // VALUE01
+	ParaName      string            `json:"paraName"`            // B_PARAM.PARA_NAME（LEFT JOIN，可能为空）
+	ParaUnit      string            `json:"paraUnit"`            // B_PARAM.PARA_UNIT（LEFT JOIN，可能为空）
+	AlgorithmGUID int64             `json:"algorithmGUID,string"`
+	AlgorithmName string            `json:"algorithmName"`       // Service 层填充（主库 B_ALGORITHM）
+	JudgeGUID     int64             `json:"judgeGUID,string"`
+	JudgeCode     string            `json:"judgeCode"`
+	CmdCode       string            `json:"cmdCode"`
+	CmdName       string            `json:"cmdName"`
+	TimeOut       string            `json:"timeout"` // 毫秒
+	IsEftSeq      int64             `json:"isEftSeq,string"`
+	PrenexFlag    int64             `json:"prenexFlag,string"`
+	Values        map[string]string `json:"values"` // VALUE01~VALUE20 中的非空项
+	ItemDesc      string            `json:"itemDesc"`
+	OrderBy       int64             `json:"orderBy,string"`
+}

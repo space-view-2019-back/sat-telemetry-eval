@@ -208,3 +208,62 @@ func (s *Service) GetAlgorithms() ([]AlgorithmDTO, error) {
 	}
 	return result, nil
 }
+
+// GetParamRuleList 获取参数视角判读规则列表（daily-report 规则页）
+// 聚合 B_JUDGE_ITEM ⋈ B_JUDGE ⋈ B_COMMAND ⋈ B_PARAM，填充算法名与 values 映射
+func (s *Service) GetParamRuleList(req ParamRuleListRequest) (*PaginatedResponse, error) {
+	rows, err := s.repo.QueryParamRules(req.StyleCode, req.ParentGUID, req.Page, req.PageSize, req.Keyword)
+	if err != nil {
+		return nil, fmt.Errorf("查询参数判读规则失败: %w", err)
+	}
+
+	total, err := s.repo.CountParamRules(req.StyleCode, req.ParentGUID, req.Keyword)
+	if err != nil {
+		return nil, fmt.Errorf("统计参数判读规则失败: %w", err)
+	}
+
+	algMap, err := s.getAlgorithms()
+	if err != nil {
+		return nil, fmt.Errorf("加载算法缓存失败: %w", err)
+	}
+
+	items := make([]ParamRuleItem, 0, len(rows))
+	for _, row := range rows {
+		item := ParamRuleItem{
+			ItemGUID:      row.ItemGUID,
+			ParaCode:      row.Values[0].String,
+			ParaName:      row.ParaName,
+			ParaUnit:      row.ParaUnit,
+			AlgorithmGUID: row.AlgorithmGUID,
+			JudgeGUID:     row.JudgeGUID,
+			JudgeCode:     row.JudgeCode,
+			CmdCode:       row.CmdCode,
+			CmdName:       row.CmdName,
+			TimeOut:       row.TimeOut,
+			IsEftSeq:      row.IsEftSeq,
+			PrenexFlag:    row.PrenexFlag,
+			ItemDesc:      row.ItemDesc,
+			OrderBy:       row.OrderBy,
+			Values:        make(map[string]string),
+		}
+
+		if alg, ok := algMap[row.AlgorithmGUID]; ok {
+			item.AlgorithmName = alg.AlgorithmName
+		}
+
+		for k, v := range row.Values {
+			if v.Valid && v.String != "" {
+				item.Values[fmt.Sprintf("VALUE%02d", k+1)] = v.String
+			}
+		}
+
+		items = append(items, item)
+	}
+
+	return &PaginatedResponse{
+		Items:    items,
+		Total:    total,
+		Page:     req.Page,
+		PageSize: req.PageSize,
+	}, nil
+}
