@@ -62,3 +62,10 @@ jwt:
   secret: "sat-telemetry-eval-jwt-secret-key-2026"
   expiration: 86400  # 24小时
   issuer: "sat-telemetry-eval"
+
+paramsync:
+  enabled: true
+  base_url: "http://TODO:PORT"  # TODO: 远程服务地址，同事确认后替换
+  cron_expr: "0 */2 * * *"  # 每2小时一次
+  headers:  # 推送请求自定义 Header
+    Authorization: ""  # TODO: 填写鉴权信息，如 "Bearer xxx"

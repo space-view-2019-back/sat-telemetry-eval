@@ -8,6 +8,7 @@ import (
 	"sat-telemetry-eval/backend/internal/modules/dingtalk_sync"
 	"sat-telemetry-eval/backend/internal/modules/messagecenter"
 	"sat-telemetry-eval/backend/internal/modules/judge"
+	"sat-telemetry-eval/backend/internal/modules/paramsync"
 	"sat-telemetry-eval/backend/internal/modules/ruleengine"
 	"sat-telemetry-eval/backend/internal/modules/satellite"
 	"sat-telemetry-eval/backend/internal/modules/telemetry"
@@ -34,6 +35,8 @@ type Dependencies struct {
 	WSHub                  *websocket.Hub
 	JudgeHandler        *judge.Handler
 	RedisSubscriber        *redissubscriber.Subscriber
+	ParamSyncScheduler     *paramsync.Scheduler
+	ParamSyncHandler       *paramsync.Handler
 	// SQL Server 数据源管理器（供需要访问 SQL Server 的业务模块使用）
 	DataSourceManager *database.DataSourceManager
 }
@@ -104,8 +107,21 @@ func InitDependencies() *Dependencies {
 		fmt.Println("警告: SQL Server 未启用，跳过judge模块初始化")
 	}
 
-	// 初始化 WebSocket Hub
+	// 初始化参数同步模块（依赖 SQL Server 数据源管理器）
+	var paramSyncScheduler *paramsync.Scheduler
+	var paramSyncHandler *paramsync.Handler
 	cfg := config.GetConfig()
+	if manager := database.GetManager(); manager != nil && cfg.ParamSync.Enabled {
+		psRepo := paramsync.NewRepository(manager)
+		psClient := paramsync.NewClient(cfg.ParamSync.BaseURL, cfg.ParamSync.Headers)
+		psService := paramsync.NewService(psRepo, psClient)
+		paramSyncScheduler = paramsync.NewScheduler(psService, cfg.ParamSync.CronExpr)
+		paramSyncHandler = paramsync.NewHandler(paramSyncScheduler)
+	} else {
+		fmt.Println("警告: 参数同步模块未启用（SQL Server 未连接或配置 disabled）")
+	}
+
+	// 初始化 WebSocket Hub
 	wsHub := websocket.NewHub(cfg.WebSocket)
 
 	// 初始化 Redis 订阅器
@@ -135,6 +151,8 @@ func InitDependencies() *Dependencies {
 		WSHub:                wsHub,
 		RedisSubscriber:      redisSub,
 		JudgeHandler:        judgeHandler,
+		ParamSyncScheduler:   paramSyncScheduler,
+		ParamSyncHandler:     paramSyncHandler,
 		DataSourceManager:    database.GetManager(),
 	}
 }

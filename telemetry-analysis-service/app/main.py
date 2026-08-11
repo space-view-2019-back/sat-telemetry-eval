@@ -1,9 +1,11 @@
 """
 应用程序主入口
 """
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
 
-from app.api import param_classifier, anomaly_detection
+from app.api import param_classifier, anomaly_detection, lgbm_predictor
 
 # 创建 FastAPI 应用实例
 app = FastAPI(
@@ -16,6 +18,31 @@ app = FastAPI(
 app.include_router(param_classifier.router, prefix="/analysis-hub")
 # 包含智能异常检测功能的路由
 app.include_router(anomaly_detection.router, prefix="/analysis-hub")
+# 包含 LightGBM 预测功能的路由（最终路径：POST /analysis-hub/lgbm/predict）
+app.include_router(lgbm_predictor.router, prefix="/analysis-hub")
+
+
+@app.exception_handler(RequestValidationError)
+async def lgbm_validation_handler(request: Request, exc: RequestValidationError):
+    """
+    仅对 /lgbm/ 接口：将 Pydantic 校验失败转为统一业务错误码
+    （40001 数据点不足 / 40002 参数错误）；其他接口保持 FastAPI 默认 422 行为。
+    """
+    if request.url.path.startswith("/analysis-hub/lgbm"):
+        errors = exc.errors()
+        is_values_too_short = any(
+            err.get("loc", [None])[-1] == "values" and err.get("type") == "too_short"
+            for err in errors
+        )
+        code = 40001 if is_values_too_short else 40002
+        return JSONResponse(
+            status_code=200,
+            content={"code": code, "message": f"请求参数校验失败: {errors}", "data": None},
+        )
+    return JSONResponse(
+        status_code=422,
+        content={"detail": exc.errors()},
+    )
 
 
 @app.get("/", tags=["根路径"])
