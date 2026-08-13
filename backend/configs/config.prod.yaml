@@ -64,3 +64,8 @@ paramsync:
   cron_expr: "0 */2 * * *"
   headers:  # 推送请求自定义 Header
     Authorization: ""  # TODO: 填写鉴权信息，如 "Bearer xxx"
+
+judgerulesync:
+  enabled: false  # 使用环境变量或按需启用
+  base_url: ""  # 判读规则发布接口所在服务地址
+  cron_expr: "0 */2 * * *"  # 每2小时一次

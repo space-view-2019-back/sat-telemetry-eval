@@ -6,6 +6,7 @@ import (
 	"sat-telemetry-eval/backend/internal/modules/auth"
 	"sat-telemetry-eval/backend/internal/modules/dingtalk_sync"
 	"sat-telemetry-eval/backend/internal/modules/judge"
+	"sat-telemetry-eval/backend/internal/modules/judgerulesync"
 	"sat-telemetry-eval/backend/internal/modules/messagecenter"
 	"sat-telemetry-eval/backend/internal/modules/paramsync"
 	"sat-telemetry-eval/backend/internal/modules/ruleengine"
@@ -35,6 +36,11 @@ func SetupRouter(deps *Dependencies) *gin.Engine {
 	// 参数同步（手动触发 + 状态查询）
 	if deps.ParamSyncHandler != nil {
 		paramsync.SetupRoutes(api, deps.ParamSyncHandler)
+	}
+
+	// 判读规则同步（手动触发 + 状态查询）
+	if deps.JudgeRuleSyncHandler != nil {
+		judgerulesync.SetupRoutes(api, deps.JudgeRuleSyncHandler)
 	}
 
 	// 需要认证的路由组

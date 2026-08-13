@@ -6,6 +6,7 @@ import (
 
 	"sat-telemetry-eval/backend/internal/modules/auth"
 	"sat-telemetry-eval/backend/internal/modules/dingtalk_sync"
+	"sat-telemetry-eval/backend/internal/modules/judgerulesync"
 	"sat-telemetry-eval/backend/internal/modules/messagecenter"
 	"sat-telemetry-eval/backend/internal/modules/judge"
 	"sat-telemetry-eval/backend/internal/modules/paramsync"
@@ -37,6 +38,8 @@ type Dependencies struct {
 	RedisSubscriber        *redissubscriber.Subscriber
 	ParamSyncScheduler     *paramsync.Scheduler
 	ParamSyncHandler       *paramsync.Handler
+	JudgeRuleSyncScheduler *judgerulesync.Scheduler
+	JudgeRuleSyncHandler   *judgerulesync.Handler
 	// SQL Server 数据源管理器（供需要访问 SQL Server 的业务模块使用）
 	DataSourceManager *database.DataSourceManager
 }
@@ -121,6 +124,20 @@ func InitDependencies() *Dependencies {
 		fmt.Println("警告: 参数同步模块未启用（SQL Server 未连接或配置 disabled）")
 	}
 
+	// 初始化判读规则同步模块（依赖 SQL Server 数据源管理器）
+	// 鉴权复用 paramsync.headers（保持 Authorization 一致）
+	var judgeRuleSyncScheduler *judgerulesync.Scheduler
+	var judgeRuleSyncHandler *judgerulesync.Handler
+	if manager := database.GetManager(); manager != nil && cfg.JudgeRuleSync.Enabled {
+		jrRepo := judgerulesync.NewRepository(manager)
+		jrClient := judgerulesync.NewClient(cfg.JudgeRuleSync.BaseURL, cfg.ParamSync.Headers)
+		jrService := judgerulesync.NewService(jrRepo, jrClient)
+		judgeRuleSyncScheduler = judgerulesync.NewScheduler(jrService, cfg.JudgeRuleSync.CronExpr)
+		judgeRuleSyncHandler = judgerulesync.NewHandler(judgeRuleSyncScheduler)
+	} else {
+		fmt.Println("警告: 判读规则同步模块未启用（SQL Server 未连接或配置 disabled）")
+	}
+
 	// 初始化 WebSocket Hub
 	wsHub := websocket.NewHub(cfg.WebSocket)
 
@@ -153,6 +170,8 @@ func InitDependencies() *Dependencies {
 		JudgeHandler:        judgeHandler,
 		ParamSyncScheduler:   paramSyncScheduler,
 		ParamSyncHandler:     paramSyncHandler,
+		JudgeRuleSyncScheduler: judgeRuleSyncScheduler,
+		JudgeRuleSyncHandler:   judgeRuleSyncHandler,
 		DataSourceManager:    database.GetManager(),
 	}
 }

@@ -30,6 +30,12 @@ func StartServer() {
 		defer deps.ParamSyncScheduler.Stop()
 	}
 
+	// 启动判读规则同步定时任务（每2小时一次）
+	if deps.JudgeRuleSyncScheduler != nil {
+		deps.JudgeRuleSyncScheduler.Start()
+		defer deps.JudgeRuleSyncScheduler.Stop()
+	}
+
 	// 设置路由
 	r := SetupRouter(deps)
 
