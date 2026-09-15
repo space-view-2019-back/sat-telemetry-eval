@@ -12,15 +12,17 @@ import (
 
 // Config 应用配置
 type Config struct {
-	Server    ServerConfig    `yaml:"server"`
-	Database  DatabaseConfig  `yaml:"database"`
-	Redis     RedisConfig     `yaml:"redis"`
-	Log       LogConfig       `yaml:"log"`
-	Frontend  FrontendConfig  `yaml:"frontend"`
-	Backend   BackendConfig   `yaml:"backend"`
-	DingTalk  DingTalkConfig  `yaml:"dingtalk"`
-	JWT       JWTConfig       `yaml:"jwt"`
-	WebSocket WebSocketConfig `yaml:"websocket"`
+	Server         ServerConfig         `yaml:"server"`
+	Database       DatabaseConfig       `yaml:"database"`
+	Redis          RedisConfig          `yaml:"redis"`
+	Log            LogConfig            `yaml:"log"`
+	Frontend       FrontendConfig       `yaml:"frontend"`
+	Backend        BackendConfig        `yaml:"backend"`
+	DingTalk       DingTalkConfig       `yaml:"dingtalk"`
+	JWT            JWTConfig            `yaml:"jwt"`
+	WebSocket      WebSocketConfig      `yaml:"websocket"`
+	ParamSync      ParamSyncConfig      `yaml:"paramsync"`
+	JudgeRuleSync  JudgeRuleSyncConfig  `yaml:"judgerulesync"`
 }
 
 // ServerConfig 服务器配置
@@ -127,6 +129,22 @@ type DingTalkConfig struct {
 	AppSecret   string `yaml:"app_secret"`
 	CorpID      string `yaml:"corp_id"`       // 企业ID（用于获取企业内部access_token）
 	RedirectURL string `yaml:"redirect_url"`
+}
+
+// ParamSyncConfig 参数同步推送配置
+type ParamSyncConfig struct {
+	Enabled  bool              `yaml:"enabled"`
+	BaseURL  string            `yaml:"base_url"`  // TODO: 远程服务地址
+	CronExpr string            `yaml:"cron_expr"` // 定时表达式，默认 "0 */2 * * *"
+	Headers  map[string]string `yaml:"headers"`   // 推送请求自定义 Header（如 Authorization）
+}
+
+// JudgeRuleSyncConfig 判读规则同步推送配置
+// 鉴权复用 paramsync.headers.Authorization（保持一致）
+type JudgeRuleSyncConfig struct {
+	Enabled  bool   `yaml:"enabled"`
+	BaseURL  string `yaml:"base_url"`  // 远程服务地址（判读规则发布接口所在服务）
+	CronExpr string `yaml:"cron_expr"` // 定时表达式，默认 "0 */2 * * *"（每2小时）
 }
 
 // JWTConfig JWT配置

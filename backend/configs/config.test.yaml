@@ -67,4 +67,11 @@ dingtalk:
   app_key: "dingdvybe7yf9crstz7c"
   app_secret: "p1EMToxBpDQ8u5DgDQKa1uvOPDQ9vnQZZsA9D9PS6ztxvdLXEl0vSrmF11vFVvHx"
   corp_id: "ding04fe3fbe9375715235c2f4657eb6378f"
-  redirect_url: "http://localhost:8001/api/auth/dingtalk/callback"cank
+  redirect_url: "http://localhost:8001/api/auth/dingtalk/callback"
+
+paramsync:
+  enabled: true
+  base_url: "http://TODO:PORT"  # TODO: 远程服务地址，同事确认后替换
+  cron_expr: "0 */2 * * *"
+  headers:  # 推送请求自定义 Header
+    Authorization: ""  # TODO: 填写鉴权信息，如 "Bearer xxx"

@@ -74,3 +74,15 @@ jwt:
   secret: "sat-telemetry-eval-jwt-secret-key-2026-dev"
   expiration: 86400  # 24小时
   issuer: "sat-telemetry-eval"
+
+paramsync:
+  enabled: true
+  base_url: "http://10.67.206.150:8001"  # 推送路径 /api/v1/platform/data/sync 在代码中拼接
+  cron_expr: "0 */2 * * *"  # 每2小时一次
+  headers:  # 推送请求自定义 Header
+    Authorization: "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1aWQiOiIxMzcwMDE2ODUxODM2NTc5OTIiLCJyb2xlIjoiYWRtaW4iLCJ2ZXIiOjIsImlzcyI6InNhdC10ZWxlbWV0cnktZXZhbCIsInN1YiI6IjEzNzAwMTY4NTE4MzY1Nzk5MiIsImV4cCI6MTc4ODU3NDk2NywiaWF0IjoxNzg1OTgyOTY3fQ.ZhLgAd1wArZy1jmIPj_-aJMJ31rYHGVKF19mi1zmcQ0"  # TODO: 填写鉴权信息，如 "Bearer xxx"
+
+judgerulesync:
+  enabled: true
+  base_url: "http://10.67.206.150:8001"  # 判读规则发布接口 /api/v1/judge/rules/publish 在代码中拼接
+  cron_expr: "0 */2 * * *"  # 每2小时一次
