@@ -7,9 +7,9 @@ import (
 
 // Service 判读业务逻辑层
 type Service struct {
-	repo          *Repository
+	repo           *Repository
 	algorithmCache map[int64]*Algorithm
-	cacheMu       sync.RWMutex
+	cacheMu        sync.RWMutex
 }
 
 // NewService 创建判读服务
@@ -212,12 +212,12 @@ func (s *Service) GetAlgorithms() ([]AlgorithmDTO, error) {
 // GetParamRuleList 获取参数视角判读规则列表（daily-report 规则页）
 // 聚合 B_JUDGE_ITEM ⋈ B_JUDGE ⋈ B_COMMAND ⋈ B_PARAM，填充算法名与 values 映射
 func (s *Service) GetParamRuleList(req ParamRuleListRequest) (*PaginatedResponse, error) {
-	rows, err := s.repo.QueryParamRules(req.StyleCode, req.ParentGUID, req.Page, req.PageSize, req.Keyword)
+	rows, err := s.repo.QueryParamRules(req.StyleCode, req.ParentGUID, req.Page, req.PageSize, req.Keyword, req.ParaClassGUID)
 	if err != nil {
 		return nil, fmt.Errorf("查询参数判读规则失败: %w", err)
 	}
 
-	total, err := s.repo.CountParamRules(req.StyleCode, req.ParentGUID, req.Keyword)
+	total, err := s.repo.CountParamRules(req.StyleCode, req.ParentGUID, req.Keyword, req.ParaClassGUID)
 	if err != nil {
 		return nil, fmt.Errorf("统计参数判读规则失败: %w", err)
 	}
@@ -234,6 +234,7 @@ func (s *Service) GetParamRuleList(req ParamRuleListRequest) (*PaginatedResponse
 			ParaCode:      row.Values[0].String,
 			ParaName:      row.ParaName,
 			ParaUnit:      row.ParaUnit,
+			ParaClassGUID: row.ParaClassGUID,
 			AlgorithmGUID: row.AlgorithmGUID,
 			JudgeGUID:     row.JudgeGUID,
 			JudgeCode:     row.JudgeCode,
@@ -266,4 +267,100 @@ func (s *Service) GetParamRuleList(req ParamRuleListRequest) (*PaginatedResponse
 		Page:     req.Page,
 		PageSize: req.PageSize,
 	}, nil
+}
+
+// GetParamList 获取卫星下遥测参数目录（按 PARA_CODE 去重，供版本统计勾选）
+func (s *Service) GetParamList(req ParamListRequest) (*PaginatedResponse, error) {
+	page, pageSize := req.Page, req.PageSize
+	if page < 1 {
+		page = 1
+	}
+	if pageSize <= 0 {
+		pageSize = 20
+	}
+	if pageSize > 100 {
+		pageSize = 100
+	}
+	rows, err := s.repo.QueryParams(req.StyleCode, req.ParentGUID, req.ParaClassGUID, page, pageSize, req.Keyword, req.VersionOnly, req.SoftwareCategory)
+	if err != nil {
+		return nil, fmt.Errorf("查询遥测参数目录失败: %w", err)
+	}
+	total, err := s.repo.CountParams(req.StyleCode, req.ParentGUID, req.ParaClassGUID, req.Keyword, req.VersionOnly, req.SoftwareCategory)
+	if err != nil {
+		return nil, fmt.Errorf("统计遥测参数目录失败: %w", err)
+	}
+	items := make([]ParamItem, 0, len(rows))
+	for _, row := range rows {
+		items = append(items, ParamItem{
+			ParaCode:      row.ParaCode,
+			ParaName:      row.ParaName,
+			ParaUnit:      row.ParaUnit,
+			ParaClassGUID: row.ParaClassGUID,
+		})
+	}
+	return &PaginatedResponse{
+		Items:    items,
+		Total:    total,
+		Page:     page,
+		PageSize: pageSize,
+	}, nil
+}
+
+// GetParamRuleIDs 按条件查询匹配的判读项 GUID 全集（不分页）。
+// 供 dailyreport"一键批量添加"使用；条件与 GetParamRuleList 一致（keyword/paraClassGUID 可组合）。
+func (s *Service) GetParamRuleIDs(styleCode string, parentGUID int64, keyword string, paraClassGUID int64) ([]int64, error) {
+	ids, err := s.repo.QueryParamRuleIDs(styleCode, parentGUID, keyword, paraClassGUID)
+	if err != nil {
+		return nil, fmt.Errorf("查询参数判读规则GUID失败: %w", err)
+	}
+	return ids, nil
+}
+
+// GetParamRulesByItemGUIDs 按判读项 GUID 列表查询参数判读规则（只读、不分页）。
+// 供 dailyreport 配置详情回显已添加规则；行→DTO 映射与 GetParamRuleList 一致。
+func (s *Service) GetParamRulesByItemGUIDs(styleCode string, parentGUID int64, guids []int64) ([]ParamRuleItem, error) {
+	rows, err := s.repo.QueryParamRulesByItemGUIDs(styleCode, parentGUID, guids)
+	if err != nil {
+		return nil, fmt.Errorf("按GUID查询参数判读规则失败: %w", err)
+	}
+
+	algMap, err := s.getAlgorithms()
+	if err != nil {
+		return nil, fmt.Errorf("加载算法缓存失败: %w", err)
+	}
+
+	items := make([]ParamRuleItem, 0, len(rows))
+	for _, row := range rows {
+		item := ParamRuleItem{
+			ItemGUID:      row.ItemGUID,
+			ParaCode:      row.Values[0].String,
+			ParaName:      row.ParaName,
+			ParaUnit:      row.ParaUnit,
+			ParaClassGUID: row.ParaClassGUID,
+			AlgorithmGUID: row.AlgorithmGUID,
+			JudgeGUID:     row.JudgeGUID,
+			JudgeCode:     row.JudgeCode,
+			CmdCode:       row.CmdCode,
+			CmdName:       row.CmdName,
+			TimeOut:       row.TimeOut,
+			IsEftSeq:      row.IsEftSeq,
+			PrenexFlag:    row.PrenexFlag,
+			ItemDesc:      row.ItemDesc,
+			OrderBy:       row.OrderBy,
+			Values:        make(map[string]string),
+		}
+
+		if alg, ok := algMap[row.AlgorithmGUID]; ok {
+			item.AlgorithmName = alg.AlgorithmName
+		}
+
+		for k, v := range row.Values {
+			if v.Valid && v.String != "" {
+				item.Values[fmt.Sprintf("VALUE%02d", k+1)] = v.String
+			}
+		}
+
+		items = append(items, item)
+	}
+	return items, nil
 }

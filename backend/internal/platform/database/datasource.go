@@ -52,7 +52,7 @@ func (m *DataSourceManager) Get(name string) (*sql.DB, error) {
 	defer m.mu.RUnlock()
 	db, ok := m.datasources[name]
 	if !ok {
-		return nil, fmt.Errorf("数据源未找到: %s", name)
+		return nil, fmt.Errorf("数据源未找到: %s（该型号数据库不存在或启动时连接失败）", name)
 	}
 	return db, nil
 }

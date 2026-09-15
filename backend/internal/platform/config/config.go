@@ -35,6 +35,21 @@ type ServerConfig struct {
 type DatabaseConfig struct {
 	PostgreSQL PostgreSQLConfig `yaml:"postgresql"`
 	SQLServer  SQLServerConfig  `yaml:"sqlserver"`
+	TDengine   TDengineConfig   `yaml:"tdengine"`
+}
+
+// TDengineConfig TDengine 过程库配置（历史遥测，默认 REST 6041）
+type TDengineConfig struct {
+	Enabled         bool   `yaml:"enabled"`
+	Host            string `yaml:"host"`
+	Port            int    `yaml:"port"`
+	Database        string `yaml:"database"`
+	Username        string `yaml:"username"`
+	Password        string `yaml:"password"`
+	Version         string `yaml:"version"` // 如 3.3.2.0；3.x 的 6041 由 taosAdapter 提供
+	MaxOpenConns    int    `yaml:"max_open_conns"`
+	MaxIdleConns    int    `yaml:"max_idle_conns"`
+	ConnMaxLifetime int    `yaml:"conn_max_lifetime"`
 }
 
 // PostgreSQLConfig PostgreSQL配置
@@ -266,6 +281,28 @@ func overrideByEnv(cfg *Config) {
 		cfg.Database.SQLServer.Database = dbname
 	}
 
+	// TDengine 配置
+	if enabled := os.Getenv("TDENGINE_ENABLED"); enabled != "" {
+		cfg.Database.TDengine.Enabled = strings.ToLower(enabled) == "true"
+	}
+	if host := os.Getenv("TDENGINE_HOST"); host != "" {
+		cfg.Database.TDengine.Host = host
+	}
+	if port := os.Getenv("TDENGINE_PORT"); port != "" {
+		if p, err := strconv.Atoi(port); err == nil {
+			cfg.Database.TDengine.Port = p
+		}
+	}
+	if user := os.Getenv("TDENGINE_USER"); user != "" {
+		cfg.Database.TDengine.Username = user
+	}
+	if password := os.Getenv("TDENGINE_PASSWORD"); password != "" {
+		cfg.Database.TDengine.Password = password
+	}
+	if dbname := os.Getenv("TDENGINE_DBNAME"); dbname != "" {
+		cfg.Database.TDengine.Database = dbname
+	}
+
 	// Redis配置
 	if host := os.Getenv("REDIS_HOST"); host != "" {
 		cfg.Redis.Host = host
@@ -337,7 +374,33 @@ func validateConfig(cfg *Config) error {
 		}
 	}
 
+	// TDengine 可选校验：仅在启用时验证必填字段（database 可空，启动后 SHOW DATABASES 再定）
+	if cfg.Database.TDengine.Enabled {
+		if cfg.Database.TDengine.Host == "" {
+			return fmt.Errorf("TDengine主机地址不能为空")
+		}
+		if cfg.Database.TDengine.Port == 0 {
+			return fmt.Errorf("TDengine端口不能为空")
+		}
+		if cfg.Database.TDengine.Username == "" {
+			return fmt.Errorf("TDengine用户名不能为空")
+		}
+	}
+
 	return nil
+}
+
+// GetRESTURL 获取 TDengine REST SQL 接口地址
+func (c *TDengineConfig) GetRESTURL() string {
+	return fmt.Sprintf("http://%s:%d/rest/sql", c.Host, c.Port)
+}
+
+// GetRESTURLWithDB 获取指定库的 TDengine REST SQL 接口地址
+func (c *TDengineConfig) GetRESTURLWithDB() string {
+	if c.Database == "" {
+		return c.GetRESTURL()
+	}
+	return fmt.Sprintf("http://%s:%d/rest/sql/%s", c.Host, c.Port, c.Database)
 }
 
 // GetDSN 获取数据库连接字符串

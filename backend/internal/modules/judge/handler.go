@@ -122,6 +122,22 @@ func (h *Handler) GetParamRules(c *gin.Context) {
 	c.JSON(http.StatusOK, shared.Success(data))
 }
 
+// GetParams 获取卫星下遥测参数目录（按 PARA_CODE 去重）
+// GET /api/judge/params?styleCode=xxx&parentGUID=xxx&page=1&pageSize=20&keyword=版本
+func (h *Handler) GetParams(c *gin.Context) {
+	var req ParamListRequest
+	if err := c.ShouldBindQuery(&req); err != nil {
+		c.JSON(http.StatusBadRequest, shared.Error(400, err.Error()))
+		return
+	}
+	data, err := h.service.GetParamList(req)
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, shared.Error(500, err.Error()))
+		return
+	}
+	c.JSON(http.StatusOK, shared.Success(data))
+}
+
 // GetAlgorithms 获取算法列表
 // GET /api/judge/algorithms
 func (h *Handler) GetAlgorithms(c *gin.Context) {

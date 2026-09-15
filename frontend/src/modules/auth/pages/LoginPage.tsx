@@ -43,8 +43,13 @@ const LoginPage: React.FC = () => {
       const result = await getCaptcha();
       setCaptcha(result);
       form.setFieldsValue({ captcha_id: result.captcha_id });
-    } catch (error) {
-      message.error('获取验证码失败');
+    } catch (error: any) {
+      const detail = error?.message || '';
+      message.error(
+        detail.includes('504') || detail.includes('502') || detail.includes('Failed to fetch')
+          ? '获取验证码失败：无法连接后端服务，请确认后端已启动'
+          : '获取验证码失败',
+      );
     }
   };
 

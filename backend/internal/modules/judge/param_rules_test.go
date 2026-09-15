@@ -31,7 +31,7 @@ func TestQueryParamRules(t *testing.T) {
 	)
 
 	// 1. 卫星级总数
-	satCount, err := repo.CountParamRules(styleCode, satGUID, "")
+	satCount, err := repo.CountParamRules(styleCode, satGUID, "", 0)
 	if err != nil {
 		t.Fatalf("统计卫星级判读项失败: %v", err)
 	}
@@ -41,21 +41,21 @@ func TestQueryParamRules(t *testing.T) {
 	}
 
 	// 2. 型号级总数（应与卫星级为不同数据集，验证 parentGUID 过滤生效）
-	styleCount, err := repo.CountParamRules(styleCode, styleGUID, "")
+	styleCount, err := repo.CountParamRules(styleCode, styleGUID, "", 0)
 	if err != nil {
 		t.Fatalf("统计型号级判读项失败: %v", err)
 	}
 	t.Logf("型号级判读项总数: %d", styleCount)
 
 	// 3. 不传 parentGUID 应约等于两者之和（双份数据验证）
-	allCount, err := repo.CountParamRules(styleCode, 0, "")
+	allCount, err := repo.CountParamRules(styleCode, 0, "", 0)
 	if err != nil {
 		t.Fatalf("统计全量判读项失败: %v", err)
 	}
 	t.Logf("不过滤总数: %d（期望 ≈ %d）", allCount, satCount+styleCount)
 
 	// 4. keyword 搜索
-	kwCount, err := repo.CountParamRules(styleCode, satGUID, "NS0014")
+	kwCount, err := repo.CountParamRules(styleCode, satGUID, "NS0014", 0)
 	if err != nil {
 		t.Fatalf("keyword 统计失败: %v", err)
 	}
@@ -88,4 +88,58 @@ func TestQueryParamRules(t *testing.T) {
 				item.ParaName, item.Values["VALUE02"], item.Values["VALUE03"], item.ParaUnit, item.AlgorithmName)
 		}
 	}
+}
+
+// TestQueryParamRuleIDs 验证 GUID 全集查询：返回条数必须与 CountParamRules 同条件计数一致
+func TestQueryParamRuleIDs(t *testing.T) {
+	if _, err := config.LoadConfig("../../../configs/config.dev.yaml"); err != nil {
+		t.Fatalf("加载配置失败: %v", err)
+	}
+	if err := database.InitSQLServer(); err != nil {
+		t.Fatalf("初始化SQL Server失败: %v", err)
+	}
+	repo := NewRepository(database.Manager)
+
+	const (
+		styleCode = "KT_4_B_JD"
+		satGUID   = int64(8671526498882953216) // 鉴定件203星
+	)
+
+	// 1. 无筛选：GUID 全集条数 == Count
+	ids, err := repo.QueryParamRuleIDs(styleCode, satGUID, "", 0)
+	if err != nil {
+		t.Fatalf("QueryParamRuleIDs 失败: %v", err)
+	}
+	count, err := repo.CountParamRules(styleCode, satGUID, "", 0)
+	if err != nil {
+		t.Fatalf("CountParamRules 失败: %v", err)
+	}
+	if int64(len(ids)) != count {
+		t.Fatalf("GUID 全集条数 %d != Count %d", len(ids), count)
+	}
+	t.Logf("✓ 全集 GUID 条数一致: %d", len(ids))
+
+	// 2. keyword 筛选：同样一致
+	kwIDs, err := repo.QueryParamRuleIDs(styleCode, satGUID, "NS0014", 0)
+	if err != nil {
+		t.Fatalf("QueryParamRuleIDs(keyword) 失败: %v", err)
+	}
+	kwCount, err := repo.CountParamRules(styleCode, satGUID, "NS0014", 0)
+	if err != nil {
+		t.Fatalf("CountParamRules(keyword) 失败: %v", err)
+	}
+	if int64(len(kwIDs)) != kwCount {
+		t.Fatalf("keyword 筛选 GUID 条数 %d != Count %d", len(kwIDs), kwCount)
+	}
+	t.Logf("✓ keyword 筛选 GUID 条数一致: %d", len(kwIDs))
+
+	// 3. GUID 无重复（ON CONFLICT 依赖唯一性）
+	seen := make(map[int64]bool, len(ids))
+	for _, id := range ids {
+		if seen[id] {
+			t.Fatalf("GUID 重复: %d", id)
+		}
+		seen[id] = true
+	}
+	t.Logf("✓ GUID 无重复")
 }

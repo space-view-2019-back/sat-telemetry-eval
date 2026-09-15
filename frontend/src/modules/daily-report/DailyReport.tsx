@@ -1,140 +1,302 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import { history } from '@umijs/max';
 import { useParams } from 'react-router-dom';
-import { Button, Table, Typography, Badge, Input, Card, Empty, Result } from 'antd';
-import { ArrowLeftOutlined } from '@ant-design/icons';
+import {
+  Button,
+  Table,
+  Typography,
+  Badge,
+  Input,
+  Empty,
+  Result,
+  Spin,
+  Tag,
+  Alert,
+  Splitter,
+  message,
+  Tooltip,
+} from 'antd';
+import { ArrowLeftOutlined, DownloadOutlined, SaveOutlined } from '@ant-design/icons';
 import type { ColumnsType } from 'antd/es/table';
-import { useDebounceFn } from 'ahooks';
-import { fetchParamRules } from './api';
-import { dailyReportData, mockReportList } from './mock';
+import dayjs from 'dayjs';
+import {
+  fetchReportConfigById,
+  fetchReportRun,
+  fetchReportRunItems,
+  fetchReportRunVersionItems,
+  saveReportRun,
+} from './api';
+import { exportDailyReportDocx } from './exportDocx';
 import { formatRuleContent } from './ruleFormat';
-import { useRuleOverrideStore } from './store';
-import type { ParamRuleItem } from './types';
-import type { FailedCommand } from './mock';
+import { formatReportWindow } from './reportWindow';
+import type {
+  ParamRuleItem,
+  ReportConfig,
+  ReportRun,
+  ReportRunItem,
+  ReportRunVersionItem,
+} from './types';
 import './DailyReport.css';
 
 const { Text } = Typography;
 
-const data = dailyReportData;
-
-// ===== 指令执行统计 =====
-interface CommandStatsSectionProps {
-  searchText?: string;
+/** 容器高度变化时测量表格 body 可用高度（扣表头） */
+function useTableBodyHeight(el: HTMLElement | null, headerReserve = 47): number {
+  const [h, setH] = useState(200);
+  useLayoutEffect(() => {
+    if (!el) return undefined;
+    const measure = () => setH(Math.max(80, el.clientHeight - headerReserve));
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [el, headerReserve]);
+  return h;
 }
 
-const CommandStatsSection: React.FC<CommandStatsSectionProps> = ({ searchText }) => {
-  // 过滤失败指令
-  const filteredFailedCommands = useMemo(() => {
-    if (!searchText) return data.failedCommands;
-    const keyword = searchText.toLowerCase();
-    return data.failedCommands.filter(
-      (cmd) =>
-        cmd.code.toLowerCase().includes(keyword) ||
-        cmd.name.toLowerCase().includes(keyword)
-    );
-  }, [searchText]);
+function statusMeta(status?: string): { text: string; color: string } {
+  if (status === 'success') return { text: '已完成', color: 'green' };
+  if (status === 'failed') return { text: '异常', color: 'red' };
+  return { text: '进行中', color: 'blue' };
+}
 
-  const failedColumns: ColumnsType<FailedCommand> = [
-    { title: '序号', dataIndex: 'index', key: 'index', width: 60, align: 'center' },
-    { title: '指令代号', dataIndex: 'code', key: 'code', width: 120 },
-    { title: '指令名称', dataIndex: 'name', key: 'name' },
+/** 兼容历史运行摘要/明细文案：失败→异常、成功条数→正常条数 */
+function formatJudgeWording(text: unknown): string {
+  const s = text == null ? '' : String(text);
+  if (!s) return s;
+  return s
+    .replace(/成功\s*(\d+)\s*条，失败\s*(\d+)\s*条/g, '正常 $1 条，异常 $2 条')
+    .replace(/关联判读失败/g, '关联判读异常')
+    .replace(/指令关联判读失败/g, '指令关联判读异常')
+    .replace(/判读未通过/g, '判读异常')
+    .replace(/判读失败/g, '判读异常');
+}
+
+function formatEventTime(v?: string): string {
+  if (!v) return '-';
+  const d = dayjs(v);
+  return d.isValid() ? d.format('YYYY-MM-DD HH:mm:ss') : v;
+}
+
+interface PanelHeadProps {
+  title: string;
+  count: number;
+  unit?: string;
+  extra?: React.ReactNode;
+}
+
+const PanelHead: React.FC<PanelHeadProps> = ({ title, count, unit = '条', extra }) => (
+  <div className="dr-panel-head">
+    <span className="dr-panel-title">{title}</span>
+    <span className="dr-panel-count">
+      {count}
+      <em> {unit}</em>
+    </span>
+    {extra}
+  </div>
+);
+
+// ===== 指令关联判读异常 =====
+interface CommandStatsSectionProps {
+  items: ReportRunItem[];
+}
+
+const CommandStatsSection: React.FC<CommandStatsSectionProps> = ({ items }) => {
+  const [wrapEl, setWrapEl] = useState<HTMLDivElement | null>(null);
+  const bodyH = useTableBodyHeight(wrapEl);
+
+  const failedRows = useMemo(() => {
+    return items
+      .filter((it) => !it.passed && it.cmdCode)
+      .map((it, idx) => ({
+        index: idx + 1,
+        code: it.cmdCode,
+        name: it.cmdName,
+        paraCode: it.paraCode,
+        paraName: it.paraName,
+        eventTime: formatEventTime(it.eventTime),
+        failReason: formatJudgeWording(it.message),
+      }));
+  }, [items]);
+
+  const failedColumns: ColumnsType<(typeof failedRows)[0]> = [
+    { title: '#', dataIndex: 'index', key: 'index', width: 44, align: 'center' },
+    { title: '指令代号', dataIndex: 'code', key: 'code', width: 96, ellipsis: true },
+    { title: '指令名称', dataIndex: 'name', key: 'name', width: 120, ellipsis: true },
+    { title: '异常时间', dataIndex: 'eventTime', key: 'eventTime', width: 150, ellipsis: true },
+    { title: '参数代号', dataIndex: 'paraCode', key: 'paraCode', width: 88, ellipsis: true },
     {
-      title: '发送时间',
-      dataIndex: 'sendTime',
-      key: 'sendTime',
-      width: 180,
-    },
-    {
-      title: '失败原因',
+      title: '异常原因',
       dataIndex: 'failReason',
       key: 'failReason',
+      ellipsis: true,
       render: (text: string) => <Text type="danger">{text}</Text>,
     },
   ];
 
   return (
-    <Card title="指令执行情况" bordered={false} className="section-card" style={{ height: '100%', display: 'flex', flexDirection: 'column' }}>
-      {filteredFailedCommands.length > 0 && (
-        <div style={{ flex: 1, overflow: 'auto' }}>
+    <div className="dr-panel">
+      <PanelHead title="指令关联判读异常" count={failedRows.length} />
+      <div className="dr-panel-body" ref={setWrapEl}>
+        {failedRows.length > 0 ? (
           <Table
+            className="dr-table"
             columns={failedColumns}
-            dataSource={filteredFailedCommands}
-            rowKey="index"
+            dataSource={failedRows}
+            rowKey={(r) => `${r.code}-${r.paraCode}-${r.index}`}
             pagination={false}
-            size="small"
-            scroll={{ y: 'calc(100% - 50px)' }}
+            size="middle"
+            scroll={{ y: bodyH }}
           />
-        </div>
-      )}
-    </Card>
+        ) : (
+          <Empty
+            className="dr-empty"
+            description="无指令关联判读异常"
+            image={Empty.PRESENTED_IMAGE_SIMPLE}
+          />
+        )}
+      </div>
+    </div>
   );
 };
 
-// ===== 重要参数监视结果 =====
-
-interface MonitorParamsSectionProps {
-  searchText?: string;
+// ===== 星上软件版本统计 =====
+interface VersionStatsSectionProps {
+  items: ReportRunVersionItem[];
+  loading: boolean;
 }
 
-const MonitorParamsSection: React.FC<MonitorParamsSectionProps> = ({ searchText }) => {
-  const {
-    selectedStyleCode,
-    selectedParentGUID,
-    selectedParentLabel,
-    overrides,
-    loadOverrides,
-    updateRemark,
-    getEffectiveEnabled,
-    getRemark,
-  } = useRuleOverrideStore();
-  const [rules, setRules] = useState<ParamRuleItem[]>([]);
-  const [loading, setLoading] = useState(false);
+const VersionStatsSection: React.FC<VersionStatsSectionProps> = ({ items, loading }) => {
+  const [wrapEl, setWrapEl] = useState<HTMLDivElement | null>(null);
+  const bodyH = useTableBodyHeight(wrapEl);
 
-  // 与规则页共享的卫星选择；切换后同步加载覆盖层
-  useEffect(() => {
-    if (selectedStyleCode && selectedParentGUID) {
-      loadOverrides(selectedStyleCode, selectedParentGUID);
+  const rows = useMemo(() => {
+    return items.map((it, idx) => ({
+      index: idx + 1,
+      key: `${it.paraCode}-${it.eventTime || ''}-${idx}`,
+      softwareName: it.softwareName || it.paraName || it.paraCode || '-',
+      category: it.softwareCategory || 'CPU软件',
+      paraCode: it.paraCode,
+      actualValue: it.actualValue,
+      eventTime: it.eventTime,
+      remark: it.remark || '',
+    }));
+  }, [items]);
+
+  const columns: ColumnsType<(typeof rows)[0]> = [
+    { title: '#', dataIndex: 'index', key: 'index', width: 44, align: 'center' },
+    { title: '软件名称', dataIndex: 'softwareName', key: 'softwareName', ellipsis: true },
+    {
+      title: '类别',
+      dataIndex: 'category',
+      key: 'category',
+      width: 88,
+      render: (v: string) => (
+        <Tag color={v === 'FPGA' ? 'purple' : 'blue'} style={{ margin: 0 }}>
+          {v}
+        </Tag>
+      ),
+    },
+    { title: '参数代号', dataIndex: 'paraCode', key: 'paraCode', width: 88, ellipsis: true },
+    {
+      title: '出现时间',
+      dataIndex: 'eventTime',
+      key: 'eventTime',
+      width: 168,
+      ellipsis: true,
+      render: (v: string | undefined) =>
+        v && dayjs(v).isValid() ? (
+          <Text className="dr-mono">{dayjs(v).format('YYYY-MM-DD HH:mm:ss')}</Text>
+        ) : (
+          <Text type="secondary">-</Text>
+        ),
+    },
+    {
+      title: '实测版本',
+      dataIndex: 'actualValue',
+      key: 'actualValue',
+      width: 120,
+      align: 'center',
+      ellipsis: true,
+      render: (v: string) =>
+        v ? <Text strong className="dr-mono">{v}</Text> : <Text type="secondary">无遥测</Text>,
+    },
+  ];
+
+  return (
+    <div className="dr-panel">
+      <PanelHead title="星上软件版本统计" count={rows.length} unit="条" />
+      <div className="dr-panel-body" ref={setWrapEl}>
+        <Table
+          className="dr-table"
+          columns={columns}
+          dataSource={rows}
+          rowKey="key"
+          loading={loading}
+          pagination={false}
+          size="middle"
+          scroll={{ y: bodyH }}
+          locale={{ emptyText: items.length === 0 ? '未配置版本统计项' : '无匹配项' }}
+        />
+      </div>
+    </div>
+  );
+};
+
+const REMARK_MAX_LEN = 200;
+
+const remarksStorageKey = (runId: string) => `daily-report-remarks:${runId}`;
+
+function readRemarkOverrides(runId: string): Record<string, string> {
+  try {
+    const raw = localStorage.getItem(remarksStorageKey(runId));
+    if (!raw) return {};
+    const parsed = JSON.parse(raw) as unknown;
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return {};
+    const out: Record<string, string> = {};
+    for (const [k, v] of Object.entries(parsed as Record<string, unknown>)) {
+      if (typeof v === 'string') out[k] = v;
     }
-  }, [selectedStyleCode, selectedParentGUID, loadOverrides]);
+    return out;
+  } catch {
+    return {};
+  }
+}
 
-  // 拉取当前卫星的判读规则（报告仅取前 100 条，完整规则见规则配置页）
-  useEffect(() => {
-    if (!selectedStyleCode || !selectedParentGUID) {
-      setRules([]);
-      return;
-    }
-    setLoading(true);
-    fetchParamRules({
-      styleCode: selectedStyleCode,
-      parentGUID: selectedParentGUID,
-      page: 1,
-      pageSize: 100,
-    })
-      .then((res) => setRules(res?.items || []))
-      .catch(() => setRules([]))
-      .finally(() => setLoading(false));
-  }, [selectedStyleCode, selectedParentGUID]);
+function applyRemarkOverrides(
+  list: ReportRunItem[],
+  overrides: Record<string, string>,
+): ReportRunItem[] {
+  if (Object.keys(overrides).length === 0) return list;
+  return list.map((it) =>
+    Object.prototype.hasOwnProperty.call(overrides, it.itemGUID)
+      ? { ...it, remark: overrides[it.itemGUID] ?? '' }
+      : it,
+  );
+}
 
-  // 启用规则 + 搜索过滤 + 合并 mock 实测数据（实测数据源尚未接入，保持 mock）
+// ===== 重要参数监视结果 =====
+interface MonitorParamsSectionProps {
+  items: ReportRunItem[];
+  run: ReportRun | null;
+  loading: boolean;
+  onRemarkChange?: (itemGUID: string, remark: string) => void;
+}
+
+const MonitorParamsSection: React.FC<MonitorParamsSectionProps> = ({
+  items,
+  run,
+  loading,
+  onRemarkChange,
+}) => {
+  const [wrapEl, setWrapEl] = useState<HTMLDivElement | null>(null);
+  const bodyH = useTableBodyHeight(wrapEl);
+
   const displayParams = useMemo(() => {
-    let enabledRules = rules.filter((r) => getEffectiveEnabled(r.itemGUID));
-
-    if (searchText) {
-      const keyword = searchText.toLowerCase();
-      enabledRules = enabledRules.filter(
-        (r) =>
-          r.paraCode.toLowerCase().includes(keyword) ||
-          r.paraName.toLowerCase().includes(keyword) ||
-          r.cmdName.toLowerCase().includes(keyword)
-      );
-    }
-
-    return enabledRules.map((rule, idx) => {
-      const mockParam = data.monitorParameters.find((p) => p.code === rule.paraCode);
-      // 区间范围算法提取数值上下限，用于实测值着色
-      const min = parseFloat(rule.values.VALUE02 ?? '');
-      const max = parseFloat(rule.values.VALUE03 ?? '');
-      const hasRange = rule.algorithmName === '区间范围' && !isNaN(min) && !isNaN(max);
+    return items.map((rule, idx) => {
+      const min = parseFloat(rule.values?.VALUE02 ?? '');
+      const max = parseFloat(rule.values?.VALUE03 ?? '');
+      const hasRange = rule.algorithmName === '区间范围' && !Number.isNaN(min) && !Number.isNaN(max);
       return {
         index: idx + 1,
         itemGUID: rule.itemGUID,
@@ -144,46 +306,59 @@ const MonitorParamsSection: React.FC<MonitorParamsSectionProps> = ({ searchText 
             ? `${rule.paraName}（${rule.paraUnit}）`
             : rule.paraName
           : rule.paraCode,
-        normalRange: formatRuleContent(rule),
-        actualRange: mockParam?.actualRange || '-',
+        normalRange: formatRuleContent(rule as ParamRuleItem),
+        actualValue: rule.actualValue || '-',
         actualMin: hasRange ? min : null,
         actualMax: hasRange ? max : null,
-        isNormal: mockParam?.isNormal ?? true,
-        remark: getRemark(rule.itemGUID),
+        isNormal: rule.passed,
+        remark: rule.remark || '',
       };
     });
-    // overrides 变化需重新计算（启用状态/备注）
-  }, [rules, searchText, overrides, getEffectiveEnabled, getRemark]);
+  }, [items]);
 
-  const columns: ColumnsType<typeof displayParams[0]> = [
-    { title: '序号', dataIndex: 'index', key: 'index', width: 60, align: 'center' },
-    { title: '参数代号', dataIndex: 'code', key: 'code', width: 120 },
-    { title: '参数名称', dataIndex: 'name', key: 'name' },
-    { title: '正常范围', dataIndex: 'normalRange', key: 'normalRange', width: 140, align: 'center' },
+  const columns: ColumnsType<(typeof displayParams)[0]> = [
+    { title: '#', dataIndex: 'index', key: 'index', width: 44, align: 'center' },
+    { title: '参数代号', dataIndex: 'code', key: 'code', width: 96, ellipsis: true },
+    { title: '参数名称', dataIndex: 'name', key: 'name', width: 160, ellipsis: true },
+    { title: '正常范围', dataIndex: 'normalRange', key: 'normalRange', width: 120, align: 'center', ellipsis: true },
     {
-      title: '实测范围',
-      dataIndex: 'actualRange',
-      key: 'actualRange',
-      width: 160,
+      title: '实测值',
+      dataIndex: 'actualValue',
+      key: 'actualValue',
+      width: 140,
       align: 'center',
       render: (text: string, record) => {
         if (!text || text === '-') return text;
-        if (record.actualMin === null || record.actualMax === null) return text;
-        const match = text.match(/^([\d.]+)\s*[~\-]\s*([\d.]+)$/);
-        if (!match) return text;
-        const a = parseFloat(match[1]);
-        const b = parseFloat(match[2]);
-        if (isNaN(a) || isNaN(b)) return text;
+        if (record.actualMin === null || record.actualMax === null) {
+          return <span className="dr-mono">{text}</span>;
+        }
         const { actualMin: normalMin, actualMax: normalMax } = record;
+        // 越界统一标红（偏低/偏高都是异常）；支持负号与 "a ~ b" 实测范围
+        const outColor = '#f5222d';
         const getColor = (v: number) => {
-          if (normalMin !== null && v < normalMin) return '#52c41a';
-          if (normalMax !== null && v > normalMax) return '#f5222d';
+          if (normalMin !== null && v < normalMin) return outColor;
+          if (normalMax !== null && v > normalMax) return outColor;
           return undefined;
         };
+        // formatSeriesRange 输出 "min ~ max"，两端均可为负数
+        const match = text.match(/^(-?\d+(?:\.\d+)?)\s*~\s*(-?\d+(?:\.\d+)?)$/);
+        if (!match) {
+          const v = parseFloat(text);
+          if (Number.isNaN(v)) return text;
+          const color = getColor(v);
+          return (
+            <span className="dr-mono" style={color ? { color, fontWeight: 600 } : undefined}>
+              {text}
+            </span>
+          );
+        }
+        const a = parseFloat(match[1]);
+        const b = parseFloat(match[2]);
+        if (Number.isNaN(a) || Number.isNaN(b)) return text;
         const colorA = getColor(a);
         const colorB = getColor(b);
         return (
-          <span>
+          <span className="dr-mono">
             <span style={colorA ? { color: colorA, fontWeight: 600 } : undefined}>{match[1]}</span>
             {' ~ '}
             <span style={colorB ? { color: colorB, fontWeight: 600 } : undefined}>{match[2]}</span>
@@ -192,10 +367,10 @@ const MonitorParamsSection: React.FC<MonitorParamsSectionProps> = ({ searchText 
       },
     },
     {
-      title: '是否正常',
+      title: '状态',
       dataIndex: 'isNormal',
       key: 'isNormal',
-      width: 120,
+      width: 72,
       align: 'center',
       render: (normal: boolean) =>
         normal ? <Badge status="success" text="正常" /> : <Badge status="error" text="异常" />,
@@ -204,167 +379,402 @@ const MonitorParamsSection: React.FC<MonitorParamsSectionProps> = ({ searchText 
       title: '备注',
       dataIndex: 'remark',
       key: 'remark',
-      width: 200,
-      render: (_: unknown, record) => (
+      width: 160,
+      render: (_: string, record) => (
         <Input
-          size="small"
-          placeholder="输入备注"
+          className="dr-editable-input"
           value={record.remark}
-          onChange={(e) => updateRemark(record.itemGUID, e.target.value)}
-          onClick={(e) => e.stopPropagation()}
+          maxLength={REMARK_MAX_LEN}
+          placeholder="填写备注…"
+          onChange={(e) => onRemarkChange?.(record.itemGUID, e.target.value)}
         />
       ),
     },
   ];
 
-  // 未选择卫星时的引导
-  if (!selectedStyleCode || !selectedParentGUID) {
-    return (
-      <Card title="重要参数监视结果" bordered={false} className="section-card" style={{ height: '100%', display: 'flex', flexDirection: 'column' }}>
-        <Empty
-          description="尚未选择卫星"
-          style={{ marginTop: 48 }}
-        >
-          <Button type="primary" onClick={() => history.push('/daily-report/rules')}>
-            去规则页选择型号/卫星
-          </Button>
-        </Empty>
-      </Card>
-    );
-  }
-
   return (
-    <Card
-      title="重要参数监视结果"
-      bordered={false}
-      className="section-card"
-      style={{ height: '100%', display: 'flex', flexDirection: 'column' }}
-      extra={
-        <Text type="secondary" style={{ fontSize: 12 }}>
-          {selectedParentLabel ? `${selectedParentLabel} · ` : ''}前 100 条启用规则（实测数据为演示数据）
-        </Text>
-      }
-    >
-      <div style={{ flex: 1, overflow: 'auto' }}>
+    <div className="dr-panel">
+      <PanelHead
+        title="重要参数监视结果"
+        count={displayParams.length}
+        unit="条"
+        extra={
+          run ? (
+            <Text type="secondary" className="dr-panel-extra">
+              勾选 {run.enabledRules}/{run.totalRules}
+              {run.status === 'running' ? ' · 进行中' : ''}
+            </Text>
+          ) : null
+        }
+      />
+      <div className="dr-panel-body" ref={setWrapEl}>
         <Table
+          className="dr-table"
           columns={columns}
           dataSource={displayParams}
           rowKey="itemGUID"
           loading={loading}
           pagination={false}
-          size="small"
+          size="middle"
           rowClassName={(record) => (record.isNormal ? '' : 'row-abnormal')}
-          scroll={{ y: 'calc(100% - 50px)' }}
+          scroll={{ x: 900, y: bodyH }}
+          locale={{ emptyText: '暂无判读明细' }}
         />
       </div>
-    </Card>
+    </div>
   );
 };
 
 // ===== 主报告组件 =====
 const DailyReport: React.FC = () => {
   const { id } = useParams<{ id: string }>();
-  const [searchText, setSearchText] = useState('');
-  const [splitRatio, setSplitRatio] = useState(70); // 上方占比百分比
-  const [isDragging, setIsDragging] = useState(false);
+  const [run, setRun] = useState<ReportRun | null>(null);
+  const [items, setItems] = useState<ReportRunItem[]>([]);
+  const [versionItems, setVersionItems] = useState<ReportRunVersionItem[]>([]);
+  const [config, setConfig] = useState<ReportConfig | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [itemsLoading, setItemsLoading] = useState(false);
+  const [exporting, setExporting] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [notFound, setNotFound] = useState(false);
+  const [conclusionText, setConclusionText] = useState('');
+  const [conclusionTouched, setConclusionTouched] = useState(false);
 
-  // 根据 id 匹配报表数据
-  const reportItem = useMemo(() => {
-    if (!id) return null;
-    return mockReportList.find((r) => r.id === id) ?? null;
+  const conclusionStorageKey = (runId: string) => `daily-report-conclusion:${runId}`;
+
+  const loadRunData = async (runId: string, silent = false) => {
+    if (!silent) setLoading(true);
+    try {
+      const [runData, itemsData, versionData] = await Promise.all([
+        fetchReportRun(runId),
+        fetchReportRunItems(runId),
+        fetchReportRunVersionItems(runId),
+      ]);
+      setRun(runData);
+      setItems(applyRemarkOverrides(itemsData?.items || [], readRemarkOverrides(runId)));
+      setVersionItems(versionData?.items || []);
+      setNotFound(!runData);
+      if (runData?.configId) {
+        fetchReportConfigById(runData.configId)
+          .then((cfg) => setConfig(cfg))
+          .catch(() => setConfig(null));
+      } else {
+        setConfig(null);
+      }
+    } catch {
+      setRun(null);
+      setItems([]);
+      setVersionItems([]);
+      setConfig(null);
+      setNotFound(true);
+    } finally {
+      if (!silent) setLoading(false);
+      setItemsLoading(false);
+    }
+  };
+
+  const handleExportDocx = async () => {
+    if (!run) return;
+    setExporting(true);
+    try {
+      await exportDailyReportDocx({
+        run,
+        items,
+        versionItems,
+        config,
+        conclusion: conclusionText,
+      });
+      message.success('DOCX 已开始下载');
+    } catch (err) {
+      message.error(err instanceof Error ? err.message : '导出失败');
+    } finally {
+      setExporting(false);
+    }
+  };
+
+  const clearLocalDrafts = (runId: string) => {
+    try {
+      localStorage.removeItem(conclusionStorageKey(runId));
+      localStorage.removeItem(remarksStorageKey(runId));
+    } catch {
+      // ignore
+    }
+  };
+
+  const handleSave = async () => {
+    if (!run) return;
+    if (run.status === 'running') {
+      message.warning('报告正在运行中，请完成后再保存');
+      return;
+    }
+    setSaving(true);
+    try {
+      const res = await saveReportRun(run.id, {
+        conclusion: conclusionText,
+        itemRemarks: items.map((it) => ({
+          itemGUID: it.itemGUID,
+          remark: it.remark || '',
+        })),
+      });
+      if (res?.run) {
+        setRun(res.run);
+      } else {
+        setRun((prev) => (prev ? { ...prev, conclusion: conclusionText } : prev));
+      }
+      clearLocalDrafts(run.id);
+      setConclusionTouched(true);
+      message.success('报告已保存');
+    } catch (err) {
+      message.error(err instanceof Error ? err.message : '保存失败');
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  useEffect(() => {
+    if (!id) {
+      setNotFound(true);
+      setLoading(false);
+      return;
+    }
+    loadRunData(id);
   }, [id]);
 
-  // 报表不存在时展示 404
-  if (id && !reportItem) {
+  // ESC 返回报告列表（与页头返回按钮一致）
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      e.preventDefault();
+      history.push('/daily-report');
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
+
+  useEffect(() => {
+    if (!id || run?.status !== 'running') return undefined;
+    const timer = window.setInterval(() => {
+      setItemsLoading(true);
+      loadRunData(id, true);
+    }, 3000);
+    return () => window.clearInterval(timer);
+  }, [id, run?.status]);
+
+  const summary = useMemo(() => {
+    const failedCmd = items.filter((it) => !it.passed && it.cmdCode).length;
+    const paramNormal = items.filter((it) => it.passed).length;
+    const paramAbnormal = items.length - paramNormal;
+    const passRate =
+      items.length > 0 ? Math.round((paramNormal / items.length) * 1000) / 10 : 100;
+    return { failedCmd, paramNormal, paramAbnormal, passRate, total: items.length };
+  }, [items]);
+
+  const autoConclusion = useMemo(() => {
+    if (!run) return '';
+    const sat = run.satelliteName || '卫星';
+    if (summary.failedCmd === 0 && summary.paramAbnormal === 0) {
+      return `${sat}关联判读异常 0 条，重要参数监视结果 100% 正常。`;
+    }
+    const failHint =
+      summary.failedCmd > 0 ? `关联判读异常 ${summary.failedCmd} 条` : '关联判读异常 0 条';
+    const abnormalHint =
+      summary.paramAbnormal > 0 ? `，其中 ${summary.paramAbnormal} 项超限` : '';
+    return `${sat}${failHint}；参数正常率 ${summary.passRate}%${abnormalHint}。`;
+  }, [run, summary]);
+
+  // 首次加载：本地草稿 > 已保存结论 > 自动汇总
+  useEffect(() => {
+    if (!run?.id) return;
+    setConclusionTouched(false);
+    try {
+      const draft = localStorage.getItem(conclusionStorageKey(run.id));
+      if (draft != null && draft !== '') {
+        setConclusionText(draft);
+        setConclusionTouched(true);
+        return;
+      }
+    } catch {
+      // ignore storage errors
+    }
+    const saved = (run.conclusion || '').trim();
+    if (saved) {
+      setConclusionText(run.conclusion || '');
+      setConclusionTouched(true);
+      return;
+    }
+    setConclusionText(autoConclusion);
+  }, [run?.id]);
+
+  // 数据刷新且用户未手改、亦无服务端结论时，跟随自动结论
+  useEffect(() => {
+    if (!conclusionTouched && !(run?.conclusion || '').trim()) {
+      setConclusionText(autoConclusion);
+    }
+  }, [autoConclusion, conclusionTouched, run?.conclusion]);
+
+  const handleConclusionChange = (value: string) => {
+    setConclusionTouched(true);
+    setConclusionText(value);
+    if (run?.id) {
+      try {
+        localStorage.setItem(conclusionStorageKey(run.id), value);
+      } catch {
+        // ignore
+      }
+    }
+  };
+
+  const handleRemarkChange = (itemGUID: string, remark: string) => {
+    setItems((prev) =>
+      prev.map((it) => (it.itemGUID === itemGUID ? { ...it, remark } : it)),
+    );
+    if (!run?.id) return;
+    try {
+      const overrides = readRemarkOverrides(run.id);
+      overrides[itemGUID] = remark;
+      localStorage.setItem(remarksStorageKey(run.id), JSON.stringify(overrides));
+    } catch {
+      // ignore
+    }
+  };
+
+  if (loading) {
     return (
-      <Result
-        status="404"
-        title="报表不存在"
-        subTitle={`找不到 ID 为 "${id}" 的报表`}
-        extra={
-          <Button type="primary" onClick={() => history.push('/daily-report')}>
-            返回列表
-          </Button>
-        }
-      />
+      <div className="dr-page dr-page--center">
+        <Spin size="large" />
+      </div>
     );
   }
 
-  // 搜索防抖
-  const { run: handleSearch } = useDebounceFn(
-    (value: string) => setSearchText(value),
-    { wait: 300 }
-  );
-
-  // 拖拽调节
-  const handleMouseDown = () => {
-    setIsDragging(true);
-  };
-
-  const handleMouseMove = (e: React.MouseEvent) => {
-    if (!isDragging) return;
-
-    const container = e.currentTarget as HTMLElement;
-    const rect = container.getBoundingClientRect();
-    const offsetY = e.clientY - rect.top;
-    const newRatio = (offsetY / rect.height) * 100;
-
-    // 限制范围：0% - 100%（支持下方面板完全折叠）
-    const clampedRatio = Math.min(100, Math.max(0, newRatio));
-    setSplitRatio(clampedRatio);
-  };
-
-  const handleMouseUp = () => {
-    setIsDragging(false);
-  };
-
-  return (
-    <div style={{ height: '100%', boxSizing: 'border-box' }}>
-      {/* 整页 flex 列：工具栏 + 内容区自然分配高度 */}
-      <div style={{ display: 'flex', flexDirection: 'column', height: '100%', gap: 12 }}>
-        {/* 顶部工具栏：搜索贴左，配置按钮贴右 */}
-        <div
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            flexShrink: 0,
-          }}
-        >
-          <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-            <Button
-              icon={<ArrowLeftOutlined />}
-              onClick={() => history.push('/daily-report')}
-            >
+  if (notFound || !run) {
+    return (
+      <div className="dr-page dr-page--center">
+        <Result
+          status="404"
+          title="报告不存在"
+          subTitle={`找不到 ID 为 "${id}" 的报告运行记录`}
+          extra={
+            <Button type="primary" onClick={() => history.push('/daily-report')}>
               返回列表
             </Button>
-            <Input.Search
-              placeholder="搜索参数代号或名称"
-              allowClear
-              onChange={(e) => handleSearch(e.target.value)}
-              style={{ width: 260 }}
-            />
-          </div>
-        </div>
-        <div
-          className={`report-content-fixed ${isDragging ? 'dragging' : ''}`}
-          style={{ flex: 1, minHeight: 0, height: 'auto' }}
-          onMouseMove={handleMouseMove}
-          onMouseUp={handleMouseUp}
-          onMouseLeave={handleMouseUp}
-        >
-          <div className="panel-top" style={{ flex: `0 0 max(0px, calc(${splitRatio}% - 10px))` }}>
-            <MonitorParamsSection searchText={searchText} />
-          </div>
-          <div
-            className="panel-divider"
-            onMouseDown={handleMouseDown}
-          />
-          <div className="panel-bottom" style={{ flex: `0 0 max(0px, calc(${100 - splitRatio}%))` }}>
-            <CommandStatsSection searchText={searchText} />
-          </div>
-        </div>
+          }
+        />
       </div>
+    );
+  }
+
+  const st = statusMeta(run.status);
+  const reportTitle = `${run.satelliteName || run.configName || '卫星'}每日数据判读总结报告`;
+  const testStage =
+    config?.periodDays && config.periodDays > 0
+      ? `周期 ${config.periodDays} 天`
+      : run.configName || '每日判读';
+
+  return (
+    <div className="dr-page">
+      {/* 页头：对齐报告配置页单行导航 */}
+      <header className="dr-header">
+        <div className="dr-header-main">
+          <button
+            type="button"
+            className="dr-back"
+            title="按 Esc 返回报告列表"
+            onClick={() => history.push('/daily-report')}
+          >
+            <ArrowLeftOutlined />
+            返回报告列表
+            <kbd className="dr-back-kbd">Esc</kbd>
+          </button>
+          <span className="dr-header-sep" aria-hidden />
+          <div className="dr-title-block">
+            <Tooltip title={reportTitle}>
+              <h1 className="dr-title">{reportTitle}</h1>
+            </Tooltip>
+            <Tag color={st.color}>{st.text}</Tag>
+            {[
+              testStage,
+              config?.owner?.trim() || '',
+              config?.periodDays
+                ? formatReportWindow(run.startedAt, config.periodDays)
+                : '',
+            ]
+              .filter(Boolean)
+              .map((text) => (
+                <span key={text} className="dr-meta-item">
+                  {text}
+                </span>
+              ))}
+          </div>
+        </div>
+        <div className="dr-header-actions">
+          <Button
+            icon={<SaveOutlined />}
+            loading={saving}
+            disabled={run.status === 'running'}
+            onClick={handleSave}
+          >
+            保存
+          </Button>
+          <Button
+            type="primary"
+            icon={<DownloadOutlined />}
+            loading={exporting}
+            onClick={handleExportDocx}
+          >
+            导出
+          </Button>
+        </div>
+      </header>
+
+      {run.message && (
+        <Alert
+          className="dr-alert"
+          type={run.status === 'success' ? 'success' : run.status === 'failed' ? 'error' : 'info'}
+          message={formatJudgeWording(run.message)}
+          banner
+          closable
+        />
+      )}
+
+      <div className="dr-body">
+        <Splitter layout="vertical" className="dr-split-v">
+          <Splitter.Panel defaultSize="58%" min="32%">
+            <MonitorParamsSection
+              items={items}
+              run={run}
+              loading={itemsLoading}
+              onRemarkChange={handleRemarkChange}
+            />
+          </Splitter.Panel>
+          <Splitter.Panel min="24%">
+            <Splitter layout="horizontal" className="dr-split-h">
+              <Splitter.Panel defaultSize="48%" min="28%">
+                <VersionStatsSection
+                  items={versionItems}
+                  loading={itemsLoading}
+                />
+              </Splitter.Panel>
+              <Splitter.Panel min="28%">
+                <CommandStatsSection items={items} />
+              </Splitter.Panel>
+            </Splitter>
+          </Splitter.Panel>
+        </Splitter>
+      </div>
+
+      <footer className="dr-conclusion">
+        <div className="dr-conclusion-head">
+          <span className="dr-conclusion-title">结论</span>
+          <span className="dr-conclusion-hint">可编辑 · 点击保存写入报告</span>
+        </div>
+        <Input.TextArea
+          className="dr-editable-input"
+          value={conclusionText}
+          onChange={(e) => handleConclusionChange(e.target.value)}
+          placeholder="填写测试结论…"
+          autoSize={{ minRows: 2, maxRows: 3 }}
+        />
+      </footer>
     </div>
   );
 };

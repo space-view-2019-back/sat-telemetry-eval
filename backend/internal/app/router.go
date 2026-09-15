@@ -4,6 +4,7 @@ import (
 	"github.com/gin-gonic/gin"
 
 	"sat-telemetry-eval/backend/internal/modules/auth"
+	"sat-telemetry-eval/backend/internal/modules/dailyreport"
 	"sat-telemetry-eval/backend/internal/modules/dingtalk_sync"
 	"sat-telemetry-eval/backend/internal/modules/judge"
 	"sat-telemetry-eval/backend/internal/modules/messagecenter"
@@ -61,6 +62,9 @@ func SetupRouter(deps *Dependencies) *gin.Engine {
 		if deps.JudgeHandler != nil {
 			judge.RegisterRoutes(authorized, deps.JudgeHandler)
 		}
+
+		// 注册每日判读报告配置路由（需要认证；仅依赖 PostgreSQL，始终可用）
+		dailyreport.RegisterRoutes(authorized, deps.DailyReportHandler)
 
 		// 注册钉钉同步路由（需要认证，仅管理员）
 		dingtalk_sync.RegisterRoutes(authorized, deps.DingTalkSyncHandler)

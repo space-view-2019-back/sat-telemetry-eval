@@ -55,7 +55,7 @@ const JudgeDetailDrawer: React.FC<JudgeDetailDrawerProps> = ({
       title: '判据号',
       dataIndex: 'judgeCode',
       key: 'judgeCode',
-      width: 160,
+      width: 200,
     },
     {
       title: '判读表达式',

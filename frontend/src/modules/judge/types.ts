@@ -121,3 +121,11 @@ export interface VersionTreeNode {
   nodeType: 'bath' | 'satellite';
   isLeaf: boolean;
 }
+
+/** 遥测参数目录项（B_PARAM，按 PARA_CODE 去重） */
+export interface ParamCatalogItem {
+  paraCode: string;
+  paraName: string;
+  paraUnit: string;
+  paraClassGUID: string;
+}

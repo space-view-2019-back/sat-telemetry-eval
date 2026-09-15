@@ -24,6 +24,10 @@ func StartServer() {
 	deps.Scheduler.Start()
 	defer deps.Scheduler.Stop()
 
+	// 启动每日判读报告定时调度器
+	deps.DailyReportScheduler.Start()
+	defer deps.DailyReportScheduler.Stop()
+
 	// 设置路由
 	r := SetupRouter(deps)
 

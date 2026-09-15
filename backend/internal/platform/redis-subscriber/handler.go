@@ -9,6 +9,7 @@ import (
 	"sync"
 
 	ws "sat-telemetry-eval/backend/internal/platform/websocket"
+	"sat-telemetry-eval/backend/internal/platform/telemetrycache"
 )
 
 // commandCache 指令数据缓存，按 waterId 合并 SEND_COMMAND + CACK + JUDGE_RESULT
@@ -353,6 +354,10 @@ func (h *Handler) handleTmParam(channel, payload string) {
 			RawValue:   item.RawValue,
 			ParamValue: item.ValueDesc,
 		})
+		// 写入最新工程值缓存（每日报告实测值展示/判读用）
+		if item.ValueDesc != "" {
+			telemetrycache.Default.Set(item.ParamCode, item.ValueDesc)
+		}
 	}
 
 	// 按包分组广播，每个包一个独立消息
