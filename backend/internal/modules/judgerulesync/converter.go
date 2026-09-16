@@ -23,6 +23,165 @@ var algorithmOperatorMap = map[int64]string{
 // leadingNumberRe 匹配字符串开头的数字（含负号和小数）
 var leadingNumberRe = regexp.MustCompile(`^-?\d+(?:\.\d+)?`)
 
+// ===== 帧中断 / 包停止 / 包中断 专用构造 =====
+
+// 帧中断默认步长：协议规定相邻帧计数器逐帧递增 +1（与 C:\Users\AA\Desktop\帧中断计算20260814.md 一致）
+const frameInterruptStepDefault = 1
+
+// 包中断默认参数：固定步长 + 模 256 域（业务约定，仅用于包级计数连续性校验）
+const (
+	packetInterruptStepDefault = "1"
+	packetInterruptLowerDefault = "0"
+	packetInterruptUpperDefault = "255"
+)
+
+// ComputeFrameInterruptParams 计算帧中断 mod_add 三参数
+//   v01 = 步长（默认 1，逐帧递增）
+//   v02 = 下限（始终 0，协议计数从 0 开始）
+//   v03 = 上限 = Period - 1
+// period <= 1 时返回错误（无效周期，无法形成模加域）
+func ComputeFrameInterruptParams(period int) (step, lower, upper string, err error) {
+	if period <= 1 {
+		return "", "", "", fmt.Errorf("帧计数周期无效: %d（必须 > 1）", period)
+	}
+	return strconv.Itoa(frameInterruptStepDefault), "0", strconv.Itoa(period - 1), nil
+}
+
+// BuildFrameInterruptRule 为单颗卫星构造"帧中断判定"规则（operator=mod_add）
+//   - parameterCode = 卫星 code（业务约定）
+//   - v01=步长, v02=下限, v03=上限 按 ComputeFrameInterruptParams 计算
+//   - ruleCode 前缀 FI_ 便于与 MON_* 区分，全局唯一
+// 若 codec.TMPeriod 缺失或非法则返回 error，由 service 决定跳过策略
+func BuildFrameInterruptRule(satCode string, codec CodecInfo) (*PublishRuleReq, error) {
+	step, lower, upper, err := ComputeFrameInterruptParams(codec.TMPeriod)
+	if err != nil {
+		return nil, fmt.Errorf("卫星 %s: %w", satCode, err)
+	}
+
+	ruleName := fmt.Sprintf("%s_帧中断判定", satCode)
+	if n := len([]rune(ruleName)); n > 256 {
+		ruleName = string([]rune(ruleName)[:256])
+	}
+
+	return &PublishRuleReq{
+		RuleID:            "",
+		RuleName:          ruleName,
+		Priority:          0,
+		MissingDataPolicy: "ON_ACCESS",
+		RuleTree: &RuleNode{
+			ID:   "root",
+			Type: "GROUP",
+			Group: &GroupNode{
+				Connector: "ALL",
+				Children: []RuleNode{
+					{
+						ID:   "c1",
+						Type: "CONDITION",
+						Condition: &ConditionNode{
+							Left:     LeftOperand{ParameterCode: satCode},
+							Operator: "mod_add",
+							Params: map[string]string{
+								"v01": step,
+								"v02": lower,
+								"v03": upper,
+							},
+						},
+					},
+				},
+			},
+		},
+		SatelliteCode: satCode,
+	}, nil
+}
+
+// BuildPacketStopRule 为单个参数包构造"包停止判定"规则（operator=skip_update，不更新）
+//   - parameterCode = 包 code（B_PARA_CLASS.CLASS_NAME，常监视判读规则左侧的包编码）
+//   - 无 v01/v02/v03 入参
+//   - ruleCode 前缀 PS_ 便于与 MON_*/FI_* 区分；用 CLASS_NAME 而非 GUID 保证可读性
+func BuildPacketStopRule(pkg ParaClassRow) (*PublishRuleReq, error) {
+	code := strings.TrimSpace(pkg.ClassName)
+	if code == "" {
+		return nil, fmt.Errorf("参数包 CLASS_NAME 为空, PARA_CLASS_GUID=%d", pkg.ParaClassGUID)
+	}
+
+	ruleName := fmt.Sprintf("%s_包停止判定", code)
+	if n := len([]rune(ruleName)); n > 256 {
+		ruleName = string([]rune(ruleName)[:256])
+	}
+
+	return &PublishRuleReq{
+		RuleID:            "",
+		RuleName:          ruleName,
+		Priority:          0,
+		MissingDataPolicy: "ON_ACCESS",
+		// skip_update 算子语义：恒为 false → 命中"不更新"，即对应"包停止"
+		RuleTree: &RuleNode{
+			ID:   "root",
+			Type: "GROUP",
+			Group: &GroupNode{
+				Connector: "ALL",
+				Children: []RuleNode{
+					{
+						ID:   "c1",
+						Type: "CONDITION",
+						Condition: &ConditionNode{
+							Left:     LeftOperand{ParameterCode: code},
+							Operator: "skip_update",
+						},
+					},
+				},
+			},
+		},
+		SatelliteCode: "", // 包停止规则与卫星无关，不打 satelliteCode 标签
+	}, nil
+}
+
+// BuildPacketInterruptRule 为单个参数包构造"包中断判定"规则（operator=mod_add，参数硬编码）
+//   - parameterCode = 包 code（B_PARA_CLASS.CLASS_NAME，与包停止规则一致）
+//   - v01="1", v02="0", v03="255" 固定写死（业务约定：步长 1，模 256 域）
+//   - ruleCode 前缀 PI_ 便于与 MON_*/FI_*/PS_* 区分
+func BuildPacketInterruptRule(pkg ParaClassRow) (*PublishRuleReq, error) {
+	code := strings.TrimSpace(pkg.ClassName)
+	if code == "" {
+		return nil, fmt.Errorf("参数包 CLASS_NAME 为空, PARA_CLASS_GUID=%d", pkg.ParaClassGUID)
+	}
+
+	ruleName := fmt.Sprintf("%s_包中断判定", code)
+	if n := len([]rune(ruleName)); n > 256 {
+		ruleName = string([]rune(ruleName)[:256])
+	}
+
+	return &PublishRuleReq{
+		RuleID:            "",
+		RuleName:          ruleName,
+		Priority:          0,
+		MissingDataPolicy: "ON_ACCESS",
+		RuleTree: &RuleNode{
+			ID:   "root",
+			Type: "GROUP",
+			Group: &GroupNode{
+				Connector: "ALL",
+				Children: []RuleNode{
+					{
+						ID:   "c1",
+						Type: "CONDITION",
+						Condition: &ConditionNode{
+							Left:     LeftOperand{ParameterCode: code},
+							Operator: "mod_add",
+							Params: map[string]string{
+								"v01": packetInterruptStepDefault,
+								"v02": packetInterruptLowerDefault,
+								"v03": packetInterruptUpperDefault,
+							},
+						},
+					},
+				},
+			},
+		},
+		SatelliteCode: "", // 包中断规则与卫星无关，不打 satelliteCode 标签
+	}, nil
+}
+
 // ConvertMonitorJudge 将一条常监视判读规则转换为 PublishRuleReq
 // satCode: 卫星业务编码（用于 satelliteCode 字段）
 // algMap: 算法 GUID → 算法信息
@@ -37,12 +196,9 @@ func ConvertMonitorJudge(row MonitorJudgeRow, satCode string, algMap map[int64]*
 		return nil, err
 	}
 
-	// ruleCode 全局唯一：{JUG_CODE}_{satGUID}_{sourceType}
-	ruleCode := fmt.Sprintf("MON_%s_%d_%s", row.JugCode, row.GUID, row.SourceType)
-	ruleName := row.JugDesc
-	if ruleName == "" {
-		ruleName = row.JugCode
-	}
+	// ruleCode 不再传（omitempty），由服务端生成
+	// ruleName 使用 JUG_CODE（B_USU_JUDGE / B_NOCMD_JUDGE）
+	ruleName := row.JugCode
 	// RuleName 长度上限 256 字符（服务端校验）。按 rune 截断避免中文乱码。
 	if n := len([]rune(ruleName)); n > 256 {
 		ruleName = string([]rune(ruleName)[:256])
@@ -50,7 +206,6 @@ func ConvertMonitorJudge(row MonitorJudgeRow, satCode string, algMap map[int64]*
 
 	return &PublishRuleReq{
 		RuleID:            "",
-		RuleCode:          ruleCode,
 		RuleName:          ruleName,
 		Priority:          0,
 		MissingDataPolicy: "ON_ACCESS",

@@ -8,7 +8,7 @@ import "database/sql"
 type SatelliteStyleInfo struct {
 	SatGUID   int64  // G_SATELITE.SATELITE_GUID（B_USU_JUDGE/B_NOCMD_JUDGE.PARENT_GUID 的过滤键）
 	SatName   string // G_SATELITE.SATELITE_NAME
-	SatCode   string // G_SATELITE.SATELITE_CODE
+	SatCode   string // G_SATELITE.SATELITE_SERIALNUM（转字符串，用于 satelliteCode）
 	StyleCode string // G_STYLE.STYLE_CODE（子库路由键）
 }
 
@@ -17,6 +17,27 @@ type AlgorithmInfo struct {
 	AlgorithmGUID int64
 	AlgorithmName string
 	AlgorithmFun  string
+}
+
+// CodecInfo B_CODEC 行（主库 HT2_GLOBAL），帧中断计算所需字段
+// B_CODEC 表结构：CODEC_GUID, CODEC_NAME, PARENT_GUID, CODEC_KEY,
+// CODEC_VALUE_TYPE, CODEC_VALUE, CODEC_DESC, UPDATE_TIME, UPDATEUSER_GUID, codec_type
+// 与帧中断相关的 CODEC_KEY：
+//   - TM_NUMPOS  : 帧计数位置（0-Base）
+//   - TM_PERIOD  : 帧计数周期（mod 域长度）
+//   - TM_HEAD    : 帧头标识字节（hex 串，备用）
+//   - TM_LEN     : 整帧长度（备用）
+type CodecInfo struct {
+	SatGUID  int64  // PARENT_GUID（卫星 GUID）
+	TMNumPos int    // CODEC_KEY = 'TM_NUMPOS' → 帧计数位置（0-Base）
+	TMPeriod int    // CODEC_KEY = 'TM_PERIOD' → 帧计数周期（决定 mod 域长度）
+}
+
+// ParaClassRow B_PARA_CLASS 行（子库），常监视判读规则左侧包
+type ParaClassRow struct {
+	ParaClassGUID int64  // PARA_CLASS_GUID
+	ClassName     string // CLASS_NAME（包的 code，发布接口 parameterCode 用此值）
+	ModifyDesc    string // MODIFY_DESC（包名，仅用于日志诊断）
 }
 
 // MonitorJudgeRow 常监视判读规则行（B_USU_JUDGE / B_NOCMD_JUDGE 统一结构）
@@ -36,7 +57,7 @@ type MonitorJudgeRow struct {
 // PublishRuleReq 判读规则发布接口请求体
 type PublishRuleReq struct {
 	RuleID           string    `json:"ruleId"`
-	RuleCode         string    `json:"ruleCode"`
+	RuleCode         string    `json:"ruleCode,omitempty"`
 	RuleName         string    `json:"ruleName"`
 	Priority         int       `json:"priority"`
 	MissingDataPolicy string   `json:"missingDataPolicy"`
@@ -75,7 +96,7 @@ type LeftOperand struct {
 type PublishRuleResult struct {
 	Valid            bool     `json:"valid"`
 	Errors           []string `json:"errors,omitempty"`
-	RuleID           string   `json:"ruleId,omitempty"`
-	RevisionID       string   `json:"revisionId,omitempty"`
-	RetiredRevisionID string  `json:"retiredRevisionId,omitempty"`
+	RuleID           int64    `json:"ruleId,omitempty"`
+	RevisionID       int64    `json:"revisionId,omitempty"`
+	RetiredRevisionID int64   `json:"retiredRevisionId,omitempty"`
 }

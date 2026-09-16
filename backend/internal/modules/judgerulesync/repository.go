@@ -3,9 +3,11 @@ package judgerulesync
 import (
 	"database/sql"
 	"fmt"
+	"strconv"
 	"strings"
 
 	"sat-telemetry-eval/backend/internal/platform/database"
+	"sat-telemetry-eval/backend/internal/platform/log"
 )
 
 // Repository 判读规则同步数据访问层
@@ -51,7 +53,7 @@ func (r *Repository) QuerySatelliteStyles(serialNums []int64) ([]SatelliteStyleI
 	}
 
 	query := fmt.Sprintf(`
-		SELECT s.SATELITE_GUID, s.SATELITE_NAME, s.SATELITE_CODE, st.STYLE_CODE
+		SELECT s.SATELITE_GUID, s.SATELITE_NAME, CONVERT(VARCHAR, s.SATELITE_SERIALNUM), st.STYLE_CODE
 		FROM G_SATELITE s
 		INNER JOIN G_BATH b ON s.PARENT_GUID = b.BATH_GUID
 		INNER JOIN G_STYLE st ON b.STYLE_GUID = st.STYLE_GUID
@@ -59,7 +61,7 @@ func (r *Repository) QuerySatelliteStyles(serialNums []int64) ([]SatelliteStyleI
 
 		UNION ALL
 
-		SELECT s.SATELITE_GUID, s.SATELITE_NAME, s.SATELITE_CODE, st.STYLE_CODE
+		SELECT s.SATELITE_GUID, s.SATELITE_NAME, CONVERT(VARCHAR, s.SATELITE_SERIALNUM), st.STYLE_CODE
 		FROM G_SATELITE s
 		INNER JOIN G_STYLE st ON s.PARENT_GUID = st.STYLE_GUID
 		WHERE %s
@@ -214,6 +216,108 @@ func scanMonitorJudgeRowWithTimeout(rows *sql.Rows, row *MonitorJudgeRow) error 
 	}
 	row.TimeOut = timeout
 	return nil
+}
+
+// QueryCodecBySatGUIDs 批量查询指定卫星的 B_CODEC 帧中断相关字段（主库 HT2_GLOBAL）
+// 仅取 CODEC_KEY IN ('TM_NUMPOS','TM_PERIOD')，按 (satGUID, key) 组织便于生成 map。
+// satGUIDs 为空时直接返回空 map（不发起查询）。
+func (r *Repository) QueryCodecBySatGUIDs(satGUIDs []int64) (map[int64]CodecInfo, error) {
+	if len(satGUIDs) == 0 {
+		return map[int64]CodecInfo{}, nil
+	}
+	db, err := r.manager.GetPrimary()
+	if err != nil {
+		return nil, fmt.Errorf("获取主数据源失败: %w", err)
+	}
+
+	placeholders := make([]string, len(satGUIDs))
+	args := make([]any, len(satGUIDs))
+	for i, g := range satGUIDs {
+		placeholders[i] = fmt.Sprintf("@p%d", i+1)
+		args[i] = g
+	}
+
+	query := fmt.Sprintf(`
+		SELECT PARENT_GUID, CODEC_KEY, CODEC_VALUE
+		FROM B_CODEC
+		WHERE PARENT_GUID IN (%s)
+		  AND CODEC_KEY IN ('TM_NUMPOS', 'TM_PERIOD')
+	`, strings.Join(placeholders, ", "))
+	rows, err := db.Query(query, args...)
+	if err != nil {
+		return nil, fmt.Errorf("查询B_CODEC失败: %w", err)
+	}
+	defer rows.Close()
+
+	result := make(map[int64]CodecInfo, len(satGUIDs))
+	for rows.Next() {
+		var (
+			satGUID int64
+			key     string
+			value   sql.NullString
+		)
+		if err := rows.Scan(&satGUID, &key, &value); err != nil {
+			return nil, fmt.Errorf("扫描B_CODEC失败: %w", err)
+		}
+		info := result[satGUID]
+		info.SatGUID = satGUID
+		switch key {
+		case "TM_NUMPOS":
+			if v, err := strconv.Atoi(value.String); err == nil {
+				info.TMNumPos = v
+			} else {
+				log.Warn("[JudgeRuleSync] B_CODEC.PARENT_GUID=%d TM_NUMPOS=%q 无法解析: %v", satGUID, value.String, err)
+			}
+		case "TM_PERIOD":
+			if v, err := strconv.Atoi(value.String); err == nil {
+				info.TMPeriod = v
+			} else {
+				log.Warn("[JudgeRuleSync] B_CODEC.PARENT_GUID=%d TM_PERIOD=%q 无法解析: %v", satGUID, value.String, err)
+			}
+		}
+		result[satGUID] = info
+	}
+	if err := rows.Err(); err != nil {
+		return nil, fmt.Errorf("遍历B_CODEC失败: %w", err)
+	}
+	return result, nil
+}
+
+// QueryMonitorParaClasses 查询"常监视判读规则"左侧的包列表（B_PARA_CLASS，子库）
+// 对应 judge 模块 GetParaClasses 的左侧包数据源；这里只用 CLASS_NAME 作为 parameterCode。
+func (r *Repository) QueryMonitorParaClasses(styleCode string) ([]ParaClassRow, error) {
+	result, err := r.manager.Execute(styleCode, func(db *sql.DB) (any, error) {
+		query := `SELECT PARA_CLASS_GUID, CLASS_NAME, ISNULL(MODIFY_DESC, '')
+			FROM B_PARA_CLASS
+			WHERE CLASS_NAME IS NOT NULL AND LTRIM(RTRIM(CLASS_NAME)) <> ''
+			ORDER BY CLASS_NAME`
+		rows, err := db.Query(query)
+		if err != nil {
+			return nil, fmt.Errorf("查询B_PARA_CLASS失败: %w", err)
+		}
+		defer rows.Close()
+
+		var list []ParaClassRow
+		for rows.Next() {
+			var pc ParaClassRow
+			if err := rows.Scan(&pc.ParaClassGUID, &pc.ClassName, &pc.ModifyDesc); err != nil {
+				return nil, fmt.Errorf("扫描B_PARA_CLASS失败: %w", err)
+			}
+			list = append(list, pc)
+		}
+		if err := rows.Err(); err != nil {
+			return nil, fmt.Errorf("遍历B_PARA_CLASS失败: %w", err)
+		}
+		return list, nil
+	})
+	if err != nil {
+		return nil, err
+	}
+	list, ok := result.([]ParaClassRow)
+	if !ok {
+		return nil, fmt.Errorf("QueryMonitorParaClasses: unexpected result type")
+	}
+	return list, nil
 }
 
 // joinValues 调试用：拼接非空 VALUE

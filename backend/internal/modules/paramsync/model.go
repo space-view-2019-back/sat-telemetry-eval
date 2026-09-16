@@ -9,7 +9,7 @@ import "database/sql"
 type SatelliteStyleInfo struct {
 	SatGUID   int64  // G_SATELITE.SATELITE_GUID（B_PARAM.PARENT_GUID 第1层过滤键）
 	SatName   string // G_SATELITE.SATELITE_NAME
-	SatCode   string // G_SATELITE.SATELITE_CODE
+	SatCode   string // G_SATELITE.SATELITE_SERIALNUM（转字符串，用于 satelliteCode）
 	StyleCode string // G_STYLE.STYLE_CODE（子库路由键）
 }
 
