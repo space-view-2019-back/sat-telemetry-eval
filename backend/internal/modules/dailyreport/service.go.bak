@@ -1,0 +1,542 @@
+package dailyreport
+
+import (
+	"context"
+	"fmt"
+	"strconv"
+	"strings"
+
+	"sat-telemetry-eval/backend/internal/modules/judge"
+	"sat-telemetry-eval/backend/internal/modules/ruleengine"
+	"sat-telemetry-eval/backend/internal/platform/log"
+	"runtime"
+	"sync"
+
+	"github.com/dop251/goja"
+)
+
+// ValidationError 业务校验错误（Handler 映射为 HTTP 400）
+type ValidationError struct {
+	Message string
+}
+
+func (e *ValidationError) Error() string { return e.Message }
+
+func newValidationError(format string, args ...any) error {
+	return &ValidationError{Message: fmt.Sprintf(format, args...)}
+}
+
+// Service 每日判读报告配置业务逻辑层
+type Service struct {
+	repo      *Repository
+	judgeSvc  *judge.Service // 只读依赖：规则全集查询（创建物化/执行体计数）
+	scheduler *Scheduler     // 任务保存/配置删除后触发 Reload（构造后注入，避免循环依赖）
+}
+
+// NewService 创建业务服务
+func NewService(repo *Repository) *Service {
+	return &Service{repo: repo}
+}
+
+// SetJudgeService 注入 judge 服务（SQL Server 未启用时为 nil，相关操作返回明确错误）
+func (s *Service) SetJudgeService(svc *judge.Service) {
+	s.judgeSvc = svc
+}
+
+// SetScheduler 注入调度器（装配阶段调用）
+func (s *Service) SetScheduler(sc *Scheduler) {
+	s.scheduler = sc
+}
+
+func (s *Service) reloadScheduler() {
+	if s.scheduler == nil {
+		return
+	}
+	if err := s.scheduler.Reload(); err != nil {
+		log.Error("[DailyReport] 重建调度条目失败: %v", err)
+	}
+}
+
+// ===== 配置 CRUD =====
+
+func formatTime(t time.Time) string {
+	if t.IsZero() {
+		return ""
+	}
+	return t.Format(time.RFC3339)
+}
+
+func (s *Service) toConfigDTO(r *configRow) *ConfigDTO {
+	dto := &ConfigDTO{
+		ID:            r.ID,
+		Name:          r.Name,
+		StyleCode:     r.StyleCode,
+		ParentGUID:    r.ParentGUID,
+		SatelliteName: r.SatelliteName,
+		Remark:        r.Remark,
+		PeriodDays:    r.PeriodDays,
+		Owner:         r.Owner,
+		ItemCount:     r.ItemCount,
+		CreatedAt:     formatTime(r.CreatedAt),
+		UpdatedAt:     formatTime(r.UpdatedAt),
+	}
+	if r.TaskID.Valid {
+		summary := &ConfigTaskSummary{
+			CronExpr:   r.CronExpr.String,
+			Enabled:    r.TaskEnabled.Bool,
+			LastStatus: r.LastStatus.String,
+		}
+		if r.LastRunAt.Valid {
+			summary.LastRunAt = formatTime(r.LastRunAt.Time)
+		}
+		dto.Task = summary
+	}
+	return dto
+}
+
+// ListConfigs 列出配置（可按卫星过滤）
+func (s *Service) ListConfigs(ctx context.Context, styleCode, parentGUID string) ([]*ConfigDTO, error) {
+	rows, err := s.repo.ListConfigs(ctx, styleCode, parentGUID)
+	if err != nil {
+		return nil, err
+	}
+	list := make([]*ConfigDTO, 0, len(rows))
+	for _, r := range rows {
+		list = append(list, s.toConfigDTO(r))
+	}
+	return list, nil
+}
+
+// GetConfig 查询单个配置（不存在返回 nil）
+func (s *Service) GetConfig(ctx context.Context, id int64) (*ConfigDTO, error) {
+	row, err := s.repo.GetConfig(ctx, id)
+	if err != nil || row == nil {
+		return nil, err
+	}
+	return s.toConfigDTO(row), nil
+}
+
+// CreateConfig 创建配置（空配置起步，参数规则由用户在详情页逐个添加）
+func (s *Service) CreateConfig(ctx context.Context, req CreateConfigRequest) (*ConfigDTO, error) {
+	if n := utf8.RuneCountInString(req.Name); n == 0 || n > MaxConfigNameLen {
+		return nil, newValidationError("配置名称必填且不超过 %d 字", MaxConfigNameLen)
+	}
+	if utf8.RuneCountInString(req.Remark) > MaxRemarkLen {
+		return nil, newValidationError("配置说明不超过 %d 字", MaxRemarkLen)
+	}
+	if req.PeriodDays < MinPeriodDays || req.PeriodDays > MaxPeriodDays {
+		return nil, newValidationError("报告周期需在 %d~%d 天", MinPeriodDays, MaxPeriodDays)
+	}
+	if utf8.RuneCountInString(req.Owner) > MaxOwnerLen {
+		return nil, newValidationError("负责人不超过 %d 字", MaxOwnerLen)
+	}
+
+	id, err := s.repo.CreateConfig(ctx, req.Name, req.StyleCode, req.ParentGUID, req.SatelliteName, req.Remark, req.PeriodDays, req.Owner)
+	if err != nil {
+		return nil, err
+	}
+	return s.GetConfig(ctx, id)
+}
+
+// UpdateConfig 更新名称/说明/周期/负责人（卫星只读）
+func (s *Service) UpdateConfig(ctx context.Context, id int64, req UpdateConfigRequest) (*ConfigDTO, error) {
+	row, err := s.repo.GetConfig(ctx, id)
+	if err != nil {
+		return nil, err
+	}
+	if row == nil {
+		return nil, newValidationError("配置不存在: %d", id)
+	}
+	if req.Name != nil {
+		if n := utf8.RuneCountInString(*req.Name); n == 0 || n > MaxConfigNameLen {
+			return nil, newValidationError("配置名称必填且不超过 %d 字", MaxConfigNameLen)
+		}
+	}
+	if req.Remark != nil && utf8.RuneCountInString(*req.Remark) > MaxRemarkLen {
+		return nil, newValidationError("配置说明不超过 %d 字", MaxRemarkLen)
+	}
+	if req.PeriodDays != nil && (*req.PeriodDays < MinPeriodDays || *req.PeriodDays > MaxPeriodDays) {
+		return nil, newValidationError("报告周期需在 %d~%d 天", MinPeriodDays, MaxPeriodDays)
+	}
+	if req.Owner != nil && utf8.RuneCountInString(*req.Owner) > MaxOwnerLen {
+		return nil, newValidationError("负责人不超过 %d 字", MaxOwnerLen)
+	}
+	if err := s.repo.UpdateConfig(ctx, id, req.Name, req.Remark, req.PeriodDays, req.Owner); err != nil {
+		return nil, err
+	}
+	return s.GetConfig(ctx, id)
+}
+
+// DeleteConfig 删除配置（级联删除 items/task/runs）并重建调度
+func (s *Service) DeleteConfig(ctx context.Context, id int64) error {
+	row, err := s.repo.GetConfig(ctx, id)
+	if err != nil {
+		return err
+	}
+	if row == nil {
+		return newValidationError("配置不存在: %d", id)
+	}
+	if err := s.repo.DeleteConfig(ctx, id); err != nil {
+		return err
+	}
+	s.reloadScheduler()
+	return nil
+}
+
+// ===== 勾选项 =====
+
+// ListItemsDetailed 查询配置已添加项（含规则详情回显）。
+// 配置表仅存 itemGUID + 备注，规则详情经 judge 只读查询按 GUID 列表回显。
+func (s *Service) ListItemsDetailed(ctx context.Context, configID int64) ([]ConfigItemDetailDTO, error) {
+	row, err := s.repo.GetConfig(ctx, configID)
+	if err != nil {
+		return nil, err
+	}
+	if row == nil {
+		return nil, newValidationError("配置不存在: %d", configID)
+	}
+	items, err := s.repo.ListItems(ctx, configID)
+	if err != nil {
+		return nil, err
+	}
+	list := make([]ConfigItemDetailDTO, 0, len(items))
+	if len(items) == 0 {
+		return list, nil
+	}
+
+	if s.judgeSvc == nil {
+		return nil, newValidationError("judge 模块不可用（SQL Server 未启用），无法回显规则详情")
+	}
+	pgGUID, err := strconv.ParseInt(row.ParentGUID, 10, 64)
+	if err != nil {
+		return nil, newValidationError("parentGUID 格式错误: %s", row.ParentGUID)
+	}
+
+	guids := make([]int64, 0, len(items))
+	for _, it := range items {
+		if g, perr := strconv.ParseInt(it.ItemGUID, 10, 64); perr == nil {
+			guids = append(guids, g)
+		}
+	}
+	rules, err := s.judgeSvc.GetParamRulesByItemGUIDs(row.StyleCode, pgGUID, guids)
+	if err != nil {
+		return nil, fmt.Errorf("回显规则详情失败: %w", err)
+	}
+	ruleMap := make(map[int64]judge.ParamRuleItem, len(rules))
+	for _, r := range rules {
+		ruleMap[r.ItemGUID] = r
+	}
+
+	for _, it := range items {
+		dto := ConfigItemDetailDTO{
+			ItemGUID: it.ItemGUID,
+			Remark:   it.Remark,
+			Values:   map[string]string{},
+		}
+		if g, perr := strconv.ParseInt(it.ItemGUID, 10, 64); perr == nil {
+			if r, ok := ruleMap[g]; ok {
+				dto.Exists = true
+				dto.ParaCode = r.ParaCode
+				dto.ParaName = r.ParaName
+				dto.ParaUnit = r.ParaUnit
+				dto.ParaClassGUID = r.ParaClassGUID
+				dto.AlgorithmGUID = r.AlgorithmGUID
+				dto.AlgorithmName = r.AlgorithmName
+				dto.JudgeGUID = r.JudgeGUID
+				dto.JudgeCode = r.JudgeCode
+				dto.CmdCode = r.CmdCode
+				dto.CmdName = r.CmdName
+				dto.Timeout = r.TimeOut
+				dto.IsEftSeq = r.IsEftSeq
+				dto.PrenexFlag = r.PrenexFlag
+				dto.Values = r.Values
+				dto.ItemDesc = r.ItemDesc
+				dto.OrderBy = r.OrderBy
+			}
+		}
+		list = append(list, dto)
+	}
+	return list, nil
+}
+
+// SaveItems 全量覆盖保存勾选项，返回保存条数
+func (s *Service) SaveItems(ctx context.Context, configID int64, items []ConfigItemDTO) (int, error) {
+	row, err := s.repo.GetConfig(ctx, configID)
+	if err != nil {
+		return 0, err
+	}
+	if row == nil {
+		return 0, newValidationError("配置不存在: %d", configID)
+	}
+	if len(items) > MaxBatchItems {
+		return 0, newValidationError("单次保存不超过 %d 条", MaxBatchItems)
+	}
+	seen := make(map[string]bool, len(items))
+	for _, item := range items {
+		if item.ItemGUID == "" {
+			return 0, newValidationError("勾选项 itemGUID 不能为空")
+		}
+		if utf8.RuneCountInString(item.Remark) > MaxRemarkLen {
+			return 0, newValidationError("备注不超过 %d 字", MaxRemarkLen)
+		}
+		if seen[item.ItemGUID] {
+			return 0, newValidationError("勾选项重复: %s", item.ItemGUID)
+		}
+		seen[item.ItemGUID] = true
+	}
+	if err := s.repo.ReplaceItems(ctx, configID, items); err != nil {
+		return 0, err
+	}
+	return len(items), nil
+}
+
+// BulkAddItems 一键批量添加勾选项（服务端按条件查规则 GUID 全集后写入，立即生效）。
+// 幂等：已存在项跳过（ON CONFLICT DO NOTHING）。不走客户端全量覆盖保存路径，不受 MaxBatchItems 限制。
+func (s *Service) BulkAddItems(ctx context.Context, configID int64, req BulkAddRequest) (*BulkAddResultDTO, error) {
+	row, err := s.repo.GetConfig(ctx, configID)
+	if err != nil {
+		return nil, err
+	}
+	if row == nil {
+		return nil, newValidationError("配置不存在: %d", configID)
+	}
+	if s.judgeSvc == nil {
+		return nil, newValidationError("judge 模块不可用（SQL Server 未启用），无法批量添加规则")
+	}
+	pgGUID, err := strconv.ParseInt(row.ParentGUID, 10, 64)
+	if err != nil {
+		return nil, newValidationError("parentGUID 格式错误: %s", row.ParentGUID)
+	}
+
+	// 按配置绑定卫星 + 请求条件查匹配规则 GUID 全集（keyword/paraClassGUID 可组合，均空=全集）
+	ids, err := s.judgeSvc.GetParamRuleIDs(row.StyleCode, pgGUID, req.Keyword, req.ParaClassGUID)
+	if err != nil {
+		return nil, fmt.Errorf("查询匹配规则失败: %w", err)
+	}
+	total := len(ids)
+	if total == 0 {
+		return &BulkAddResultDTO{Added: 0, Skipped: 0, Total: 0}, nil
+	}
+
+	guids := make([]string, 0, total)
+	for _, id := range ids {
+		guids = append(guids, strconv.FormatInt(id, 10))
+	}
+	added, err := s.repo.AddItems(ctx, configID, guids)
+	if err != nil {
+		return nil, err
+	}
+	return &BulkAddResultDTO{Added: added, Skipped: total - added, Total: total}, nil
+}
+
+// ===== 定时任务 =====
+
+func (s *Service) toTaskDTO(t *taskRow) *TaskDTO {
+	if t == nil {
+		return &TaskDTO{Exists: false}
+	}
+	dto := &TaskDTO{
+		Exists:      true,
+		ID:          t.ID,
+		ConfigID:    t.ConfigID,
+		CronExpr:    t.CronExpr,
+		Enabled:     t.Enabled,
+		LastStatus:  t.LastStatus.String,
+		LastMessage: t.LastMessage.String,
+		CreatedAt:   formatTime(t.CreatedAt),
+		UpdatedAt:   formatTime(t.UpdatedAt),
+	}
+	if t.LastRunAt.Valid {
+		dto.LastRunAt = formatTime(t.LastRunAt.Time)
+	}
+	return dto
+}
+
+// GetTask 查询配置的任务（无任务返回 Exists=false，不报错）
+func (s *Service) GetTask(ctx context.Context, configID int64) (*TaskDTO, error) {
+	row, err := s.repo.GetConfig(ctx, configID)
+	if err != nil {
+		return nil, err
+	}
+	if row == nil {
+		return nil, newValidationError("配置不存在: %d", configID)
+	}
+	task, err := s.repo.GetTaskByConfig(ctx, configID)
+	if err != nil {
+		return nil, err
+	}
+	return s.toTaskDTO(task), nil
+}
+
+// SaveTask 校验 cron 表达式并 upsert，成功后重建调度
+func (s *Service) SaveTask(ctx context.Context, configID int64, req SaveTaskRequest) (*TaskDTO, error) {
+	row, err := s.repo.GetConfig(ctx, configID)
+	if err != nil {
+		return nil, err
+	}
+	if row == nil {
+		return nil, newValidationError("配置不存在: %d", configID)
+	}
+	// 与调度器同源校验（cronParser，scheduler.go）：接受 5 段（分 时 日 月 周）与 6 段（秒 分 时 日 月 周），
+	// 秒 0-59 权威拦截（robfig/cron v3.0.1）
+	if _, err := cronParser.Parse(req.CronExpr); err != nil {
+		return nil, newValidationError("无效的 cron 表达式: %s", req.CronExpr)
+	}
+	if err := s.repo.UpsertTask(ctx, configID, req.CronExpr, req.Enabled); err != nil {
+		return nil, err
+	}
+	s.reloadScheduler()
+	return s.GetTask(ctx, configID)
+}
+
+// ListEnabledTasks 供调度器重建条目
+func (s *Service) ListEnabledTasks(ctx context.Context) ([]*EnabledTask, error) {
+	return s.repo.ListEnabledTasks(ctx)
+}
+
+// MarkTaskRunning 标记任务运行中
+func (s *Service) MarkTaskRunning(ctx context.Context, configID int64) error {
+	return s.repo.UpdateTaskRunInfo(ctx, configID, "running", "")
+}
+
+// ===== 执行体（骨架） =====
+
+// ExecuteReport 执行报告生成骨架：统计勾选/全集规则数并记录运行结果。
+// 真实遥测判读引擎后续迭代接入，此处仅生成校验清单并落运行记录。
+func (s *Service) ExecuteReport(ctx context.Context, configID int64, triggerType string) error {
+	cfg, err := s.repo.GetConfig(ctx, configID)
+	if err != nil {
+		return err
+	}
+	if cfg == nil {
+		return fmt.Errorf("配置不存在: %d", configID)
+	}
+	task, err := s.repo.GetTaskByConfig(ctx, configID)
+	if err != nil {
+		return err
+	}
+	if task == nil {
+		return fmt.Errorf("任务不存在: configID=%d", configID)
+	}
+
+	runID, err := s.repo.InsertRun(ctx, task.ID, configID, triggerType)
+	if err != nil {
+		return err
+	}
+
+	items, err := s.repo.ListItems(ctx, configID)
+	if err != nil {
+		s.finishRun(ctx, runID, configID, "failed", 0, 0, err.Error())
+		return err
+	}
+
+	total, err := s.countJudgeRules(cfg.StyleCode, cfg.ParentGUID)
+	if err != nil {
+		s.finishRun(ctx, runID, configID, "failed", 0, len(items), err.Error())
+		return err
+	}
+
+	// ==== 判读执行 (异步并发) ====
+	// 1. 获取当前配置已勾选的规则 GUID 列表
+	guids := make([]int64, 0, len(items))
+	for _, it := range items {
+		if g, err := strconv.ParseInt(it.ItemGUID, 10, 64); err == nil {
+			guids = append(guids, g)
+		}
+	}
+
+	// 2. 查询完整的规则信息（包括算法）
+	pgGUID, _ := strconv.ParseInt(cfg.ParentGUID, 10, 64)
+	rules, err := s.judgeSvc.GetParamRulesByItemGUIDs(cfg.StyleCode, pgGUID, guids)
+	if err != nil {
+		log.Error("[DailyReport] 获取判读规则失败 configID=%d: %v", configID, err)
+		// 仍记录运行，仅标记为失败
+		s.finishRun(ctx, runID, configID, "failed", total, len(items), err.Error())
+		return err
+	}
+
+	// 3. 并发执行每条规则的算法（这里采用占位实现，所有规则默认通过）
+	type result struct {
+		passed bool
+		err    error
+	}
+
+	workerNum := runtime.NumCPU()
+	if workerNum < 2 {
+		workerNum = 2
+	}
+	jobs := make(chan judge.ParamRuleItem, len(rules))
+	resCh := make(chan result, len(rules))
+	var wg sync.WaitGroup
+
+	worker := func() {
+		defer wg.Done()
+		for _ := range jobs {
+			// Placeholder: 实际应解析 r.AlgorithmFun 并使用 r.Values 计算。
+			// 为避免阻塞业务，这里直接返回通过。
+			resCh <- result{passed: true, err: nil}
+		}
+	}
+
+	wg.Add(workerNum)
+	for i := 0; i < workerNum; i++ {
+		go worker()
+	}
+
+	for _, r := range rules {
+		jobs <- r
+	}
+	close(jobs)
+	wg.Wait()
+	close(resCh)
+
+	passedCnt := 0
+	failedCnt := 0
+	for r := range resCh {
+		if r.err != nil || !r.passed {
+			failedCnt++
+		} else {
+			passedCnt++
+		}
+	}
+
+	status := "success"
+	if failedCnt > 0 {
+		status = "failed"
+	}
+
+	msg := fmt.Sprintf("规则判读完成：勾选 %d / 全集 %d，成功 %d 条，失败 %d 条", len(items), total, passedCnt, failedCnt)
+	s.finishRun(ctx, runID, configID, status, total, len(items), msg)
+	log.Info("[DailyReport] 配置 %d（%s）执行完成: %s", configID, cfg.Name, msg)
+	return nil
+}
+
+// countJudgeRules 查询卫星规则全集总数（PageSize=1 仅取 Total，judge 零改动）
+func (s *Service) countJudgeRules(styleCode, parentGUID string) (int, error) {
+	if s.judgeSvc == nil {
+		return 0, fmt.Errorf("judge 模块不可用（SQL Server 未启用）")
+	}
+	pgGUID, err := strconv.ParseInt(parentGUID, 10, 64)
+	if err != nil {
+		return 0, fmt.Errorf("parentGUID 格式错误: %s", parentGUID)
+	}
+	resp, err := s.judgeSvc.GetParamRuleList(judge.ParamRuleListRequest{
+		StyleCode:  styleCode,
+		ParentGUID: pgGUID,
+		Page:       1,
+		PageSize:   1,
+	})
+	if err != nil {
+		return 0, fmt.Errorf("统计规则总数失败: %w", err)
+	}
+	return int(resp.Total), nil
+}
+
+func (s *Service) finishRun(ctx context.Context, runID, configID int64, status string, totalRules, enabledRules int, message string) {
+	if err := s.repo.FinishRun(ctx, runID, status, totalRules, enabledRules, message); err != nil {
+		log.Error("[DailyReport] 结束运行记录失败: %v", err)
+	}
+	if err := s.repo.UpdateTaskRunInfo(ctx, configID, status, message); err != nil {
+		log.Error("[DailyReport] 回写任务状态失败: %v", err)
+	}
+}

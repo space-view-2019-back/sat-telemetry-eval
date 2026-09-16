@@ -1,17 +1,15 @@
-import React, { useEffect, useState, useMemo } from 'react';
+import React, { useEffect, useState, useMemo, createElement } from 'react';
 import { useNavigate } from 'umi';
 import { message, Tooltip } from 'antd';
 import {
   UserOutlined,
   RocketOutlined,
   ThunderboltOutlined,
-  EyeOutlined,
-  ApiOutlined,
   BellOutlined,
   RightOutlined,
   LogoutOutlined,
   TeamOutlined,
-  CloudServerOutlined,
+  AppstoreOutlined,
 } from '@ant-design/icons';
 import { queryUsers } from '@/modules/user/api';
 import { fetchAuthedSatellites } from '@/modules/satellite/api';
@@ -19,6 +17,11 @@ import { listRuleSets } from '@/modules/ruleengine/api';
 import { getMessages } from '@/modules/message-center/api';
 import { queryAuditLogs } from '@/modules/audit/api';
 import type { AuditLogDTO } from '@/modules/audit/types';
+import {
+  homeNavItems,
+  filterHomeNav,
+  type HomeNavItem,
+} from '@/modules/home/config/navConfig';
 import dayjs from 'dayjs';
 import relativeTime from 'dayjs/plugin/relativeTime';
 import 'dayjs/locale/zh-cn';
@@ -167,65 +170,22 @@ const HomePage: React.FC = () => {
     },
   ];
 
-  // 快捷导航 — 浅色主题配色
-  const navItems = [
-    ...(isGuest
-      ? []
-      : [
-          {
-            title: 'AIT 多星遥测',
-            desc: '实时多星遥测数据流监视',
-            path: '/ait-monitor',
-            icon: <RocketOutlined />,
-            bg: 'oklch(0.93 0.03 155 / 0.5)',
-            fg: 'oklch(0.40 0.15 155)',
-          },
-          {
-            title: '遥测帧监视',
-            desc: '帧级遥测参数解析与展示',
-            path: '/frame-monitor',
-            icon: <EyeOutlined />,
-            bg: 'oklch(0.93 0.03 50 / 0.5)',
-            fg: 'oklch(0.40 0.15 50)',
-          },
-          {
-            title: '判读规则管理',
-            desc: '配置和管理自动判读规则',
-            path: '/rule-engine/list',
-            icon: <ThunderboltOutlined />,
-            bg: 'oklch(0.93 0.03 80 / 0.5)',
-            fg: 'oklch(0.40 0.12 80)',
-          },
-          {
-            title: '自定义参数',
-            desc: '自定义关注参数组合监视',
-            path: '/custom-param-monitor',
-            icon: <ApiOutlined />,
-            bg: 'oklch(0.93 0.03 245 / 0.5)',
-            fg: 'oklch(0.40 0.15 245)',
-          },
-        ]),
-    ...(isAdmin
-      ? [
-          {
-            title: '用户管理',
-            desc: '系统用户账号与权限管理',
-            path: '/user',
-            icon: <UserOutlined />,
-            bg: 'oklch(0.93 0.03 290 / 0.5)',
-            fg: 'oklch(0.40 0.15 290)',
-          },
-          {
-            title: '消息中心',
-            desc: '钉钉机器人与推送消息管理',
-            path: '/message-center/robots',
-            icon: <CloudServerOutlined />,
-            bg: 'oklch(0.93 0.03 330 / 0.5)',
-            fg: 'oklch(0.40 0.12 330)',
-          },
-        ]
-      : []),
-  ];
+  // 快捷导航 —— 从 navConfig.ts 动态派生（单一真相源）
+  // icon / bg / fg 均为可选：未指定时使用默认图标 AppstoreOutlined 与中性回退配色
+  const navItems = useMemo(() => {
+    const list = filterHomeNav(homeNavItems, userInfo?.role);
+    return list.map((it: HomeNavItem) => {
+      const IconComp = it.icon ?? AppstoreOutlined;
+      return {
+        title: it.title,
+        desc: it.desc,
+        path: it.path,
+        icon: createElement(IconComp),
+        bg: it.bg ?? 'oklch(0.94 0.02 260 / 0.5)',
+        fg: it.fg ?? 'oklch(0.45 0.12 260)',
+      };
+    });
+  }, [userInfo?.role]);
 
   // 审计日志动作颜色映射 — 浅色主题色调
   const actionColors: Record<string, string> = {

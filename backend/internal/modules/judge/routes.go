@@ -10,6 +10,8 @@ func RegisterRoutes(r *gin.RouterGroup, handler *Handler) {
 	g.GET("/command-params", handler.GetCommandJudgeList)
 	g.GET("/command-params/:cmdGUID", handler.GetCommandJudgeDetail)
 	g.GET("/monitor-rules", handler.GetMonitorJudgeList)
+	g.GET("/param-rules", handler.GetParamRules)
+	g.GET("/params", handler.GetParams)
 	g.GET("/algorithms", handler.GetAlgorithms)
 	g.GET("/para-classes", handler.GetParaClasses)
 	g.GET("/cmd-classes", handler.GetCmdClasses)

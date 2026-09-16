@@ -50,8 +50,9 @@ func (s *Service) GetAuthedSatellites() ([]SatelliteGroupNode, error) {
 
 			for _, sat := range satellites {
 				satNode := SatelliteGroupNode{
-					Label: sat.Name,
-					Value: fmt.Sprintf("%d", sat.SerialNum), // 使用序列号作为 value（WebSocket 订阅需要）
+					Label:   sat.Name,
+					Value:   fmt.Sprintf("%d", sat.SerialNum), // 使用序列号作为 value（WebSocket 订阅需要）
+					SatGUID: fmt.Sprintf("%d", sat.ID),        // 判读/日报配置存 GUID
 				}
 				bathNode.Children = append(bathNode.Children, satNode)
 			}

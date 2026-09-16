@@ -9,6 +9,7 @@ import (
 
 	"sat-telemetry-eval/backend/internal/modules/telemetry"
 	"sat-telemetry-eval/backend/internal/platform/database"
+	"sat-telemetry-eval/backend/internal/platform/telemetrycache"
 )
 
 // ParamDecoder 遥测参数解码器
@@ -285,6 +286,13 @@ func (h *Handler) BroadcastParsedParams(starCode, pkgCode string, params []Parse
 			RawValue:   p.RawValue,
 			ParamValue: p.ParamValue,
 		})
+		if p.ParamValue != "" {
+			code := p.ParamCode
+			if code == "" {
+				code = p.ParamID
+			}
+			telemetrycache.Default.Set(code, p.ParamValue)
+		}
 	}
 
 	// 构建推送数据（与 handleTmParam 输出格式一致）

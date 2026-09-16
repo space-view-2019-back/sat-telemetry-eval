@@ -10,6 +10,7 @@ import type {
   ParaClassGroup,
   CmdClassGroup,
   VersionTreeNode,
+  ParamCatalogItem,
 } from './types';
 
 /** 获取可用型号列表 */
@@ -90,5 +91,24 @@ export async function fetchVersionChildren(parentGUID: string, parentType: 'styl
   return request<VersionTreeNode[]>('/api/judge/version-children', {
     method: 'GET',
     params: { parentGUID, parentType },
+  });
+}
+
+/** 获取卫星下遥测参数目录（按 PARA_CODE 去重；日报版本统计勾选用） */
+export async function fetchParams(params: {
+  styleCode: string;
+  parentGUID: string;
+  paraClassGUID?: string;
+  page: number;
+  pageSize: number;
+  keyword?: string;
+  /** true=仅名称含「版本」的参数 */
+  versionOnly?: boolean;
+  /** CPU软件 | FPGA；仅 versionOnly 时生效 */
+  softwareCategory?: string;
+}) {
+  return request<PaginatedResponse<ParamCatalogItem>>('/api/judge/params', {
+    method: 'GET',
+    params,
   });
 }

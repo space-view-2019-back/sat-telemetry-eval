@@ -16,6 +16,17 @@ import (
 	"github.com/go-redis/redis/v8"
 )
 
+// 验证码全局实例：driver + 共享内存 store（不可每次请求新建 store，否则无法跨请求校验）
+var captchaInstance = base64Captcha.NewCaptcha(
+	driver.NewDriverDigit(driver.DriverDigit{
+		Width:  120,
+		Height: 40,
+		Length: 4,
+		Source: "0123456789",
+	}),
+	store.DefaultStoreMemory,
+)
+
 // Service 认证服务
 type Service struct {
 	db    *sql.DB
@@ -39,8 +50,11 @@ func (s *Service) SetDB(db *sql.DB) {
 
 // Login 账号密码登录
 func (s *Service) Login(req *LoginRequest, ip string, userAgent string) (*LoginResponse, error) {
-	// 1. 验证验证码（这里简化，实际应该调用验证码服务）
-	// TODO: 实现验证码验证
+	// 1. 验证验证码
+	if !s.VerifyCaptcha(req.CaptchaID, req.CaptchaCode) {
+		s.logLogin(0, ip, userAgent, "password", 0, "验证码错误")
+		return nil, fmt.Errorf("验证码错误")
+	}
 
 	// 2. 查询用户
 	var user User
@@ -358,18 +372,7 @@ func (s *Service) RestoreUserSessions(userID int64) error {
 
 // GenerateCaptcha 生成验证码
 func (s *Service) GenerateCaptcha() (*CaptchaResponse, error) {
-	// 使用base64Captcha库生成验证码
-	// 使用默认的数字验证码驱动
-	base64Driver := driver.DefaultDriverDigit
-
-	// 创建内存存储
-	base64Store := store.NewStoreMemory(10240, 10*time.Minute)
-
-	// 创建验证码实例
-	captcha := base64Captcha.NewCaptcha(base64Driver, base64Store)
-
-	// 生成验证码
-	captchaId, captchaSrc, _, err := captcha.Generate()
+	captchaId, captchaSrc, _, err := captchaInstance.Generate()
 	if err != nil {
 		return nil, fmt.Errorf("生成验证码失败: %v", err)
 	}
@@ -378,6 +381,19 @@ func (s *Service) GenerateCaptcha() (*CaptchaResponse, error) {
 		CaptchaID:    captchaId,
 		CaptchaImage: captchaSrc,
 	}, nil
+}
+
+// VerifyCaptcha 校验验证码（校验成功后清除，一次性使用）
+func (s *Service) VerifyCaptcha(captchaID, captchaCode string) bool {
+	if captchaID == "" || captchaCode == "" {
+		return false
+	}
+	return captchaInstance.Verify(captchaID, captchaCode, true)
+}
+
+// peekCaptchaAnswer 仅供测试读取 store 中的答案（不清除）
+func peekCaptchaAnswer(captchaID string) string {
+	return captchaInstance.Store.Get(captchaID, false)
 }
 
 // logLogin 记录登录日志

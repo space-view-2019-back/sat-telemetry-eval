@@ -25,6 +25,23 @@ const routes: Route[] = [
         name: '工作台',
       },
       {
+        path: '/daily-report',
+        component: '@/modules/daily-report/ReportListPage',
+        name: '每日数据判读总结报告',
+      },
+      {
+        path: '/daily-report/rules',
+        component: '@/modules/daily-report/RuleConfigPage',
+        name: '参数判定规则配置',
+        hideInMenu: true,
+      },
+      {
+        path: '/daily-report/:id',
+        component: '@/modules/daily-report/DailyReport',
+        name: '报表详情',
+        hideInMenu: true,
+      },
+      {
         path: '/ait-monitor',
         component: '@/modules/telemetry/pages/TelemetryFlexPage',
         name: 'AIT多星遥测',

@@ -5,6 +5,7 @@ import (
 	"fmt"
 
 	"sat-telemetry-eval/backend/internal/modules/auth"
+	"sat-telemetry-eval/backend/internal/modules/dailyreport"
 	"sat-telemetry-eval/backend/internal/modules/dingtalk_sync"
 	"sat-telemetry-eval/backend/internal/modules/judgerulesync"
 	"sat-telemetry-eval/backend/internal/modules/messagecenter"
@@ -18,6 +19,7 @@ import (
 	"sat-telemetry-eval/backend/internal/platform/database"
 	"sat-telemetry-eval/backend/internal/platform/redis"
 	redissubscriber "sat-telemetry-eval/backend/internal/platform/redis-subscriber"
+	"sat-telemetry-eval/backend/internal/platform/tdengine"
 	"sat-telemetry-eval/backend/internal/platform/websocket"
 )
 
@@ -35,6 +37,8 @@ type Dependencies struct {
 	MessageCenterQueue     *messagecenter.QueueManager
 	WSHub                  *websocket.Hub
 	JudgeHandler        *judge.Handler
+	DailyReportHandler   *dailyreport.Handler
+	DailyReportScheduler *dailyreport.Scheduler
 	RedisSubscriber        *redissubscriber.Subscriber
 	ParamSyncScheduler     *paramsync.Scheduler
 	ParamSyncHandler       *paramsync.Handler
@@ -100,14 +104,28 @@ func InitDependencies() *Dependencies {
 	}
 
 	// 初始化判读模块（依赖 SQL Server 数据源管理器）
+	// judgeSvc 保留供 dailyreport 模块只读复用（规则全集查询），judge 模块本身零改动
 	var judgeHandler *judge.Handler
+	var judgeSvc *judge.Service
 	if manager := database.GetManager(); manager != nil {
-		_, judgeHandler, err = judge.NewWithManager(manager)
+		judgeSvc, judgeHandler, err = judge.NewWithManager(manager)
 		if err != nil {
 			panic(fmt.Sprintf("初始化judge模块失败: %v", err))
 		}
 	} else {
 		fmt.Println("警告: SQL Server 未启用，跳过judge模块初始化")
+	}
+
+	// 初始化每日判读报告配置模块（仅依赖 PostgreSQL；judge 不可用时相关操作返回明确错误）
+	dailyReportSvc, dailyReportScheduler, dailyReportHandler, err := dailyreport.NewWithDB(database.DB)
+	if err != nil {
+		panic(fmt.Sprintf("初始化dailyreport模块失败: %v", err))
+	}
+	dailyReportSvc.SetJudgeService(judgeSvc)
+	if cfg := config.GetConfig(); cfg.Database.TDengine.Enabled {
+		tdClient := tdengine.NewClient(cfg.Database.TDengine)
+		dailyReportSvc.SetTDengine(tdClient)
+		fmt.Printf("TDengine 过程库已接入: %s:%d db=%s\n", cfg.Database.TDengine.Host, cfg.Database.TDengine.Port, tdClient.Database())
 	}
 
 	// 初始化参数同步模块（依赖 SQL Server 数据源管理器）
@@ -168,6 +186,8 @@ func InitDependencies() *Dependencies {
 		WSHub:                wsHub,
 		RedisSubscriber:      redisSub,
 		JudgeHandler:        judgeHandler,
+		DailyReportHandler:   dailyReportHandler,
+		DailyReportScheduler: dailyReportScheduler,
 		ParamSyncScheduler:   paramSyncScheduler,
 		ParamSyncHandler:     paramSyncHandler,
 		JudgeRuleSyncScheduler: judgeRuleSyncScheduler,

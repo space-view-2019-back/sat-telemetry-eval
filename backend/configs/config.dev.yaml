@@ -29,11 +29,23 @@ database:
     max_idle_conns: 5
     conn_max_lifetime: 3600
     styles: []
+  # TDengine 过程库（历史遥测；3.x REST 走 taosAdapter:6041）
+  tdengine:
+    enabled: true
+    host: 127.0.0.1
+    port: 6041
+    database: "ht2_data"
+    username: root
+    password: "qq1234.."
+    version: "3.3.2.0"
+    max_open_conns: 20
+    max_idle_conns: 5
+    conn_max_lifetime: 3600
 
 redis:
   host: 127.0.0.1
   port: 6379
-  password: "qxsjcloud"
+  password: ""
   database: 0
   pool_size: 10
   min_idle_conns: 5

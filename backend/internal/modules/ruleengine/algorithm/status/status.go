@@ -2,6 +2,8 @@ package status
 
 import (
 	"fmt"
+	"strconv"
+	"strings"
 
 	"sat-telemetry-eval/backend/internal/modules/ruleengine/algorithm"
 )
@@ -57,12 +59,42 @@ func (c *inValuesCompiled) Execute(facts *algorithm.Facts) algorithm.EvalResult 
 		return algorithm.NoMatchResult("INPUT_NOT_FOUND", "输入参数不存在")
 	}
 	for _, target := range c.values {
-		if v.Value == target {
+		if valuesEqualLoose(v.Value, target) {
 			return algorithm.SimpleMatchResult("STATUS_IN_VALUES_MATCHED",
 				fmt.Sprintf("值 %v 命中目标列表", v.Value))
 		}
 	}
 	return algorithm.NoMatchResult("STATUS_IN_VALUES_NOT_MATCHED", "值未命中目标列表")
+}
+
+// valuesEqualLoose 状态比较：精确相等，或双方均可解析为同一浮点值（1 vs 1.0 vs "1"）
+func valuesEqualLoose(a, b interface{}) bool {
+	if a == b {
+		return true
+	}
+	fa, oka := toComparableFloat(a)
+	fb, okb := toComparableFloat(b)
+	if oka && okb {
+		return fa == fb
+	}
+	return fmt.Sprint(a) == fmt.Sprint(b)
+}
+
+func toComparableFloat(v interface{}) (float64, bool) {
+	if f, ok := algorithm.ToFloat64(algorithm.Value{Value: v}); ok {
+		return f, true
+	}
+	switch x := v.(type) {
+	case string:
+		f, err := strconv.ParseFloat(strings.TrimSpace(x), 64)
+		return f, err == nil
+	case float32:
+		return float64(x), true
+	case int32:
+		return float64(x), true
+	default:
+		return 0, false
+	}
 }
 
 func (e *inValuesExecutor) Compile(def algorithm.RuleDefinition, slots *algorithm.SlotTable) (algorithm.CompiledAlgorithm, error) {
