@@ -2,7 +2,7 @@
 server:
   name: sat-telemetry-eval
   host: 0.0.0.0
-  port: 8001
+  port: 8002
   mode: debug
 
 database:
@@ -20,9 +20,9 @@ database:
     conn_max_lifetime: 3600
   sqlserver:
     enabled: true
-    host: 10.67.206.16
-    port: 1433
-    database: HT2_GLOBAL
+    host: 10.67.237.25
+    port: 5533
+    database: HT2GLOBAL
     username: sa
     password: "pass@word1"
     max_open_conns: 30
@@ -43,9 +43,9 @@ database:
     conn_max_lifetime: 3600
 
 redis:
-  host: 127.0.0.1
-  port: 6379
-  password: ""
+  host: 10.67.237.26
+  port: 26502
+  password: "redis@sailmi"
   database: 0
   pool_size: 10
   min_idle_conns: 5
@@ -68,7 +68,7 @@ dingtalk:
   app_key: "dingdvybe7yf9crstz7c"
   app_secret: "p1EMToxBpDQ8u5DgDQKa1uvOPDQ9vnQZZsA9D9PS6ztxvdLXEl0vSrmF11vFVvHx"
   corp_id: "ding04fe3fbe9375715235c2f4657eb6378f"
-  redirect_url: "http://localhost:8001/api/auth/dingtalk/callback"
+  redirect_url: "http://localhost:8002/api/auth/dingtalk/callback"
 
 jwt:
   secret: "sat-telemetry-eval-jwt-secret-key-2026-dev"
@@ -80,9 +80,14 @@ paramsync:
   base_url: "http://10.67.206.150:8001"  # 推送路径 /api/v1/platform/data/sync 在代码中拼接
   cron_expr: "0 */2 * * *"  # 每2小时一次
   headers:  # 推送请求自定义 Header
-    Authorization: "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1aWQiOiIxMzcwMDE2ODUxODM2NTc5OTIiLCJyb2xlIjoiYWRtaW4iLCJ2ZXIiOjIsImlzcyI6InNhdC10ZWxlbWV0cnktZXZhbCIsInN1YiI6IjEzNzAwMTY4NTE4MzY1Nzk5MiIsImV4cCI6MTc4ODU3NDk2NywiaWF0IjoxNzg1OTgyOTY3fQ.ZhLgAd1wArZy1jmIPj_-aJMJ31rYHGVKF19mi1zmcQ0"  # TODO: 填写鉴权信息，如 "Bearer xxx"
+    Authorization: "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1aWQiOiIxMzcwMDE2ODUzNTE0MzAxNTIiLCJyb2xlIjoidXNlciIsInZlciI6MSwiaXNzIjoic2F0LXRlbGVtZXRyeS1ldmFsIiwic3ViIjoiMTM3MDAxNjg1MzUxNDMwMTUyIiwiZXhwIjoxNzkyNDc3MDY1LCJpYXQiOjE3ODk4ODUwNjV9.bEMmMC4q-Iupv53jEnIJQIjO_E9p4C_MDIR6Qqx_glg"  # TODO: 填写鉴权信息，如 "Bearer xxx"
 
 judgerulesync:
   enabled: true
   base_url: "http://10.67.206.150:8001"  # 判读规则发布接口 /api/v1/judge/rules/publish 在代码中拼接
+  cron_expr: "0 */2 * * *"  # 每2小时一次
+
+instructionsync:
+  enabled: true
+  base_url: "http://127.0.0.1:8001"  # 卫星指令同步接口 /api/v1/platform/satellite/instructions/sync 在代码中拼接
   cron_expr: "0 */2 * * *"  # 每2小时一次

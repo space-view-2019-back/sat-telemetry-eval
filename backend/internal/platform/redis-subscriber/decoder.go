@@ -74,7 +74,9 @@ func (d *ParamDecoder) InitStyleCodeMap(satellites []SatelliteInfo) {
 }
 
 // InitStyleCodeMapFromDB 从数据库查询并初始化 serialNum → styleCode 映射
-// 通过关联 G_SATELITE、G_BATH、G_STYLE 三表获取
+// 卫星挂载有两条路径，缺一不可（否则无批次、直挂型号的卫星拿不到 styleCode，WS 数据无法路由）：
+//  1. 正常批次：G_SATELITE.PARENT_GUID = G_BATH.BATH_GUID → G_BATH.STYLE_GUID → G_STYLE
+//  2. 直挂型号：G_SATELITE.PARENT_GUID = G_STYLE.STYLE_GUID
 func (d *ParamDecoder) InitStyleCodeMapFromDB() error {
 	d.mu.Lock()
 	defer d.mu.Unlock()
@@ -89,6 +91,13 @@ func (d *ParamDecoder) InitStyleCodeMapFromDB() error {
 		FROM G_SATELITE s
 		JOIN G_BATH b ON s.PARENT_GUID = b.BATH_GUID
 		JOIN G_STYLE st ON b.STYLE_GUID = st.STYLE_GUID
+		WHERE s.SATELITE_SERIALNUM > 0
+
+		UNION ALL
+
+		SELECT s.SATELITE_SERIALNUM, st.STYLE_CODE
+		FROM G_SATELITE s
+		JOIN G_STYLE st ON s.PARENT_GUID = st.STYLE_GUID
 		WHERE s.SATELITE_SERIALNUM > 0
 	`
 

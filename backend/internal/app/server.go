@@ -7,10 +7,10 @@ import (
 	"fmt"
 	"strconv"
 
-	redissubscriber "sat-telemetry-eval/backend/internal/platform/redis-subscriber"
 	"sat-telemetry-eval/backend/internal/platform/config"
 	"sat-telemetry-eval/backend/internal/platform/log"
 	"sat-telemetry-eval/backend/internal/platform/migrations"
+	redissubscriber "sat-telemetry-eval/backend/internal/platform/redis-subscriber"
 )
 
 func StartServer() {
@@ -38,6 +38,12 @@ func StartServer() {
 	if deps.JudgeRuleSyncScheduler != nil {
 		deps.JudgeRuleSyncScheduler.Start()
 		defer deps.JudgeRuleSyncScheduler.Stop()
+	}
+
+	// 启动卫星指令同步定时任务（每2小时一次）
+	if deps.InstructionSyncScheduler != nil {
+		deps.InstructionSyncScheduler.Start()
+		defer deps.InstructionSyncScheduler.Stop()
 	}
 
 	// 设置路由

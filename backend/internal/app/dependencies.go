@@ -7,9 +7,10 @@ import (
 	"sat-telemetry-eval/backend/internal/modules/auth"
 	"sat-telemetry-eval/backend/internal/modules/dailyreport"
 	"sat-telemetry-eval/backend/internal/modules/dingtalk_sync"
+	"sat-telemetry-eval/backend/internal/modules/instructionsync"
+	"sat-telemetry-eval/backend/internal/modules/judge"
 	"sat-telemetry-eval/backend/internal/modules/judgerulesync"
 	"sat-telemetry-eval/backend/internal/modules/messagecenter"
-	"sat-telemetry-eval/backend/internal/modules/judge"
 	"sat-telemetry-eval/backend/internal/modules/paramsync"
 	"sat-telemetry-eval/backend/internal/modules/ruleengine"
 	"sat-telemetry-eval/backend/internal/modules/satellite"
@@ -25,25 +26,27 @@ import (
 
 // Dependencies 应用依赖
 type Dependencies struct {
-	AuthHandler            *auth.Handler
-	UserHandler            *user.Handler
-	RuleEngineHandler      *ruleengine.Handler
-	DingTalkSyncHandler    *dingtalk_sync.Handler
-	Scheduler              *dingtalk_sync.Scheduler
-	SatelliteHandler       *satellite.Handler
-	SatelliteService       *satellite.Service
-	TelemetryHandler       *telemetry.Handler
-	MessageCenterHandler   *messagecenter.Handler
-	MessageCenterQueue     *messagecenter.QueueManager
-	WSHub                  *websocket.Hub
-	JudgeHandler        *judge.Handler
-	DailyReportHandler   *dailyreport.Handler
-	DailyReportScheduler *dailyreport.Scheduler
-	RedisSubscriber        *redissubscriber.Subscriber
-	ParamSyncScheduler     *paramsync.Scheduler
-	ParamSyncHandler       *paramsync.Handler
-	JudgeRuleSyncScheduler *judgerulesync.Scheduler
-	JudgeRuleSyncHandler   *judgerulesync.Handler
+	AuthHandler              *auth.Handler
+	UserHandler              *user.Handler
+	RuleEngineHandler        *ruleengine.Handler
+	DingTalkSyncHandler      *dingtalk_sync.Handler
+	Scheduler                *dingtalk_sync.Scheduler
+	SatelliteHandler         *satellite.Handler
+	SatelliteService         *satellite.Service
+	TelemetryHandler         *telemetry.Handler
+	MessageCenterHandler     *messagecenter.Handler
+	MessageCenterQueue       *messagecenter.QueueManager
+	WSHub                    *websocket.Hub
+	JudgeHandler             *judge.Handler
+	DailyReportHandler       *dailyreport.Handler
+	DailyReportScheduler     *dailyreport.Scheduler
+	RedisSubscriber          *redissubscriber.Subscriber
+	ParamSyncScheduler       *paramsync.Scheduler
+	ParamSyncHandler         *paramsync.Handler
+	JudgeRuleSyncScheduler   *judgerulesync.Scheduler
+	JudgeRuleSyncHandler     *judgerulesync.Handler
+	InstructionSyncScheduler *instructionsync.Scheduler
+	InstructionSyncHandler   *instructionsync.Handler
 	// SQL Server 数据源管理器（供需要访问 SQL Server 的业务模块使用）
 	DataSourceManager *database.DataSourceManager
 }
@@ -156,6 +159,20 @@ func InitDependencies() *Dependencies {
 		fmt.Println("警告: 判读规则同步模块未启用（SQL Server 未连接或配置 disabled）")
 	}
 
+	// 初始化卫星指令同步模块（依赖 SQL Server 数据源管理器）
+	// 鉴权复用 paramsync.headers（保持 Authorization 一致）
+	var instructionSyncScheduler *instructionsync.Scheduler
+	var instructionSyncHandler *instructionsync.Handler
+	if manager := database.GetManager(); manager != nil && cfg.InstructionSync.Enabled {
+		isRepo := instructionsync.NewRepository(manager)
+		isClient := instructionsync.NewClient(cfg.InstructionSync.BaseURL, cfg.ParamSync.Headers)
+		isService := instructionsync.NewService(isRepo, isClient)
+		instructionSyncScheduler = instructionsync.NewScheduler(isService, cfg.InstructionSync.CronExpr)
+		instructionSyncHandler = instructionsync.NewHandler(instructionSyncScheduler)
+	} else {
+		fmt.Println("警告: 卫星指令同步模块未启用（SQL Server 未连接或配置 disabled）")
+	}
+
 	// 初始化 WebSocket Hub
 	wsHub := websocket.NewHub(cfg.WebSocket)
 
@@ -173,25 +190,27 @@ func InitDependencies() *Dependencies {
 	}
 
 	return &Dependencies{
-		AuthHandler:          authHandler,
-		UserHandler:          userHandler,
-		RuleEngineHandler:    ruleEngineHandler,
-		DingTalkSyncHandler:  dingTalkSyncHandler,
-		Scheduler:            dingTalkSyncScheduler,
-		SatelliteHandler:     satHandler,
-		SatelliteService:     satService,
-		TelemetryHandler:     telHandler,
-		MessageCenterHandler: messageCenterHandler,
-		MessageCenterQueue:   messageCenterQueue,
-		WSHub:                wsHub,
-		RedisSubscriber:      redisSub,
-		JudgeHandler:        judgeHandler,
-		DailyReportHandler:   dailyReportHandler,
-		DailyReportScheduler: dailyReportScheduler,
-		ParamSyncScheduler:   paramSyncScheduler,
-		ParamSyncHandler:     paramSyncHandler,
-		JudgeRuleSyncScheduler: judgeRuleSyncScheduler,
-		JudgeRuleSyncHandler:   judgeRuleSyncHandler,
-		DataSourceManager:    database.GetManager(),
+		AuthHandler:              authHandler,
+		UserHandler:              userHandler,
+		RuleEngineHandler:        ruleEngineHandler,
+		DingTalkSyncHandler:      dingTalkSyncHandler,
+		Scheduler:                dingTalkSyncScheduler,
+		SatelliteHandler:         satHandler,
+		SatelliteService:         satService,
+		TelemetryHandler:         telHandler,
+		MessageCenterHandler:     messageCenterHandler,
+		MessageCenterQueue:       messageCenterQueue,
+		WSHub:                    wsHub,
+		RedisSubscriber:          redisSub,
+		JudgeHandler:             judgeHandler,
+		DailyReportHandler:       dailyReportHandler,
+		DailyReportScheduler:     dailyReportScheduler,
+		ParamSyncScheduler:       paramSyncScheduler,
+		ParamSyncHandler:         paramSyncHandler,
+		JudgeRuleSyncScheduler:   judgeRuleSyncScheduler,
+		JudgeRuleSyncHandler:     judgeRuleSyncHandler,
+		InstructionSyncScheduler: instructionSyncScheduler,
+		InstructionSyncHandler:   instructionSyncHandler,
+		DataSourceManager:        database.GetManager(),
 	}
 }

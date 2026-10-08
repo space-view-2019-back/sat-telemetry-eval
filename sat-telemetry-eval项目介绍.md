@@ -153,7 +153,7 @@ export APP_ENV=dev  # 可选: dev / test / prod
 go run cmd/main.go
 ```
 
-后端默认运行在 `http://localhost:8001`。
+后端默认运行在 `http://localhost:8002`。
 
 ### 前端启动
 
@@ -167,7 +167,7 @@ npm install
 npm run dev
 ```
 
-前端默认运行在 `http://localhost:8000`，API 请求自动代理到后端 8001 端口。
+前端默认运行在 `http://localhost:8000`，API 请求自动代理到后端 8002 端口。
 
 ### 遥测分析服务启动（telemetry-analysis-service）
 

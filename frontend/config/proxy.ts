@@ -3,7 +3,7 @@
 export default {
   dev: {
     '/api': {
-      target: 'http://localhost:8001',
+      target: 'http://localhost:8002',
       changeOrigin: true,
     },
   },

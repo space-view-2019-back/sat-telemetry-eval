@@ -2,7 +2,7 @@
 server:
   name: sat-telemetry-eval
   host: 0.0.0.0
-  port: 8001
+  port: 8002
   mode: test
 
 database:
@@ -67,7 +67,7 @@ dingtalk:
   app_key: "dingdvybe7yf9crstz7c"
   app_secret: "p1EMToxBpDQ8u5DgDQKa1uvOPDQ9vnQZZsA9D9PS6ztxvdLXEl0vSrmF11vFVvHx"
   corp_id: "ding04fe3fbe9375715235c2f4657eb6378f"
-  redirect_url: "http://localhost:8001/api/auth/dingtalk/callback"
+  redirect_url: "http://localhost:8002/api/auth/dingtalk/callback"
 
 paramsync:
   enabled: true
@@ -75,3 +75,8 @@ paramsync:
   cron_expr: "0 */2 * * *"
   headers:  # 推送请求自定义 Header
     Authorization: ""  # TODO: 填写鉴权信息，如 "Bearer xxx"
+
+instructionsync:
+  enabled: false  # 使用环境变量或按需启用
+  base_url: ""  # 卫星指令同步接口所在服务地址
+  cron_expr: "0 */2 * * *"  # 每2小时一次

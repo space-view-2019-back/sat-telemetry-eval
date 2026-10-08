@@ -1,6 +1,6 @@
 // ws-test: WebSocket 订阅测试客户端
 // 用法: go run ./cmd/ws-test [wsURL] [type] [params]
-// 示例: go run ./cmd/ws-test ws://localhost:8001/socket/ait-info 2 1245707_JA
+// 示例: go run ./cmd/ws-test ws://localhost:8002/socket/ait-info 2 1245707_JA
 package main
 
 import (
@@ -15,7 +15,7 @@ import (
 )
 
 func main() {
-	wsURL := "ws://localhost:8001/socket/ait-info"
+	wsURL := "ws://localhost:8002/socket/ait-info"
 	msgType := 2
 	params := "1245707_JA"
 

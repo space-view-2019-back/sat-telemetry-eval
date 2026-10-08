@@ -25,7 +25,7 @@ type serverMsg struct {
 }
 
 func main() {
-	url := flag.String("url", "ws://localhost:8001/socket/ait-info", "WebSocket URL")
+	url := flag.String("url", "ws://localhost:8002/socket/ait-info", "WebSocket URL")
 	timeout := flag.Duration("timeout", 30*time.Second, "监听时长")
 	params := flag.String("params", "1245707_AD,1245707_AS,1245708_AD,1245708_AS,1245709_AD,1245709_AS", "订阅参数")
 	msgType := flag.Int("type", 21, "订阅的 WS 消息类型 (2=实时, 21=延时)")

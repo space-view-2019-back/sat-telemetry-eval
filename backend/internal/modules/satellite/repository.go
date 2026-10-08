@@ -68,6 +68,7 @@ func (r *Repository) QueryBathsByStyleID(styleID int64) ([]Bath, error) {
 }
 
 // QuerySatellitesByParentID 根据父级ID查询卫星
+// parentID 可以是 G_BATH.BATH_GUID（正常批次），也可以是 G_STYLE.STYLE_GUID（型号下无批次时直挂）
 func (r *Repository) QuerySatellitesByParentID(parentID int64) ([]Satellite, error) {
 	query := `SELECT SATELITE_GUID, PARENT_GUID, SATELITE_NAME, SATELITE_CODE,
 		SATELITE_SERIALNUM, SATELITE_DB_NAME

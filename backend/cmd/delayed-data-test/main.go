@@ -22,7 +22,7 @@ import (
 )
 
 const (
-	wsURL     = "ws://localhost:8001/api/socket/ait-info"
+	wsURL     = "ws://localhost:8002/api/socket/ait-info"
 	redisAddr = "127.0.0.1:6379"
 	pkgID     = "1245707_JA"
 	delayChan = "MTP:TM:TM_PARAM:1245707:ALL:49" // 延时 Redis channel

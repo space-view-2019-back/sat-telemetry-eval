@@ -161,7 +161,11 @@ func (r *Repository) QueryPkgs(styleCode string) ([]Pkg, error) {
 }
 
 // QuerySatelliteDBName 查询卫星数据库名称、样式编码和序列号（主数据源）
-// 通过关联 G_SATELITE、G_BATH、G_STYLE 三表获取
+// 卫星挂载有两条路径（与 paramsync / instructionsync 口径一致）：
+//  1. 正常批次：G_SATELITE.PARENT_GUID = G_BATH.BATH_GUID，再经 G_BATH.STYLE_GUID 关联 G_STYLE
+//  2. 直挂型号：G_SATELITE.PARENT_GUID = G_STYLE.STYLE_GUID（型号下没有批次时）
+//
+// 只写 JOIN G_BATH 会把第 2 类卫星整行丢掉，从而误报"卫星不存在"。
 func (r *Repository) QuerySatelliteDBName(satID int64) (dbName string, styleCode string, serialNum int64, err error) {
 	db, err := r.manager.GetPrimary()
 	if err != nil {
@@ -172,14 +176,34 @@ func (r *Repository) QuerySatelliteDBName(satID int64) (dbName string, styleCode
 		FROM G_SATELITE s
 		JOIN G_BATH b ON s.PARENT_GUID = b.BATH_GUID
 		JOIN G_STYLE st ON b.STYLE_GUID = st.STYLE_GUID
-		WHERE s.SATELITE_SERIALNUM = @p1`
+		WHERE s.SATELITE_SERIALNUM = @p1
 
-	err = db.QueryRow(query, satID).Scan(&dbName, &styleCode, &serialNum)
+		UNION ALL
+
+		SELECT s.SATELITE_DB_NAME, st.STYLE_CODE, s.SATELITE_SERIALNUM
+		FROM G_SATELITE s
+		JOIN G_STYLE st ON s.PARENT_GUID = st.STYLE_GUID
+		WHERE s.SATELITE_SERIALNUM = @p2`
+
+	err = db.QueryRow(query, satID, satID).Scan(&dbName, &styleCode, &serialNum)
 	if err != nil {
 		if err == sql.ErrNoRows {
-			return "", "", 0, fmt.Errorf("卫星不存在: %d", satID)
+			return "", "", 0, r.diagnoseMissingSatellite(db, satID)
 		}
 		return "", "", 0, fmt.Errorf("查询卫星信息失败(satID=%d): %w", satID, err)
 	}
 	return dbName, styleCode, serialNum, nil
+}
+
+// diagnoseMissingSatellite 在两条挂载路径都未命中时进一步区分原因
+// 避免把"卫星存在但父级关联缺失"笼统报成"卫星不存在"，误导排查方向
+func (r *Repository) diagnoseMissingSatellite(db *sql.DB, satID int64) error {
+	var exists int
+	if err := db.QueryRow(`SELECT COUNT(*) FROM G_SATELITE WHERE SATELITE_SERIALNUM = @p1`, satID).Scan(&exists); err != nil {
+		return fmt.Errorf("查询卫星信息失败(satID=%d): %w", satID, err)
+	}
+	if exists == 0 {
+		return fmt.Errorf("卫星不存在: %d", satID)
+	}
+	return fmt.Errorf("卫星存在但父级关联缺失(satID=%d): PARENT_GUID 既不是 G_BATH.BATH_GUID 也不是 G_STYLE.STYLE_GUID", satID)
 }
