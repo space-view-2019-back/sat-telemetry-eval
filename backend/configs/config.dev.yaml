@@ -76,18 +76,18 @@ jwt:
   issuer: "sat-telemetry-eval"
 
 paramsync:
-  enabled: true
+  enabled: false
   base_url: "http://10.67.206.150:8001"  # 推送路径 /api/v1/platform/data/sync 在代码中拼接
   cron_expr: "0 */2 * * *"  # 每2小时一次
   headers:  # 推送请求自定义 Header
     Authorization: "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1aWQiOiIxMzcwMDE2ODUzNTE0MzAxNTIiLCJyb2xlIjoidXNlciIsInZlciI6MSwiaXNzIjoic2F0LXRlbGVtZXRyeS1ldmFsIiwic3ViIjoiMTM3MDAxNjg1MzUxNDMwMTUyIiwiZXhwIjoxNzkyNDc3MDY1LCJpYXQiOjE3ODk4ODUwNjV9.bEMmMC4q-Iupv53jEnIJQIjO_E9p4C_MDIR6Qqx_glg"  # TODO: 填写鉴权信息，如 "Bearer xxx"
 
 judgerulesync:
-  enabled: true
+  enabled: false
   base_url: "http://10.67.206.150:8001"  # 判读规则发布接口 /api/v1/judge/rules/publish 在代码中拼接
   cron_expr: "0 */2 * * *"  # 每2小时一次
 
 instructionsync:
-  enabled: true
+  enabled: false
   base_url: "http://127.0.0.1:8001"  # 卫星指令同步接口 /api/v1/platform/satellite/instructions/sync 在代码中拼接
   cron_expr: "0 */2 * * *"  # 每2小时一次
