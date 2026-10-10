@@ -20,6 +20,7 @@ import (
 	"sat-telemetry-eval/backend/internal/platform/database"
 	"sat-telemetry-eval/backend/internal/platform/redis"
 	redissubscriber "sat-telemetry-eval/backend/internal/platform/redis-subscriber"
+	"sat-telemetry-eval/backend/internal/platform/remotepush"
 	"sat-telemetry-eval/backend/internal/platform/tdengine"
 	"sat-telemetry-eval/backend/internal/platform/websocket"
 )
@@ -41,6 +42,7 @@ type Dependencies struct {
 	DailyReportHandler       *dailyreport.Handler
 	DailyReportScheduler     *dailyreport.Scheduler
 	RedisSubscriber          *redissubscriber.Subscriber
+	TelemetryPusher          *remotepush.Pusher
 	ParamSyncScheduler       *paramsync.Scheduler
 	ParamSyncHandler         *paramsync.Handler
 	JudgeRuleSyncScheduler   *judgerulesync.Scheduler
@@ -179,6 +181,24 @@ func InitDependencies() *Dependencies {
 	// 初始化 Redis 订阅器
 	redisSub := redissubscriber.NewSubscriber(redis.RedisClient, wsHub)
 
+	// 初始化遥测数据远程推送器（统一入口：把 Redis 订阅到的帧/包/参数异步批量写入远程平台）
+	var telemetryPusher *remotepush.Pusher
+	if cfg.TelemetryPush.Enabled {
+		telemetryPusher = remotepush.NewPusher(remotepush.Config{
+			BaseURL:       cfg.TelemetryPush.BaseURL,
+			FramePath:     cfg.TelemetryPush.FramePath,
+			PackagePath:   cfg.TelemetryPush.PackagePath,
+			ParamPath:     cfg.TelemetryPush.ParamPath,
+			BatchSize:     cfg.TelemetryPush.BatchSize,
+			FlushInterval: cfg.TelemetryPush.FlushInterval,
+			Timeout:       cfg.TelemetryPush.Timeout,
+			Headers:       cfg.TelemetryPush.Headers,
+		})
+		fmt.Printf("遥测远程推送已启用: base_url=%s\n", cfg.TelemetryPush.BaseURL)
+	} else {
+		fmt.Println("遥测远程推送未启用（telemetrypush.enabled=false）")
+	}
+
 	// 初始化消息中心模块
 	messageCenterRepo := messagecenter.NewRepository(database.DB)
 	var messageCenterQueue *messagecenter.QueueManager
@@ -202,6 +222,7 @@ func InitDependencies() *Dependencies {
 		MessageCenterQueue:       messageCenterQueue,
 		WSHub:                    wsHub,
 		RedisSubscriber:          redisSub,
+		TelemetryPusher:          telemetryPusher,
 		JudgeHandler:             judgeHandler,
 		DailyReportHandler:       dailyReportHandler,
 		DailyReportScheduler:     dailyReportScheduler,

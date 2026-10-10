@@ -8,7 +8,7 @@ import "database/sql"
 type SatelliteStyleInfo struct {
 	SatGUID   int64  // G_SATELITE.SATELITE_GUID（B_USU_JUDGE/B_NOCMD_JUDGE.PARENT_GUID 的过滤键）
 	SatName   string // G_SATELITE.SATELITE_NAME
-	SatCode   string // G_SATELITE.SATELITE_SERIALNUM（转字符串，用于 satelliteCode）
+	SatCode   string // G_SATELITE.SATELITE_CODE（卫星编码，用于 satelliteCode）
 	StyleCode string // G_STYLE.STYLE_CODE（子库路由键）
 }
 

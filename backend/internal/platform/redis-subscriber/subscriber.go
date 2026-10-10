@@ -8,6 +8,7 @@ import (
 
 	"github.com/go-redis/redis/v8"
 	"sat-telemetry-eval/backend/internal/platform/database"
+	"sat-telemetry-eval/backend/internal/platform/remotepush"
 	ws "sat-telemetry-eval/backend/internal/platform/websocket"
 )
 
@@ -28,6 +29,7 @@ type Subscriber struct {
 	client  *redis.Client
 	hub     *ws.Hub
 	handler *Handler
+	pusher  *remotepush.Pusher
 	ctx     context.Context
 }
 
@@ -60,6 +62,23 @@ func (s *Subscriber) InitParamDecoder(manager *database.DataSourceManager) error
 	s.handler.SetParamDecoder(pd)
 	log.Printf("[Redis] ParamDecoder 已初始化")
 	return nil
+}
+
+// SetRemotePush 挂载遥测数据远程推送入口
+// pusher 为统一推送入口，satellites 提供 序列号 → 卫星编码 映射（用于填充目标接口 satelliteCode）
+func (s *Subscriber) SetRemotePush(pusher *remotepush.Pusher, satellites []SatelliteInfo) {
+	if pusher == nil {
+		return
+	}
+	codes := make(map[string]string, len(satellites))
+	for _, sat := range satellites {
+		if sat.SerialNum > 0 && sat.Code != "" {
+			codes[fmt.Sprintf("%d", sat.SerialNum)] = sat.Code
+		}
+	}
+	pusher.SetSatelliteCodes(codes)
+	s.pusher = pusher
+	log.Printf("[Redis] 遥测远程推送已挂载，卫星编码映射 %d 条", len(codes))
 }
 
 // SubscribeAll 订阅指定卫星的所有遥测通道
@@ -109,6 +128,11 @@ func (s *Subscriber) receiveMessages(pubsub *redis.PubSub) {
 // handleMessage 根据 channel 前缀分发消息
 func (s *Subscriber) handleMessage(channel, payload string) {
 	log.Printf("[Redis] 收到消息: channel=%s, payload长度=%d", channel, len(payload))
+
+	// 统一入口：解析并异步推送到远程平台（不阻塞后续 WebSocket 广播）
+	if s.pusher != nil {
+		s.pusher.Submit(channel, payload)
+	}
 
 	switch {
 	case strings.Contains(channel, "FRAME_JUMP_ALERT"):

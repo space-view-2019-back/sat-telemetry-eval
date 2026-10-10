@@ -24,6 +24,7 @@ type Config struct {
 	ParamSync       ParamSyncConfig       `yaml:"paramsync"`
 	JudgeRuleSync   JudgeRuleSyncConfig   `yaml:"judgerulesync"`
 	InstructionSync InstructionSyncConfig `yaml:"instructionsync"`
+	TelemetryPush   TelemetryPushConfig   `yaml:"telemetrypush"`
 }
 
 // ServerConfig 服务器配置
@@ -154,6 +155,20 @@ type InstructionSyncConfig struct {
 	Enabled  bool   `yaml:"enabled"`
 	BaseURL  string `yaml:"base_url"`  // 远程服务地址（/api/v1/platform/satellite/instructions/sync 所在服务）
 	CronExpr string `yaml:"cron_expr"` // 定时表达式，默认 "0 */2 * * *"（每2小时）
+}
+
+// TelemetryPushConfig 遥测数据远程推送配置
+// 将 Redis 订阅到的遥测帧/包/参数批量写入远程平台的三个 batch 接口
+type TelemetryPushConfig struct {
+	Enabled       bool              `yaml:"enabled"`
+	BaseURL       string            `yaml:"base_url"`       // 远程服务基础地址，默认 http://127.0.0.1:8001
+	FramePath     string            `yaml:"frame_path"`     // 帧批量写入路径，默认 /api/v1/platform/telemetry/frame/batch
+	PackagePath   string            `yaml:"package_path"`   // 包批量写入路径，默认 /api/v1/platform/telemetry/package/batch
+	ParamPath     string            `yaml:"param_path"`     // 参数批量写入路径，默认 /api/v1/platform/telemetry/param/batch
+	BatchSize     int               `yaml:"batch_size"`     // 攒批条数阈值，默认 100
+	FlushInterval int               `yaml:"flush_interval"` // 攒批间隔（秒），默认 1
+	Timeout       int               `yaml:"timeout"`        // 请求超时（秒），默认 10
+	Headers       map[string]string `yaml:"headers"`        // 自定义请求头（如 Authorization）
 }
 
 // JWTConfig JWT配置

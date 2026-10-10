@@ -86,7 +86,9 @@ func (r *Repository) QuerySatellites(serialNums []int64) ([]SatelliteSourceInfo,
 }
 
 // QueryCommands 查指定挂载键下的全部指令（B_COMMAND ⋈ B_CMD_CLASS）
-// mountGUIDs 为卫星 GUID / 批次 GUID，命中任一即属于该卫星
+// mountGUIDs 为卫星 GUID / 批次 GUID，命中任一即属于该卫星；
+// 返回行携带 PARENT_GUID，供调用方按卫星的挂载键在内存归组。
+// 单个 styleCode 内的所有卫星挂载键一次性传入即可，避免逐卫星 N+1 查询。
 func (r *Repository) QueryCommands(styleCode string, mountGUIDs []int64) ([]CommandRow, error) {
 	if len(mountGUIDs) == 0 {
 		return nil, nil
@@ -100,7 +102,7 @@ func (r *Repository) QueryCommands(styleCode string, mountGUIDs []int64) ([]Comm
 
 	result, err := r.manager.Execute(styleCode, func(db *sql.DB) (any, error) {
 		query := fmt.Sprintf(`
-			SELECT ISNULL(cc.CMD_CLASS_NAME, ''), ISNULL(cc.CMD_CLASS_OTHERNAME, ''),
+			SELECT c.PARENT_GUID, ISNULL(cc.CMD_CLASS_NAME, ''), ISNULL(cc.CMD_CLASS_OTHERNAME, ''),
 			       ISNULL(c.CMD_CODE, ''), ISNULL(c.CMD_NAME, '')
 			FROM B_COMMAND c
 			INNER JOIN B_CMD_CLASS cc ON c.CMD_CLASS_GUID = cc.CMD_CLASS_GUID
@@ -116,7 +118,7 @@ func (r *Repository) QueryCommands(styleCode string, mountGUIDs []int64) ([]Comm
 		var list []CommandRow
 		for rows.Next() {
 			var row CommandRow
-			if err := rows.Scan(&row.GroupCode, &row.GroupName, &row.CmdCode, &row.CmdName); err != nil {
+			if err := rows.Scan(&row.ParentGUID, &row.GroupCode, &row.GroupName, &row.CmdCode, &row.CmdName); err != nil {
 				return nil, fmt.Errorf("扫描B_COMMAND失败: %w", err)
 			}
 			list = append(list, row)

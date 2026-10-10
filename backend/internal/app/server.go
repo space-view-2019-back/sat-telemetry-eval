@@ -52,6 +52,12 @@ func StartServer() {
 	// 启动 WebSocket Hub
 	go deps.WSHub.Run()
 
+	// 启动遥测数据远程推送（异步攒批写入远程平台）
+	if deps.TelemetryPusher != nil {
+		deps.TelemetryPusher.Start()
+		defer deps.TelemetryPusher.Stop()
+	}
+
 	// 启动 Redis 订阅（订阅所有卫星的遥测通道）
 	startRedisSubscription(deps)
 
@@ -115,6 +121,7 @@ func startRedisSubscription(deps *Dependencies) {
 			satInfos = append(satInfos, redissubscriber.SatelliteInfo{
 				GUID:      sat.ID,
 				SerialNum: sat.SerialNum,
+				Code:      sat.Code,
 			})
 		}
 		deps.RedisSubscriber.InitFrameCache(deps.DataSourceManager, satInfos)
@@ -123,6 +130,11 @@ func startRedisSubscription(deps *Dependencies) {
 		if err := deps.RedisSubscriber.InitParamDecoder(deps.DataSourceManager); err != nil {
 			log.Error("参数解码器初始化失败: %v", err)
 			// 继续运行，参数解码失败不影响其他功能
+		}
+
+		// 挂载遥测数据远程推送（帧/包/参数 → 远程批量写入接口）
+		if deps.TelemetryPusher != nil {
+			deps.RedisSubscriber.SetRemotePush(deps.TelemetryPusher, satInfos)
 		}
 	}
 

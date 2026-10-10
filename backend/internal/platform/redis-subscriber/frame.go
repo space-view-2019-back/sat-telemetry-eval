@@ -83,6 +83,7 @@ type SatelliteInfo struct {
 	GUID      int64
 	SerialNum int64
 	StyleCode string // 样式编码（用于参数解码）
+	Code      string // 卫星编码 SATELITE_CODE（用于远程推送的 satelliteCode 字段）
 }
 
 // loadCodec 加载帧序号位置编码（对应 Java BCodecServiceImpl.initFrameByteOffset）

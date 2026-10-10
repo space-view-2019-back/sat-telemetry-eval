@@ -51,8 +51,30 @@ func (s *Service) SyncAll(serialNums []int64) (*SyncStats, error) {
 		return stats, nil
 	}
 
-	// 按 styleCode 分组，保证同型号只路由一个子库连接
+	// 按 styleCode 分组，保证同型号只路由一个子库连接；
+	// 同型号内一次性批量查询所有卫星的指令（消除逐卫星 N+1 查询），再在内存按挂载键归组
 	for styleCode, satGroup := range groupByStyleCode(satellites) {
+		// 收集组内所有卫星的挂载键（卫星 GUID / 批次 GUID）并去重，一次查回该型号全部指令
+		mountSet := make(map[int64]struct{}, len(satGroup)*2)
+		for _, sat := range satGroup {
+			mountSet[sat.SatGUID] = struct{}{}
+			if sat.BathGUID > 0 && sat.BathGUID != sat.SatGUID {
+				mountSet[sat.BathGUID] = struct{}{}
+			}
+		}
+		allMounts := make([]int64, 0, len(mountSet))
+		for g := range mountSet {
+			allMounts = append(allMounts, g)
+		}
+
+		allRows, err := s.repo.QueryCommands(styleCode, allMounts)
+		if err != nil {
+			// 同一子库同一条语句，失败即该型号下全部卫星都取不到数据
+			log.Error("[InstructionSync] 批量查询指令失败 styleCode=%s mounts=%d: %v", styleCode, len(allMounts), err)
+			stats.Failed += len(satGroup)
+			continue
+		}
+
 		for _, sat := range satGroup {
 			// 平台按 (source, satelliteCode) 定位卫星，缺少可用编码时无法同步
 			if sat.SatCode == "" {
@@ -67,18 +89,13 @@ func (s *Service) SyncAll(serialNums []int64) (*SyncStats, error) {
 				continue
 			}
 
-			// 指令可能挂在卫星上，也可能挂在卫星所属批次上
+			// 指令可能挂在卫星上，也可能挂在卫星所属批次上：
+			// 用本卫星的挂载键从批量结果中筛出，等价于原来的 WHERE PARENT_GUID IN (mounts)
 			mounts := []int64{sat.SatGUID}
 			if sat.BathGUID > 0 && sat.BathGUID != sat.SatGUID {
 				mounts = append(mounts, sat.BathGUID)
 			}
-
-			rows, err := s.repo.QueryCommands(styleCode, mounts)
-			if err != nil {
-				log.Error("[InstructionSync] 查询指令失败 styleCode=%s satCode=%s: %v", styleCode, sat.SatCode, err)
-				stats.Failed++
-				continue
-			}
+			rows := filterCommandsByMount(allRows, mounts)
 
 			insGroups := buildInsGroups(rows)
 			if len(insGroups) == 0 {
@@ -121,6 +138,26 @@ func groupByStyleCode(satellites []SatelliteSourceInfo) map[string][]SatelliteSo
 		groups[sat.StyleCode] = append(groups[sat.StyleCode], sat)
 	}
 	return groups
+}
+
+// filterCommandsByMount 从批量查询结果中筛出挂在指定挂载键（卫星 GUID / 批次 GUID）下的指令行。
+// 保持原查询顺序（ORDER BY CMD_CLASS_NAME, CMD_CODE 的子序列），
+// 与原先"逐卫星单独查询 WHERE PARENT_GUID IN (mounts)"的结果完全一致。
+func filterCommandsByMount(rows []CommandRow, mounts []int64) []CommandRow {
+	if len(rows) == 0 || len(mounts) == 0 {
+		return nil
+	}
+	want := make(map[int64]struct{}, len(mounts))
+	for _, g := range mounts {
+		want[g] = struct{}{}
+	}
+	out := make([]CommandRow, 0, len(rows))
+	for _, row := range rows {
+		if _, ok := want[row.ParentGUID]; ok {
+			out = append(out, row)
+		}
+	}
+	return out
 }
 
 // buildInsGroups 把指令行按指令分类（B_CMD_CLASS）归类成 insGroups

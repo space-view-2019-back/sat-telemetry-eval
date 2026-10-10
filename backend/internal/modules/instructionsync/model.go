@@ -15,10 +15,11 @@ type SatelliteSourceInfo struct {
 
 // CommandRow B_COMMAND ⋈ B_CMD_CLASS 查询结果（指令 + 所属指令分类）
 type CommandRow struct {
-	GroupCode string // B_CMD_CLASS.CMD_CLASS_NAME（指令组业务编码）
-	GroupName string // B_CMD_CLASS.CMD_CLASS_OTHERNAME（指令组名称）
-	CmdCode   string // B_COMMAND.CMD_CODE
-	CmdName   string // B_COMMAND.CMD_NAME
+	ParentGUID int64  // B_COMMAND.PARENT_GUID（卫星 GUID 或批次 GUID，用于归组到具体卫星）
+	GroupCode  string // B_CMD_CLASS.CMD_CLASS_NAME（指令组业务编码）
+	GroupName  string // B_CMD_CLASS.CMD_CLASS_OTHERNAME（指令组名称）
+	CmdCode    string // B_COMMAND.CMD_CODE
+	CmdName    string // B_COMMAND.CMD_NAME
 }
 
 // ===== 推送 JSON 结构 =====

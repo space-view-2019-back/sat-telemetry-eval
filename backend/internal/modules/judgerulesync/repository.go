@@ -52,8 +52,10 @@ func (r *Repository) QuerySatelliteStyles(serialNums []int64) ([]SatelliteStyleI
 		args = append(args, args...)
 	}
 
+	// satelliteCode 取 SATELITE_CODE（平台 b_satellite.satellite_code 的口径），
+	// 不用 SATELITE_SERIALNUM：两者都会出现在平台侧，但 b_satellite 现存数据是 SATELITE_CODE。
 	query := fmt.Sprintf(`
-		SELECT s.SATELITE_GUID, s.SATELITE_NAME, CONVERT(VARCHAR, s.SATELITE_SERIALNUM), st.STYLE_CODE
+		SELECT s.SATELITE_GUID, s.SATELITE_NAME, ISNULL(LTRIM(RTRIM(s.SATELITE_CODE)), ''), st.STYLE_CODE
 		FROM G_SATELITE s
 		INNER JOIN G_BATH b ON s.PARENT_GUID = b.BATH_GUID
 		INNER JOIN G_STYLE st ON b.STYLE_GUID = st.STYLE_GUID
@@ -61,7 +63,7 @@ func (r *Repository) QuerySatelliteStyles(serialNums []int64) ([]SatelliteStyleI
 
 		UNION ALL
 
-		SELECT s.SATELITE_GUID, s.SATELITE_NAME, CONVERT(VARCHAR, s.SATELITE_SERIALNUM), st.STYLE_CODE
+		SELECT s.SATELITE_GUID, s.SATELITE_NAME, ISNULL(LTRIM(RTRIM(s.SATELITE_CODE)), ''), st.STYLE_CODE
 		FROM G_SATELITE s
 		INNER JOIN G_STYLE st ON s.PARENT_GUID = st.STYLE_GUID
 		WHERE %s

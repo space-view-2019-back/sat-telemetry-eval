@@ -80,3 +80,12 @@ instructionsync:
   enabled: false  # 使用环境变量或按需启用
   base_url: ""  # 卫星指令同步接口所在服务地址
   cron_expr: "0 */2 * * *"  # 每2小时一次
+
+# 遥测数据远程推送：监听 Redis 订阅到的遥测帧/包/参数，异步批量写入远程平台
+telemetrypush:
+  enabled: false  # 使用环境变量或按需启用
+  base_url: "http://127.0.0.1:8001"  # 远程服务基础地址；路径默认 /api/v1/platform/telemetry/{frame|package|param}/batch
+  batch_size: 100  # 攒批条数阈值
+  flush_interval: 1  # 攒批间隔（秒）
+  timeout: 10  # 请求超时（秒）
+  headers: {}  # 自定义请求头，如需鉴权可填 Authorization

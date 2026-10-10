@@ -73,3 +73,67 @@ func TestTruncateRunes(t *testing.T) {
 		t.Fatalf("truncateRunes 不应改动短字符串: %q", got)
 	}
 }
+
+// TestFilterCommandsByMount 校验批量查询结果按挂载键归组与"逐卫星单独查询"等价：
+//   - 指令可能挂卫星 GUID，也可能挂批次 GUID（同批次多卫星共享，需一对多）
+//   - 保持原查询顺序（子序列），不引入/丢失任何行
+func TestFilterCommandsByMount(t *testing.T) {
+	const (
+		sat1 = int64(100)
+		sat2 = int64(200)
+		bath = int64(300) // sat1、sat2 共享的批次
+		other = int64(400)
+	)
+	// 模拟一次批量查询（已按 CMD_CLASS_NAME, CMD_CODE 排序）返回的全量行
+	all := []CommandRow{
+		{ParentGUID: sat1, GroupCode: "A", CmdCode: "A1"},
+		{ParentGUID: bath, GroupCode: "B", CmdCode: "B1"},
+		{ParentGUID: sat2, GroupCode: "C", CmdCode: "C1"},
+		{ParentGUID: other, GroupCode: "D", CmdCode: "D1"},
+		{ParentGUID: bath, GroupCode: "E", CmdCode: "E1"},
+		{ParentGUID: sat1, GroupCode: "F", CmdCode: "F1"},
+	}
+
+	// sat1 的挂载键：[sat1, bath] → 命中 A1、B1、E1、F1，顺序与全量一致，且不含 sat2/other
+	got1 := filterCommandsByMount(all, []int64{sat1, bath})
+	want1 := []string{"A1", "B1", "E1", "F1"}
+	if codes := cmdCodes(got1); !equalStrings(codes, want1) {
+		t.Fatalf("sat1 归组结果=%v, want %v", codes, want1)
+	}
+
+	// sat2 的挂载键：[sat2, bath] → 命中 C1、B1、E1：批次指令需对两颗卫星都可见（一对多）
+	got2 := filterCommandsByMount(all, []int64{sat2, bath})
+	want2 := []string{"B1", "C1", "E1"}
+	if codes := cmdCodes(got2); !equalStrings(codes, want2) {
+		t.Fatalf("sat2 归组结果=%v, want %v", codes, want2)
+	}
+
+	// 边界：无挂载键 → 空
+	if got := filterCommandsByMount(all, nil); got != nil {
+		t.Fatalf("空挂载键应返回 nil，实际 %+v", got)
+	}
+	// 边界：空结果集
+	if got := filterCommandsByMount(nil, []int64{sat1}); got != nil {
+		t.Fatalf("空结果集应返回 nil，实际 %+v", got)
+	}
+}
+
+func cmdCodes(rows []CommandRow) []string {
+	codes := make([]string, 0, len(rows))
+	for _, r := range rows {
+		codes = append(codes, r.CmdCode)
+	}
+	return codes
+}
+
+func equalStrings(a, b []string) bool {
+	if len(a) != len(b) {
+		return false
+	}
+	for i := range a {
+		if a[i] != b[i] {
+			return false
+		}
+	}
+	return true
+}
