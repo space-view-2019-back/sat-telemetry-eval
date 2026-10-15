@@ -74,12 +74,17 @@ jwt:
   expiration: 86400  # 24小时
   issuer: "sat-telemetry-eval"
 
+# 远程平台（sat-telemetry-center）公共接入配置：
+# paramsync / judgerulesync / instructionsync / telemetrypush 四个推送模块共用这里的 headers，
+# 鉴权统一使用同一个 token
+sat-telemetry-center:
+  headers:
+    Authorization: "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1aWQiOiIxMzcwMDE2ODUzNTE0MzAxNTIiLCJyb2xlIjoidXNlciIsInZlciI6MSwiaXNzIjoic2F0LXRlbGVtZXRyeS1ldmFsIiwic3ViIjoiMTM3MDAxNjg1MzUxNDMwMTUyIiwiZXhwIjoxNzkyNDc3MDY1LCJpYXQiOjE3ODk4ODUwNjV9.bEMmMC4q-Iupv53jEnIJQIjO_E9p4C_MDIR6Qqx_glg"  # TODO: 换成长期有效的服务 token（当前 exp: 2026-10-20）
+
 paramsync:
   enabled: true
   base_url: "http://TODO:PORT"  # TODO: 远程服务地址，同事确认后替换
   cron_expr: "0 */2 * * *"  # 每2小时一次
-  headers:  # 推送请求自定义 Header
-    Authorization: ""  # TODO: 填写鉴权信息，如 "Bearer xxx"
 
 judgerulesync:
   enabled: true
@@ -98,4 +103,4 @@ telemetrypush:
   batch_size: 100  # 攒批条数阈值
   flush_interval: 1  # 攒批间隔（秒）
   timeout: 10  # 请求超时（秒）
-  headers: {}  # 自定义请求头，如需鉴权可填 Authorization
+  # 鉴权头统一取 sat-telemetry-center.headers

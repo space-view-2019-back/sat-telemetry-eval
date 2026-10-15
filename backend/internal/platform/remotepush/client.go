@@ -32,10 +32,14 @@ func newHTTPClient(baseURL string, headers map[string]string, timeout time.Durat
 func (c *httpClient) postJSON(path string, items interface{}, kind string, count int) error {
 	url := c.baseURL + path
 
-	body, err := json.Marshal(items)
+	// 目标接口请求体为对象：{"dataList": [...]}
+	body, err := json.Marshal(batchRequest{DataList: items})
 	if err != nil {
 		return fmt.Errorf("序列化%s失败: %w", kind, err)
 	}
+
+	// 打印推送请求内容
+	log.Info("[TelemetryPush] %s推送请求: url=%s, items=%d, body=%s", kind, url, count, string(body))
 
 	req, err := http.NewRequest(http.MethodPost, url, bytes.NewReader(body))
 	if err != nil {
@@ -56,10 +60,12 @@ func (c *httpClient) postJSON(path string, items interface{}, kind string, count
 	defer resp.Body.Close()
 
 	respBody, _ := io.ReadAll(io.LimitReader(resp.Body, 2048))
+	// 打印推送响应内容
+	log.Info("[TelemetryPush] %s推送响应: url=%s, status=%d, items=%d, body=%s",
+		kind, url, resp.StatusCode, count, strings.TrimSpace(string(respBody)))
 	if resp.StatusCode >= 300 {
 		return fmt.Errorf("远程返回异常(url=%s): status=%d, body=%s", url, resp.StatusCode, strings.TrimSpace(string(respBody)))
 	}
 
-	log.Info("[TelemetryPush] %s推送成功: url=%s, status=%d, items=%d", kind, url, resp.StatusCode, count)
 	return nil
 }

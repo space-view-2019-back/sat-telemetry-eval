@@ -77,6 +77,13 @@ func (s *Subscriber) SetRemotePush(pusher *remotepush.Pusher, satellites []Satel
 		}
 	}
 	pusher.SetSatelliteCodes(codes)
+
+	// 帧计数（seq）解算：复用 FrameCache 的 satCodeMap + B_CODEC(TM_NUMPOS) 缓存，
+	// 与 WebSocket 展示的 frameIdx 完全同源。需在 InitFrameCache 之后调用。
+	if s.handler != nil && s.handler.frameCache != nil {
+		pusher.SetFrameIdxResolver(s.handler.frameCache.FrameIdx)
+	}
+
 	s.pusher = pusher
 	log.Printf("[Redis] 遥测远程推送已挂载，卫星编码映射 %d 条", len(codes))
 }

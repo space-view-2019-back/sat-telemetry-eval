@@ -137,9 +137,12 @@ func InitDependencies() *Dependencies {
 	var paramSyncScheduler *paramsync.Scheduler
 	var paramSyncHandler *paramsync.Handler
 	cfg := config.GetConfig()
+	// 四个推送模块（paramsync / judgerulesync / instructionsync / telemetrypush）
+	// 统一使用 sat-telemetry-center.headers 做鉴权，共用同一个 token
+	remoteHeaders := cfg.SatTelemetryCenter.Headers
 	if manager := database.GetManager(); manager != nil && cfg.ParamSync.Enabled {
 		psRepo := paramsync.NewRepository(manager)
-		psClient := paramsync.NewClient(cfg.ParamSync.BaseURL, cfg.ParamSync.Headers)
+		psClient := paramsync.NewClient(cfg.ParamSync.BaseURL, remoteHeaders)
 		psService := paramsync.NewService(psRepo, psClient)
 		paramSyncScheduler = paramsync.NewScheduler(psService, cfg.ParamSync.CronExpr)
 		paramSyncHandler = paramsync.NewHandler(paramSyncScheduler)
@@ -148,12 +151,12 @@ func InitDependencies() *Dependencies {
 	}
 
 	// 初始化判读规则同步模块（依赖 SQL Server 数据源管理器）
-	// 鉴权复用 paramsync.headers（保持 Authorization 一致）
+	// 鉴权统一取 sat-telemetry-center.headers
 	var judgeRuleSyncScheduler *judgerulesync.Scheduler
 	var judgeRuleSyncHandler *judgerulesync.Handler
 	if manager := database.GetManager(); manager != nil && cfg.JudgeRuleSync.Enabled {
 		jrRepo := judgerulesync.NewRepository(manager)
-		jrClient := judgerulesync.NewClient(cfg.JudgeRuleSync.BaseURL, cfg.ParamSync.Headers)
+		jrClient := judgerulesync.NewClient(cfg.JudgeRuleSync.BaseURL, remoteHeaders)
 		jrService := judgerulesync.NewService(jrRepo, jrClient)
 		judgeRuleSyncScheduler = judgerulesync.NewScheduler(jrService, cfg.JudgeRuleSync.CronExpr)
 		judgeRuleSyncHandler = judgerulesync.NewHandler(judgeRuleSyncScheduler)
@@ -162,12 +165,12 @@ func InitDependencies() *Dependencies {
 	}
 
 	// 初始化卫星指令同步模块（依赖 SQL Server 数据源管理器）
-	// 鉴权复用 paramsync.headers（保持 Authorization 一致）
+	// 鉴权统一取 sat-telemetry-center.headers
 	var instructionSyncScheduler *instructionsync.Scheduler
 	var instructionSyncHandler *instructionsync.Handler
 	if manager := database.GetManager(); manager != nil && cfg.InstructionSync.Enabled {
 		isRepo := instructionsync.NewRepository(manager)
-		isClient := instructionsync.NewClient(cfg.InstructionSync.BaseURL, cfg.ParamSync.Headers)
+		isClient := instructionsync.NewClient(cfg.InstructionSync.BaseURL, remoteHeaders)
 		isService := instructionsync.NewService(isRepo, isClient)
 		instructionSyncScheduler = instructionsync.NewScheduler(isService, cfg.InstructionSync.CronExpr)
 		instructionSyncHandler = instructionsync.NewHandler(instructionSyncScheduler)
@@ -192,7 +195,7 @@ func InitDependencies() *Dependencies {
 			BatchSize:     cfg.TelemetryPush.BatchSize,
 			FlushInterval: cfg.TelemetryPush.FlushInterval,
 			Timeout:       cfg.TelemetryPush.Timeout,
-			Headers:       cfg.TelemetryPush.Headers,
+			Headers:       remoteHeaders,
 		})
 		fmt.Printf("遥测远程推送已启用: base_url=%s\n", cfg.TelemetryPush.BaseURL)
 	} else {

@@ -69,12 +69,17 @@ dingtalk:
   corp_id: ""  # 使用环境变量DINGTALK_CORP_ID覆盖
   redirect_url: ""  # 使用环境变量FRONTEND_URL覆盖
 
+# 远程平台（sat-telemetry-center）公共接入配置：
+# paramsync / judgerulesync / instructionsync / telemetrypush 四个推送模块共用这里的 headers，
+# 鉴权统一使用同一个 token
+sat-telemetry-center:
+  headers:
+    Authorization: ""  # TODO: 填写 sat-telemetry-center 的 token，如 "Bearer xxx"
+
 paramsync:
   enabled: false  # 使用环境变量或按需启用
   base_url: ""  # TODO: 远程服务地址，同事确认后替换
   cron_expr: "0 */2 * * *"
-  headers:  # 推送请求自定义 Header
-    Authorization: ""  # TODO: 填写鉴权信息，如 "Bearer xxx"
 
 judgerulesync:
   enabled: false  # 使用环境变量或按需启用
@@ -93,4 +98,4 @@ telemetrypush:
   batch_size: 100  # 攒批条数阈值
   flush_interval: 1  # 攒批间隔（秒）
   timeout: 10  # 请求超时（秒）
-  headers: {}  # 自定义请求头，如需鉴权可填 Authorization
+  # 鉴权头统一取 sat-telemetry-center.headers

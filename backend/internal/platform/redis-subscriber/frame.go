@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"log"
 	"strconv"
+	"strings"
 	"sync"
 
 	"sat-telemetry-eval/backend/internal/platform/database"
@@ -209,6 +210,40 @@ func (c *FrameCache) ParseAndBroadcastFrame(hub *ws.Hub, channel, payload string
 	// Step 9: 广播到 WebSocket 客户端（对应 Java WebSocketSession.sendMessage()）
 	// 使用序列号作为路由 key（与 Go 项目 WebSocket 订阅体系一致）
 	hub.BroadcastToSubscribedClients(satID, ws.MsgTypeFrame, vo)
+}
+
+// FrameIdx 提取帧计数（对应 Java RedisMessageReceiver#handleTmFrame 中的
+// aitFrameVO.setFrameIdx(HexUtil.hexToInt(framePointHex))）：
+// 由 B_CODEC.TM_NUMPOS 定位帧数据中帧计数所在的字节（2 个 hex 字符一组）。
+// 纯计算，不读写 frameMap，因此不会影响 ParseAndBroadcastFrame 的帧连续性校验。
+// 返回 false 表示卫星映射缺失、B_CODEC 查不到或帧数据长度不足。
+func (c *FrameCache) FrameIdx(serialNum int64, tmFrameDataHex string) (int, bool) {
+	if serialNum <= 0 {
+		return 0, false
+	}
+
+	c.mu.RLock()
+	satelliteGUID, ok := c.satCodeMap[serialNum]
+	c.mu.RUnlock()
+	if !ok {
+		return 0, false
+	}
+
+	pos, err := c.loadCodec(satelliteGUID)
+	if err != nil {
+		return 0, false
+	}
+
+	words := splitHex(strings.TrimSpace(tmFrameDataHex), 2)
+	if pos < 0 || pos >= len(words) {
+		return 0, false
+	}
+
+	idx, err := hexToInt(words[pos])
+	if err != nil {
+		return 0, false
+	}
+	return idx, true
 }
 
 // toStarCodeInt64 将 starCode（可能是 float64、string 等）转为 int64

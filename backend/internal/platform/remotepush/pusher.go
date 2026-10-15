@@ -9,10 +9,9 @@ package remotepush
 
 import (
 	"context"
-	"encoding/base64"
-	"encoding/hex"
 	"encoding/json"
 	"fmt"
+	"math"
 	"strconv"
 	"strings"
 	"sync"
@@ -73,6 +72,11 @@ type Pusher struct {
 	// satCodes 序列号 → 卫星编码（G_SATELITE.SATELITE_CODE）映射
 	mu       sync.RWMutex
 	satCodes map[string]string
+
+	// frameIdxResolver 帧计数（seq）解算器：序列号 + 帧数据 hex → 帧计数
+	// 由 redis-subscriber 注入（复用 FrameCache 的 satCodeMap + B_CODEC.TM_NUMPOS 缓存）
+	frameIdxResolver func(serialNum int64, tmFrameDataHex string) (int, bool)
+	frameSeqMisses   atomic.Int64
 
 	frameCh   chan FrameBatchItem
 	packageCh chan PackageBatchItem
@@ -142,6 +146,16 @@ func (p *Pusher) SetSatelliteCodes(codes map[string]string) {
 		}
 		p.satCodes[k] = v
 	}
+}
+
+// SetFrameIdxResolver 设置帧计数（seq）解算器，由 redis-subscriber 注入。
+// 解算逻辑对应 Java RedisMessageReceiver#handleTmFrame 的
+// aitFrameVO.setFrameIdx(HexUtil.hexToInt(framePointHex))。
+func (p *Pusher) SetFrameIdxResolver(fn func(serialNum int64, tmFrameDataHex string) (int, bool)) {
+	if p == nil {
+		return
+	}
+	p.frameIdxResolver = fn
 }
 
 // Start 启动异步攒批发送 worker
@@ -214,15 +228,49 @@ func (p *Pusher) submitFrame(channel, payload string) {
 	}
 
 	starCode := firstNonEmpty(starCodeToString(fp.StarCode), extractChannelSerial(channel))
+	// seq 传帧计数（32 位字段宽度内即 0-255，来自 B_CODEC.TM_NUMPOS 定位的那一字节）
+	seq, ok := p.resolveFrameIdx(starCode, fp.TmFrameData)
+	if !ok {
+		// 解不出帧计数：跳过，避免把雪花 ID(frameGuid) 当帧序号推送给中心
+		p.warnFrameSeqMiss(channel, starCode)
+		return
+	}
 	item := FrameBatchItem{
 		SatelliteCode: p.resolveSatelliteCode(starCode),
 		Source:        defaultSource,
 		InsertTime:    nowString(),
 		SatelliteTime: normalizeTime(fp.GatherTime),
-		Seq:           frameSeq(fp),
-		Data:          encodeBinary(fp.TmFrameData),
+		Seq:           seq,
+		// data 取上游帧数据原文（hex 十六进制字符串），原样透传不做编码转换
+		Data: strings.TrimSpace(fp.TmFrameData),
 	}
 	enqueue(p.frameCh, item, "遥测帧")
+}
+
+// resolveFrameIdx 解算帧计数（seq）：序列号 → 帧数据中该字节 → hex 转整数。
+// 对应 Java RedisMessageReceiver#handleTmFrame 的 HexUtil.hexToInt(framePointHex)。
+func (p *Pusher) resolveFrameIdx(starCode, tmFrameData string) (int64, bool) {
+	if p.frameIdxResolver == nil {
+		return 0, false
+	}
+	serialNum, err := strconv.ParseInt(strings.TrimSpace(starCode), 10, 64)
+	if err != nil {
+		return 0, false
+	}
+	idx, ok := p.frameIdxResolver(serialNum, tmFrameData)
+	if !ok {
+		return 0, false
+	}
+	return int64(idx), true
+}
+
+// warnFrameSeqMiss 帧计数解算失败的告警（首条 + 每 500 条一次，避免逐帧刷日志）
+func (p *Pusher) warnFrameSeqMiss(channel, starCode string) {
+	n := p.frameSeqMisses.Add(1)
+	if n == 1 || n%500 == 0 {
+		log.Warn("[TelemetryPush] 遥测帧缺少帧计数(seq)，已跳过: channel=%s, starCode=%s, 累计=%d",
+			channel, starCode, n)
+	}
 }
 
 // submitPackage 解析遥测包消息并组装推送项
@@ -245,7 +293,8 @@ func (p *Pusher) submitPackage(channel, payload string) {
 		Type:          defaultType,
 		InsertTime:    nowString(),
 		SatelliteTime: normalizeTime(pp.GatherTime),
-		Data:          encodeBinary(pp.TmPkgData),
+		// data 取上游包数据原文（hex 十六进制字符串），原样透传不做编码转换
+		Data: strings.TrimSpace(pp.TmPkgData),
 	}
 	enqueue(p.packageCh, item, "遥测包")
 }
@@ -264,7 +313,15 @@ func (p *Pusher) submitParam(channel, payload string) {
 
 	channelSerial := extractChannelSerial(channel)
 	insertTime := nowString()
+	skipped := 0
 	for _, it := range pp.BatchData {
+		// data 直接透传上游 engValue（JSON Number）
+		engValue, ok := toJSONNumber(it.EngValue)
+		if !ok {
+			// engValue 缺失或非数值：跳过（空 json.Number 会让整个批次序列化失败）
+			skipped++
+			continue
+		}
 		starCode := firstNonEmpty(
 			starCodeToString(it.StarCode),
 			starCodeToString(pp.StarCode),
@@ -277,9 +334,13 @@ func (p *Pusher) submitParam(channel, payload string) {
 			Type:          defaultType,
 			InsertTime:    insertTime,
 			SatelliteTime: normalizeTime(it.GatherTime),
-			Data:          parseParamValue(it.ValueDesc, it.RawValue),
+			Data:          engValue,
 		}
 		enqueue(p.paramCh, item, "遥测参数")
+	}
+	if skipped > 0 {
+		log.Warn("[TelemetryPush] 遥测参数缺少可用工程值(engValue)，已跳过: channel=%s, skipped=%d, total=%d",
+			channel, skipped, len(pp.BatchData))
 	}
 }
 
@@ -402,6 +463,41 @@ func starCodeToString(v interface{}) string {
 	}
 }
 
+// toJSONNumber 将上游值（JSON Number 或数字字符串）转换为 JSON Number。
+// 返回 false 表示不是可用数值（空值、描述文本、NaN/Inf），调用方应跳过该条。
+func toJSONNumber(v interface{}) (json.Number, bool) {
+	var s string
+	switch val := v.(type) {
+	case nil:
+		return "", false
+	case float64:
+		if math.IsNaN(val) || math.IsInf(val, 0) {
+			return "", false
+		}
+		s = strconv.FormatFloat(val, 'f', -1, 64)
+	case json.Number:
+		s = val.String()
+	case string:
+		s = strings.TrimSpace(val)
+	default:
+		return "", false
+	}
+	if s == "" {
+		return "", false
+	}
+	// 合法 JSON 数字字面量原样保留，避免大整数经 float64 丢精度
+	var n json.Number
+	if err := json.Unmarshal([]byte(s), &n); err == nil {
+		return n, true
+	}
+	// 兼容 "+1"、"1." 等宽松写法
+	f, err := strconv.ParseFloat(s, 64)
+	if err != nil || math.IsNaN(f) || math.IsInf(f, 0) {
+		return "", false
+	}
+	return json.Number(strconv.FormatFloat(f, 'f', -1, 64)), true
+}
+
 // extractChannelSerial 从通道名提取卫星序列号
 // 通道格式: MTP:TM:TM_XXX:{serialNum}...
 func extractChannelSerial(channel string) string {
@@ -420,66 +516,6 @@ func extractPackageCode(channel string) string {
 		return parts[4]
 	}
 	return ""
-}
-
-// encodeBinary 将 hex 字符串转为 base64（目标接口 data 字段约定为 base64 编码的原始数据）
-// 非 hex 数据原样透传
-func encodeBinary(hexStr string) string {
-	hexStr = strings.TrimSpace(hexStr)
-	if hexStr == "" {
-		return ""
-	}
-	raw, err := hex.DecodeString(hexStr)
-	if err != nil {
-		return hexStr
-	}
-	return base64.StdEncoding.EncodeToString(raw)
-}
-
-// frameSeq 帧序号：优先取 frameGuid，缺失时回退 starTime
-func frameSeq(fp framePayload) int64 {
-	if fp.FrameGuid != 0 {
-		return fp.FrameGuid
-	}
-	return fp.StarTime
-}
-
-// parseParamValue 参数值：优先工程值(valueDesc)，其次原始值(rawValue)，均不可解析时取 0
-func parseParamValue(valueDesc, rawValue string) float64 {
-	if v, ok := parseNumber(valueDesc); ok {
-		return v
-	}
-	if v, ok := parseNumber(rawValue); ok {
-		return v
-	}
-	if v, ok := parseHex(rawValue); ok {
-		return v
-	}
-	return 0
-}
-
-func parseNumber(s string) (float64, bool) {
-	s = strings.TrimSpace(s)
-	if s == "" || s == "-" {
-		return 0, false
-	}
-	v, err := strconv.ParseFloat(s, 64)
-	if err != nil {
-		return 0, false
-	}
-	return v, true
-}
-
-func parseHex(s string) (float64, bool) {
-	s = strings.TrimSpace(s)
-	if s == "" {
-		return 0, false
-	}
-	v, err := strconv.ParseUint(s, 16, 64)
-	if err != nil {
-		return 0, false
-	}
-	return float64(v), true
 }
 
 // normalizeTime 将上游时间字符串规范化为目标接口格式，解析失败时回退当前时间

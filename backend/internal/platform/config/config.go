@@ -12,19 +12,20 @@ import (
 
 // Config 应用配置
 type Config struct {
-	Server          ServerConfig          `yaml:"server"`
-	Database        DatabaseConfig        `yaml:"database"`
-	Redis           RedisConfig           `yaml:"redis"`
-	Log             LogConfig             `yaml:"log"`
-	Frontend        FrontendConfig        `yaml:"frontend"`
-	Backend         BackendConfig         `yaml:"backend"`
-	DingTalk        DingTalkConfig        `yaml:"dingtalk"`
-	JWT             JWTConfig             `yaml:"jwt"`
-	WebSocket       WebSocketConfig       `yaml:"websocket"`
-	ParamSync       ParamSyncConfig       `yaml:"paramsync"`
-	JudgeRuleSync   JudgeRuleSyncConfig   `yaml:"judgerulesync"`
-	InstructionSync InstructionSyncConfig `yaml:"instructionsync"`
-	TelemetryPush   TelemetryPushConfig   `yaml:"telemetrypush"`
+	Server             ServerConfig             `yaml:"server"`
+	Database           DatabaseConfig           `yaml:"database"`
+	Redis              RedisConfig              `yaml:"redis"`
+	Log                LogConfig                `yaml:"log"`
+	Frontend           FrontendConfig           `yaml:"frontend"`
+	Backend            BackendConfig            `yaml:"backend"`
+	DingTalk           DingTalkConfig           `yaml:"dingtalk"`
+	JWT                JWTConfig                `yaml:"jwt"`
+	WebSocket          WebSocketConfig          `yaml:"websocket"`
+	SatTelemetryCenter SatTelemetryCenterConfig `yaml:"sat-telemetry-center"`
+	ParamSync          ParamSyncConfig          `yaml:"paramsync"`
+	JudgeRuleSync      JudgeRuleSyncConfig      `yaml:"judgerulesync"`
+	InstructionSync    InstructionSyncConfig    `yaml:"instructionsync"`
+	TelemetryPush      TelemetryPushConfig      `yaml:"telemetrypush"`
 }
 
 // ServerConfig 服务器配置
@@ -133,16 +134,23 @@ type DingTalkConfig struct {
 	RedirectURL string `yaml:"redirect_url"`
 }
 
+// SatTelemetryCenterConfig 远程平台（sat-telemetry-center）公共接入配置
+// paramsync / judgerulesync / instructionsync / telemetrypush 四个推送模块共用这里的请求头，
+// 即四者鉴权统一使用同一个 token：sat-telemetry-center.headers.Authorization
+type SatTelemetryCenterConfig struct {
+	Headers map[string]string `yaml:"headers"` // 公共请求头（Authorization 等）
+}
+
 // ParamSyncConfig 参数同步推送配置
+// 鉴权使用 sat-telemetry-center.headers.Authorization
 type ParamSyncConfig struct {
-	Enabled  bool              `yaml:"enabled"`
-	BaseURL  string            `yaml:"base_url"`  // TODO: 远程服务地址
-	CronExpr string            `yaml:"cron_expr"` // 定时表达式，默认 "0 */2 * * *"
-	Headers  map[string]string `yaml:"headers"`   // 推送请求自定义 Header（如 Authorization）
+	Enabled  bool   `yaml:"enabled"`
+	BaseURL  string `yaml:"base_url"`  // TODO: 远程服务地址
+	CronExpr string `yaml:"cron_expr"` // 定时表达式，默认 "0 */2 * * *"
 }
 
 // JudgeRuleSyncConfig 判读规则同步推送配置
-// 鉴权复用 paramsync.headers.Authorization（保持一致）
+// 鉴权使用 sat-telemetry-center.headers.Authorization
 type JudgeRuleSyncConfig struct {
 	Enabled  bool   `yaml:"enabled"`
 	BaseURL  string `yaml:"base_url"`  // 远程服务地址（判读规则发布接口所在服务）
@@ -150,7 +158,7 @@ type JudgeRuleSyncConfig struct {
 }
 
 // InstructionSyncConfig 卫星指令同步推送配置
-// 鉴权复用 paramsync.headers.Authorization（保持一致）
+// 鉴权使用 sat-telemetry-center.headers.Authorization
 type InstructionSyncConfig struct {
 	Enabled  bool   `yaml:"enabled"`
 	BaseURL  string `yaml:"base_url"`  // 远程服务地址（/api/v1/platform/satellite/instructions/sync 所在服务）
@@ -159,16 +167,16 @@ type InstructionSyncConfig struct {
 
 // TelemetryPushConfig 遥测数据远程推送配置
 // 将 Redis 订阅到的遥测帧/包/参数批量写入远程平台的三个 batch 接口
+// 鉴权使用 sat-telemetry-center.headers.Authorization
 type TelemetryPushConfig struct {
-	Enabled       bool              `yaml:"enabled"`
-	BaseURL       string            `yaml:"base_url"`       // 远程服务基础地址，默认 http://127.0.0.1:8001
-	FramePath     string            `yaml:"frame_path"`     // 帧批量写入路径，默认 /api/v1/platform/telemetry/frame/batch
-	PackagePath   string            `yaml:"package_path"`   // 包批量写入路径，默认 /api/v1/platform/telemetry/package/batch
-	ParamPath     string            `yaml:"param_path"`     // 参数批量写入路径，默认 /api/v1/platform/telemetry/param/batch
-	BatchSize     int               `yaml:"batch_size"`     // 攒批条数阈值，默认 100
-	FlushInterval int               `yaml:"flush_interval"` // 攒批间隔（秒），默认 1
-	Timeout       int               `yaml:"timeout"`        // 请求超时（秒），默认 10
-	Headers       map[string]string `yaml:"headers"`        // 自定义请求头（如 Authorization）
+	Enabled       bool   `yaml:"enabled"`
+	BaseURL       string `yaml:"base_url"`       // 远程服务基础地址，默认 http://127.0.0.1:8001
+	FramePath     string `yaml:"frame_path"`     // 帧批量写入路径，默认 /api/v1/platform/telemetry/frame/batch
+	PackagePath   string `yaml:"package_path"`   // 包批量写入路径，默认 /api/v1/platform/telemetry/package/batch
+	ParamPath     string `yaml:"param_path"`     // 参数批量写入路径，默认 /api/v1/platform/telemetry/param/batch
+	BatchSize     int    `yaml:"batch_size"`     // 攒批条数阈值，默认 100
+	FlushInterval int    `yaml:"flush_interval"` // 攒批间隔（秒），默认 1
+	Timeout       int    `yaml:"timeout"`        // 请求超时（秒），默认 10
 }
 
 // JWTConfig JWT配置
